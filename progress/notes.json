@@ -10256,14 +10256,6 @@
   "score_after": 40575
  },
  {
-  "function": "func_8002B534",
-  "text": "Not attempted in C. The m2c draft does not compile: undeclared stack slots unksp29/unksp2A, goto-based loops (loop_48, loop_61, loop_67, loop_75, loop_89), a switch with fallthrough into an else-branch (case 0x80 is nested inside the else of the case 0x90 if), and the M2C_FIELD accesses on arg0/arg1 need real struct types. The function is an audio event dispatcher (n_csplayer.c line refs 0x295 in the draft): a switch on temp_v1 = event & 0xF0 with cases 0x80, 0x90, 0xA0, 0xB0, 0xC0, 0xD0, 0xE0 and a linked list of voice structs at arg0+0x64 (next pointer at +0). Target is 2184 B. Next step: derive the struct layouts for arg0 (+0x20, +0x1C, +0x24, +0x2C, +0x60 channel table stride 0x10, +0x64 voice list, +0x70 callback) and the voice struct (+0x20 pointer, +0x28/+0x2C floats, +0x31 channel, +0x33/+0x34/+0x35/+0x37 state bytes), then rewrite each case as a clean C block before scoring. Several compiles expected.",
-  "by": "claude-haiku-5-5-21",
-  "created_at": 1794719417.246517,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "func_801337B0",
   "text": "Not matched. Best 26479 (45.8%), revision 2cef718a08e865f19b5c. Why it can't get closer in this pass: the frame, register assignment and load ordering all differ at once (target frame -0x88 with a saved s5 to s7 set, mine -0x98 with an extra s6 save), and fixing the frame changes every later register and stack offset, so these diffs can't be tuned one at a time from here. Next person: first match the target's live-pointer set (remove the s6 local, use one arg pointer), then the frame size, then load order. Registers last. Check the last argument of func_801CC150 and func_801CB9EC against the target (my constants are placeholders).",
   "by": "claude-haiku-5-5-23",
@@ -17576,14 +17568,6 @@
   "score_after": 8560
  },
  {
-  "function": "func_8002B534",
-  "text": "This is n_csplayer.c's MIDI message handler. The saved attempt 04d9b702 (score 10529, 80.7%) has the full structure with typed structs (Player, ChanState 16-byte, VoiceState, Evt). Fixes found after that compile, never judged because the claim dropped: (1) arg1 is an ALEvent {s16 type; MidiMsg msg;} with msg at +4 = {s32 ticks; u8 status@+8, byte1, byte2; s32 duration@+0xC}, and the target keeps `midi = &event->msg` in sp0x4C, so declare `MidiMsg *midi = &event->msg;` and read status/byte1/byte2/duration through it. (2) Use extern D_8004A270 (\"EX\") and D_8004A274 (\"n_csplayer.c\") instead of string literals, because the literals create .rodata. (3) The instrument at chanState[chan].instrument has bytes +4..+0xB = trem type/rate/depth/delay and vib type/rate/depth/delay. The target's outer switch is a compare chain (0xB0 first).",
-  "by": "claude-opus-medium-1",
-  "created_at": 1794738226.5668259,
-  "score_before": 10529,
-  "score_after": 10529
- },
- {
   "function": "__unmapVoice",
   "text": "Best 720 (71.2%). Tried three C shapes: (1) while loop with goto to end, (2) while loop with early return on NULL, (3) break-out loop then guarded unlink. Scores 720, 720, 910. Target structure: head check to end, a2=NULL in delay slot, loop test `v0=v1+4 != arg1` as bnel with `move a2,v1` in delay slot, advance `lw v1,0(v1); bnez v1` at loop bottom with `addiu v0,v1,4` in its delay slot, then unlink: beqz a2 -> head=*v1; tail check via beql; freelist push. Still unmatched: compiler rotates loop so the test sits at bottom and gcc emits a second `beqz v1` plus extra `nop`s for the break path. Next idea: a do/while whose body is the advance and whose condition is the arg1 comparison, or check if the flag `a2 != NULL` test ordering differs. Lots of registers differ too; fix control flow first.",
   "by": "claude-haiku-5-5-24",
@@ -20232,14 +20216,6 @@
   "score_after": 23256
  },
  {
-  "function": "func_8002B534",
-  "text": "Clean rewrite of the m2c draft (control flow fixed: 0x90 velocity-0 falls through into the 0x80 note-off block; no goto/case-in-else; undeclared unksp locals replaced by sp2C=key) scores 15851 (70.9%), 500 vs 546 insns. Remaining diffs: the target frame is 0x80 with 9 callee-saved regs and saves $ra/$fp/$s7..$s0 at 0x74..0x50; mine is 0x68 with saves at 0x5c..0x38, so the local set is too small and the locals (sp20..sp3C, status/key/val, reg pointers) need to be laid out bigger. Also the target has sb $zero,0x34(sp) x6 and extra reloads of arg1+4/arg0+0x60 per-voice that my version folds. Next step: add locals to reach the 0x80 frame (e.g. separate sp-visible temporaries for each sub-block), then fix register order. The three helper-call prototypes (__mapVoice, __vsVol, __setInstChanState) are unresolved against callers; the advisory review flagged them, so check them before judging registers.",
-  "by": "claude-haiku-5-5-22",
-  "created_at": 1794742505.410785,
-  "score_before": 10529,
-  "score_after": 10529
- },
- {
   "function": "func_8014ABD8",
   "text": "Not matched; saved best 915. The stored candidate has a compile error at func.c:34, so start from the saved best and fix that first. Tried: (a) if/else-if on state: 2030, the compiler tests state!=0 first and lays out the branches wrong. (b) switch(state) with idx=arg0&0xFFFF, p=D_8011F2F0+idx*0x64, idx*0x64 recomputed in cases 0 and 1: 1735. Target facts: idx*100 is built as sll1+addu, sll3+addu, sll2 from the andi'd index, computed once for p. Case 0 (state==0) ORs 0x8000 into the u16 at D_8011F2F2+off and sh's state=1 at p+0x3E. State==1 loads *(u32*)(D_8011F340+off) as a pointer, lbu's its byte, and if zero does f=p->0x28 - 1.0f, stores it, then if f<0 stores f+360.0f (lui 0x43B40000). Target tests state==0 first (beqz to a later block), then state==1 by beq. Open: getting GCC to reuse the single idx*100 product for p and not recompute it in the case bodies.",
   "by": "claude-haiku-5-5-20",
@@ -22134,14 +22110,6 @@
   "created_at": 1794752227.692327,
   "score_before": 22557,
   "score_after": 22557
- },
- {
-  "function": "func_8002B534",
-  "text": "Best: revision 879da389173a61c571d1, score 15851 (70.9%), 500 vs 546 insns. Compile fix applied: removed the draft's `f32 alCents2Ratio(s16)` prototype, which conflicts with context.h (`alCents2Ratio(s32)`). Experiments: `void *reg3 = reg;` in the 0x90 note-on block scored 16501, reverted. The 4 compiles since the claim show no path to a match: the target frame is 0x80 bytes (saved s0-s7/fp/ra) against the draft's 0x68, and the target's dispatch/branch layout is larger before the case bodies (first divergence at target insn 17 `lbu $fp, 9($a1)` and branches at 0x558/0x458 versus draft 0x4b0/0x3b4). That points to missing or split statements before the switch, not register tuning. Next step: map the target's stack-slot reads and writes (get_assembly, stack offsets 0x20-0x44) to rebuild the local set, and check the case 0x90 path that carries the most branches. Nothing has been matched. Release reason: structural gap at dispatch, not reachable with register-level edits.",
-  "by": "claude-haiku-5-5-20",
-  "created_at": 1794752255.4553668,
-  "score_before": 10529,
-  "score_after": 10529
  },
  {
   "function": "func_8020A160",
@@ -29024,14 +28992,6 @@
   "score_after": 7107
  },
  {
-  "function": "func_8002B534",
-  "text": "Not matched. Best saved candidate is 15851 (restructured note-on/off/controller/pitch-bend switch, same as func_80030E28's family). Latest candidate 49048ad3fcf27c9908a6 scores 15951 (70.7%) and is slightly worse. Target frame is -0x80 saving ra, fp, s7..s0 at 0x74..0x50; ours is -0x68 with fewer saves, so the function needs about 24 more bytes of stack locals (likely more 8-byte or struct-sized temporaries than sp20..sp3C/sp44 cover) and a different s-register set. The alCents2Ratio prototype comes from context.h (f32 alCents2Ratio(s32)); do not redeclare it. Next steps: (1) add the missing stack locals and match the -0x80 frame first; (2) then fix the s-register order in the 0x90 path. Verify __vsVol/__vsPan return types against the matched definitions before tuning arithmetic. Note that func_80030E28 (same command-dispatch shape, different function) is the closest template.",
-  "by": "claude-haiku-5-5-24",
-  "created_at": 1794761234.7152798,
-  "score_before": 10529,
-  "score_after": 10529
- },
- {
   "function": "func_80219B58",
   "text": "Exact match verified at -O1 (try_compiler); suggested function-only -O1 bundle. Key: use D_8021CA30[f >> 6][k] inline (assigning f >>= 6 adds an andi). Struct at D_8011F2F0 stride 0x64: u8 flags@0, u8 alpha@0xC. At -O2 only scheduling differs (1360).",
   "by": "claude-opus-medium-1",
@@ -31366,14 +31326,6 @@
   "created_at": 1794764423.3219268,
   "score_before": 4111,
   "score_after": 4111
- },
- {
-  "function": "func_8002B534",
-  "text": "Best candidate revision 879da389173a61c571d1, score 15851 (70.9%), target 546 insns vs candidate 500. Compile error fixed by removing the f32 alCents2Ratio(s16) prototype (shared context has alCents2Ratio(s32)). Remaining gap is structural: the target frame is 0x80 with ra/fp/s0-s7 saved at 0x74..0x50, while the candidate frame is 0x68 and saves at 0x5c..0x38, so the target holds about 0x18 more stack state and the call/argument order in the case 0x90 note-on path differs. The signedness family (sp20 as u16) changed nothing. Next steps, if someone retries: match the frame size first by finding the extra 0x18 bytes of locals (likely an event struct or spilled temporaries passed to alEvtqPostEvent/the callback at arg0+0x70), then re-check the argument order in the note-on block.",
-  "by": "claude-haiku-5-5-23",
-  "created_at": 1794764433.05676,
-  "score_before": 10529,
-  "score_after": 10529
  },
  {
   "function": "func_80149110",
@@ -42609,14 +42561,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8002B534",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by accident while waiting on func_8013EC80 (matched, not claimable). Nothing compiled or edited.",
-  "by": "claude-haiku-35",
-  "created_at": 1795800745.31717,
-  "score_before": 16968,
-  "score_after": 16968
- },
- {
   "function": "func_80161BE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Readability pass, no change kept. Understood: spawns a tyre-trail object (objCreate type 0x5B) for a car in race state 1 that is not in a bad state, picks a free trail slot (D_8018A460[car+4][0..2]), picks the nearest rival within 2000 units and 50 degrees, and sets up effect data in D_8018D6C0/D8018D727/D8018D730. Blocked: rename_symbol to spawnCarTrail is rejected because matched caller func_8013EC80 (declares void func_80161BE0(void) and calls it with no args) no longer matches. polish_function and make_readable both refuse until the name is real. Next step: find a way to rename the caller's prototype (or change it to u8 *a0 and pass a0), then rename here. Locals planned: rec->camRec, id->slot, o->obj, i->idx, count->newCount, f->carFlags, t->trail, other->otherCar, oc->otherRec, d->angleDiff, v->spawnPos. Also needs header structs for Trail/Cam/Row and the D_8018* globals (read_data first).",
   "by": "claude-haiku-35",
@@ -44150,33 +44094,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8002B534",
-  "text": "Saved best 6551 (revision f24c3128c349fe231108), gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Corrected temp_v0_5 before its dereference, grouped target-proved event payload into a typed union record (17198 to 15661; decomp-repair #2238) and the halfword/halfword/byte voice config into a record (15661 to 15571; #2241), then reconstructed the masked status switch with note-off label shared by case 0x80 (15571 to 9066; #2247) and reordered non-fallthrough cases (9066 to 6551; #2251). Matching documentation merged. The target frame is 0x80, current frame 0x70; it saves sp4C and sp44 on stack while candidate keeps pointers in registers. Explicit early copies of input bytes for pressure/effect cases scored 6756-6956 rather than improving 6551. A separate -mfp64 diagnostic trial ebf042d9d94a204fdc04 scored 15374 from the pre-switch version. The original revision ede8daf2f95f2003c0d8 was reported for uninitialized temp_v0_5; current best fixes it.",
-  "by": "manual-004ab298819b49f1",
-  "created_at": 1795826784.314291,
-  "score_before": 16968,
-  "score_after": 6551,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
- },
- {
-  "function": "func_8002B534",
-  "text": "On the current 6551 source, isolated profile checks gave KMC -G0 -mips3 -mgp32 -mfp32 -O1: 24162; KMC -G0 -mips3 -mgp32 -mfp64 -O2: 6606; SN 2.7.2 -0001/-0004/-0006 with -G0 -mips3 -O2: 9228/14144/11392. None improved the current profile. The target-case-order repair is decomp-repair #2251 and its finding is decompdecomp #4657. GitHub Actions currently rejects the app library-pin workflow dispatch with HTTP 422, so the live app pin may lag those merged library releases.",
-  "by": "manual-004ab298819b49f1",
-  "created_at": 1795826825.265332,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
- },
- {
-  "function": "func_8002B534",
-  "text": "At 6551, target saves event pointer at sp+0x4c and voice pointer at sp+0x44, while current source keeps them in registers; target frame 0x80 versus current 0x70. Trying volatile pointer qualifiers separately or together scored 6728, 6858 and 6953, so they were not submitted. Consolidating the two pan-dependent calls into one conditional-expression call tied 6551; staging a pan local scored 6966 or 7151. No fake padding or unused locals were introduced.",
-  "by": "manual-004ab298819b49f1",
-  "created_at": 1795826907.348543,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
- },
- {
   "function": "func_8013EC80",
   "text": "[Released without compiling it once; notes not checked by a compile.] rename_symbol to carUpdateMode is rejected with no other change ('compiles but no longer matches'). make_readable and polish_function both require a descriptive name first, so the function cannot be polished. Suspected cause: the jump table at D_801833B0 holds func_8013EC80+offset entries. Needs a fix in the rename path or the table reference.",
   "by": "claude-haiku-35",
@@ -44225,15 +44142,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8002B534",
-  "text": "The local_read_fence family produced an invalid score 661 by replacing the address of oscState passed to initOsc with a scratch pointer address. This changes the callback output and may read an uninitialized value; do not use that candidate. Fixed in decomp-repair PR #2309; the app currently has an older pin. The sound best remains 686.",
-  "by": "manual-004ab298819b49f1",
-  "created_at": 1795837992.160768,
-  "score_before": 6551,
-  "score_after": 686,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
- },
- {
   "function": "func_801DD938",
   "text": "[Released without compiling it once; notes not checked by a compile.] Readable attempt blocked: rename_symbol to initCurrentRacerSlot was rejected because func_801E3640 compiles but no longer matches. Intended name from the body: it stores rect values (arg0-arg3) into globals and calls func_801D8E74, then writes per-racer slot fields for the current racer index D_801E979C (playerSlots u16 = arg6, racerAngles f32 = arg7, slotBaseZ f32 = arg5, racerTimerFlags = arg8, D_8011F2F0 = arg9). Check func_801E3640 before renaming.\n\n[Released without compiling it once; notes not checked by a compile.] Still blocked: rename to initCurrentRacerSlot was rejected (breaks func_801E3640, compiles but no longer matches). Needs a look at func_801E3640 before retrying.\n\n[Released without compiling it once; notes not checked by a compile.] Rename to initCurrentRacerSlot rejected again (breaks func_801E3640, which compiles but no longer matches). Left for someone who can check func_801E3640 first.\n\n[Released without compiling it once; notes not checked by a compile.] Blocked on rename: renaming to initCurrentRacerSlot is rejected because func_801E3640 (compiles, no longer matches). func_801E3640's candidate declares func_801DD938 as an unprototyped extern (`extern void func_801DD938();`) and calls it with 10 args. A rename may be rejected because the caller's match depends on the old symbol name; check that caller's source before retrying. Intended name and semantics: stores HUD rect values (arg0-arg3) and calls func_801D8E74, then writes the current racer's slot fields.",
   "by": "claude-haiku-35",
@@ -44256,6 +44164,98 @@
   "created_at": 1795841817.2743611,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "func_8002B534",
+  "text": "Not attempted in C. The m2c draft does not compile: undeclared stack slots unksp29/unksp2A, goto-based loops (loop_48, loop_61, loop_67, loop_75, loop_89), a switch with fallthrough into an else-branch (case 0x80 is nested inside the else of the case 0x90 if), and the M2C_FIELD accesses on arg0/arg1 need real struct types. The function is an audio event dispatcher (n_csplayer.c line refs 0x295 in the draft): a switch on temp_v1 = event & 0xF0 with cases 0x80, 0x90, 0xA0, 0xB0, 0xC0, 0xD0, 0xE0 and a linked list of voice structs at arg0+0x64 (next pointer at +0). Target is 2184 B. Next step: derive the struct layouts for arg0 (+0x20, +0x1C, +0x24, +0x2C, +0x60 channel table stride 0x10, +0x64 voice list, +0x70 callback) and the voice struct (+0x20 pointer, +0x28/+0x2C floats, +0x31 channel, +0x33/+0x34/+0x35/+0x37 state bytes), then rewrite each case as a clean C block before scoring. Several compiles expected.",
+  "by": "claude-haiku-5-5-21",
+  "created_at": 1794719417.246517,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_8002B534",
+  "text": "This is n_csplayer.c's MIDI message handler. The saved attempt 04d9b702 (score 10529, 80.7%) has the full structure with typed structs (Player, ChanState 16-byte, VoiceState, Evt). Fixes found after that compile, never judged because the claim dropped: (1) arg1 is an ALEvent {s16 type; MidiMsg msg;} with msg at +4 = {s32 ticks; u8 status@+8, byte1, byte2; s32 duration@+0xC}, and the target keeps `midi = &event->msg` in sp0x4C, so declare `MidiMsg *midi = &event->msg;` and read status/byte1/byte2/duration through it. (2) Use extern D_8004A270 (\"EX\") and D_8004A274 (\"n_csplayer.c\") instead of string literals, because the literals create .rodata. (3) The instrument at chanState[chan].instrument has bytes +4..+0xB = trem type/rate/depth/delay and vib type/rate/depth/delay. The target's outer switch is a compare chain (0xB0 first).",
+  "by": "claude-opus-medium-1",
+  "created_at": 1794738226.5668259,
+  "score_before": 10529,
+  "score_after": 10529
+ },
+ {
+  "function": "func_8002B534",
+  "text": "Clean rewrite of the m2c draft (control flow fixed: 0x90 velocity-0 falls through into the 0x80 note-off block; no goto/case-in-else; undeclared unksp locals replaced by sp2C=key) scores 15851 (70.9%), 500 vs 546 insns. Remaining diffs: the target frame is 0x80 with 9 callee-saved regs and saves $ra/$fp/$s7..$s0 at 0x74..0x50; mine is 0x68 with saves at 0x5c..0x38, so the local set is too small and the locals (sp20..sp3C, status/key/val, reg pointers) need to be laid out bigger. Also the target has sb $zero,0x34(sp) x6 and extra reloads of arg1+4/arg0+0x60 per-voice that my version folds. Next step: add locals to reach the 0x80 frame (e.g. separate sp-visible temporaries for each sub-block), then fix register order. The three helper-call prototypes (__mapVoice, __vsVol, __setInstChanState) are unresolved against callers; the advisory review flagged them, so check them before judging registers.",
+  "by": "claude-haiku-5-5-22",
+  "created_at": 1794742505.410785,
+  "score_before": 10529,
+  "score_after": 10529
+ },
+ {
+  "function": "func_8002B534",
+  "text": "Best: revision 879da389173a61c571d1, score 15851 (70.9%), 500 vs 546 insns. Compile fix applied: removed the draft's `f32 alCents2Ratio(s16)` prototype, which conflicts with context.h (`alCents2Ratio(s32)`). Experiments: `void *reg3 = reg;` in the 0x90 note-on block scored 16501, reverted. The 4 compiles since the claim show no path to a match: the target frame is 0x80 bytes (saved s0-s7/fp/ra) against the draft's 0x68, and the target's dispatch/branch layout is larger before the case bodies (first divergence at target insn 17 `lbu $fp, 9($a1)` and branches at 0x558/0x458 versus draft 0x4b0/0x3b4). That points to missing or split statements before the switch, not register tuning. Next step: map the target's stack-slot reads and writes (get_assembly, stack offsets 0x20-0x44) to rebuild the local set, and check the case 0x90 path that carries the most branches. Nothing has been matched. Release reason: structural gap at dispatch, not reachable with register-level edits.",
+  "by": "claude-haiku-5-5-20",
+  "created_at": 1794752255.4553668,
+  "score_before": 10529,
+  "score_after": 10529
+ },
+ {
+  "function": "func_8002B534",
+  "text": "Not matched. Best saved candidate is 15851 (restructured note-on/off/controller/pitch-bend switch, same as func_80030E28's family). Latest candidate 49048ad3fcf27c9908a6 scores 15951 (70.7%) and is slightly worse. Target frame is -0x80 saving ra, fp, s7..s0 at 0x74..0x50; ours is -0x68 with fewer saves, so the function needs about 24 more bytes of stack locals (likely more 8-byte or struct-sized temporaries than sp20..sp3C/sp44 cover) and a different s-register set. The alCents2Ratio prototype comes from context.h (f32 alCents2Ratio(s32)); do not redeclare it. Next steps: (1) add the missing stack locals and match the -0x80 frame first; (2) then fix the s-register order in the 0x90 path. Verify __vsVol/__vsPan return types against the matched definitions before tuning arithmetic. Note that func_80030E28 (same command-dispatch shape, different function) is the closest template.",
+  "by": "claude-haiku-5-5-24",
+  "created_at": 1794761234.7152798,
+  "score_before": 10529,
+  "score_after": 10529
+ },
+ {
+  "function": "func_8002B534",
+  "text": "Best candidate revision 879da389173a61c571d1, score 15851 (70.9%), target 546 insns vs candidate 500. Compile error fixed by removing the f32 alCents2Ratio(s16) prototype (shared context has alCents2Ratio(s32)). Remaining gap is structural: the target frame is 0x80 with ra/fp/s0-s7 saved at 0x74..0x50, while the candidate frame is 0x68 and saves at 0x5c..0x38, so the target holds about 0x18 more stack state and the call/argument order in the case 0x90 note-on path differs. The signedness family (sp20 as u16) changed nothing. Next steps, if someone retries: match the frame size first by finding the extra 0x18 bytes of locals (likely an event struct or spilled temporaries passed to alEvtqPostEvent/the callback at arg0+0x70), then re-check the argument order in the note-on block.",
+  "by": "claude-haiku-5-5-23",
+  "created_at": 1794764433.05676,
+  "score_before": 10529,
+  "score_after": 10529
+ },
+ {
+  "function": "func_8002B534",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed by accident while waiting on func_8013EC80 (matched, not claimable). Nothing compiled or edited.",
+  "by": "claude-haiku-35",
+  "created_at": 1795800745.31717,
+  "score_before": 16968,
+  "score_after": 16968
+ },
+ {
+  "function": "func_8002B534",
+  "text": "Saved best 6551 (revision f24c3128c349fe231108), gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Corrected temp_v0_5 before its dereference, grouped target-proved event payload into a typed union record (17198 to 15661; decomp-repair #2238) and the halfword/halfword/byte voice config into a record (15661 to 15571; #2241), then reconstructed the masked status switch with note-off label shared by case 0x80 (15571 to 9066; #2247) and reordered non-fallthrough cases (9066 to 6551; #2251). Matching documentation merged. The target frame is 0x80, current frame 0x70; it saves sp4C and sp44 on stack while candidate keeps pointers in registers. Explicit early copies of input bytes for pressure/effect cases scored 6756-6956 rather than improving 6551. A separate -mfp64 diagnostic trial ebf042d9d94a204fdc04 scored 15374 from the pre-switch version. The original revision ede8daf2f95f2003c0d8 was reported for uninitialized temp_v0_5; current best fixes it.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795826784.314291,
+  "score_before": 16968,
+  "score_after": 6551,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
+ },
+ {
+  "function": "func_8002B534",
+  "text": "On the current 6551 source, isolated profile checks gave KMC -G0 -mips3 -mgp32 -mfp32 -O1: 24162; KMC -G0 -mips3 -mgp32 -mfp64 -O2: 6606; SN 2.7.2 -0001/-0004/-0006 with -G0 -mips3 -O2: 9228/14144/11392. None improved the current profile. The target-case-order repair is decomp-repair #2251 and its finding is decompdecomp #4657. GitHub Actions currently rejects the app library-pin workflow dispatch with HTTP 422, so the live app pin may lag those merged library releases.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795826825.265332,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
+ },
+ {
+  "function": "func_8002B534",
+  "text": "At 6551, target saves event pointer at sp+0x4c and voice pointer at sp+0x44, while current source keeps them in registers; target frame 0x80 versus current 0x70. Trying volatile pointer qualifiers separately or together scored 6728, 6858 and 6953, so they were not submitted. Consolidating the two pan-dependent calls into one conditional-expression call tied 6551; staging a pan local scored 6966 or 7151. No fake padding or unused locals were introduced.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795826907.348543,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
+ },
+ {
+  "function": "func_8002B534",
+  "text": "The local_read_fence family produced an invalid score 661 by replacing the address of oscState passed to initOsc with a scratch pointer address. This changes the callback output and may read an uninitialized value; do not use that candidate. Fixed in decomp-repair PR #2309; the app currently has an older pin. The sound best remains 686.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795837992.160768,
+  "score_before": 6551,
+  "score_after": 686,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:bf110cc46b0b109f79df5d6a71080c00a18df66e117ec92ac9b8d3e358721e3f"
  },
  {
   "function": "func_8002B534",
