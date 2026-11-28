@@ -9,7 +9,7 @@ void ballMoveCollide(void *, f32, f32, f32, f32, f32, f32);
 void spawnCameraFly(u16, f32, Car *, f32);
 void queueObjEvent(u16, s32);
 void func_80164218(void);
-void func_80164364(void);
+void appendRacerTimerColorCmd(void);
 s32 objCreate(s32, s32, s32, s32, s32, s32, u8 *, void (*)(void), void (*)(void), f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 /* Per-frame update for a thrown ball: applies gravity, moves it, ends the flight on a hit, timeout or fall (docking one ball from the car), and spawns trail puffs behind it. */
@@ -36,7 +36,7 @@ void updateBallFlight(u16 objIndex)
         D_8011F2F0[objIndex].unkD = 2;
     }
     if (!(flight->timer & 3)) {
-        trailIndex = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, func_80164218, func_80164364, obj->x, obj->y, obj->z, 0.0f, 0.0f, 0.0f, 0.08f, 0.08f, 0.08f);
+        trailIndex = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, func_80164218, appendRacerTimerColorCmd, obj->x, obj->y, obj->z, 0.0f, 0.0f, 0.0f, 0.08f, 0.08f, 0.08f);
         if ((u16)(trailIndex + 2) >= 2) {
             trail = &D_8011F2F0[(u16)trailIndex];
             trail->s2 = trail->s4 = trail->s6 = trail->s8 = 0x40;

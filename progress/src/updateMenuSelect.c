@@ -7,7 +7,7 @@ extern MenuState sMenuState;
 extern OptionMap D_8021DEB0;
 extern u8 D_801CA13C;
 extern u8 menuCursorPos[];
-extern u8 D_801C5EA0;
+extern u8 cursorExtendFlag;
 extern u8 D_801C5EA1;
 extern Fade sFadeLevel;
 s32 getMenuNavMask(s32, s32, s32);
@@ -36,7 +36,7 @@ void updateMenuSelect(u16 id) {
             *optionCount = 2;
             break;
         }
-        if (D_801C5EA0 != 0) {
+        if (cursorExtendFlag != 0) {
             *optionCount = 3;
         }
         menuRec->state = 0x10;
@@ -71,7 +71,7 @@ void updateMenuSelect(u16 id) {
             switch (*selected) {
             case 0:
                 sMenuState.timer = 0x20;
-                if (D_801C5EA0 == 0) {
+                if (cursorExtendFlag == 0) {
                     menuCursorPos[0] = 3;
                     menuCursorPos[1] = 5;
                     menuCursorPos[2] = 0;

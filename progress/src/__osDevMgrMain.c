@@ -5238,7 +5238,7 @@ void __osPiGetAccess(void);
 s32 osPiRawStartDma (s32, u32 , void *, u32 );
 s32 osPiRawWriteIo (u32, u32);
 s32 osPiRawReadIo (u32, u32 *);
-s32 func_80041A70 (OSPiHandle *, u32 , u32);
+s32 piRawWriteWord (OSPiHandle *, u32 , u32);
 s32 osEpiRawReadWord (OSPiHandle *, u32 , u32 *);
 s32 osEPiRawStartDma (OSPiHandle *, s32 , u32 , void *, u32 );
 OSMesgQueue *osPiGetCmdQueue(void);
@@ -5293,7 +5293,7 @@ OSMesgQueue *osPiGetCmdQueue(void);
 
             osRecvMesg(dm->acsQueue, &dummy, 1 );
             __osResetGlobalIntMask(0x00100401 );
-            func_80041A70 (mb->piHandle, (0x05000000  + 0x510) , (info->bmCtlShadow | 0x80000000));
+            piRawWriteWord (mb->piHandle, (0x05000000  + 0x510) , (info->bmCtlShadow | 0x80000000));
 
         readblock1:
             osRecvMesg(dm->evtQueue, &em, 1 );
@@ -5302,12 +5302,12 @@ OSMesgQueue *osPiGetCmdQueue(void);
 
             if (blockInfo->errStatus == 29 ) {
                 u32 stat;
-                func_80041A70 (mb->piHandle, (0x05000000  + 0x510) , info->bmCtlShadow | 0x10000000 );
-                func_80041A70 (mb->piHandle, (0x05000000  + 0x510) , info->bmCtlShadow);
+                piRawWriteWord (mb->piHandle, (0x05000000  + 0x510) , info->bmCtlShadow | 0x10000000 );
+                piRawWriteWord (mb->piHandle, (0x05000000  + 0x510) , info->bmCtlShadow);
                 osEpiRawReadWord (mb->piHandle, (0x05000000  + 0x508) , &stat);
 
                 if (stat & 0x02000000 ) {
-                    func_80041A70 (mb->piHandle, (0x05000000  + 0x510) , info->bmCtlShadow | 0x01000000 );
+                    piRawWriteWord (mb->piHandle, (0x05000000  + 0x510) , info->bmCtlShadow | 0x01000000 );
                 }
 
                 blockInfo->errStatus = 4 ;

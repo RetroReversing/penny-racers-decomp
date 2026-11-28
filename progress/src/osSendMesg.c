@@ -4078,7 +4078,7 @@ extern int __osDpDeviceBusy(void);
 
 
 
-s32 osSendMesg(OSMesgQueue* mq, OSMesg msg, s32 flags) {
+/* Sends a message to a queue; with flags == 1 (OS_MESG_BLOCK) it waits while the queue is full, otherwise returns -1 when full. */ s32 osSendMesg(OSMesgQueue* mq, OSMesg msg, s32 flags) {
     register u32 saveMask;
     register s32 last;
 

@@ -10,7 +10,7 @@ void alEvtqPostEvent(void *, s16 *, s32);
 void func_8002FFD0(void *, s16 *);
 void func_80030250(void *, s32);
 void func_80030540(void *, s32, f32, s16, s32, s32, s32);
-void *func_800319F4(void *, s32, s32, s32);
+void *findSeqRegionEntry(void *, s32, s32, s32);
 s32 func_80031B94(void *, s32);
 void func_800346B0(char *, char *, s32);
 void n_alSynSetPan(void *, s32);
@@ -72,7 +72,7 @@ u32 __repair_phase_temp_s4_3;
         if (temp_s0 != 0) {
             if (M2C_FIELD(arg0, s32 *, 0x2C) == 1) {
                 temp_s0_2 = temp_s5 & 0xFF;
-                temp_v0_2 = func_800319F4(arg0, temp_s3 & 0xFF, temp_s0, temp_s0_2);
+                temp_v0_2 = findSeqRegionEntry(arg0, temp_s3 & 0xFF, temp_s0, temp_s0_2);
                 if (temp_v0_2 != NULL) {
                     temp_s4_2 = temp_s0_2 * 0x10;
                     config.priority = (s16) M2C_FIELD((temp_s4_2 + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 8);

@@ -6,7 +6,7 @@ extern u8 D_1B0E50[];
 extern u8 D_25EA0[];
 extern u8 D_29A40[];
 extern u8 D_2D580[];
-extern u8 D_42A740[];
+extern u8 soundOptionsRomEnd[];
 extern u8 D_42E8E0[];
 extern u8 D_52B560[];
 extern u8 D_52F020[];
@@ -50,7 +50,7 @@ void gfxSetup2DState(void);
 void func_801D59F0(void);
 void func_801D7F60(void);
 void func_80203AD0(void);
-void func_8021F5F0(void);
+void resetPhysicsEntries(void);
 void func_8022E6B0(void);
 
 typedef struct { s32 unk0; u16 unk4; u16 unk6; u16 unk8; u16 unkA; u16 unkC; u16 unkE; } S8006FB14;
@@ -58,7 +58,7 @@ extern S8006FB14 D_8006FB14;
 extern volatile u16 D_8006FE58;
 extern u8 D_801E4420;
 extern s8 D_801E87C0;
-void debugPrintf(); void dmaRomToRam(); void func_800289C0(); void func_80028A00(); void func_80028BD0(); void func_80025C50();
+void debugPrintf(); void dmaRomToRam(); void func_800289C0(); void func_80028A00(); void func_80028BD0(); void resetRaceState();
 void func_80027DF0(); void func_80027B40(); void func_80027BF0(); void initRowTable(); void nuGfxFuncSet(void *arg0); u8 nuContInit(void);
 void func_800267FC(); void updateGameState();
 #define LOAD(name, s, e, v) size = (s32) e; size -= (s32) s; debugPrintf(name, s, v, size); dmaRomToRam(s, v, size);
@@ -81,7 +81,7 @@ void bootGame(void)
     LOAD(D_800499B0, D_DB950, D_DD2B0, D_801F9990)
     LOAD(D_800499D8, D_DD2B0, D_E5840, D_801FB300)
     LOAD(D_80049A00, D_E5840, D_FFE70, func_80203AD0)
-    LOAD(D_80049A28, D_FFE70, D_101900, func_8021F5F0)
+    LOAD(D_80049A28, D_FFE70, D_101900, resetPhysicsEntries)
     LOAD(D_80049A50, D_101900, D_10A1F0, D_80221230)
     LOAD(D_80049A78, D_10A1F0, D_10EBE0, func_8022E6B0)
     LOAD(D_80049AA0, D_10EBE0, D_111C60, D_80233ED0)
@@ -104,9 +104,9 @@ void bootGame(void)
     func_800289C0(func_800267FC);
     func_801D59F0();
     { s32 len = (s32) D_52F020; u8 *from = D_52B560; len -= (s32) from; func_80027DF0(from, len, D_52F020); }
-    { s32 len = (s32) D_42E8E0; u8 *from = D_42A740; len -= (s32) from; func_80027B40(from, len, D_42E8E0); }
+    { s32 len = (s32) D_42E8E0; u8 *from = soundOptionsRomEnd; len -= (s32) from; func_80027B40(from, len, D_42E8E0); }
     func_80027BF0(D_5758D0);
-    func_80025C50();
+    resetRaceState();
     nuGfxFuncSet(updateGameState);
     func_80028BD0();
     D_8006FE58 = 0;

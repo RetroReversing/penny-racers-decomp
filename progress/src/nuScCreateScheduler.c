@@ -2,7 +2,7 @@ extern u8 D_800473F0[];
 extern u8 D_8005FCC0[];
 extern u8 D_80061CC0[];
 extern u8 D_80063CC0[];
-extern u8 D_800DDE8C[];
+extern u8 curGfxTask[];
 extern s16 D_800DD822;
 extern s32 D_800DDE88;
 extern s32 D_800DDE90;
@@ -23,7 +23,7 @@ extern void nuScExecuteGraphics(void *);
     u8 *temp_s0;
     s32 temp_s5;
 
-    base = (u8 *)D_800DDE8C;
+    base = (u8 *)curGfxTask;
     temp_s2 = base - 0x5F8;
     temp_s5 = retraceMsgCount & 0xFF;
     *(s32 *)base = 0;

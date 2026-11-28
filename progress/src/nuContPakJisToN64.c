@@ -1,40 +1,42 @@
 typedef struct { u8 jis; u8 n64; } NuFontPair;
-extern NuFontPair D_80046DB0[];
-void nuContPakJisToN64(u8 *jis, u8 *n64, u32 size)
-{
-    u32 i;
-    s32 j;
-    u8 code;
+extern NuFontPair kN64ToJisTable[];
 
-    for (i = 0; i < size; i++, jis++) {
-        code = *jis;
-        if (code == 0) break;
-        if (code >= 'A' && code <= 'Z') {
-            *n64 = code - 0x27;
-        } else if (code >= 'a' && code <= 'z') {
-            *n64 = code - 0x47;
-        } else if (code >= '0' && code <= '9') {
-            *n64 = code - 0x20;
-        } else if (code >= 0xB1 && code <= 0xDC) {
-            if (jis[1] == 0xDE) {
-                if (code >= 0xCA) *n64 = code - 0x3F;
-                else *n64 = code - 0x3A;
-                jis++;
-            } else if (jis[1] == 0xDF) {
-                *n64 = code - 0x3A;
-                jis++;
+/* Converts a Shift-JIS string to N64 font codes, copying up to maxLen characters; stops at the terminating zero byte. */
+void nuContPakJisToN64(u8 *jisText, u8 *n64Text, u32 maxLen)
+{
+    u32 idx;
+    s32 tblIdx;
+    u8 jisCode;
+
+    for (idx = 0; idx < maxLen; idx++, jisText++) {
+        jisCode = *jisText;
+        if (jisCode == 0) break;
+        if (jisCode >= 'A' && jisCode <= 'Z') {
+            *n64Text = jisCode - 0x27;
+        } else if (jisCode >= 'a' && jisCode <= 'z') {
+            *n64Text = jisCode - 0x47;
+        } else if (jisCode >= '0' && jisCode <= '9') {
+            *n64Text = jisCode - 0x20;
+        } else if (jisCode >= 0xB1 && jisCode <= 0xDC) {
+            if (jisText[1] == 0xDE) {
+                if (jisCode >= 0xCA) *n64Text = jisCode - 0x3F;
+                else *n64Text = jisCode - 0x3A;
+                jisText++;
+            } else if (jisText[1] == 0xDF) {
+                *n64Text = jisCode - 0x3A;
+                jisText++;
             } else {
-                *n64 = code - 0x61;
+                *n64Text = jisCode - 0x61;
             }
         } else {
-            for (j = 0; D_80046DB0[j].n64 != 0; j++) {
-                if (D_80046DB0[j].jis == code) {
-                    *n64 = D_80046DB0[j].n64;
+            for (tblIdx = 0; kN64ToJisTable[tblIdx].n64 != 0; tblIdx++) {
+                if (kN64ToJisTable[tblIdx].jis == jisCode) {
+                    *n64Text = kN64ToJisTable[tblIdx].n64;
                     break;
                 }
             }
-            if (D_80046DB0[j].n64 == 0) *n64 = 0xF;
+            if (kN64ToJisTable[tblIdx].n64 == 0) *n64Text = 0xF;
         }
-        n64++;
+        n64Text++;
     }
 }

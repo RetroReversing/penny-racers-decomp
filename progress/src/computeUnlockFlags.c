@@ -17,7 +17,7 @@ typedef struct {
 typedef struct {
     u8 pad0[6]; u16 f6; u8 pad8[0x228]; u16 f230; u8 pad232[0x306]; s32 f538; u8 pad53C[0x26]; Rec5 recs[4]; u8 pad576[0x20]; s8 f596;
 } Save;
-extern Cfg D_8021E18C;
+extern Cfg menuCursorState;
 extern Save sCars;
 
 /* Works out which unlock flags the current save state earns, for the race scene; returns them as a bitmask. */ s32 computeUnlockFlags(void)
@@ -27,15 +27,15 @@ extern Save sCars;
     s32 anyMissing;
 
     if (D_80189B34 == 2) {
-        if (D_8021E18C.f16[0] == 0) {
+        if (menuCursorState.f16[0] == 0) {
             Save *save = &sCars;
             debugPrintf(D_80183740, save->f6);
             if (save->f596 < 4) {
-                D_8018A44A[D_8021E18C.f16[2]] = func_8014A030(D_8018A44A[D_8021E18C.f16[2]], D_8021E18C.f0, 1);
+                D_8018A44A[menuCursorState.f16[2]] = func_8014A030(D_8018A44A[menuCursorState.f16[2]], menuCursorState.f0, 1);
             }
-            if (D_8021E18C.f16[2] == 2) {
+            if (menuCursorState.f16[2] == 2) {
                 if (save->f596 == 1) {
-                    D_80189C94 = func_8014A030(D_80189C94, D_8021E18C.f0, 1);
+                    D_80189C94 = func_8014A030(D_80189C94, menuCursorState.f0, 1);
                 }
                 if (save->f230 == 0xA) {
                     D_8018A43C = 1;
@@ -49,7 +49,7 @@ extern Save sCars;
                             unlockFlags |= 1;
                         }
                     }
-                    if (D_8021E18C.f0 == 2) {
+                    if (menuCursorState.f0 == 2) {
                         for (idx = 1; idx < 4; idx++) {
                             if (save->recs[idx].b0 == 0 && save->recs[idx].b1 == 0 && save->recs[idx].b2 < 0x2A) {
                                 unlockFlags |= 2;
@@ -59,10 +59,10 @@ extern Save sCars;
                     if (save->f538 == 0x2000E) {
                         unlockFlags |= 8;
                     }
-                    if (!(save->f6 & 0x10) && D_8021E18C.f0 == 5) {
+                    if (!(save->f6 & 0x10) && menuCursorState.f0 == 5) {
                         unlockFlags |= 0x10;
                     }
-                    if ((save->f6 & 0x40) && D_8021E18C.f0 == 4) {
+                    if ((save->f6 & 0x40) && menuCursorState.f0 == 4) {
                         unlockFlags |= 0x40;
                     }
                     if (D_8018D678 >= 0x1E) {
@@ -82,13 +82,13 @@ extern Save sCars;
                     }
                 }
                 if (save->f596 == 1) {
-                    if (D_8021E18C.f0 == 7) {
+                    if (menuCursorState.f0 == 7) {
                         unlockFlags |= 4;
                     }
-                    if (D_8021E18C.f0 == 1) {
+                    if (menuCursorState.f0 == 1) {
                         unlockFlags |= 0x80;
                     }
-                    if (!(save->f6 & 4) && D_8021E18C.f0 == 6) {
+                    if (!(save->f6 & 4) && menuCursorState.f0 == 6) {
                         unlockFlags |= 0x20;
                     }
                 }

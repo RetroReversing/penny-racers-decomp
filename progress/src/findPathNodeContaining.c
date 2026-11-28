@@ -6,7 +6,7 @@ typedef struct { PrNode *node; u8 pad4[96]; } PrNodeSlot;
 typedef struct { f32 v; u8 pad4[96]; } PrFloatSlot;
 extern PrNodeSlot sPathNodes[];
 extern PrFloatSlot D_8011F308[];
-extern PrFloatSlot sPathOffsetZ[];
+extern PrFloatSlot slotOffsetZ[];
 extern u8 D_8012AA38[];
 void debugPrintf();
 
@@ -23,7 +23,7 @@ s32 findPathNodeContaining(u16 startNode, f32 x, f32 y, f32 z)
     for (;;) {
         box = sPathNodes[startNode].node->a->b->box;
         if (x < box->minX + D_8011F308[startNode].v && box->maxX + D_8011F308[startNode].v < x &&
-            z < box->minZ + sPathOffsetZ[startNode].v && box->maxZ + sPathOffsetZ[startNode].v < z) {
+            z < box->minZ + slotOffsetZ[startNode].v && box->maxZ + slotOffsetZ[startNode].v < z) {
             goto done;
         }
         if (reverse == 0) {

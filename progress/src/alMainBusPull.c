@@ -4194,26 +4194,23 @@ void            func_800978E0 (ALLowPass *lp);
 
 s32 alMainBusParam(void *filter, s32 paramID, void *param);
 
-Acmd *alMainBusPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+/* Appends the RSP command list for one main bus: sets up the output, runs each source's handler, then writes the clear and output words. */ Acmd *alMainBusPull(void *mainBus, s16 *outBuf, s32 outCount, s32 sampleOffset, Acmd *cmdList)
 {
-    Acmd        *ptr = p;
-    ALMainBus   *m = (ALMainBus *)filter;
-    ALFilter    **sources = m->sources;
+    Acmd        *cmd = cmdList;
+    ALMainBus   *bus = (ALMainBus *)mainBus;
+    ALFilter    **busSources = bus->sources;
     s32         i;
 
-     
+    {	Acmd *c = (Acmd *) cmd++ ;	c->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1088   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	c->words.w1 = (unsigned int)(  outCount<<1 );	} ;
+    {	Acmd *c = (Acmd *) cmd++ ;	c->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1408   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	c->words.w1 = (unsigned int)(  outCount<<1 );	} ;
 
-
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1088   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
-    {	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 2  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   1408   ) & ((0x01 << (  24 )) - 1)) << (  0 ))) ;	_a->words.w1 = (unsigned int)(  outCount<<1 );	} ;
-
-    for (i = 0; i < m->sourceCount; i++) {
-        ptr = (sources[i]->handler)(sources[i], outp, outCount, sampleOffset,
-                                    ptr);
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 12  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0x7fff  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  16 )) - 1)) << ( 16 )))  | ((unsigned int) (((unsigned int)(   1088   ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-	{	Acmd *_a = (Acmd *) ptr++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 12  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0x7fff  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  16 )) - 1)) << ( 16 )))  | ((unsigned int) (((unsigned int)(   1408   ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+    for (i = 0; i < bus->sourceCount; i++) {
+        cmd = (busSources[i]->handler)(busSources[i], outBuf, outCount, sampleOffset,
+                                    cmd);
+	{	Acmd *c = (Acmd *) cmd++ ;	c->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); c->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   outCount<<1  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+	{	Acmd *c = (Acmd *) cmd++ ;	c->words.w0 = (((unsigned int) (((unsigned int)( 12  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0x7fff  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); c->words.w1 = ((unsigned int) (((unsigned int)(   1728   ) & ((0x01 << (  16 )) - 1)) << ( 16 )))  | ((unsigned int) (((unsigned int)(   1088   ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
+	{	Acmd *c = (Acmd *) cmd++ ;	c->words.w0 = (((unsigned int) (((unsigned int)( 12  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   0x7fff  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); c->words.w1 = ((unsigned int) (((unsigned int)(   2048   ) & ((0x01 << (  16 )) - 1)) << ( 16 )))  | ((unsigned int) (((unsigned int)(   1408   ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
     }
 
-    return ptr;
+    return cmd;
 }

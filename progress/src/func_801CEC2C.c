@@ -59,7 +59,7 @@ extern Root sRowBoard;
 extern u8 viewIndex;
 extern u8 D_801D5590[];
 extern Gfx noticeBackgroundDl[];
-void func_801CE7D0(Gfx **, u16);
+void setDefaultRdpState(Gfx **, u16);
 #define gSPDisplayList(pkt, dl) gDma(pkt, _S(0x06, 24, 8), dl)
 #define gDPSetRenderMode(pkt, mode) gDma(pkt, _S(0xb9, 24, 8) | _S(3, 8, 8) | _S(29, 0, 8), mode)
 #define gDPSetPrimColor(pkt, m, l, r, g, b, a) gDma(pkt, _S(0xfa, 24, 8) | _S(m, 8, 8) | _S(l, 0, 8), (_S(r, 24, 8) | _S(g, 16, 8) | _S(b, 8, 8) | _S(a, 0, 8)))
@@ -104,7 +104,7 @@ void func_801CEC2C(Gfx **gfxp, u16 id) {
         remh = noticeStates[id].img->h % 24;
         rows = noticeStates[id].img->h / 24;
         if (noticeStates[id].img->a != 0) {
-            func_801CE7D0(gfxp, noticeStates[id].img->h);
+            setDefaultRdpState(gfxp, noticeStates[id].img->h);
             if (noticeStates[id].img->a == 0xFF) {
                 gDPSetRenderMode((*gfxp)++, 0x0F0A4000);
             } else {

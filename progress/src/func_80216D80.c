@@ -58,7 +58,7 @@ typedef struct { s32 m[16]; } Mtx;
 #define gDPPipeSyncP(pkt) gDPPipeSync(pkt)
 typedef struct { u8 pad0[0x3E]; u16 model; u16 state; u8 pad42[0x22]; } Ob9;
 extern Ob9 D_8011F2F0[];
-extern u8 D_80190CB4, D_80190CA8, D_80190CAA, D_80190CAE, D_80190CB2, menuSelectRow;
+extern u8 boardSlideRecord, D_80190CA8, boardSlideMode, D_80190CAE, D_80190CB2, menuSelectRow;
 extern u8 D_8021F080[];
 extern u8 D_8021B690[];
 extern u8 D_801E6B68[], D_801E7470[], D_801D4390[], D_801CF4C8[];
@@ -90,16 +90,16 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         D(0xD8, 0x8B, 0x1A);
         gfxSetPrimAlpha(gfxp, 0xFF);
         D(0x4B, 0x42, 0xC);
-        r = D_80190CB4;
+        r = boardSlideRecord;
         g = 0x7F;
         b = 0x7F;
         switch (D_80190CA8) {
         case 1:
-            g = D_80190CB4;
+            g = boardSlideRecord;
             r = 0x7F;
             break;
         case 2:
-            b = D_80190CB4;
+            b = boardSlideRecord;
             r = 0x7F;
             break;
         }
@@ -117,11 +117,11 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         D(0x90, 0xC1, 0x1C);
         D(0x10B, 0x54, 0x1D);
         D(0x10B, 0xC1, 0x1E);
-        gfxSetPrimColor(gfxp, D_80190CB4, D_80190CB4, D_80190CB4, 0xFF);
+        gfxSetPrimColor(gfxp, boardSlideRecord, boardSlideRecord, boardSlideRecord, 0xFF);
         D(0x7D, 0x54, 0x2B);
         gfxSetPrimAlpha(gfxp, 0xFF);
         for (i = 0; i < 5; i++) {
-            k = D_8021F080[D_80190CAA + i];
+            k = D_8021F080[boardSlideMode + i];
             if (k != 0xFF) {
                 if (k < 8) {
                     D(0xAD, (s16)(i * 18 + 0x63), 7);
@@ -141,7 +141,7 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         if (D_80190CAE & 0xF) {
             D(0xCB, 0xBE, 0x14);
         }
-        gfxSetPrimColor(gfxp, D_80190CB4, D_80190CB4, D_80190CB4, 0xFF);
+        gfxSetPrimColor(gfxp, boardSlideRecord, boardSlideRecord, boardSlideRecord, 0xFF);
         D(0x9D, menuSelectRow * 18 + 0x63, 0x2B);
         gfxSetPrimAlpha(gfxp, 0xFF);
     }
@@ -151,11 +151,11 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         D(0x90, 0xD5, 0x1C);
         D(0x10B, 0x68, 0x1D);
         D(0x10B, 0xD5, 0x1E);
-        gfxSetPrimColor(gfxp, D_80190CB4, D_80190CB4, D_80190CB4, 0xFF);
+        gfxSetPrimColor(gfxp, boardSlideRecord, boardSlideRecord, boardSlideRecord, 0xFF);
         D(0x7D, 0x66, 0x2B);
         gfxSetPrimAlpha(gfxp, 0xFF);
         for (i = 0; i < 5; i++) {
-            k = D_8021F080[D_80190CAA + i];
+            k = D_8021F080[boardSlideMode + i];
             if (k != 0xFF) {
                 y = i * 18 + 0x75;
                 D(0xAD, y, 8);
@@ -165,7 +165,7 @@ void func_80216D80(Gfx **gfxp, u16 id) {
                 }
             }
         }
-        gfxSetPrimColor(gfxp, D_80190CB4, D_80190CB4, D_80190CB4, 0xFF);
+        gfxSetPrimColor(gfxp, boardSlideRecord, boardSlideRecord, boardSlideRecord, 0xFF);
         D(0x9D, menuSelectRow * 18 + 0x75, 0x2B);
         gfxSetPrimAlpha(gfxp, 0xFF);
     }

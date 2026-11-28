@@ -1,0 +1,49 @@
+extern u8 *trackInfo;
+extern u8 D_801CA130;
+extern s8 cursorX;
+extern u8 glyphCode[];
+extern u8 glyphLine[];
+extern u8 sPrimColorG[];
+/* Sets the float colour for one object's cursor glyph; returns 1 when the cursor is inside the list rows. */ s32 updateCursorGlyphColour(s32 objIdx)
+{
+  s32 inList;
+  s32 glyph;
+  u16 objSlot;
+  s32 off;
+  inList = 0;
+  if (trackInfo[0] == 3)
+  {
+    glyph = glyphCode[D_801CA130 * 5];
+  }
+  else
+  {
+ do { glyph = glyphCode[D_801CA130 * 5] - 0x2E; } while (0);
+  }
+  if (cursorX < 0x17)
+  {
+    if (D_801CA130 != trackInfo[2])
+    {
+      objSlot = objIdx & 0xFFFF;
+      if (((u8) (glyph - 0x16)) < 0x14)
+      {
+s32 __repair_branch_var_v1_0;
+
+        s32 off_1;
+        off_1 = objSlot * 100;
+        __repair_branch_var_v1_0 = 0x3C; __repair_branch_var_v1_0 += glyphLine[D_801CA130 * 5];
+        *((f32 *) (sPrimColorG + off_1)) = ((f32) __repair_branch_var_v1_0) * 0.5f;
+      }
+      else
+      {
+s32 __repair_branch_var_v1_1;
+
+        s32 off_2;
+        off_2 = objSlot * 100;
+        __repair_branch_var_v1_1 = glyphLine[D_801CA130 * 5];
+        *((f32 *) (sPrimColorG + off_2)) = ((f32) __repair_branch_var_v1_1) * 0.5f;
+      }
+    }
+    inList = 1;
+  }
+  return inList & 0xFF;
+}

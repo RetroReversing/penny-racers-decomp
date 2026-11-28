@@ -4,16 +4,16 @@ s32 osRecvMesg();
 s32 osSendMesg();
 s32 osSpTaskLoad();
 s32 func_80039A2C();
-extern char D_800DD85C[];
-extern void *D_800DDE8C;
+extern char gfxMsgQueues[];
+extern void *curGfxTask;
 extern s32 D_800DDE90;
 extern void *D_800DDE94;
-void nuScExecuteGraphics(void)
+/* Graphics task loop: waits for each task, loads it to the RSP, waits for it to finish, then sends it on. */ void nuScExecuteGraphics(void)
 {
-  void *sp10;
-  void *sp14;
-  s32 temp_v0;
-  s32 temp_v0_2;
-  s32 var_a0;
- do { loop_1: osRecvMesg(&D_800DD85C, &sp10, 1); nuScWaitTaskReady(sp10); var_a0 = func_800339C0(1); if (D_800DDE90 != 0) { D_800DDE94 = sp10; func_800339C0(var_a0); osRecvMesg(D_800DD85C + 0xE0, &sp14, 1); var_a0 = func_800339C0(1); D_800DDE94 = NULL; } func_800339C0(var_a0); temp_v0 = func_800339C0(1); D_800DDE8C = sp10; func_800339C0(temp_v0); osSpTaskLoad(sp10 + 0x10); func_80039A2C(sp10 + 0x10); osRecvMesg(D_800DD85C + 0x70, &sp14, 1); temp_v0_2 = func_800339C0(1); D_800DDE8C = NULL; func_800339C0(temp_v0_2); if (!((*((s32 *) (((char *) sp10) + 8))) & 2)) { osRecvMesg(D_800DD85C + 0xA8, &sp14, 1); } osSendMesg(*((s32 *) (((char *) sp10) + 0x50)), sp10, 1); goto loop_1; } while (0);
+  void *task;
+  void *doneMsg;
+  s32 taskIntState;
+  s32 doneIntState;
+  s32 intState;
+ do { loop_1: osRecvMesg(&gfxMsgQueues, &task, 1); nuScWaitTaskReady(task); intState = func_800339C0(1); if (D_800DDE90 != 0) { D_800DDE94 = task; func_800339C0(intState); osRecvMesg(gfxMsgQueues + 0xE0, &doneMsg, 1); intState = func_800339C0(1); D_800DDE94 = NULL; } func_800339C0(intState); taskIntState = func_800339C0(1); curGfxTask = task; func_800339C0(taskIntState); osSpTaskLoad(task + 0x10); func_80039A2C(task + 0x10); osRecvMesg(gfxMsgQueues + 0x70, &doneMsg, 1); doneIntState = func_800339C0(1); curGfxTask = NULL; func_800339C0(doneIntState); if (!((*((s32 *) (((char *) task) + 8))) & 2)) { osRecvMesg(gfxMsgQueues + 0xA8, &doneMsg, 1); } osSendMesg(*((s32 *) (((char *) task) + 0x50)), task, 1); goto loop_1; } while (0);
 }

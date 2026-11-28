@@ -1,44 +1,44 @@
 typedef struct { u8 jis; u8 key; } N64Jis;
-extern N64Jis D_80046DB0[];
-void nuContPakN64ToJis(u8 *src, u8 *dst, u32 len)
+extern N64Jis kN64ToJisTable[];
+/* Converts N64 controller pak text codes to JIS characters, writing one or two bytes per code. */ void nuContPakN64ToJis(u8 *n64Chars, u8 *jisOut, u32 count)
 {
-    u32 i;
-    u32 n;
-    u8 c;
+    u32 idx;
+    u32 tableIdx;
+    u8 ch;
 
-    for (i = 0; i < len; i++)
+    for (idx = 0; idx < count; idx++)
     {
-        c = *src;
-        if (c == 0) {
-            *dst = c;
-        } else if (c >= 0x1A && c <= 0x33) {
-            *dst = c + 0x27;
-        } else if (c >= 0x10 && c <= 0x19) {
-            *dst = c + 0x20;
-        } else if (c >= 0x50 && c <= 0x7B) {
-            *dst = c + 0x61;
-        } else if (c >= 0x7C && c <= 0x8A) {
-            *dst = c + 0x3A;
-            dst[1] = 0xDE;
-            dst++;
-        } else if (c >= 0x8B && c <= 0x8F) {
-            *dst = c + 0x3F;
-            dst[1] = 0xDE;
-        } else if (c >= 0x90 && c <= 0x94) {
-            *dst = c + 0x3A;
-            dst[1] = 0xDF;
+        ch = *n64Chars;
+        if (ch == 0) {
+            *jisOut = ch;
+        } else if (ch >= 0x1A && ch <= 0x33) {
+            *jisOut = ch + 0x27;
+        } else if (ch >= 0x10 && ch <= 0x19) {
+            *jisOut = ch + 0x20;
+        } else if (ch >= 0x50 && ch <= 0x7B) {
+            *jisOut = ch + 0x61;
+        } else if (ch >= 0x7C && ch <= 0x8A) {
+            *jisOut = ch + 0x3A;
+            jisOut[1] = 0xDE;
+            jisOut++;
+        } else if (ch >= 0x8B && ch <= 0x8F) {
+            *jisOut = ch + 0x3F;
+            jisOut[1] = 0xDE;
+        } else if (ch >= 0x90 && ch <= 0x94) {
+            *jisOut = ch + 0x3A;
+            jisOut[1] = 0xDF;
         } else {
-            for (n = 0; D_80046DB0[n].key != 0; n++) {
-                if (D_80046DB0[n].key == c) {
-                    *dst = D_80046DB0[n].jis;
+            for (tableIdx = 0; kN64ToJisTable[tableIdx].key != 0; tableIdx++) {
+                if (kN64ToJisTable[tableIdx].key == ch) {
+                    *jisOut = kN64ToJisTable[tableIdx].jis;
                     break;
                 }
             }
-            if (D_80046DB0[n].key == 0) {
-                *dst = 0xF;
+            if (kN64ToJisTable[tableIdx].key == 0) {
+                *jisOut = 0xF;
             }
         }
-        dst++;
-        src++;
+        jisOut++;
+        n64Chars++;
     }
 }

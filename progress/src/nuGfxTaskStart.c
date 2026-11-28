@@ -5,9 +5,9 @@ extern u16 D_8006A146;
 extern u32 D_8006FB24;
 extern s32 *D_8006FF68;
 extern volatile s32 D_80092C00;
-extern s32 D_800DB1B0;
+extern s32 screenColourImage;
 extern s32 *D_800DD3D8;
-extern s32 D_800DD85C;
+extern s32 gfxMsgQueues;
 
 s32 func_800339C0();
 void osWritebackDCacheAll();
@@ -28,7 +28,7 @@ void nuGfxTaskStart(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     msg[8] = entry[0];
     msg[10] = entry[1];
     msg[2] = arg3;
-    msg[3] = D_800DB1B0;
+    msg[3] = screenColourImage;
     flag = arg3 & 1;
     var_a1 = (s32 *)arg1;
     if (flag != 0) {
@@ -36,7 +36,7 @@ void nuGfxTaskStart(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         var_a1 = D_800DD3D8;
         msg[21] = (s32)&D_8006A146;
         D_8006FB24 = idx;
-        D_800DB1B0 = var_a1[idx % D_80046D90];
+        screenColourImage = var_a1[idx % D_80046D90];
     } else {
         msg[21] = (s32)&D_8006A144;
     }
@@ -45,6 +45,6 @@ void nuGfxTaskStart(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     D_80092C00;
     func_800339C0(ret);
     osWritebackDCacheAll();
-    osSendMesg(&D_800DD85C, D_8006A140, 1);
+    osSendMesg(&gfxMsgQueues, D_8006A140, 1);
     D_8006A140 = (s32 *)*D_8006A140;
 }

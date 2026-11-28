@@ -4,7 +4,7 @@ typedef struct { u8 x0; u8 flag; u8 pad2[2]; u16 obj; u8 pad6[6]; f32 y; u8 pad1
 extern Obj D_8011F2F0[];
 extern Car sCars[];
 void func_80129C1C(void *, f32, f32, f32, f32, f32, f32);
-f32 func_801F9AC0(f32);
+f32 approxAtan(f32);
 f32 func_801F9C8C(f32, f32);
 f32 sqrtf(f32);
 
@@ -26,7 +26,7 @@ void func_8013835C(u16 id) {
         D_8011F2F0[id].pos[1] = hit.y;
         D_8011F2F0[id].rot[1] = D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].rot[1];
         x = -hit.nx;
-        D_8011F2F0[id].rot[2] = func_801F9AC0(x / sqrtf(1.0f - x * x)) * 360.0f / 6.28f;
+        D_8011F2F0[id].rot[2] = approxAtan(x / sqrtf(1.0f - x * x)) * 360.0f / 6.28f;
         D_8011F2F0[id].rot[0] = func_801F9C8C(hit.az, hit.ax) * 360.0f / 6.28f;
         o = &D_8011F2F0[id]; D_8011F2F0[id].x30 = o->x38 = D_8011F2F0[id].vel[2] * ((40.0f - (D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[1] - D_8011F2F0[id].pos[1])) / 40.0f);
     } else {

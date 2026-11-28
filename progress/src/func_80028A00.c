@@ -7,7 +7,7 @@ s32 nuGfxTaskStart(s32 *, s32, s32, s32);
 extern s32 D_46C78;
 extern s32 D_80046C60;
 extern s32 D_80046C70;
-extern s32 D_8006F9D0;
+extern s32 boardColourImage;
 extern void *D_8006FF68;
 extern s32 func_80028B30;
 
@@ -18,7 +18,7 @@ void func_80028A00(void)
 
     nuGfxThreadStart();
     nuGfxSetCfb(&D_80046C70, 2);
-    D_8006F9D0 = 0x80000400;
+    boardColourImage = 0x80000400;
     func_80028AF0(&func_80028B30);
     D_8006FF68 = &D_80046C60;
     nuGfxTaskMgrInit();

@@ -10,7 +10,7 @@ typedef struct OSTimer_s {
     OSMesgQueue *mq;
     OSMesg msg;
 } OSTimer;
-extern OSTimer *D_800470F0;
+extern OSTimer *timerQueueHead;
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osSetTimerIntr(OSTime);
 
@@ -27,7 +27,7 @@ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *m
     timer->msg = msg;
 
     time = __osInsertTimer(timer);
-    if (D_800470F0->next == timer) {
+    if (timerQueueHead->next == timer) {
         __osSetTimerIntr(time);
     }
 

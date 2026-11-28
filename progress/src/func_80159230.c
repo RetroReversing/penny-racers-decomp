@@ -64,14 +64,14 @@ extern s16 gameState;
 extern f64 D_80183910;
 extern f64 D_80183918;
 
-u8 func_80148230(void);
+u8 randomTableByte(void);
 void playStageSound(s32, s16);
 void alSeqpSetVol(u8 *, s16);
 void func_801CF468(s32, s32, s32, s32);
 void func_802319E8(void);
 void createNoticeScreenObj(void);
-void func_8021F5F0(void);
-void func_801D63F4(void);
+void resetPhysicsEntries(void);
+void resetSoundVoiceSlots(void);
 void func_801D65BC(s32);
 void func_80143D70(void);
 f32 __sinf(f32);
@@ -90,7 +90,7 @@ void func_80159230(s32 arg0)
         D_80189C78 = 0.0f;
         D_8018A26C = 0;
         D_80189C80 = 0x3C;
-        D_80189CC8 = func_80148230();
+        D_80189CC8 = randomTableByte();
         if (D_8006FB10 == 0) {
             D_80189CC8 = 3;
         }
@@ -197,7 +197,7 @@ void func_80159230(s32 arg0)
         func_802319E8();
         createNoticeScreenObj();
         func_801CF468(D_8018BC3C, 0, 0, 0);
-        func_8021F5F0();
+        resetPhysicsEntries();
         for (i = 0; i < 4; i++) {
             if (slotObjIds[i].v != 0xFFFF && i < 4) {
                 for (j = 0; j < 4; j++) {
@@ -205,7 +205,7 @@ void func_80159230(s32 arg0)
                 }
             }
         }
-        func_801D63F4();
+        resetSoundVoiceSlots();
         func_801D65BC(0);
         func_80143D70();
         D_80168BB0 = 2;
@@ -215,7 +215,7 @@ void func_80159230(s32 arg0)
         func_802319E8();
         createNoticeScreenObj();
         func_801CF468(D_8018BC3C, 0, 0, 0);
-        func_8021F5F0();
+        resetPhysicsEntries();
         gameState = 0x14;
         break;
     case 6:

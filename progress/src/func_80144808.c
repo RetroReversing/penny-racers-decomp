@@ -65,7 +65,7 @@ extern void func_8002C410();
 extern void buildMenuRowList();
 extern void buildRandomMasks();
 extern void applyRandomMaskBits();
-extern void func_8014981C();
+extern void scoreMenuRows();
 extern void setScreenTransition();
 extern void func_801D65BC();
 extern s32 func_80149778();
@@ -82,7 +82,7 @@ extern s32 func_8014BAC0();
 extern s32 getMenuNavMask();
 extern void playMenuSound();
 extern void func_8014BFFC();
-extern void func_8014B410();
+extern void reseedRandomSequences();
 extern void func_80028100();
 extern void initModelTransforms();
 extern void initObjList();
@@ -134,7 +134,7 @@ void func_80144808(u16 arg0)
             D_80189C98.flags.all |= 0x200;
             obj->next = 0x20;
         }
-        func_8014981C(D_8018BC35[0]);
+        scoreMenuRows(D_8018BC35[0]);
         setScreenTransition(1, 0x32, 0, 0, 0);
         obj->state = 1;
         break;
@@ -158,7 +158,7 @@ void func_80144808(u16 arg0)
         if (!(D_80189C98.flags.all & 0x800)) {
             updateRacerProfile(D_80189C98.pl[1].id);
         }
-        func_8014981C(D_80189C98.pl[1].id);
+        scoreMenuRows(D_80189C98.pl[1].id);
         D_80189C98.unk4 = func_80149110();
         *id3 = SPAWN0(0x4A, 0, updateMenuNav, 0);
         f = 0.9f;
@@ -330,7 +330,7 @@ void func_80144808(u16 arg0)
     case 0x105:
         if (!(D_80189B34.flags & 0x10)) {
             func_8014BFFC();
-            func_8014B410();
+            reseedRandomSequences();
             obj->state = 0x210;
             if ((D_8018A44A[carClassIndex] & 0x1FF) != 0x1FF) {
                 obj->state = 0x200;

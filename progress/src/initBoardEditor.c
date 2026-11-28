@@ -21,7 +21,7 @@ extern u16 D_801C7D24;
 extern u8 D_801CA138;
 extern u16 D_801CA13A;
 extern u8 D_8031445C[];
-void func_801B7678();
+void appendBoardEditorFillCmds();
 u16 objCreate(s32, s32, s32, s32, s32, s32, Info *, s32, void (*)(), s32, f32, s32, s32, s32, s32, f32, f32, f32);
 
 /* Resets the board editor state, places the cursor on the saved block position, colours the cursor and marker objects, and clears the four slot links. */ void initBoardEditor(void) {
@@ -48,7 +48,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, Info *, s32, void (*)(), s32, f32, s
     D_801C7AC0.a = 0;
     D_801C7AC0.b = 1;
     D_801C7AC0.p = D_8031445C;
-    D_801C7D24 = objCreate(0, 0, 2, 0, 0x7A, 0xFF, &D_801C7AC0, 0, func_801B7678, 0, 10000.0f, 0, 0, 0, 0, 1.0f, 1.0f, 1.0f);
+    D_801C7D24 = objCreate(0, 0, 2, 0, 0x7A, 0xFF, &D_801C7AC0, 0, appendBoardEditorFillCmds, 0, 10000.0f, 0, 0, 0, 0, 1.0f, 1.0f, 1.0f);
     D_8011F2F0[D_801C7D24].flags |= 8;
     for (slot = 0; slot < 4; slot++) {
         D_801C7D1A[slot] = 0xFFFF;

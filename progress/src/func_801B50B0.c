@@ -11,7 +11,7 @@ extern u16 objListHead;
 extern u16 gameState;
 extern s32 D_80168BB0;
 extern u16 D_8018BC3C;
-extern u8 D_801C5EA0;
+extern u8 cursorExtendFlag;
 extern u8 D_801C5EA1;
 extern u8 menuNextScene;
 extern u8 D_801C69D0;
@@ -26,7 +26,7 @@ void setScreenTransition(s32, s32, s32, s32, s32);
 void func_802319E8(void);
 void createNoticeScreenObj(void);
 void func_801CF468(u16, s32, s32, s32);
-void func_8021F5F0(void);
+void resetPhysicsEntries(void);
 void func_801D65BC(s32);
 
 #define ME D_8011F2F0[arg0]
@@ -161,11 +161,11 @@ void func_801B50B0(u16 arg0)
             if (OK_PRESSED) {
                 playMenuSound(0x3D);
                 if (menuNextScene == 1) {
-                    D_801C5EA0 = 1;
+                    cursorExtendFlag = 1;
                     menuNextScene = 5;
                     GO(5);
                 } else if (menuNextScene == 2) {
-                    D_801C5EA0 = 1;
+                    cursorExtendFlag = 1;
                     GO(4);
                 } else if (menuNextScene == 3) {
                     D_801C5EA1 = 0;
@@ -186,7 +186,7 @@ void func_801B50B0(u16 arg0)
         func_802319E8();
         createNoticeScreenObj();
         func_801CF468(D_8018BC3C, 0, 0, 0);
-        func_8021F5F0();
+        resetPhysicsEntries();
         func_801D65BC(0);
         D_80168BB0 = 0x2A;
         gameState = 8;
@@ -195,7 +195,7 @@ void func_801B50B0(u16 arg0)
         func_802319E8();
         createNoticeScreenObj();
         func_801CF468(D_8018BC3C, 0, 0, 0);
-        func_8021F5F0();
+        resetPhysicsEntries();
         func_801D65BC(0);
         D_80168BB0 = 2;
         gameState = 8;

@@ -25,8 +25,8 @@ void alSeqpStop(void *);
 void func_802319E8(void);
 void createNoticeScreenObj(void);
 void func_801CF468(u16, s32, s32, s32);
-void func_8021F5F0(void);
-void func_801D63F4(void);
+void resetPhysicsEntries(void);
+void resetSoundVoiceSlots(void);
 void func_80143D70(void);
 s32 func_80205D48(f32, f32, u8);
 
@@ -91,7 +91,7 @@ void func_802178B4(u16 id) {
         func_802319E8();
         createNoticeScreenObj();
         func_801CF468(D_8018BC3C, 0xFF, 0xFF, 0xFF);
-        func_8021F5F0();
+        resetPhysicsEntries();
         for (i = 0; i < 4; i++) {
             if (sCars[i].f2 != 0xFFFF && i < 4) {
                 for (j = 0; j < 4; j++) {
@@ -99,7 +99,7 @@ void func_802178B4(u16 id) {
                 }
             }
         }
-        func_801D63F4();
+        resetSoundVoiceSlots();
         if (D_8021C110 >= 2) {
             func_80143D70();
             D_8021B680 = 0x22;

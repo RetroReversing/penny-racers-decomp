@@ -4,7 +4,7 @@ typedef struct { s16 v; } Half;
 extern Rec D_8011F2F0[];
 extern u16 D_8018BC3C;
 extern Half skipFirstRowFlag;
-extern s16 D_8021E18C;
+extern s16 menuCursorState;
 extern s16 D_8021E100;
 extern s16 D_8021E102;
 extern s8 D_8021E20B[][9];
@@ -32,11 +32,11 @@ extern s32 D_8021AFE0;
 extern s32 D_80168BB0;
 s32 getMenuNavMask(s32, s32, s32);
 void playMenuSound(s32);
-u8 func_80148230(void);
-void func_80205C00(void);
+u8 randomTableByte(void);
+void stepCarouselSelection(void);
 void initRandomSlot(s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
-void func_801E1EEC(s32, s32);
+void requestMenuScreen(s32, s32);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
@@ -68,7 +68,7 @@ void func_80208444(u16 id) {
                 D_8021B128.choice--;
                 playMenuSound(0x3B);
             }
-            if (func_80148230() != 0 || (func_80148230() == 0 && D_8021E18C >= 9)) {
+            if (randomTableByte() != 0 || (randomTableByte() == 0 && menuCursorState >= 9)) {
                 if (D_8021B128.choice < 0) {
                     D_8021B128.choice = 1;
                 }
@@ -93,7 +93,7 @@ void func_80208444(u16 id) {
         }
         if (btnPlayPressed == 2 && *D_8011F2F0[D_8018BC3C].f60 == 0) {
             if (carouselCmd != 0) {
-                func_80205C00();
+                stepCarouselSelection();
             }
             if (D_8021B128.state == 1) {
                 playMenuSound(0x3D);
@@ -200,7 +200,7 @@ void func_80208444(u16 id) {
         }
         break;
     case 3:
-        func_801E1EEC(1, 0);
+        requestMenuScreen(1, 0);
     case 0:
         D_8011F2F0[id].f3E = 1;
         break;

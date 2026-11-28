@@ -14,7 +14,7 @@ typedef struct {
 } Obj;
 extern Obj liftPlatforms[];
 extern f64 D_80183760;
-extern f32 racerTimers;
+extern f32 racerAngles;
 extern f64 D_80183768;
 
 /* Advances one lift platform's bob phase, wraps it at 360, and sets its vertical and circular offsets. */ void updateLiftPlatformBob(u16 platformIndex)
@@ -28,7 +28,7 @@ extern f64 D_80183768;
     }
     liftPlatforms[platformIndex].phase += 1.0f;
     {
-        f32 racerTime = *(f32 *)((u8 *)&racerTimers + platformIndex * 0x64);
+        f32 racerTime = *(f32 *)((u8 *)&racerAngles + platformIndex * 0x64);
         if (racerTime > 360.0f) {
             liftPlatforms[platformIndex].phase = racerTime - 360.0f;
         }

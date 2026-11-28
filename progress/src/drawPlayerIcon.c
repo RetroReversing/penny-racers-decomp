@@ -54,9 +54,9 @@ typedef union { Gwords words; long long force; } Gfx;
 typedef struct { f32 v; u8 pad[0x60]; } SlotF;
 typedef struct { u8 v; u8 pad[0x63]; } SlotB;
 typedef struct { u8 b[16]; } Vtx;
-extern SlotF racerTimers[];
-extern SlotF racerAnimFrames[];
-extern SlotF D_8011F33C[];
+extern SlotF racerAngles[];
+extern SlotF racerBaseHeights[];
+extern SlotF slotBaseZ[];
 extern SlotB racerTimerFlags[];
 extern u8 D_80182E20[];
 extern Vtx D_8018B530[][4][4];
@@ -94,7 +94,7 @@ void drawPlayerIcon(Gfx **gfxp, u16 id) {
     if (playerSlots[id].v != 0) {
         slot = D_8011F2F0[id].v;
         progress = D_8022AFD4[slot].v;
-        if (progress > 0.95 && racerTimers[id].v == 0.0) {
+        if (progress > 0.95 && racerAngles[id].v == 0.0) {
             return;
         }
         gDPSetPrimColor((*gfxp)++, 0, 0, 0, 0, 0, racerTimerFlags[id].v);

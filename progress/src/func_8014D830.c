@@ -8,17 +8,17 @@ void func_8014CFC0();
 void func_8014D034();
 void func_8014D0A8();
 void func_8014D11C();
-void func_8014D18C();
+void appendPlayerTileDl();
 void updateLiftPlatformBob();
-void func_8014D458();
-void func_8014D5CC();
+void updateLiftPlatformHeight();
+void updateLiftPlatformHeightInverted();
 void func_8014D740();
 s32 objCreate(u8, u8, u8, u16, u8, u8, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 void func_8014D830(void) {
     s32 i;
     for (i = 0; i < 6; i++) {
-        objCreate(0, 0, 2, 0, 0x53, 0x96, (void *)(D_8016B880 + i * 16), (s32)func_8014D11C, (s32)func_8014D18C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+        objCreate(0, 0, 2, 0, 0x53, 0x96, (void *)(D_8016B880 + i * 16), (s32)func_8014D11C, (s32)appendPlayerTileDl, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     }
     objCreate(0, 0, 2, 0, 0x51, 0xff, (void *)D_8016B8E0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0, 2, 0, 0x51, 0xff, (void *)(D_8016B8E0 + 0x10), 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
@@ -57,10 +57,10 @@ void func_8014D830(void) {
     objCreate(0, 0x15, 2, 0, 0x51, 0xff, (void *)(D_8016B8E0 + 0x110), (s32)liftCopyFlags, 0, -1345.0f, 95.0f, -399.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0xd, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)updateLiftPlatformBob, (s32)func_8014D0A8, 174.0f, -46.0f, 1376.0f, 10.0f, 45.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0xf, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)updateLiftPlatformBob, (s32)func_8014D0A8, -770.0f, -16.0f, 1363.0f, 10.0f, -45.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)func_8014D458, (s32)func_8014CF50, 50.0f, 4.0f, -1727.0f, 10.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)func_8014D5CC, (s32)func_8014CFC0, 250.0f, 4.0f, -1727.0f, 10.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)func_8014D458, (s32)func_8014D0A8, 150.0f, 4.0f, -1423.0f, 10.0f, 180.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)func_8014D5CC, (s32)func_8014D034, 350.0f, 4.0f, -1423.0f, 10.0f, 180.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)updateLiftPlatformHeight, (s32)func_8014CF50, 50.0f, 4.0f, -1727.0f, 10.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)updateLiftPlatformHeightInverted, (s32)func_8014CFC0, 250.0f, 4.0f, -1727.0f, 10.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)updateLiftPlatformHeight, (s32)func_8014D0A8, 150.0f, 4.0f, -1423.0f, 10.0f, 180.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 1, 1, 0x8000, 0x53, 0x9b, (void *)D_80239714, (s32)updateLiftPlatformHeightInverted, (s32)func_8014D034, 350.0f, 4.0f, -1423.0f, 10.0f, 180.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x13, 2, 0, 0x51, 0xff, (void *)(D_8016B8E0 + 0x120), (s32)liftCopyFlags, (s32)func_8014D0A8, -444.0f, 120.0f, -156.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x14, 2, 0, 0x51, 0xff, (void *)(D_8016B8E0 + 0x130), (s32)liftCopyFlags, (s32)func_8014D0A8, -900.0f, 120.0f, -330.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x15, 2, 0, 0x51, 0xff, (void *)(D_8016B8E0 + 0x140), (s32)liftCopyFlags, (s32)func_8014D0A8, -1357.0f, 120.0f, -187.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);

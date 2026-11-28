@@ -5,8 +5,8 @@ extern Audio D_802038D8;
 extern Snd D_801D7DF0[];
 extern u8 D_8006FB38[];
 s32 alCSPGetTempo(u8 *);
-s16 func_8002C1D0(u8 *);
-s32 func_8002C190(u8 *);
+s16 seqpGetVolume(u8 *);
+s32 seqpGetState(u8 *);
 u8 func_8002C0D0(u8 *, s32);
 u8 func_8002C090(u8 *, s32);
 s32 alCSPGetChlProgram(u8 *, s32);
@@ -30,8 +30,8 @@ s32 n_alSndpGetState(void);
     } else {
         D_802038D8.tempo = alCSPGetTempo(D_8006FB38);
     }
-    D_802038D8.vol = func_8002C1D0(D_8006FB38);
-    D_802038D8.ticks = func_8002C190(D_8006FB38);
+    D_802038D8.vol = seqpGetVolume(D_8006FB38);
+    D_802038D8.ticks = seqpGetState(D_8006FB38);
     for (i = 0; i < 16; i++) {
         D_802038D8.chan[i].pan = func_8002C0D0(D_8006FB38, (u8) i);
         D_802038D8.chan[i].vol = func_8002C090(D_8006FB38, (u8) i);

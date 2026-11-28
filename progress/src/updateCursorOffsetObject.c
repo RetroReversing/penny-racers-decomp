@@ -6,9 +6,9 @@ extern s8 cursorX;
 extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
 s32 func_8019881C(void);
-u8 func_80198B9C(void);
-s32 func_8019862C(void);
-s32 func_8019904C(s32 arg0);
+u8 isCursorOffBlockAhead(void);
+s32 isCursorOffsetBlocked(void);
+s32 updateCursorGlyphColour(s32 arg0);
 
 void updateCursorOffsetObject(u16 objIdx)
 {
@@ -20,11 +20,11 @@ void updateCursorOffsetObject(u16 objIdx)
     if (D_8011F2F0[hudSlotIndex].state == 7 || D_8011F2F0[hudSlotIndex].state == 8 || D_8011F2F0[hudSlotIndex].state == 6) {
         D_801C6B33 = func_8019881C();
     } else if (D_8011F2F0[hudSlotIndex].state == 9 || D_8011F2F0[hudSlotIndex].state == 10 || D_8011F2F0[hudSlotIndex].state == 13) {
-        D_801C6B33 = func_80198B9C();
+        D_801C6B33 = isCursorOffBlockAhead();
     } else if (D_8011F2F0[hudSlotIndex].state == 11 || D_8011F2F0[hudSlotIndex].state == 12) {
-        D_801C6B33 = func_8019862C();
+        D_801C6B33 = isCursorOffsetBlocked();
     } else if (D_8011F2F0[hudSlotIndex].state == 15 || D_8011F2F0[hudSlotIndex].state == 16) {
-        D_801C6B33 = func_8019904C(objIdx);
+        D_801C6B33 = updateCursorGlyphColour(objIdx);
     } else {
         state = D_8011F2F0[hudSlotIndex].state;
         if (!(state == 17 || state == 18) && !(state == 19 || state == 20) && cursorX < 0x17) {

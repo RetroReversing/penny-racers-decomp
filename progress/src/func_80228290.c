@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80221AD0();
+s32 updateCarPhysics();
 extern f64 D_80229AF0;
 
 void func_80228290(s32 arg0, void *arg1) {
@@ -23,5 +23,5 @@ void func_80228290(s32 arg0, void *arg1) {
     M2C_FIELD(arg1, s32 *, 0x894) = 1;
     M2C_FIELD(arg1, s32 *, 0x89C) = 0;
     M2C_FIELD(arg1, s32 *, 0x898) = 0;
-    func_80221AD0(arg1);
+    updateCarPhysics(arg1);
 }

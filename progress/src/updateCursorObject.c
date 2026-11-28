@@ -7,8 +7,8 @@ extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
 s32 func_801987E0(void);
 u8 func_80198A90(void);
-s32 func_801984DC(void);
-s32 func_80198F1C(s32 arg0);
+s32 isCursorCellBlocked(void);
+s32 updateCursorCellColour(s32 arg0);
 
 void updateCursorObject(u16 objIdx)
 {
@@ -22,9 +22,9 @@ void updateCursorObject(u16 objIdx)
     } else if (D_8011F2F0[hudSlotIndex].state == 9 || D_8011F2F0[hudSlotIndex].state == 10 || D_8011F2F0[hudSlotIndex].state == 13) {
         D_801C6B32 = func_80198A90();
     } else if (D_8011F2F0[hudSlotIndex].state == 11 || D_8011F2F0[hudSlotIndex].state == 12) {
-        D_801C6B32 = func_801984DC();
+        D_801C6B32 = isCursorCellBlocked();
     } else if (D_8011F2F0[hudSlotIndex].state == 15 || D_8011F2F0[hudSlotIndex].state == 16) {
-        D_801C6B32 = func_80198F1C(objIdx);
+        D_801C6B32 = updateCursorCellColour(objIdx);
     } else {
         state = D_8011F2F0[hudSlotIndex].state;
         if (!(state == 17 || state == 18) && !(state == 19 || state == 20) && cursorY < 0x17) {

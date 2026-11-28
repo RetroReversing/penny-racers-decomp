@@ -3,7 +3,7 @@ typedef struct { u8 unk0; u8 unk1; u8 unk2; u8 unk3; u8 unk4; } Slot;
 typedef struct { u8 pad0[2]; s8 x; s8 y; u8 pad[0x24]; u32 cnt0; u32 cnt1; s32 unk2E; s32 unk32; u8 pad2[0x70 - 0x38]; } Pad;
 typedef struct { u8 pad0[0xD]; u8 unkD; u8 pad[0x64 - 0xE]; } Part;
 typedef struct { u8 pad[8]; } Row;
-extern Pad D_801E9958[];
+extern Pad slotStates[];
 extern Part D_8011F2F0[];
 extern u8 D_801C5E8B[];
 extern u8 D_801C5E8D[];
@@ -41,7 +41,7 @@ void func_8019E814(u16 arg0)
     u8 id;
 
     if (D_801C7AB5 == 0 && D_801C7078 != D_801C6BB4 && D_801C7078 != D_801C7066) {
-        if (D_801E9958[arg0].x >= 0x33 && D_801E9958[arg0].cnt0 % 15 == 1) {
+        if (slotStates[arg0].x >= 0x33 && slotStates[arg0].cnt0 % 15 == 1) {
             D_801CA138 = 1;
             hudGlyph++;
             if (trackInfo->unk0 == 3) {
@@ -75,7 +75,7 @@ void func_8019E814(u16 arg0)
             D_801C7AC4 = &D_8031445C[(s8)hudGlyph];
             func_801BD7E8();
             playMenuSound(0x3B);
-        } else if (D_801E9958[arg0].x < -0x32 && D_801E9958[arg0].cnt1 % 15 == 1) {
+        } else if (slotStates[arg0].x < -0x32 && slotStates[arg0].cnt1 % 15 == 1) {
             D_801CA138 = -1;
             hudGlyph--;
             if (trackInfo->unk0 == 3) {
@@ -112,8 +112,8 @@ void func_8019E814(u16 arg0)
         }
     }
     if (D_801CA138 == 0) {
-        if (D_801E9958[arg0].x >= -0x13 && D_801E9958[arg0].x < 0x14) {
-            if (D_801E9958[arg0].y >= 0x33 && D_801E9958[arg0].unk2E == 1) {
+        if (slotStates[arg0].x >= -0x13 && slotStates[arg0].x < 0x14) {
+            if (slotStates[arg0].y >= 0x33 && slotStates[arg0].unk2E == 1) {
                 if ((D_801C7ABC & 1) && D_801C7AB5 == 0) {
                     D_801CA138 = 1;
                     D_801C7AB5 = 0x3C;
@@ -144,7 +144,7 @@ void func_8019E814(u16 arg0)
                     }
                     playMenuSound(0x3B);
                 }
-            } else if (D_801E9958[arg0].y < -0x32 && D_801E9958[arg0].unk32 == 1) {
+            } else if (slotStates[arg0].y < -0x32 && slotStates[arg0].unk32 == 1) {
                 if ((D_801C7ABC & 2) && D_801C7AB5 == 0) {
                     D_801CA138 = -1;
                     D_801C7AB5 = -0x3C;

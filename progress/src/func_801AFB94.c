@@ -55,7 +55,7 @@ extern f32 D_80235940[];
 extern u8 D_80323ED0[];
 extern void initSceneBackdrop();
 extern void createStageObjects();
-extern void func_801B09F0();
+extern void buildTrackLinks();
 extern void func_801B0B60(s32);
 extern void placeEdgeObjects(s32, void *, s32, f32, f32);
 extern void func_801B7970(void *, s32);
@@ -97,7 +97,7 @@ void func_801AFB94(s32 arg0, u8 arg1)
     D_8006FAF0.unk20 = 0;
     initSceneBackdrop();
     createStageObjects();
-    func_801B09F0();
+    buildTrackLinks();
     func_801B0B60(arg0);
     placeEdgeObjects(arg0, D_80323ED0, arg1, 400.0f, 400.0f);
     func_801B7970(trackInfo, arg0);

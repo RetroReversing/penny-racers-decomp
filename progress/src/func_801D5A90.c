@@ -9,7 +9,7 @@ extern Ch D_801D7DF0[];
 extern Tab D_801D75E4[];
 extern u8 D_8021F029;
 extern f64 D_801D7B10;
-void func_801D63F4(void);
+void resetSoundVoiceSlots(void);
 void stopStageSound(u16);
 s16 sndStartSound(u16);
 void sndSetActiveVoice(s16);
@@ -49,7 +49,7 @@ void func_801D5A90(u16 arg0)
 
     switch (D_8011F2F0[arg0].st) {
     case 0:
-        func_801D63F4();
+        resetSoundVoiceSlots();
         D_8011F2F0[arg0].st = 1;
         break;
     case 1:

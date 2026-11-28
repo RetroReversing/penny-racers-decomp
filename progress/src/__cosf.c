@@ -3436,7 +3436,7 @@ static const fu	zero = {0x00000000};
 
 
 
-float
+/* Cosine of x (radians): reduces x modulo pi/2 in double precision, then evaluates a polynomial. Returns NaN for NaN input and 0 for huge arguments. */ float
 __cosf ( float x )
 {
 float	absx;
@@ -3456,8 +3456,6 @@ int	ix, xpt;
 
 	if ( xpt < 0x136 )
 	{
-		 
-
 		 
 
 
@@ -3489,9 +3487,10 @@ int	ix, xpt;
 		return ( -(float)result );
 	}
 
+
 	if ( x != x )
 	{
-		 
+		
 
 
 

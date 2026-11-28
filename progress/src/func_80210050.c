@@ -33,7 +33,7 @@ void func_80211B90(void);
 void func_80211C08(void);
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void func_802153C4(s32, f32, s32, s32, s32, s32);
-void func_8021FCA4(void);
+void initRowBoard(void);
 void func_801D5A90(void);
 void gfxSetViewViewport(void);
 void appendCameraDisplayList(void);
@@ -80,7 +80,7 @@ void func_80210050(void) {
     }
     objCreate(0, 0, 3, 0, 0x7F, 0, 0, func_801D5A90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     func_802153C4(0x40, 0.5f, 0, 0xB7, 0xA9, 0x8A);
-    func_8021FCA4();
+    initRowBoard();
     objCreate(0, 0, 3, 0, 0x42, 0xFF, 0, 0, gfxSetViewViewport, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_80220E40 = 10.0f;
     objCreate(0, 0, 3, 0, 0x44, 0xFF, 0, 0, appendCameraDisplayList, 0, 0, 0, 0, 0, 0, 0, 0, 0);

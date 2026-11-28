@@ -102,7 +102,7 @@ extern void resetCar();
 extern void func_80232360();
 extern void debugPrintf();
 extern void initRaceTimes();
-extern s32 func_80148230();
+extern s32 randomTableByte();
 extern void func_8012AD20();
 extern void setCarPartSprites();
 extern u16 findPathNodeContaining(u16, f32, f32, f32);
@@ -225,7 +225,7 @@ void func_8022FE50(u8 arg0, u8 arg1, u8 arg2, u8 arg3)
     car->unk8DC = D_802CBEE0[D_8006FAF0.unk20];
     pos += arg0;
     y = pos->y + 0.5;
-    if ((u8) func_80148230() == 1 && arg0 == 1) {
+    if ((u8) randomTableByte() == 1 && arg0 == 1) {
         first = D_802CBF80[D_8006FAF0.unk20];
         switch ((s16) pos->angle) {
         case 90:

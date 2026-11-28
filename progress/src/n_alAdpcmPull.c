@@ -6,7 +6,7 @@ typedef struct { void *loop; ALADPCMBook *book; } ALADPCMWaveInfo;
 typedef struct { u8 *base; s32 len; u8 type; u8 flags; union { ALADPCMWaveInfo adpcmWave; } waveInfo; } ALWaveTable;
 typedef struct { void *source; void *handler; void *setParam; } ALFilter;
 typedef struct { ALFilter filter; s16 *state; s16 *lstate; ALRawLoop loop; ALWaveTable *table; s32 bookSize; void *dma; void *dmaState; s32 sample; s32 lastsam; s32 first; s32 memin; } ALLoadFilter;
-Acmd *adpcmDecodeChunk(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
+Acmd *appendAdpcmDecodeCmds(Acmd *ptr, ALLoadFilter *f, s32 tsam, s32 nbytes, s16 outp, s16 inp, u32 flags);
 
 /* Pulls one buffer of ADPCM samples for a looping or one-shot voice. Writes
  * the decode commands into the audio list at p and returns the list end. */
@@ -63,7 +63,7 @@ Acmd *n_alAdpcmPull(void *filter, s16 *outp, s32 outCount, Acmd *p)
   bytes = frames * 9;
   if (looped)
   {
-    cmd = adpcmDecodeChunk(cmd, f, tsam, bytes, *outp, inp, f->first);
+    cmd = appendAdpcmDecodeCmds(cmd, f, tsam, bytes, *outp, inp, f->first);
     if (f->lastsam)
     {
       *outp += f->lastsam << 1;
@@ -93,7 +93,7 @@ Acmd *n_alAdpcmPull(void *filter, s16 *outp, s32 outCount, Acmd *p)
       }
       frames = ((tsam + 16) - 1) >> 4;
       bytes = frames * 9;
-      cmd = adpcmDecodeChunk(cmd, f, tsam, bytes, op, inp, f->first | 0x02);
+      cmd = appendAdpcmDecodeCmds(cmd, f, tsam, bytes, op, inp, f->first | 0x02);
       {
         Acmd *_a = (Acmd *) (cmd++);
         _a->words.w0 = ((unsigned int) ((((unsigned int) 10) & ((0x01 << 8) - 1)) << 24)) | ((unsigned int) ((((unsigned int) (op + (f->lastsam << 1))) & ((0x01 << 24) - 1)) << 0)); _a->words.w1 = ((unsigned int) ((((unsigned int) bEnd) & ((0x01 << 16) - 1)) << 16)) | ((unsigned int) ((((unsigned int) (nSam << 1)) & ((0x01 << 16) - 1)) << 0));
@@ -121,7 +121,7 @@ Acmd *n_alAdpcmPull(void *filter, s16 *outp, s32 outCount, Acmd *p)
   if ((overCount - (overCount & 0xf)) < outCount)
   {
     decoded = 1;
-    cmd = adpcmDecodeChunk(cmd, f, nSam - overCount, bytes, *outp, inp, f->first);
+    cmd = appendAdpcmDecodeCmds(cmd, f, nSam - overCount, bytes, *outp, inp, f->first);
     if (f->lastsam)
     {
       *outp += f->lastsam << 1;

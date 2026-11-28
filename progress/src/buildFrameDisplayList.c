@@ -53,8 +53,8 @@ typedef union { Gwords words; long long force; } Gfx;
 
 typedef struct { u8 pad0[0x840]; Gfx glist[1]; } Task;
 extern Gfx *D_800DE0E4;
-extern u32 D_8006F9D0;
-extern s32 D_800DB1B0;
+extern u32 boardColourImage;
+extern s32 screenColourImage;
 extern s32 D_8006FB14;
 extern s32 D_801F9980;
 extern Gfx D_2D6308[];
@@ -63,12 +63,12 @@ extern Gfx noticeBackgroundDl[];
 extern char D_801F9970[];
 extern char D_801F9974[];
 u32 func_80034640(s32);
-void func_801F97E0(Task *);
+void drawActiveRowObjects(Task *);
 void func_800346B0(char *, char *, s32);
 void func_80029E84(Gfx *, s32, s32, s32);
 #define W(w0v, w1v) gDma(D_800DE0E4++, w0v, w1v)
 
-/* Builds this frame's RDP display list into task->glist (setup, geometry via func_801F97E0, end-of-frame), then submits it and counts the frame. */ void buildFrameDisplayList(Task *task) {
+/* Builds this frame's RDP display list into task->glist (setup, geometry via drawActiveRowObjects, end-of-frame), then submits it and counts the frame. */ void buildFrameDisplayList(Task *task) {
     D_800DE0E4 = task->glist;
     W(0xBC000006, 0);
     W(0x06000000, D_2D6308);
@@ -78,13 +78,13 @@ void func_80029E84(Gfx *, s32, s32, s32);
     W(0xBC000C04, 1);
     W(0xBC001404, 0xFFFF);
     W(0xBC001C04, 0xFFFF);
-    W(0xFE000000, D_8006F9D0 - 0x80000000);
+    W(0xFE000000, boardColourImage - 0x80000000);
     W(0xBA001402, 0x300000);
-    W(0xFF10013F, D_8006F9D0 - 0x80000000);
+    W(0xFF10013F, boardColourImage - 0x80000000);
     W(0xF7000000, 0xFFFCFFFC);
     W(0xF64FC3BC, 0);
     W(0xE7000000, 0);
-    W(0xFF10013F, func_80034640(D_800DB1B0));
+    W(0xFF10013F, func_80034640(screenColourImage));
     W(0xF7000000, 0x00010001);
     W(0xF64FC3BC, 0);
     W(0xE7000000, 0);
@@ -96,7 +96,7 @@ void func_80029E84(Gfx *, s32, s32, s32);
     W(0xBA000602, 0x40);
     W(0xBA000402, 0x30);
     W(0xF9000000, 0xFF);
-    func_801F97E0(task);
+    drawActiveRowObjects(task);
     W(0xE9000000, 0);
     W(0xB8000000, 0);
     if (D_800DE0E4 - task->glist >= 0x4650) {

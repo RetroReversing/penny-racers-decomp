@@ -11,7 +11,7 @@ extern u16 hudSlotIndex;
 extern u16 boardCursorObj;
 extern u16 placedBlockObj;
 extern u16 D_801C5EA4;
-void func_801B3F08();
+void appendPlacementCursorGfx();
 u16 objCreate(s32, s32, s32, s32, s32, s32, s32, s32, void (*)(), f32, f32, f32, s32, s32, s32, f32, f32, f32);
 void moveBoardCursor(u16);
 void updateBoardCamera(u16);
@@ -40,7 +40,7 @@ void playMenuSound(s32);
         blockPos[0] = cursorX;
         blockPos[1] = cursorY;
         *(u16 *) &blockPos[4] = blockPos[0] + blockPos[1] * 24;
-        placedBlockObj = objCreate(0, 0, 3, 0, 0x53, 0xFF, 0, 0, func_801B3F08,
+        placedBlockObj = objCreate(0, 0, 3, 0, 0x53, 0xFF, 0, 0, appendPlacementCursorGfx,
                                    blockPos[0] * 400.0f * 0.5f, 0, blockPos[1] * 400.0f * 0.5f,
                                    0, 0, 0, 0.5f, 0.5f, 0.5f);
         D_8011F2F0[placedBlockObj].flags |= 0x20;

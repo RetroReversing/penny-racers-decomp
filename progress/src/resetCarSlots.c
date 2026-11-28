@@ -10,14 +10,14 @@ typedef struct {
     char pad6E[0x178 - 0x6E];
 } Rec31130;
 extern Rec31130 sCarSlots[];
-void func_80025DBC(void *);
+void resetCarSlotFlags(void *);
 /* Clears every entry in the car slot table, keeping each slot's index in unk0. */ void resetCarSlots(void)
 {
     u16 slot;
     u16 row;
 
     for (slot = 0; slot < 7; slot++) {
-        func_80025DBC(&sCarSlots[slot]);
+        resetCarSlotFlags(&sCarSlots[slot]);
         sCarSlots[slot].unk0 = slot;
         sCarSlots[slot].unk2 = 0;
         sCarSlots[slot].unk4 = 0;

@@ -19,7 +19,7 @@ typedef struct {
 extern Obj D_8011F308[];
 extern Slot slotObjIds[];
 
-s32 ballCheckZoneHit(u16 arg0, Zone *arg1)
+/* Returns 1 the first time a slot's object comes within the zone's range of objIndex, marking that slot as hit; otherwise returns 0. */ s32 ballCheckZoneHit(u16 objIndex, Zone *zone)
 {
     f32 x;
     f32 y;
@@ -27,21 +27,21 @@ s32 ballCheckZoneHit(u16 arg0, Zone *arg1)
     f32 dx;
     f32 dy;
     f32 dz;
-    s32 i;
-    s32 j;
+    s32 slot;
+    s32 otherIndex;
 
-    x = D_8011F308[arg0].x;
-    y = D_8011F308[arg0].y;
-    z = D_8011F308[arg0].z;
-    for (i = 0; i < 7; i++) {
-        if (arg1->owner[i] != -1) {
-            j = slotObjIds[i].id;
-            dx = x - D_8011F308[j].x;
-            dy = y - D_8011F308[j].y;
-            dz = z - D_8011F308[j].z;
-            if (sqrtf(dx * dx + dy * dy + dz * dz) < arg1->range) {
-                if (arg1->hit[i] == 0) {
-                    arg1->hit[i] = 1;
+    x = D_8011F308[objIndex].x;
+    y = D_8011F308[objIndex].y;
+    z = D_8011F308[objIndex].z;
+    for (slot = 0; slot < 7; slot++) {
+        if (zone->owner[slot] != -1) {
+            otherIndex = slotObjIds[slot].id;
+            dx = x - D_8011F308[otherIndex].x;
+            dy = y - D_8011F308[otherIndex].y;
+            dz = z - D_8011F308[otherIndex].z;
+            if (sqrtf(dx * dx + dy * dy + dz * dz) < zone->range) {
+                if (zone->hit[slot] == 0) {
+                    zone->hit[slot] = 1;
                     return 1;
                 }
             }

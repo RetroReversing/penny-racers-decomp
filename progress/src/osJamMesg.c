@@ -4078,15 +4078,13 @@ extern int __osDpDeviceBusy(void);
 
 
 
-s32 osJamMesg(OSMesgQueue* mq, OSMesg msg, s32 flag) {
+/* Puts a message at the front of a queue. If the queue is full, blocks when block is 1, * otherwise returns -1 without sending. Wakes a waiting thread if there is one. */ s32 osJamMesg(OSMesgQueue* mq, OSMesg msg, s32 block) {
     register u32 saveMask;
-
-
 
     saveMask = func_8003EAC0();
 
     while (mq->validCount >= mq->msgCount) {
-        if (flag == 1 ) {
+        if (block == 1 ) {
             D_800470E0->state = (1 << 3) ;
             func_8003E734(&mq->fullqueue);
         } else {

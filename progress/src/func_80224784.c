@@ -26,7 +26,7 @@ void func_8003DF6C(void *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_80129918(void *, f32, f32, f32, f32, f32, f32);
 void func_80129BAC(void *, f32, f32, f32, f32, f32, f32);
 M2C_UNK func_801D7028(u16, M2C_UNK);                /* extern */
-f32 func_801F9AC0(f32);                             /* extern */
+f32 approxAtan(f32);                             /* extern */
 f32 func_801F9BE8(f32, f32);                        /* extern */
 s32 angleFromDelta(s32, s32);                        /* extern */
 extern M2C_UNK D_8011F2F0;
@@ -318,7 +318,7 @@ block_82:
         if (temp_fv1_11 == -1.0f) goto rotate_special;
         temp_fa0_10 = 1.0f - (temp_fv1_11 * temp_fv1_11);
         var_fv0_6 = sqrtf(temp_fa0_10);
-        temp_fv0_24 = (func_801F9AC0(M2C_FIELD(arg0, f32 *, 0x7E4) / var_fv0_6) * 360.0f) / 6.28f;
+        temp_fv0_24 = (approxAtan(M2C_FIELD(arg0, f32 *, 0x7E4) / var_fv0_6) * 360.0f) / 6.28f;
         func_80033280(&sp20, 90.0f - temp_fv0_24, M2C_FIELD(arg0, f32 *, 0x7E8), 0.0f, -M2C_FIELD(arg0, f32 *, 0x7E0));
         goto rotate_done;
 rotate_special:

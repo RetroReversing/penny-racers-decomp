@@ -22,7 +22,7 @@ extern s32 D_8021AFE0;
 extern s32 D_80168BB0;
 s32 getMenuNavMask(s32, s32, s32);
 void playMenuSound(s32);
-void func_8020E650(void);
+void updateMenuCursorRange(void);
 void func_8020E788(void);
 void setScreenTransition(s32, s32, s32, s32, s32);
 void initModelTransforms(void);
@@ -125,7 +125,7 @@ void func_8020CAF4(u16 id) {
             D_8021B304 = 0;
             D_8021B300 = 0;
         }
-        func_8020E650();
+        updateMenuCursorRange();
         func_8020E788();
         break;
     case 2:

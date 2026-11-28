@@ -87,7 +87,7 @@ extern M2C_UNK func_80136A28;
 extern M2C_UNK playerSlots;
 extern M2C_UNK racerTimerFlags;
 extern M2C_UNK sNodeFlags;
-extern M2C_UNK sPathOffsetZ;
+extern M2C_UNK slotOffsetZ;
 extern M2C_UNK sPrimColorG;
 extern M2C_UNK sRowBoard;
 extern M2C_UNK slotObjIds;
@@ -303,7 +303,7 @@ void func_8012C4F4(u16 arg0) {
         temp_v0 = sp19E * 0x64;
         var_fp = *(&D_8011F308 + temp_v0);
         var_s4 = *(&sPrimColorG + temp_v0) + *(&D_80183AE0 + (temp_a0 * 4));
-        var_s7 = *(&sPathOffsetZ + temp_v0);
+        var_s7 = *(&slotOffsetZ + temp_v0);
         sp194 = *(&D_8011F318 + temp_v0);
     }
     if ((*(&D_8022AFE0 + (temp_a1 * 0x8F0)) == 1) && (*(&D_8018B520 + temp_a1) == 0)) {

@@ -9,34 +9,34 @@ void __osSiRelAccess();
 s32 __osSiRawStartDma();
 s32 osRecvMesg(s32, s32 *, s32);
 
-s32 osPfsIsPlug(s32 queue, u8 *pattern) {
+/* Polls the controller pak slots over the serial bus and sets *pattern to a bitmask of the slots that have a pak plugged in. */ s32 osPfsIsPlug(s32 msgQueue, u8 *pattern) {
     s32 ret;
     s32 dummy;
     s32 channel;
-    s32 cntrlrs = 0;
-    u8 bitpattern;
-    CS data[4];
-    s32 crap = 3;
-    u8 *pif;
+    s32 connected = 0;
+    u8 bitPattern;
+    CS padInfo[4];
+    s32 retries = 3;
+    u8 *pifRam;
     __osSiGetAccess();
-    pif = (u8*)(D_800D555E + 0x7E82);
+    pifRam = (u8*)(D_800D555E + 0x7E82);
     do {
         __osPfsRequestData(0);
-        __osSiRawStartDma(1, pif);
-        osRecvMesg(queue, &dummy, 1);
-        ret = __osSiRawStartDma(0, pif);
-        osRecvMesg(queue, &dummy, 1);
-        func_80041100(&bitpattern, data);
+        __osSiRawStartDma(1, pifRam);
+        osRecvMesg(msgQueue, &dummy, 1);
+        ret = __osSiRawStartDma(0, pifRam);
+        osRecvMesg(msgQueue, &dummy, 1);
+        func_80041100(&bitPattern, padInfo);
         for (channel = 0; channel < D_8006FE78; channel++) {
-            if (!(data[channel].status & 4)) { crap--; break; }
+            if (!(padInfo[channel].status & 4)) { retries--; break; }
         }
         if (channel != D_8006FE78) continue;
-        crap = 0;
-    } while (crap > 0);
+        retries = 0;
+    } while (retries > 0);
     for (channel = 0; channel < D_8006FE78; channel++) {
-        if (data[channel].errno == 0 && (data[channel].status & 1)) cntrlrs |= 1 << channel;
+        if (padInfo[channel].errno == 0 && (padInfo[channel].status & 1)) connected |= 1 << channel;
     }
     __osSiRelAccess();
-    *pattern = cntrlrs;
+    *pattern = connected;
     return ret;
 }

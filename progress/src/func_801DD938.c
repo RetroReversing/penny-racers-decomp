@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801D8E74();
+s32 setActiveRecordRect();
 extern char D_8011F2F0[];
 extern char racerTimerFlags[];
 extern char playerSlots[];
-extern char racerTimers[];
-extern char D_8011F33C[];
+extern char racerAngles[];
+extern char slotBaseZ[];
 extern u16 D_801E979C;
 extern s16 D_801E9950;
 extern s16 D_801E9B30;
@@ -31,12 +31,12 @@ void func_801DD938(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4, u16 arg5, u1
     D_801E9950 = arg1;
     D_801E9B30 = arg2;
     D_801F188E = arg3;
-    do { func_801D8E74(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2 & 0xFFFF, arg3 & 0xFFFF, arg4 & 0xFF); } while (0);
+    do { setActiveRecordRect(arg0 & 0xFFFF, arg1 & 0xFFFF, arg2 & 0xFFFF, arg3 & 0xFFFF, arg4 & 0xFF); } while (0);
     temp_v0 = D_801E979C * 0x64;
     *(u16 *)(playerSlots + temp_v0) = arg6;
     __repair_rows: {
-        *(f32 *)(racerTimers + temp_v0) = (f32) (arg7 & 0xFFFF);
-        *(f32 *)(D_8011F33C + temp_v0) = (f32) (arg5 & 0xFFFF);
+        *(f32 *)(racerAngles + temp_v0) = (f32) (arg7 & 0xFFFF);
+        *(f32 *)(slotBaseZ + temp_v0) = (f32) (arg5 & 0xFFFF);
         *(racerTimerFlags + temp_v0) = (arg8 & 0xFF);
         *(D_8011F2F0 + (D_801E979C * 0x64)) = (s8) arg9;
     }

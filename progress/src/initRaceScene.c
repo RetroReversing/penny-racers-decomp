@@ -29,7 +29,7 @@ extern Mode D_80189B34;
 extern s32 D_8021B664;
 extern s32 D_8021B668;
 extern u16 D_80189CC6[];
-extern u8 D_80190CAA;
+extern u8 boardSlideMode;
 extern u8 D_8018D678;
 extern u16 D_8018A27C;
 extern u16 D_8018A43A;
@@ -41,12 +41,12 @@ extern u16 D_80189C9E[], D_80189CAA[];
 extern s32 D_8018A3B8[][8], randomMasks[][8];
 extern Part D_8018F5D0[][8];
 extern Part D_80238EC0[];
-extern u16 D_80190CB4;
+extern u16 boardSlideRecord;
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void spawnSceneFadeObjects();
 void dmaRomToRam(void *, void *, s32);
-void func_8021FCA4();
-u8 func_80148230();
+void initRowBoard();
+u8 randomTableByte();
 void func_8014998C();
 u16 computeUnlockFlags();
 u16 getObjTypeFlags(s32);
@@ -67,7 +67,7 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
     D_8011F2F0[slot].flags |= 0x20;
     D_8011F2F0[slot].flags2 |= 0x20;
     D_8011F2F0[slot].flags3 |= 0x20;
-    func_8021FCA4();
+    initRowBoard();
     objCreate(0, 0, 3, 0, 0x42, 0xFF, 0, 0, gfxSetViewViewport, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80220E40 = 10.0f;
     objCreate(0, 0, 3, 0, 0x44, 0xFF, 0, 0, appendCameraDisplayList, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -86,8 +86,8 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
     }
     D_80189CC6[0] = (D_80189CC6[0] | 0x3000) & 0xBCFF;
     D_80189B34.c &= 0xBF;
-    D_80189B34.a = func_80148230();
-    D_80190CAA = 0;
+    D_80189B34.a = randomTableByte();
+    boardSlideMode = 0;
     D_8018D678++;
     if (D_8018D678 >= 0x1F) {
         D_8018D678 = 0;
@@ -116,6 +116,6 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
             D_8018F5D0[j][i] = D_80238EC0[i];
         }
     }
-    D_80190CB4 = objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, func_80144808, func_80145A6C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    boardSlideRecord = objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, func_80144808, func_80145A6C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, 0, func_8013DD2C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 }

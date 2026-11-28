@@ -6,7 +6,7 @@ extern u8 noticeStates[];
 extern f32 sPrimColorG[];
 extern f32 D_8011F308[];
 extern u8 D_80189C9A;
-extern u16 D_80190CB4;
+extern u16 boardSlideRecord;
 
 /* Draws the notice icon for the current notice state on the given layer. */ void drawNoticeIcon(s32 layer, u32 frame)
 {
@@ -19,7 +19,7 @@ extern u16 D_80190CB4;
 
     gfxSetup2DState();
     gfxSetPrimAlpha(layer, 0xFF);
-    state = *(u16 *)(noticeStates + D_80190CB4 * 100);
+    state = *(u16 *)(noticeStates + boardSlideRecord * 100);
     switch (state) {
     case 0x20:
         gfxSetPrimColor(layer, 0xE2, 0x38, 0x73, 0xFF);
@@ -33,7 +33,7 @@ extern u16 D_80190CB4;
         green = 0x38;
         blue = 0x73;
         iconY = 0x7C;
-        rawState = *(u16 *)(noticeStates + D_80190CB4 * 100);
+        rawState = *(u16 *)(noticeStates + boardSlideRecord * 100);
         if (rawState == 0x40 || rawState == 0x50) {
             gfxSetPrimColor(layer, 0xE2, 0x38, 0x73, 0xFF);
             gfxDrawSprite(layer, (s16)sPrimColorG[(frame & 0xFFFF) * 25], 0x8E, 7, 0x1B);

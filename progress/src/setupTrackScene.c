@@ -19,7 +19,7 @@ void initRowTable(s32);
 void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8013ADA8(void);
 void func_80232360(s32, s32);
-void func_8013DE3C(void *);
+void initCarSlotRecord(void *);
 extern void updateChaseCamera(void);
 extern void func_80218788(void);
 extern void func_802178B4(void);
@@ -58,6 +58,6 @@ void setupTrackScene(void) {
     D_8021F260[2] = 0;
     D_8021F260[4] = 0;
     if (D_8021C112 == 3) {
-        func_8013DE3C(D_8022B060);
+        initCarSlotRecord(D_8022B060);
     }
 }

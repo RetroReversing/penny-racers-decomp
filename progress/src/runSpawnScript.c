@@ -6,7 +6,7 @@ extern Rec D_8011F2F0[];
 extern u16 D_8018BC3C;
 extern Clock menuConfirmed;
 extern Byte D_80190CAC;
-extern u8 D_80190CAA;
+extern u8 boardSlideMode;
  
 extern u8 D_80190CB2;
 extern u8 D_8021C994[];
@@ -17,7 +17,7 @@ extern s32 D_8021AFDC;
 extern u8 D_80046832;
 extern s16 gameState;
 extern s32 D_80168BB0;
-void func_8021AB34(void);
+void updateBoardSlide(void);
 void func_8021A214(void);
 void func_8021A334(void);
 void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, f32, f32, s32, s32, s32, s32, s32, s32, s32);
@@ -39,7 +39,7 @@ void func_801CF468(u16, s32, s32, s32);
     case 0:
         if (*D_8011F2F0[D_8018BC3C].f60 == 0) {
             func_801D65BC(1);
-            objCreate(0, 0, 3, 0, 0x85, 0, 0, func_8021AB34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+            objCreate(0, 0, 3, 0, 0x85, 0, 0, updateBoardSlide, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             scriptObj->f0 = 0;
             *timer = 5;
             D_80190CB2 = 0;
@@ -104,7 +104,7 @@ void func_801CF468(u16, s32, s32, s32);
                     scriptObj->f3E = 0x30;
                     break;
                 case 0xFD:
-                    D_80190CAA = spawnScript[scriptObj->f0].arg;
+                    boardSlideMode = spawnScript[scriptObj->f0].arg;
                     break;
                 case 0xFC:
                     D_80190CAC.kind = spawnScript[scriptObj->f0].arg;

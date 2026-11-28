@@ -1,7 +1,7 @@
 extern u8 D_8011F2F0[];
 extern u8 D_8011F308[];
 extern u8 sPrimColorG[];
-extern u8 sPathOffsetZ[];
+extern u8 slotOffsetZ[];
 extern u8 hitSlots[];
 extern u8 slotObjIds[];
 extern u8 D_8022AD5C[];
@@ -29,7 +29,7 @@ s32 findPathNodeContaining();
     carObj = *(u16 *)(car + 2);
     *(f32 *)(rec + 0x1C) = offY + *(f32 *)(sPrimColorG + carObj * 100);
     carObj = *(u16 *)(car + 2);
-    *(f32 *)(rec + 0x20) = offZ + *(f32 *)(sPathOffsetZ + carObj * 100);
+    *(f32 *)(rec + 0x20) = offZ + *(f32 *)(slotOffsetZ + carObj * 100);
     *(f32 *)(hit + 0x8) = velX;
     *(f32 *)(hit + 0xC) = velY;
     *(f32 *)(hit + 0x10) = velZ;

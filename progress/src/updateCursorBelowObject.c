@@ -7,8 +7,8 @@ extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
 s32 func_80198774(void);
 u8 func_80198858(void);
-s32 func_80198250(void);
-u8 func_80198CC4(u16 arg0);
+s32 isCursorBlockedAtFinish(void);
+u8 updateCursorBelowColour(u16 arg0);
 
 /* Updates a cursor object placed one cell below the cursor row; visibility from the HUD slot's state. */ void updateCursorBelowObject(u16 arg0)
 {
@@ -22,9 +22,9 @@ u8 func_80198CC4(u16 arg0);
     } else if (D_8011F2F0[hudSlotIndex].state == 9 || D_8011F2F0[hudSlotIndex].state == 10 || D_8011F2F0[hudSlotIndex].state == 13) {
         D_801C6B30 = func_80198858();
     } else if (D_8011F2F0[hudSlotIndex].state == 11 || D_8011F2F0[hudSlotIndex].state == 12) {
-        D_801C6B30 = func_80198250();
+        D_801C6B30 = isCursorBlockedAtFinish();
     } else if (D_8011F2F0[hudSlotIndex].state == 15 || D_8011F2F0[hudSlotIndex].state == 16) {
-        D_801C6B30 = func_80198CC4(arg0);
+        D_801C6B30 = updateCursorBelowColour(arg0);
     } else {
         state = D_8011F2F0[hudSlotIndex].state;
         if (!(state == 17 || state == 18) && !(state == 19 || state == 20) && cursorY != 0) {

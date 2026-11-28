@@ -45,7 +45,7 @@ extern Obj D_8011F2F0[];
 extern u8 D_8006FB14[];
 int abs(int);
 void func_8013EC80();
-s32 func_80148230();
+s32 randomTableByte();
 void addCarEffectObjects(Car *);
 
 void func_80222A84(Car *c)
@@ -76,7 +76,7 @@ void func_80222A84(Car *c)
         if (D_8006FB14[4] != 0) {
             c->f74C = 0;
             c->f8D0 = 0x78;
-            if ((func_80148230() & 0xFF) != 2) {
+            if ((randomTableByte() & 0xFF) != 2) {
                 if (c->f59C < 100) {
                     if (c->f748 > 2800.0f && c->f748 < 3200.0f) {
                         c->f74C = 4;

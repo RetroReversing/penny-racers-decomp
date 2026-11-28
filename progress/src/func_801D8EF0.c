@@ -19,7 +19,7 @@ extern Pak D_801F1898[];
 extern u8 D_801F18E0[];
 extern u8 D_80189B38[];
 extern u8 D_80190CB2;
-extern u8 D_801C5EA0;
+extern u8 cursorExtendFlag;
 extern s32 D_801C698C[];
 extern s32 D_801C69AC[];
 extern u16 D_801E879C;
@@ -34,7 +34,7 @@ extern u8 D_801E9798;
 extern u16 sceneOverlayObjId;
 extern u16 D_801E9B32;
 extern u8 D_801E9B34;
-extern u8 D_801F1888;
+extern u8 pendingScreenId;
 extern u8 D_8021B00C[];
 extern u8 D_8021B064[];
 extern u8 D_8021B070[];
@@ -45,8 +45,8 @@ void func_800DF094(void);
 void func_800DF138(u16);
 void func_800DF170(u16);
 void func_800DF1A8(u16);
-void func_8014B590(s32);
-void func_8014B714(s32);
+void loadRandomSequenceSet(s32);
+void loadRandomSequenceDefaults(s32);
 void func_801B7584(s32, s32);
 void playStageSound(s32, s32);
 void func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -66,7 +66,7 @@ void nuContPakOpen(void *, s32);
 void nuContPakRepairId(void *);
 
 void func_801D8EF0(u16 arg0) {
-u8 mode = D_801F1888;
+u8 mode = pendingScreenId;
 s32 id = D_8011F2F0[arg0].fC;
 u32 i;
 u32 sum;
@@ -347,7 +347,7 @@ unpressPairTable();
 func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xb4, 0x12, 0x14, (u8) id, 0x2b);
 break;
 case 2:
-func_8014B590((u8) id);
+loadRandomSequenceSet((u8) id);
 nuContPakFileReadWrite(&D_801F1898[(u8) id], 0x3200, 0x140, D_80189B38, 1);
 if ((D_801F1898[(u8) id].error != 0) || (D_801F1898[(u8) id].type != 1)) {
 func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xb4, 0x12, 0x16, (u8) id, 0xc);
@@ -391,7 +391,7 @@ if (D_801E973C == 0 && sum == 0) {
 func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xb4, 0x12, 0x16, (u8) id, 0x27);
 return;
 }
-func_8014B714((u8) id);
+loadRandomSequenceDefaults((u8) id);
 {
 s8 *p = &menuInputLock;
 D_8021B064[*p] = 1;
@@ -441,7 +441,7 @@ func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xb4, 0x12, 0x16, (u8) id, 0x2a);
 return;
 }
 func_801E2D18();
-D_801C5EA0 = 1;
+cursorExtendFlag = 1;
 break;
 case 6:
 count = 0;
@@ -499,7 +499,7 @@ D_801E9798 = 0;
 if (D_801E9780 == 1) {
 playStageSound(7, 0x3D);
 func_801B7584(D_801C698C[D_801E9B34], D_801C69AC[D_801E9B34]);
-D_801C5EA0 = 1;
+cursorExtendFlag = 1;
 func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0x78, 0x12, 0x16, (u8) id, 0x2c);
 } else {
 playStageSound(7, 0x3A);

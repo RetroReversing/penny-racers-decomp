@@ -77,7 +77,7 @@ typedef struct { u8 pad0[0]; Gfx *dl; u8 type; u8 pad5[3]; void *img; } Tex;
 typedef struct { u8 pad0[4]; Tex *tex; u8 pad8[2]; u16 a; u16 c; } Node;
 typedef struct { u8 pad0; u8 type; u16 flags[4]; u8 padA; u8 mat; u8 alpha; u8 padD[7]; u16 child; u8 pad16[2]; f32 x; f32 y; f32 z; f32 rx; f32 ry; f32 rz; f32 sx; f32 sy; f32 sz; u16 model; u8 pad3E[0x12]; Node *node; u8 pad54[4]; void (*draw)(Gfx **, u16); void *tlut; u8 pad60[4]; } Ob2;
 extern Mtx D_800E1E88;
-void func_801FA7FC(Mtx *, f32, f32, f32);
+void buildEulerRotationMatrix(Mtx *, f32, f32, f32);
 
 void func_800DF428(Gfx **gfxp, u16 id, u8 n, f32 px, f32 py, f32 pz, f32 a, f32 b, f32 c) {
     Ob2 *obj;
@@ -125,7 +125,7 @@ void func_800DF428(Gfx **gfxp, u16 id, u8 n, f32 px, f32 py, f32 pz, f32 a, f32 
             gSPMatrix((*gfxp)++, K0(&model->r[n][viewIndex]), 0);
         } else {
             
-            func_801FA7FC(&model->r[n][viewIndex], obj->rx, obj->ry, obj->rz);
+            buildEulerRotationMatrix(&model->r[n][viewIndex], obj->rx, obj->ry, obj->rz);
             gSPMatrix((*gfxp)++, K0(&model->r[n][viewIndex]), 0);
         }
         if (scaled) {

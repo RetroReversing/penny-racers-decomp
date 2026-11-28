@@ -4,41 +4,41 @@ typedef struct
   u16 next;
   u8 pad[120];
 } Node;
-extern u16 nodeListCount;
-extern u16 nodeListTail;
+extern u16 freeNodeCount;
+extern u16 freeNodeTail;
 extern Node nodePool[];
-extern u16 nodeListHead;
+extern u16 freeNodeHead;
 
-u16 raceAllocSlot(void)
+/* Takes the first slot off the free node list and returns its index, or 0xFFFF if the list is empty. */ u16 raceAllocSlot(void)
 {
-  u16 cur;
-  u16 a1;
-  u16 ret;
-  if (nodeListCount == 0)
+  u16 walker;
+  u16 allocated;
+  u16 slot;
+  if (freeNodeCount == 0)
   {
-    cur = nodeListHead;
-    if (nodePool[cur].next != 0xFFFF)
+    walker = freeNodeHead;
+    if (nodePool[walker].next != 0xFFFF)
     {
       do
       {
-        cur = nodePool[cur].next;
+        walker = nodePool[walker].next;
       }
-      while (nodePool[cur].next != 0xFFFF);
+      while (nodePool[walker].next != 0xFFFF);
     }
     return 0xFFFF;
   }
-  a1 = nodeListHead;
-  nodeListHead = nodePool[nodeListHead].next;
-  nodePool[a1].next = 0xFFFF;
-  if (nodeListHead != 0xFFFF)
+  allocated = freeNodeHead;
+  freeNodeHead = nodePool[freeNodeHead].next;
+  nodePool[allocated].next = 0xFFFF;
+  if (freeNodeHead != 0xFFFF)
   {
-    nodePool[nodeListHead].prev = 0xFFFF;
+    nodePool[freeNodeHead].prev = 0xFFFF;
   }
-  nodeListCount -= 1;
-  if (nodeListCount == 0)
+  freeNodeCount -= 1;
+  if (freeNodeCount == 0)
   {
-    nodeListTail = 0xFFFF;
+    freeNodeTail = 0xFFFF;
   }
-  ret = a1;
-  return ret;
+  slot = allocated;
+  return slot;
 }

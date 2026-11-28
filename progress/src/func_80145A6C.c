@@ -9,7 +9,7 @@ extern u8 D_80189C9B;
 extern u8 D_80189CB6;
 extern u8 D_80189CB7;
 extern u8 D_80189CBE[];
-extern u8 D_80189CC9[];
+extern u8 menuRowScores[];
 extern u8 D_8018A277[];
 extern u8 D_8018BC35[];
 extern u16 pickLists[];
@@ -129,13 +129,13 @@ void func_80145A6C(Gfx_ **gfxp, u16 id) {
                 }
                 gfxDrawSprite(gfxp, 0xCD, i * 37 + 0x57, 7, n);
                 n = 0xF3;
-                if (D_80189CC9[i] < 10) {
+                if (menuRowScores[i] < 10) {
                     n = 0xEB;
                 }
-                if (D_80189CC9[i] >= 100) {
+                if (menuRowScores[i] >= 100) {
                     n = 0xF9;
                 }
-                drawHexNumber(gfxp, n, i * 37 + 0x5D, D_80189CC9[i], 3, 0);
+                drawHexNumber(gfxp, n, i * 37 + 0x5D, menuRowScores[i], 3, 0);
             }
         }
         gfxSetPrimAlpha(gfxp, 0xFF);

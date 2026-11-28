@@ -68,13 +68,13 @@ extern u8 D_8021B014[];
 extern Pos2 D_8021B1A4[];
 extern u8 menuArrowAlpha;
 extern s32 D_8021B1A0;
-extern s16 D_8021E18C;
+extern s16 menuCursorState;
 extern s32 D_8021B12C[];
 void setObjectPartFlags(u16);
 void gfxSetup2DState(Gfx **);
 void gfxSetPrimColor(Gfx **, s32, s32, s32, s32);
 void gfxDrawSprite(Gfx **, s32, s32, s32, s32);
-u8 func_80148230(void);
+u8 randomTableByte(void);
 
 void func_80209310(Gfx **gfxp, u16 id) {
     s32 i;
@@ -115,7 +115,7 @@ void func_80209310(Gfx **gfxp, u16 id) {
                 yo = 0;
             }
             gfxSetPrimColor(gfxp, 0xFF, 0xFF, 0xFF, 0xC8);
-            if (func_80148230() == 0) {
+            if (randomTableByte() == 0) {
                 gfxDrawSprite(gfxp, 0x8C, 0x68, 0xB, 0x59);
                 gfxDrawSprite(gfxp, 0x8C, 0xAB, 0xB, 0x5A);
                 gfxDrawSprite(gfxp, 0x114, 0x68, 0xB, 0x5B);
@@ -132,7 +132,7 @@ void func_80209310(Gfx **gfxp, u16 id) {
                 gfxDrawSprite(gfxp, xo + 0xD2, yo + 0x62, 0xB, 0x24);
                 gfxSetPrimColor(gfxp, 0xFF, 0xFF, 0xFF, 0xFF);
                 gfxDrawSprite(gfxp, xo + 0x71, yo + 0x65, 0xB, 0x26);
-            } else if (func_80148230() == 0 && D_8021E18C < 9) {
+            } else if (randomTableByte() == 0 && menuCursorState < 9) {
                 ty = yo + 0x58;
                 gfxDrawSprite(gfxp, xo + 0x5B, (s16)(D_8021B12C[0] * 20 + ty), 0xB, 0x23);
                 gfxDrawSprite(gfxp, xo + 0xD2, (s16)(D_8021B12C[0] * 20 + ty), 0xB, 0x24);

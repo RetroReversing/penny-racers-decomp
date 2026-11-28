@@ -10,7 +10,7 @@ void func_80219A60(void);
 void func_80219B58(void);
 void func_80219C14(void);
 void func_80219CCC(void);
-void func_80219CF0(void);
+void updateMenuArrowSpawner(void);
 void gfxSetViewViewport(void);
 void appendCameraDisplayList(void);
 typedef struct { s32 w[13]; } E34;
@@ -36,7 +36,7 @@ extern s8 D_8018A43C;
 extern s8 D_80046832;
 extern f32 D_80220E40;
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void func_8021FCA4(void); void setCarPartSprites(void *); void setScreenTransition(s32, s32, s32, s32, s32); void func_8012AD20(s32, void *, u8, u8);
+void initRowBoard(void); void setCarPartSprites(void *); void setScreenTransition(s32, s32, s32, s32, s32); void func_8012AD20(s32, void *, u8, u8);
 void func_80218840(void) {
     s32 i;
     s32 j;
@@ -48,7 +48,7 @@ void func_80218840(void) {
     D_8018A43C = 0;
     D_80046832 = 1;
     objCreate(0, 255, 3, 0, 127, 0, 0, func_801D5A90, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    func_8021FCA4();
+    initRowBoard();
     objCreate(0, 0, 3, 0, 114, 255, 0, 0, gfxSetViewViewport, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80220E40 = 10.0f;
     objCreate(0, 0, 3, 0, 116, 255, 0, 0, appendCameraDisplayList, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -67,7 +67,7 @@ void func_80218840(void) {
     setCarPartSprites(q);
     objCreate(0, 0, 3, 0, 161, 255, 0, 0, func_8013DD2C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80190C98.b[1] = objCreate(0, 0, 3, 0, 132, 255, 0, 0, func_80219C14, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    D_80190C98.b[2] = objCreate(0, 0, 3, 0, 129, 255, 0, func_80219CF0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    D_80190C98.b[2] = objCreate(0, 0, 3, 0, 129, 255, 0, updateMenuArrowSpawner, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80190C98.b[3] = objCreate(0, 0, 1, 0, 123, 255, D_802399B8, 0, func_80219CCC, 0.0f, 1.10000002f, 5.0f, 0.0f, 0.0f, 0.0f, 0.100000001f, 0.100000001f, 0.100000001f);
     objCreate(0, 0, 3, 0, 122, 0, 0, updateEndSequence, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     setScreenTransition(1, 0x3C, 0, 0, 0);

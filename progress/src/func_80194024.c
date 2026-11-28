@@ -37,7 +37,7 @@ void playMenuSound();
 u8 getPieceFacing();
 void updateBoardCamera();
 void applyTrackDirection();
-void func_801B4070();
+void appendTrackMarkerGfx();
 
 extern u8 D_801C6B20;
 extern u16 trackPointLinks[];
@@ -61,7 +61,7 @@ u8 func_80194024(u16 arg0)
     finishPos.x = cursorX;
     finishPos.z = cursorY;
     finishPos.sel = (s8) cursorX + (s8) cursorY * 0x18;
-    D_801C6BB6 = objCreate(0, 0, 3, 0, 0x53, 0xFF, 0, 0, func_801B4070,
+    D_801C6BB6 = objCreate(0, 0, 3, 0, 0x53, 0xFF, 0, 0, appendTrackMarkerGfx,
                                (s8) finishPos.x * 400.0f * 0.5f, 0, finishPos.z * 400.0f * 0.5f,
                                0, 0, 0, 0.5f, 0.5f, 0.5f);
     D_8011F2F0[D_801C6BB6].unk4 |= 0x20;

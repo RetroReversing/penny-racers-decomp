@@ -5340,7 +5340,7 @@ extern s32 osViClock;
 
 
 
-s32 osAiSetFrequency(u32 frequency) {
+/* Programs the audio interface DAC rate for the requested sample rate (Hz). Returns the actual rate, or -1 if the rate is too low for the hardware. */ s32 osAiSetFrequency(u32 frequency) {
     register unsigned int dacRate;
     register unsigned char bitRate;
     register float f;

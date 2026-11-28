@@ -20,7 +20,7 @@ void func_801CF468();
 void func_80028100();
 void func_802319E8();
 void createNoticeScreenObj();
-void func_8021F5F0();
+void resetPhysicsEntries();
 
 void func_801375A0(u16 arg0)
 {
@@ -76,7 +76,7 @@ void func_801375A0(u16 arg0)
       func_802319E8();
       createNoticeScreenObj();
       func_801CF468(D_8018BC3C, 0, 0, 0);
-      func_8021F5F0();
+      resetPhysicsEntries();
       gameState = 0xA;
       break;
     case 0x14:

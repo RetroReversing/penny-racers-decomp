@@ -15,7 +15,7 @@ extern PadS btnPlayPressed[];
 extern PadS btnStopPressed[];
 extern Slot trackPointTable[];
 extern MenuState *trackInfo;
-extern u8 D_801C5EA0;
+extern u8 cursorExtendFlag;
 extern u16 D_801C5EA4;
 extern u16 D_801C6BB4;
 extern s8 cursorY;
@@ -92,7 +92,7 @@ void compactTrackPoints(u8);
     func_801BB1F0(D_801CA130)
 #define DONE() \
     trackInfo->unk3 = 0; \
-    D_801C5EA0 = 0; \
+    cursorExtendFlag = 0; \
     playMenuSound(0x40)
 #define TAIL() \
     D_8011F2F0[D_801C6BE0[D_801C7078]].y = (f32)D_801C7070 * 0.5f; \
@@ -225,7 +225,7 @@ void func_801C1DC0(u16 arg0)
                 compactTrackPoints(D_801CA130);
                 playMenuSound(0x3F);
                 trackInfo->unk3 = 0;
-                D_801C5EA0 = 0;
+                cursorExtendFlag = 0;
             }
         }
         D_801C7060 = 0;

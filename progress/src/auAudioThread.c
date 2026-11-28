@@ -40,7 +40,7 @@ Acmd *n_alAudioFrame(Acmd *, s32 *, s16 *, s32);
 void ai_dma_start(void *, u32);
 void alLink(ALLink *, ALLink *);
 void alUnlink(ALLink *);
-void func_80027584(void);
+void updateSeqChannels(void);
 u32 osAiGetLength(void);
 u32 func_80039640(void);
 
@@ -134,7 +134,7 @@ void auAudioThread(void *arg)
                 cmdIdx ^= 1;
                 audioIdx = (u32)(audioIdx + 1) % 3;
             }
-            func_80027584();
+            updateSeqChannels();
             if (auCallback != 0) {
                 if (D_80046C3D != 0) {
                     auCallback(1, D_80046C3D);

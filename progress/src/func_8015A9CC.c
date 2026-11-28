@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x3E]; u16 st; u8 pad40[0x60 - 0x40]; u8 *p; } Car;
 typedef struct { s16 ob[3]; u16 flag; s16 tc[2]; s8 n[3]; u8 a; } Vtx_;
 typedef struct { u8 pad0[0x38]; s32 unk38; s32 unk3C; u8 pad40[0x68 - 0x40]; s32 unk68; u8 pad6C[4]; } Obj;
 extern Car D_8011F2F0[];
-extern Obj D_801E9958[];
+extern Obj slotStates[];
 extern u8 D_80046832;
 extern s32 D_80046834;
 extern s32 D_80168BB0;
@@ -101,9 +101,9 @@ void func_8015A9CC(u16 arg0)
             playStageSound(7, 0x1D);
         }
         if (D_8011F2F0[D_8018BC3C].p[0] == 0) {
-            if (D_801E9958[0].unk68 == 1 || D_801E9958[1].unk68 == 1 || D_801E9958[2].unk68 == 1 || D_801E9958[3].unk68 == 1 ||
-                D_801E9958[0].unk38 == 1 || D_801E9958[1].unk38 == 1 || D_801E9958[2].unk38 == 1 || D_801E9958[3].unk38 == 1 ||
-                D_801E9958[0].unk3C == 1 || D_801E9958[1].unk3C == 1 || D_801E9958[2].unk3C == 1 || D_801E9958[3].unk3C == 1) {
+            if (slotStates[0].unk68 == 1 || slotStates[1].unk68 == 1 || slotStates[2].unk68 == 1 || slotStates[3].unk68 == 1 ||
+                slotStates[0].unk38 == 1 || slotStates[1].unk38 == 1 || slotStates[2].unk38 == 1 || slotStates[3].unk38 == 1 ||
+                slotStates[0].unk3C == 1 || slotStates[1].unk3C == 1 || slotStates[2].unk3C == 1 || slotStates[3].unk3C == 1) {
                 D_8011F2F0[arg0].st = D_80183BBC;
             }
         }

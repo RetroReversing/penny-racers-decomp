@@ -1,5 +1,5 @@
 extern void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, s32, f32, f32, f32, s32, s32, s32, s32, s32, s32);
-extern u8 func_80148230(void);
+extern u8 randomTableByte(void);
 extern void debugPrintf(char *);
 extern void updateLapTimers(void);
 extern void func_80234484(void);
@@ -41,7 +41,7 @@ extern u8 D_8006FAF0[];
     objCreate(0, 255, 3, 0, 0x7F, 0, 0, func_801D69D0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x7F, 0, 0, updateAmbientSound, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     debugPrintf(D_80232F54);
-    if (func_80148230()) {
+    if (randomTableByte()) {
         switch (*(u16 *)(D_8006FAF0 + 0x20)) {
         case 1:
             debugPrintf(D_80232F70);

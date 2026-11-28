@@ -3,13 +3,13 @@ typedef struct { u16 timer; u8 pad2[2]; u8 page; u8 pad5[9]; u8 cur; u8 padF; u8
 extern Rec D_8011F2F0[];
 extern State sMenuState;
 extern u8 menuCursorPos[];
-extern u8 D_801C5EA0;
+extern u8 cursorExtendFlag;
 extern u8 menuNextScene;
 extern u8 D_801E9B34;
 extern s32 D_8021DEB4;
 s32 getMenuNavMask(s32, s32, s32);
 void playStageSound(s32, s32);
-void func_801E1EEC(s32, s32);
+void requestMenuScreen(s32, s32);
 void func_80217600(void);
 void func_802174DC(u8, u8, u8);
 void debugPrintf(void *, s32);
@@ -57,12 +57,12 @@ void updateSelectMenu(u16 id) {
             case 0:
                 rec->f3E = 0x20;
                 sMenuState.f18 = 0;
-                func_801E1EEC(7, 0);
+                requestMenuScreen(7, 0);
                 break;
             case 1:
                 rec->f3E = 0x30;
                 sMenuState.f18 = 0;
-                func_801E1EEC(7, 0);
+                requestMenuScreen(7, 0);
                 break;
             }
         }
@@ -87,10 +87,10 @@ void updateSelectMenu(u16 id) {
             if (D_801E9B34 >= 8) {
                 D_801E9B34 -= 8;
                 debugPrintf(&D_8021DEB4, D_801E9B34);
-                func_801E1EEC(5, 0);
+                requestMenuScreen(5, 0);
                 menuCursorPos[3] = menuCursorPos[2];
             } else {
-                func_801E1EEC(8, 0);
+                requestMenuScreen(8, 0);
                 menuCursorPos[3] = menuCursorPos[2];
                 rec->f0 = 0;
                 rec->f3E = 0x21;
@@ -111,12 +111,12 @@ void updateSelectMenu(u16 id) {
     case 0x31:
         func_802174DC(keys, *page, *sel);
         if (keys & 0x10) {
-            if (D_801C5EA0 == 1) {
+            if (cursorExtendFlag == 1) {
                 keys = 0;
                 playStageSound(7, 0x3D);
                 D_801E9B34 = *page;
                 debugPrintf(&D_8021DEB4, D_801E9B34);
-                func_801E1EEC(4, 0);
+                requestMenuScreen(4, 0);
             } else {
                 playStageSound(7, 0x3E);
             }

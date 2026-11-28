@@ -54,10 +54,10 @@ typedef union { Gwords words; long long force; } Gfx;
 typedef struct { f32 v; u8 pad[0x60]; } SlotF;
 typedef struct { u8 pad0[2]; u16 slot; u8 pad4[0x875]; u8 kind; u8 pad87A[0x76]; } Car;
 typedef struct { u8 pad0[0x20]; u16 course; } Setup;
-extern SlotF racerTimers[];
-extern SlotF D_8011F33C[];
+extern SlotF racerAngles[];
+extern SlotF slotBaseZ[];
 extern SlotF D_8011F308[];
-extern SlotF sPathOffsetZ[];
+extern SlotF slotOffsetZ[];
 extern Car sCars[];
 extern Setup D_8006FAF0;
 extern Gfx noticeBackgroundDl[];
@@ -76,7 +76,7 @@ extern u8 fontPalette[];
 void gfxSetup2DState(Gfx **);
 void gfxSetPrimAlpha(Gfx **, u16);
 void drawText(Gfx **, u16, u16, s32, u8 *, u8 *);
-void func_801CBDE8(Gfx **, u16, u16, s32, u8 *, s32, u16);
+void drawFiveDigitNumber(Gfx **, u16, u16, s32, u8 *, s32, u16);
 #define gSPDisplayList(pkt, dl) gDma(pkt, _S(0x06, 24, 8), dl)
 #define PULSE(v, dir, step, top) \
     if (dir != 0) { if (v < top) { v += step; } else { dir ^= 1; } } else { if (v > step) { v -= step; } else { dir ^= 1; } }
@@ -92,11 +92,11 @@ void func_801CBDE8(Gfx **, u16, u16, s32, u8 *, s32, u16);
     }
     gfxSetPrimAlpha(gfxp, 0x64);
     for (i = 0; i < D_80232840[D_8006FAF0.course]; i++) {
-        drawText(gfxp, (u32)(racerTimers[D_80233EC0 + i].v / 30.0f + 160.0f), (u32)(D_8011F33C[D_80233EC0 + i].v / 30.0f + 120.0f), 8, D_802002DC, D_80203554);
+        drawText(gfxp, (u32)(racerAngles[D_80233EC0 + i].v / 30.0f + 160.0f), (u32)(slotBaseZ[D_80233EC0 + i].v / 30.0f + 120.0f), 8, D_802002DC, D_80203554);
     }
     gfxSetPrimAlpha(gfxp, D_802002F0);
     for (i = 0; i < 6; i++) {
-        func_801CBDE8(gfxp, (u32)(D_8011F308[sCars[i].slot].v / 30.0f + 160.0f), (u32)(sPathOffsetZ[sCars[i].slot].v / 30.0f + 120.0f), 8, D_802002D0[sCars[i].kind], 1, i + 1);
+        drawFiveDigitNumber(gfxp, (u32)(D_8011F308[sCars[i].slot].v / 30.0f + 160.0f), (u32)(slotOffsetZ[sCars[i].slot].v / 30.0f + 120.0f), 8, D_802002D0[sCars[i].kind], 1, i + 1);
     }
     gfxSetPrimAlpha(gfxp, D_802002EC);
     drawText(gfxp, 0x18, 0x10, 8, fontPalette, D_80203558);

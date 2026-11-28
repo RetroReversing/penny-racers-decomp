@@ -1,39 +1,41 @@
 f32 func_80033640(f32);
 f32 func_80032320(f32);
-void func_80032B80(f32 *, s32);
-extern f32 D_801FB2B0;
-void buildRotationMatrix(s32 dst, f32 rx, f32 ry, f32 rz)
-{
-    f32 m[4][4];
-    f32 sx, cx, sy, cy, sz, cz;
-    f32 t;
+void guMtxF2L(f32 *, s32);
+extern f32 degToRad;
 
-    rx *= D_801FB2B0;
-    ry *= D_801FB2B0;
-    rz *= D_801FB2B0;
-    sx = func_80033640(rx);
-    cx = func_80032320(rx);
-    sy = func_80033640(ry);
-    cy = func_80032320(ry);
-    sz = func_80033640(rz);
-    cz = func_80032320(rz);
-    t = sx * sz;
-    m[0][0] = cy * cz + sy * t;
-    m[0][1] = cx * sz;
-    m[0][2] = -cz * sy + cy * t;
-    m[0][3] = 0.0f;
-    t = cz * sx;
-    m[1][0] = sy * t - cy * sz;
-    m[1][1] = cx * cz;
-    m[1][2] = cy * t + sy * sz;
-    m[1][3] = 0.0f;
-    m[2][0] = cx * sy;
-    m[2][1] = -sx;
-    m[2][2] = cx * cy;
-    m[2][3] = 0.0f;
-    m[3][0] = 0.0f;
-    m[3][1] = 0.0f;
-    m[3][2] = 0.0f;
-    m[3][3] = 1.0f;
-    func_80032B80(&m[0][0], dst);
+/* Builds a column-major rotation matrix from Euler angles in degrees (applied X, then Y, then Z) and writes it to dst as a fixed-point matrix. */
+/* Builds a 4x4 rotation matrix from Euler angles in degrees (X, then Y, then Z) and writes it to dst as a fixed-point matrix via guMtxF2L. */ void buildRotationMatrix(s32 dst, f32 angleX, f32 angleY, f32 angleZ)
+{
+    f32 mtx[4][4];
+    f32 sinX, cosX, sinY, cosY, sinZ, cosZ;
+    f32 tmp;
+
+    angleX *= degToRad;
+    angleY *= degToRad;
+    angleZ *= degToRad;
+    sinX = func_80033640(angleX);
+    cosX = func_80032320(angleX);
+    sinY = func_80033640(angleY);
+    cosY = func_80032320(angleY);
+    sinZ = func_80033640(angleZ);
+    cosZ = func_80032320(angleZ);
+    tmp = sinX * sinZ;
+    mtx[0][0] = cosY * cosZ + sinY * tmp;
+    mtx[0][1] = cosX * sinZ;
+    mtx[0][2] = -cosZ * sinY + cosY * tmp;
+    mtx[0][3] = 0.0f;
+    tmp = cosZ * sinX;
+    mtx[1][0] = sinY * tmp - cosY * sinZ;
+    mtx[1][1] = cosX * cosZ;
+    mtx[1][2] = cosY * tmp + sinY * sinZ;
+    mtx[1][3] = 0.0f;
+    mtx[2][0] = cosX * sinY;
+    mtx[2][1] = -sinX;
+    mtx[2][2] = cosX * cosY;
+    mtx[2][3] = 0.0f;
+    mtx[3][0] = 0.0f;
+    mtx[3][1] = 0.0f;
+    mtx[3][2] = 0.0f;
+    mtx[3][3] = 1.0f;
+    guMtxF2L(&mtx[0][0], dst);
 }

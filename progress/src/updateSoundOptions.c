@@ -14,7 +14,7 @@ void playMenuSound(s32);
 void alSeqpSetVol(void *, s16);
 void func_801D65BC(s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
-void func_801E1EEC(s32, s32);
+void requestMenuScreen(s32, s32);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
@@ -99,14 +99,14 @@ void updateSoundOptions(u16 id) {
             if (D_80190C98.row == 3) {
                 playMenuSound(0x3D);
                 setScreenTransition(2, 6, 0, 0, 0);
-                func_801E1EEC(9, 0);
+                requestMenuScreen(9, 0);
                 rec->f3E = 0x20;
             }
         }
         if (keys & 0x20) {
             playMenuSound(0x3D);
             setScreenTransition(2, 6, 0, 0, 0);
-            func_801E1EEC(9, 0);
+            requestMenuScreen(9, 0);
             rec->f3E = 0x20;
         }
         break;

@@ -7,7 +7,7 @@ extern s8 D_801C6B24;
 extern u8 D_801C6B25;
 extern u8 D_801C6B26;
 extern s8 cursorY;
-extern u16 D_801C6BDE[];
+extern u16 trackCellGrid[];
 extern u16 blockPos[];
 extern u16 D_801C6C10[];
 extern s8 D_801C7063;

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800DD85C;
+extern M2C_UNK gfxMsgQueues;
 
 M2C_UNK *func_80028410(void) {
-    return &D_800DD85C;
+    return &gfxMsgQueues;
 }

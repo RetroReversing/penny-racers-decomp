@@ -20,12 +20,12 @@ s32 queueObjEvent();
 f32 func_801F9BE8();
 s32 angleFromDelta();
 f32 intersectEdgeParam(f32, f32, void *, void *, f32, f32, f32, f32, f32, f32); /* extern */
-s32 func_80221AD0();
+s32 updateCarPhysics();
 f32 sqrtf(f32);                                     /* extern */
 extern u16 gameState;
 extern char D_8011F2F0[];
 extern char D_8011F308[];
-extern s32 sPathOffsetZ;
+extern s32 slotOffsetZ;
 extern char D_8011F318[];
 extern char D_801FAB10[];
 extern char D_801FACA0[];
@@ -314,7 +314,7 @@ void func_80226BA0(s32 arg0, void *arg1) {
     temp_ft3 = var_s4 - var_s2;
     temp_fs1 = temp_fv0 - var_fs5;
     temp_v0 = (arg0 & 0xFFFF) * 0x64;
-    temp_fv0_2 = intersectEdgeParam(var_s2, var_fs5, var_a0, var_a1, var_s4, temp_fv0, *((s32 *)((s8 *)D_8011F308 + temp_v0)), *((s32 *)((s8 *)&sPathOffsetZ + temp_v0)), temp_fs1, -temp_ft3);
+    temp_fv0_2 = intersectEdgeParam(var_s2, var_fs5, var_a0, var_a1, var_s4, temp_fv0, *((s32 *)((s8 *)D_8011F308 + temp_v0)), *((s32 *)((s8 *)&slotOffsetZ + temp_v0)), temp_fs1, -temp_ft3);
     var_fv1_2 = temp_fv0_2 * 100.0f;
     var_fv0_2 = 99.0f;
     if ((var_fv1_2 > 99.0f) || (var_fv0_2 = 0.0f, (var_fv1_2 < 0.0f))) {
@@ -329,7 +329,7 @@ void func_80226BA0(s32 arg0, void *arg1) {
     temp_fs0 = (temp_fs1 * temp_fv0_2) + var_fs5;
     temp_v0_3 = (arg0 & 0xFFFF) * 0x64;
     temp_fv0_3 = *((s32 *)((s8 *)D_8011F308 + temp_v0_3));
-    temp_fv1_2 = *((s32 *)((s8 *)&sPathOffsetZ + temp_v0_3));
+    temp_fv1_2 = *((s32 *)((s8 *)&slotOffsetZ + temp_v0_3));
     temp_fs1_3 = temp_fv0_3 - temp_fs1_2;
     temp_fs0_2 = temp_fv1_2 - temp_fs0;
     temp_fa0 = (temp_fs1_3 * temp_fs1_3) + (temp_fs0_2 * temp_fs0_2);
@@ -345,7 +345,7 @@ void func_80226BA0(s32 arg0, void *arg1) {
     temp_s0 = (arg0 & 0xFFFF) * 0x64;
     temp_fs5 = *((s32 *)((s8 *)D_8011F318 + temp_s0));
     temp_s2 = (f32) (angleFromDelta((s32) (temp_fs0 - temp_fv1_2), (s32) (temp_fs1_2 - temp_fv0_3)) & 0xFFFF);
-    temp_fa1 = (f32) (angleFromDelta((s32) (((f32) (s32) temp_fs3 - *((s32 *)((s8 *)&sPathOffsetZ + temp_s0))) - (temp_fs0_2 * var_fs2_2)), (s32) (((f32) (s32) temp_fs4 - *((s32 *)((s8 *)D_8011F308 + temp_s0))) - (temp_fs1_3 * var_fs2_2))) & 0xFFFF);
+    temp_fa1 = (f32) (angleFromDelta((s32) (((f32) (s32) temp_fs3 - *((s32 *)((s8 *)&slotOffsetZ + temp_s0))) - (temp_fs0_2 * var_fs2_2)), (s32) (((f32) (s32) temp_fs4 - *((s32 *)((s8 *)D_8011F308 + temp_s0))) - (temp_fs1_3 * var_fs2_2))) & 0xFFFF);
     temp_a0_6 = var_s5 & 0xFFFF;
     if (((sp26 == M2C_FIELD(arg1, u16 *, 0x8E4)) | (sp26 == temp_a0_6)) != 0) {
         temp_fs0_3 = func_801F9BE8(temp_fs5, temp_s2, temp_a0_6) * 0.16f;
@@ -635,5 +635,5 @@ block_209:
         }
         var_v0_2 = var_s0_2 & 0xFFFF;
     } while ((u32) (var_s0_2 & 0xFFFF) < 7U);
-    func_80221AD0(arg1);
+    updateCarPhysics(arg1);
 }

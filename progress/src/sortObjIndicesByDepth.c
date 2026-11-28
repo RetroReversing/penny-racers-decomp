@@ -1,35 +1,35 @@
 extern f32 objDepth[];
 
-void sortObjIndicesByDepth(s32 arg0, s32 arg1, u16 *arg2) {
-    s32 i;
-    s32 j;
-    f32 pivot;
-    u16 tmp;
+/* Quicksorts order[lo..hi] by ascending objDepth; recurses on both halves. */ /* Quicksorts order[lo..hi] by objDepth, nearest-first; recurses on both halves. */ void sortObjIndicesByDepth(s32 lo, s32 hi, u16 *order) {
+    s32 left;
+    s32 right;
+    f32 pivotDepth;
+    u16 swap;
 
-    pivot = objDepth[arg2[(arg0 + arg1) / 2]];
-    i = arg0;
-    j = arg1;
+    pivotDepth = objDepth[order[(lo + hi) / 2]];
+    left = lo;
+    right = hi;
     for (;;) {
-        while (objDepth[arg2[i]] < pivot) {
-            i++;
+        while (objDepth[order[left]] < pivotDepth) {
+            left++;
         }
-        while (pivot < objDepth[arg2[j]]) {
-            j--;
+        while (pivotDepth < objDepth[order[right]]) {
+            right--;
         }
-        if (i < j) {
-            tmp = arg2[i];
-            arg2[i] = arg2[j];
-            arg2[j] = tmp;/*__repair_loop_weight*/do {
-            i++;} while (0);
-            j--;
+        if (left < right) {
+            swap = order[left];
+            order[left] = order[right];
+            order[right] = swap;/*__repair_loop_weight*/do {
+            left++;} while (0);
+            right--;
         } else {
             break;
         }
     }
-    if (arg0 < i - 1) {
-        sortObjIndicesByDepth(arg0, i - 1, arg2);
+    if (lo < left - 1) {
+        sortObjIndicesByDepth(lo, left - 1, order);
     }
-    if (j + 1 < arg1) {
-        sortObjIndicesByDepth(j + 1, arg1, arg2);
+    if (right + 1 < hi) {
+        sortObjIndicesByDepth(right + 1, hi, order);
     }
 }

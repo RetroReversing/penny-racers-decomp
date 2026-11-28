@@ -3,9 +3,9 @@ typedef struct { u8 pad0[0x770]; f32 speed; u8 pad774[0x5D]; u8 b7D1; u8 pad7D2[
 extern Rec D_8011F2F0[];
 extern u8 D_80233EC1;
 void liftCopyFlags(u16);
-void func_80226A60(u16, Car *);
+void updateCarPadInputs(u16, Car *);
 void func_80226BA0(u16, Car *);
-void func_80228140(u16, Car *);
+void updatePlayerCarInput(u16, Car *);
 void func_80228290(u16, Car *);
 
 /* Updates the record for car id from its car's speed and tilt, then runs the handler for that car's kind. */ void updateCarRecord(u16 id) {
@@ -40,13 +40,13 @@ void func_80228290(u16, Car *);
     if (rec->f1 == 1) {
         switch (car->kind) {
         case 0:
-            func_80226A60(id, car);
+            updateCarPadInputs(id, car);
             break;
         case 1:
             func_80226BA0(id, car);
             break;
         case 2:
-            func_80228140(id, car);
+            updatePlayerCarInput(id, car);
             break;
         case 3:
             break;

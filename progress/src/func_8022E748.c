@@ -25,7 +25,7 @@ void func_8022F780(u16);
 void interpolateObjPositions(void);
 void func_802312F8(s32);
 void assignCarSlots(u8);
-u8 func_80148230(void);
+u8 randomTableByte(void);
 void func_8022FE50(u8, u8, u8, s32);
 void func_801E0F10();
 void func_8012AD9C();
@@ -68,7 +68,7 @@ void func_8022E748(void)
     }
     switch (func_80232820) {
     case 1:
-        if (func_80148230()) {
+        if (randomTableByte()) {
             func_8022FE50(5, 0, 0, 0);
             for (i = 1; i < 6; i++) {
                 func_8022FE50(i - 1, i, i, 1);
@@ -95,14 +95,14 @@ void func_8022E748(void)
         }
         break;
     case 2:
-        if (func_80148230() == 1) {
+        if (randomTableByte() == 1) {
             func_8022FE50(0, 0, 0, 0);
             func_8022FE50(1, 1, 1, 0);
         } else {
             func_8022FE50(4, 0, 0, 0);
             func_8022FE50(5, 1, 1, 0);
         }
-        if (func_80148230() != 1) {
+        if (randomTableByte() != 1) {
             for (i = 2; i < 6; i++) {
                 func_8022FE50(i - 2, i, i, 1);
                 if (flag) {
@@ -116,7 +116,7 @@ void func_8022E748(void)
         func_8022FE50(3, 0, 0, 0);
         func_8022FE50(4, 1, 1, 0);
         func_8022FE50(5, 2, 2, 0);
-        if (func_80148230() != 1) {
+        if (randomTableByte() != 1) {
             for (i = 3; i < 6; i++) {
                 func_8022FE50(i - 3, i, i, 1);
             }
@@ -127,7 +127,7 @@ void func_8022E748(void)
         func_8022FE50(3, 1, 1, 0);
         func_8022FE50(4, 2, 2, 0);
         func_8022FE50(5, 3, 3, 0);
-        if (func_80148230() != 1) {
+        if (randomTableByte() != 1) {
             for (i = 4; i < 6; i++) {
                 func_8022FE50(i - 1, i, i, 1);
             }

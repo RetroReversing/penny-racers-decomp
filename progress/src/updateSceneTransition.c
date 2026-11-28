@@ -19,7 +19,7 @@ void initObjList(void);
 void createNoticeScreenObj(void);
 void func_801CF468(s32, s32, s32, s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
-void func_801E1EEC(s32, s32);
+void requestMenuScreen(s32, s32);
 void updateMenuSelect(void);
 void drawMenuOptions(void);
 void updateChoiceMenu(void);
@@ -56,7 +56,7 @@ void func_80216D80(void);
         D_80190CB2 = 0;
         do
         {
-          func_801E1EEC(7, 0);
+          requestMenuScreen(7, 0);
         }
         while (0);
       }

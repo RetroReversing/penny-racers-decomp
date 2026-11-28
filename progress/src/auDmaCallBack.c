@@ -2,7 +2,7 @@ typedef struct ALink { struct ALink *next; struct ALink *prev; } ALink;
 typedef struct DMABuf { ALink node; s32 startAddr; u32 lastFrame; char *ptr; } DMABuf;
 typedef struct { u8 initialized; DMABuf *firstUsed; DMABuf *firstFree; } DMAState;
 typedef struct { u16 type; u8 pri; u8 status; void *retQueue; void *dramAddr; u32 devAddr; u32 size; void *piHandle; } IoMesg;
-extern DMAState D_8005D7A0;
+extern DMAState auDmaInitCount;
 extern u32 auFrameCount;
 extern char D_8005D088[];
 extern IoMesg D_8005D1A0[];
@@ -18,7 +18,7 @@ s32 auDmaCallBack(s32 romAddr, s32 length)
     IoMesg *msg;
 
     prevBuf = 0;
-    buf = D_8005D7A0.firstUsed;
+    buf = auDmaInitCount.firstUsed;
     romEnd = romAddr + length;
 
     while (buf) {
@@ -35,23 +35,23 @@ s32 auDmaCallBack(s32 romAddr, s32 length)
         buf = (DMABuf *) buf->node.next;
     }
 
-    buf = D_8005D7A0.firstFree;
+    buf = auDmaInitCount.firstFree;
     if (!buf) {
-        return (u32) D_8005D7A0.firstUsed->ptr - 0x80000000;
+        return (u32) auDmaInitCount.firstUsed->ptr - 0x80000000;
     }
-    D_8005D7A0.firstFree = (DMABuf *) buf->node.next;
+    auDmaInitCount.firstFree = (DMABuf *) buf->node.next;
     alUnlink(buf);
 
     if (prevBuf)
         alLink(buf, prevBuf);
-    else if (D_8005D7A0.firstUsed) {
-        prevBuf = D_8005D7A0.firstUsed;
-        D_8005D7A0.firstUsed = buf;
+    else if (auDmaInitCount.firstUsed) {
+        prevBuf = auDmaInitCount.firstUsed;
+        auDmaInitCount.firstUsed = buf;
         buf->node.next = (ALink *) prevBuf;
         buf->node.prev = 0;
         prevBuf->node.prev = (ALink *) buf;
     } else {
-        D_8005D7A0.firstUsed = buf;
+        auDmaInitCount.firstUsed = buf;
         buf->node.next = 0;
         buf->node.prev = 0;
     }

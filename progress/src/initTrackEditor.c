@@ -4,7 +4,7 @@ extern u8 D_8019E400[];
 extern u8 D_8019E4B8[];
 extern u8 menuCursorPos[];
 extern u8 D_801C5E9E[];
-extern u8 D_801C5EA0;
+extern u8 cursorExtendFlag;
 extern u8 D_801C5EA1;
 extern u8 cursorY;
 extern u16 D_801C6BE0[];
@@ -30,7 +30,7 @@ void initTrackEditor(void)
     if (D_801C5EA1 == 0) {
         cursorY = 0xB;
         cursorX = 0xB;
-        D_801C5EA0 = 0;
+        cursorExtendFlag = 0;
         {
             u8 *cursor = D_801C5E9E;
             *cursor++ = 0;
@@ -62,7 +62,7 @@ void initTrackEditor(void)
         }
     }
     func_801D65BC(7);
-    func_8021F5F0();
+    resetPhysicsEntries();
     func_801AEEE8();
     setBoardCameras();
     objCreate(0, 0, 3, 0, 0x42, 0xFF, 0, 0, D_8019E400, 0, 0, 0, 0, 0, 0, 0, 0, 0);

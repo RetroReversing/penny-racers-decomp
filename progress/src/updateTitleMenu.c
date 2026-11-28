@@ -12,9 +12,9 @@ extern s16 skipFirstRowFlag, carClassIndex;
 extern u16 D_8018A44A[];
 s32 func_8014BAC0(u16);
 void objCreate();
-void func_8014B890();
+void updateNoticeSlot();
 void playMenuSound(s32);
-void func_801E1EEC(s32, s32);
+void requestMenuScreen(s32, s32);
 void func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 /* Per-frame update for the title/mode-select menu: fades the screen in, reads pad input to move the selection, and starts the chosen mode on confirm. */ void updateTitleMenu(u16 playerId) {
@@ -50,7 +50,7 @@ void func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
                 break;
             }
             if (skipFirstRowFlag == 0) {
-                objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, func_8014B890, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+                objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, updateNoticeSlot, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
             }
             break;
         case 1:
@@ -160,7 +160,7 @@ if (D_80189C9D[0] == 0) { D_80189C9D[0] = 2; } else { D_80189C9D[0] -= 1; }
             if (D_80189C9D[0] == 2) {
                 if (D_801E87E3 == 1) {
                     playMenuSound(0x3D);
-                    func_801E1EEC(0, 0);
+                    requestMenuScreen(0, 0);
                 } else {
                     playMenuSound(0x3E);
                     func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xB4, 0x12, 0x16, 0, 0x1B);

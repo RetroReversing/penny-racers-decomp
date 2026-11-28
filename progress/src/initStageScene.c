@@ -15,7 +15,7 @@ extern s8 D_8006FB14[];
 extern s16 sRowBoard[];
 extern u8 D_8012FFF0[];
 extern s8 D_8021E144;
-extern u16 D_8021E18C;
+extern u16 menuCursorState;
 extern u8 D_8021EEB2;
 
 /* Sets up the stage scene: backdrop, stage objects, row board, car slots, and the per-slot and scene objects. */ void initStageScene(void)
@@ -23,7 +23,7 @@ extern u8 D_8021EEB2;
     u16 slot;
     func_801FA338(0);
     initSceneBackdrop();
-    *(u16 *)((u8 *)D_8006FAF0 + 0x20) = (u16) (D_8021E18C + 1);
+    *(u16 *)((u8 *)D_8006FAF0 + 0x20) = (u16) (menuCursorState + 1);
     createStageObjects();
     D_8021E144 = 1;
     func_8022F780(*(u16 *)((u8 *)D_8006FAF0 + 0x20));

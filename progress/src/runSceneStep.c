@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK initBackgroundScene();                            /* extern */
 M2C_UNK setupSceneObjects();                            /* extern */
-M2C_UNK func_80205FB0();                            /* extern */
+M2C_UNK initTitleScreen();                            /* extern */
 M2C_UNK func_80206104();                            /* extern */
 M2C_UNK func_80206770();                            /* extern */
 M2C_UNK func_80206830();                            /* extern */
@@ -34,12 +34,12 @@ M2C_UNK func_80210050();                            /* extern */
 M2C_UNK func_80210784();                            /* extern */
 M2C_UNK commitRacerPicks();                            /* extern */
 M2C_UNK func_80212350();                            /* extern */
-M2C_UNK func_80212360();                            /* extern */
+M2C_UNK initMenuScreen();                            /* extern */
 M2C_UNK func_802124B0();                            /* extern */
 M2C_UNK initNoticeScreen();                            /* extern */
 M2C_UNK func_802144DC();                            /* extern */
 M2C_UNK func_80214860();                            /* extern */
-M2C_UNK func_80214A50();                            /* extern */
+M2C_UNK enterSoundOptionsScene();                            /* extern */
 M2C_UNK func_80214B84();                            /* extern */
 M2C_UNK func_80215700();                            /* extern */
 M2C_UNK func_80215800();                            /* extern */
@@ -68,7 +68,7 @@ extern u32 D_80168BB0;
         D_80168BB0 = 0x29;
         break;
     case 0x0:
-        func_80205FB0();
+        initTitleScreen();
         D_80168BB0 = 0x1;
     case 0x1:
         func_80206104();
@@ -126,13 +126,13 @@ extern u32 D_80168BB0;
         D_80168BB0 = 0xB;
         break;
     case 0x1C:
-        func_80212360();
+        initMenuScreen();
         D_80168BB0 = 0x1D;
     case 0x1D:
         func_802124B0();
         break;
     case 0x26:
-        func_80214A50();
+        enterSoundOptionsScene();
         D_80168BB0 = 0x27;
     case 0x27:
         func_80214B84();

@@ -1,7 +1,7 @@
 typedef struct { u8 player; u8 unk1[0xC]; u8 unkD; u8 unkE[0x30]; u16 state; u8 unk40[0x24]; } Obj;
 typedef struct { u8 unk0[8]; s32 file; s32 free; } Pak;
 extern Obj D_8011F2F0[];
-extern u8 D_801F1888;
+extern u8 pendingScreenId;
 extern u16 D_801E9B32;
 extern u16 D_801E979C;
 extern u8 D_801E4420;
@@ -40,7 +40,7 @@ void func_801E2020(u16 arg0)
     s32 i;
     s32 r;
 
-    flags = D_801F1888;
+    flags = pendingScreenId;
     player = D_8011F2F0[arg0].player;
     func_800DEFF8();
     func_800DF138(arg0);

@@ -81,7 +81,7 @@ s32 func_8014A030(s32, s32, s32);
 s32 getMenuNavMask(u32, s32, s32);
 void playMenuSound(s32);
 void func_801CF468(s32, s32, s32, s32);
-void func_801E1EEC(u8, u8);
+void requestMenuScreen(u8, u8);
 void initRandomSlot(s32);
 void setScreenTransition(s8, s16, s8, s8, u8);
 void func_80207DC8(void);
@@ -223,13 +223,13 @@ void func_80212500(u16 arg0)
                     } else if (D_8021E15C.f6 == 1) {
                         if (D_8021B064[D_8021E15C.f3] == 1) {
                             playMenuSound(0x3D);
-                            func_801E1EEC(2, D_8021E15C.f3);
+                            requestMenuScreen(2, D_8021E15C.f3);
                         } else {
                             playMenuSound(0x3E);
                         }
                     } else if (D_8021E15C.f6 == 2) {
                         playMenuSound(0x3D);
-                        func_801E1EEC(3, D_8021E15C.f3);
+                        requestMenuScreen(3, D_8021E15C.f3);
                     } else if (D_8021E15C.f6 == 3) {
                         if (D_8021B674 == 0) {
                             playMenuSound(0x3D);
@@ -373,7 +373,7 @@ void func_80212500(u16 arg0)
                     }
                 }
                 if (n != 0) {
-                    func_801E1EEC(6, D_8021B677);
+                    requestMenuScreen(6, D_8021B677);
                 }
                 STATE = 1;
             } else {

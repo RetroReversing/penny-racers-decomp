@@ -23,7 +23,7 @@ extern void func_800341C0(u64);
   {
     func_801D7F60();
   }
-  func_800E1728();
+  updateVisibleObjects();
   switch (gameState)
   {
     case 0x384:
@@ -50,7 +50,7 @@ extern void func_800341C0(u64);
       break;
 
     case 2:
-      func_801FD3B4();
+      setupRaceScene();
       gameState = 3;
       break;
 

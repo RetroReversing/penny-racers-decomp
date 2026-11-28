@@ -32,7 +32,7 @@ void func_801953F0(u16);
 void initBoardEditor(void);
 u8 func_801C3418(void);
 void func_801C1DC0(u16);
-void func_801B77F8(void);
+void resetEditorSlot(void);
 void playMenuSound(s32);
 u8 func_8019A5A0(void);
 #define ME D_8011F2F0[arg0]
@@ -95,7 +95,7 @@ void func_80196448(u16 arg0)
         
         ME.st = handleBoardPlacement(player);
         if (btnPlayPressed[player].push == 1) {
-            func_801B77F8();
+            resetEditorSlot();
             ME.unk0 = ME.st;
             ME.st = 0x14;
             NEXT.st = 1;
@@ -123,7 +123,7 @@ void func_80196448(u16 arg0)
         
         ME.st = func_80193160(player);
         if (btnPlayPressed[player].push == 1) {
-            func_801B77F8();
+            resetEditorSlot();
             ME.unk0 = ME.st;
             ME.st = 0x14;
             NEXT.st = 1;
@@ -136,7 +136,7 @@ void func_80196448(u16 arg0)
         
         ME.st = placePieceAtCursor(player);
         if (btnPlayPressed[player].push == 1) {
-            func_801B77F8();
+            resetEditorSlot();
             ME.unk0 = ME.st;
             ME.st = 0x14;
             NEXT.st = 1;
@@ -164,7 +164,7 @@ void func_80196448(u16 arg0)
         
         ME.st = func_80194024(player);
         if (btnPlayPressed[player].push == 1) {
-            func_801B77F8();
+            resetEditorSlot();
             ME.unk0 = ME.st;
             ME.st = 0x14;
             NEXT.st = 1;
@@ -189,7 +189,7 @@ void func_80196448(u16 arg0)
         
         func_801953F0(player);
         if (btnPlayPressed[player].push == 1) {
-            func_801B77F8();
+            resetEditorSlot();
             ME.unk0 = ME.st;
             ME.st = 0x14;
             NEXT.st = 1;
@@ -236,7 +236,7 @@ void func_80196448(u16 arg0)
         
         func_801C1DC0(player);
         if (D_801C7060 == 0 && btnPlayPressed[player].push == 1) {
-            func_801B77F8();
+            resetEditorSlot();
             D_801C7AB8 = 4;
             ME.unk0 = ME.st;
             ME.st = 0x14;
@@ -272,7 +272,7 @@ void func_80196448(u16 arg0)
         D_801C5EA4++;
         if (D_801C5EA4 == 0xB4) {
             if (trackInfo->unk3 == trackInfo->unk2) {
-                func_801B77F8();
+                resetEditorSlot();
                 D_801C7AB8 = 4;
                 ME.unk0 = 0x10;
                 ME.st = 0x14;
@@ -285,7 +285,7 @@ void func_80196448(u16 arg0)
             D_801C5EA4 = 0;
         } else if (btnPlayPressed[player].v == 1 || btnStopPressed[player].v == 1) {
                 if (trackInfo->unk3 == trackInfo->unk2) {
-                func_801B77F8();
+                resetEditorSlot();
                 D_801C7AB8 = 4;
                 ME.unk0 = 0x10;
                 ME.st = 0x14;

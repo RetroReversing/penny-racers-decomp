@@ -1,7 +1,7 @@
 typedef struct { s8 x; s8 y; u8 pad[3]; } P5;
 typedef struct { s16 n; u8 pad2[0x14]; s16 e16; s16 e18; s16 e1A; } St;
-extern St D_8021E18C;
-extern u8 D_801C5EA0, menuCursorPos, D_801E87E1, D_8021B068;
+extern St menuCursorState;
+extern u8 cursorExtendFlag, menuCursorPos, D_801E87E1, D_8021B068;
 extern u16 D_8021B30A[];
 extern f32 D_8021B30C;
 extern u8 D_8021B310[], D_8021B311[], D_8021B324[], D_8021B325[], D_8021B326[], D_8021B327[], D_8021B328[], D_8021B37A[];
@@ -35,7 +35,7 @@ void drawSpriteCell(void *, u16, s32, s32, void *, void *, s32, s32, s32, s32, s
 void drawNumberDigits(void *, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32);
 void gfxDrawText(void *, s32, s32, s32, void *, void *, s32, void *, s32, s32, s32, s32);
 u8 func_801E435C(u8, u8);
-u8 func_80148230(void);
+u8 randomTableByte(void);
 
 void func_8020D1AC(void *arg0)
 {
@@ -45,7 +45,7 @@ void func_8020D1AC(void *arg0)
     s32 id;
     u8 r;
 
-    off = (D_8021E18C.n >= 9) ? 0xC : 0;
+    off = (menuCursorState.n >= 9) ? 0xC : 0;
     gfxSetup2DState(arg0);
     gfxSetPrimColor(arg0, 0x78, 0x78, 0x78, 0xFF);
     gfxDrawClippedTex8b(arg0, 0, 0, 0, 0, 0x140, 0xF0, 0x140, 0xF0, 0x40, 0x20, 0, 0, 0x13F, 0xEF, menuBgTex, menuBgTlut);
@@ -74,10 +74,10 @@ void func_8020D1AC(void *arg0)
         gfxDrawSprite(arg0, i * 32 + 0x40, 0xBD, 0xB, 5);
     }
     gfxDrawSprite(arg0, 0x100, 0xBC, 0xB, 6);
-    if (D_8021E18C.n < 9) {
-    gfxDrawSprite(arg0, D_8021B310[D_8021E18C.n * 2], D_8021B311[D_8021E18C.n * 2] + off, 4, D_8021E18C.n + 1);
+    if (menuCursorState.n < 9) {
+    gfxDrawSprite(arg0, D_8021B310[menuCursorState.n * 2], D_8021B311[menuCursorState.n * 2] + off, 4, menuCursorState.n + 1);
     }
-    switch ((s16) (D_8021E18C.n - 9)) {
+    switch ((s16) (menuCursorState.n - 9)) {
     case 0:
     for (i = 0; i < D_801C5EDA; i++) {
         gfxDrawSprite(arg0, D_801C5EFA[i].x * 3 + 0x54, D_801C5EFA[i].y * 3 + (s16) (off + 0x48), 0xB, 0x58);
@@ -160,26 +160,26 @@ void func_8020D1AC(void *arg0)
     gfxDrawSprite(arg0, 0xD2, off + 0x43, 4, 0x1A);
     gfxDrawSprite(arg0, 0xE7, off + 0x43, 4, 0x1B);
     gfxSetPrimColor(arg0, 0xFF, 0xFF, 0xFF, 0xFF);
-    if (D_8021B326[D_8021E18C.n * 5] == 0x18) {
-        gfxDrawSprite(arg0, 0xA8, off + 0x43, 4, D_8021B326[D_8021E18C.n * 5]);
-    } else if (D_8021B326[D_8021E18C.n * 5] == 0x19) {
-        gfxDrawSprite(arg0, 0xBD, off + 0x43, 4, D_8021B326[D_8021E18C.n * 5]);
-    } else if (D_8021B326[D_8021E18C.n * 5] == 0x1A) {
-        gfxDrawSprite(arg0, 0xD2, off + 0x43, 4, D_8021B326[D_8021E18C.n * 5]);
-    } else if (D_8021B326[D_8021E18C.n * 5] == 0x1B) {
-        gfxDrawSprite(arg0, 0xE7, off + 0x43, 4, D_8021B326[D_8021E18C.n * 5]);
+    if (D_8021B326[menuCursorState.n * 5] == 0x18) {
+        gfxDrawSprite(arg0, 0xA8, off + 0x43, 4, D_8021B326[menuCursorState.n * 5]);
+    } else if (D_8021B326[menuCursorState.n * 5] == 0x19) {
+        gfxDrawSprite(arg0, 0xBD, off + 0x43, 4, D_8021B326[menuCursorState.n * 5]);
+    } else if (D_8021B326[menuCursorState.n * 5] == 0x1A) {
+        gfxDrawSprite(arg0, 0xD2, off + 0x43, 4, D_8021B326[menuCursorState.n * 5]);
+    } else if (D_8021B326[menuCursorState.n * 5] == 0x1B) {
+        gfxDrawSprite(arg0, 0xE7, off + 0x43, 4, D_8021B326[menuCursorState.n * 5]);
     }
     gfxSetPrimColor(arg0, 0xFF, 0xFF, 0xFF, 0xFF);
-    if (D_8021B325[D_8021E18C.n * 5] != 0x63) {
-        gfxDrawSprite(arg0, 0xBD, off + 0x72, 4, D_8021B325[D_8021E18C.n * 5]);
+    if (D_8021B325[menuCursorState.n * 5] != 0x63) {
+        gfxDrawSprite(arg0, 0xBD, off + 0x72, 4, D_8021B325[menuCursorState.n * 5]);
     }
-    if (D_8021B324[D_8021E18C.n * 5] != 0x63) {
-        gfxDrawSprite(arg0, 0xBD, off + 0x8B, 4, D_8021B324[D_8021E18C.n * 5]);
+    if (D_8021B324[menuCursorState.n * 5] != 0x63) {
+        gfxDrawSprite(arg0, 0xBD, off + 0x8B, 4, D_8021B324[menuCursorState.n * 5]);
     }
-    if (D_8021B327[D_8021E18C.n * 5] != 0x63) {
-        gfxDrawSprite(arg0, 0xD3, off + 0x83, 4, D_8021B327[D_8021E18C.n * 5]);
+    if (D_8021B327[menuCursorState.n * 5] != 0x63) {
+        gfxDrawSprite(arg0, 0xD3, off + 0x83, 4, D_8021B327[menuCursorState.n * 5]);
     }
-    if (D_801C5EA0 == 1) {
+    if (cursorExtendFlag == 1) {
         if (menuCursorPos == 3) {
             D_8021B37A[0] = 0x1F;
             D_8021B37A[3] = 0x25;
@@ -188,17 +188,17 @@ void func_8020D1AC(void *arg0)
             D_8021B37A[3] = 0x26;
         }
     }
-    if (D_8021B328[D_8021E18C.n * 5] != 0x63) {
-        gfxDrawSprite(arg0, 0xD3, off + 0x6A, 4, D_8021B328[D_8021E18C.n * 5]);
+    if (D_8021B328[menuCursorState.n * 5] != 0x63) {
+        gfxDrawSprite(arg0, 0xD3, off + 0x6A, 4, D_8021B328[menuCursorState.n * 5]);
     }
     gfxDrawSprite(arg0, 0xA9, off + 0x6B, 4, 0x12);
-    if (D_8021E18C.n < 9) {
+    if (menuCursorState.n < 9) {
         gfxDrawSprite(arg0, 0xA9, off + 0x84, 4, 0x13);
     }
     if (D_8021B068 == 1) {
         gfxDrawSprite(arg0, 0xB4, (u32) D_8021B30C, 0xB, 0x2D);
     }
-    if (D_8021E18C.e16 < 2 && D_8021E18C.n < 9) {
+    if (menuCursorState.e16 < 2 && menuCursorState.n < 9) {
     gfxDrawSprite(arg0, 0x30, 0x9C, 4, 0x22);
     gfxDrawSprite(arg0, 0x9F, 0x9C, 4, 0x23);
     for (i = 0; i < 2; i++) {
@@ -207,17 +207,17 @@ void func_8020D1AC(void *arg0)
     for (i = 0; i < 2; i++) {
         drawSpriteCell(arg0, i * 0x6E + 0x7A, 0x9E, 0xB, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
     }
-    drawNumberDigits(arg0, 0xBE, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A3[D_8021E18C.n * 0x30]);
-    drawNumberDigits(arg0, 0xD7, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A4[D_8021E18C.n * 0x30]);
-    drawNumberDigits(arg0, 0xF0, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A5[D_8021E18C.n * 0x30]);
-    drawNumberDigits(arg0, 0x50, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, sSaveData[D_8021E18C.n * 0x30]);
-    drawNumberDigits(arg0, 0x69, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A1[D_8021E18C.n * 0x30]);
-    drawNumberDigits(arg0, 0x82, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A2[D_8021E18C.n * 0x30]);
-    gfxDrawText(arg0, 0x50, 0xAB, 0xA, D_801D4390, D_801E97A6[D_8021E18C.n].b, 0, D_801CF4C8, 0xA, 0xE, 0xA0, 0xFC);
-    gfxDrawText(arg0, 0xBE, 0xAB, 0xA, D_801D4390, D_801E97A6[D_8021E18C.n].b + 0x12, 0, D_801CF4C8, 0xA, 0xE, 0xA0, 0xFC);
+    drawNumberDigits(arg0, 0xBE, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A3[menuCursorState.n * 0x30]);
+    drawNumberDigits(arg0, 0xD7, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A4[menuCursorState.n * 0x30]);
+    drawNumberDigits(arg0, 0xF0, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A5[menuCursorState.n * 0x30]);
+    drawNumberDigits(arg0, 0x50, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, sSaveData[menuCursorState.n * 0x30]);
+    drawNumberDigits(arg0, 0x69, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A1[menuCursorState.n * 0x30]);
+    drawNumberDigits(arg0, 0x82, 0x9E, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_801E97A2[menuCursorState.n * 0x30]);
+    gfxDrawText(arg0, 0x50, 0xAB, 0xA, D_801D4390, D_801E97A6[menuCursorState.n].b, 0, D_801CF4C8, 0xA, 0xE, 0xA0, 0xFC);
+    gfxDrawText(arg0, 0xBE, 0xAB, 0xA, D_801D4390, D_801E97A6[menuCursorState.n].b + 0x12, 0, D_801CF4C8, 0xA, 0xE, 0xA0, 0xFC);
     }
-    r = func_801E435C(D_8021E18C.n, D_8021E18C.e1A);
-    if (func_80148230() == 2 && D_8021E18C.n < 9 && r < 4) {
+    r = func_801E435C(menuCursorState.n, menuCursorState.e1A);
+    if (randomTableByte() == 2 && menuCursorState.n < 9 && r < 4) {
     gfxDrawSprite(arg0, 0x2E, 0x44, 4, 0x24);
         if (r == 1) {
         gfxDrawSprite(arg0, 0x33, 0x39, 4, 0x14);
@@ -227,8 +227,8 @@ void func_8020D1AC(void *arg0)
         gfxDrawSprite(arg0, 0x33, 0x39, 4, 0x16);
         }
     }
-    if (func_80148230() == 0) {
-        if (D_8021E18C.n < 9 && D_801E87E1 == D_8021E18C.n + 1) {
+    if (randomTableByte() == 0) {
+        if (menuCursorState.n < 9 && D_801E87E1 == menuCursorState.n + 1) {
     gfxDrawSprite(arg0, 0x38, 0x7A, 4, 0x28);
     gfxDrawSprite(arg0, 0x46, 0x7A, 4, 0x29);
         }

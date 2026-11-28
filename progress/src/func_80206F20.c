@@ -2,7 +2,7 @@ extern u8 D_3EACF0[];
 extern u8 D_3ED8F0[];
 extern u8 D_8030BD90[];
 extern s8 D_8021B068;
-extern s16 D_8021E18C;
+extern s16 menuCursorState;
 extern s8 D_8021F260[];
 
 void dmaRomToRam(void *, void *, s32);
@@ -21,7 +21,7 @@ void func_80206F20(void) {
     func_80203B04();
     func_80203B34();
     D_8021B068 = 0;
-    D_8021E18C = 0;
+    menuCursorState = 0;
     setScreenTransition(1, 6, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x40, 0, 0, updateMenuSelection, func_80207440, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8021F260[0] = 0;

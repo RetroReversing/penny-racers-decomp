@@ -2,17 +2,17 @@ extern signed char blockPos;
 extern signed char D_801C6BB1;
 extern signed char finishPos;
 extern signed char D_801C7063;
-s32 func_801A41D4();
-s32 func_801A4318();
+s32 rewriteGlyphCellIfLine();
+s32 rewriteGlyphCellIfLineOffset();
 s32 tryBoardMove();
 s32 tryBoardMoveAlt();
-s32 func_801A4C04();
-s32 func_801A4D4C();
+s32 updateGlyphCell();
+s32 updateGlyphCellFromB();
 s32 tryReplaceGlyph();
 s32 tryReplaceGlyphAlt();
 s32 func_801BB1F0();
 s32 func_801BFA1C();
-s32 func_801C34CC();
+s32 findGlyphIndex();
 extern char D_8011F2FD[];
 extern char sPrimColorG[];
 extern char D_801C5EA8[];
@@ -376,12 +376,12 @@ s32 func_801A5610(void)
   var_s5 = 0;
   do
   {
-    temp_s1 = func_801C34CC(D_801C6BB8);
+    temp_s1 = findGlyphIndex(D_801C6BB8);
   }
   while (0);
   do
   {
-    temp_s3 = func_801C34CC(D_801C707A);
+    temp_s3 = findGlyphIndex(D_801C707A);
   }
   while (0);
   if ((*(u8 *)trackInfo) == 3)
@@ -402,26 +402,26 @@ s32 func_801A5610(void)
     {
       if (((u32) (var_a2 & 0xFF)) < 5U)
       {
-        if (func_801A41D4(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = func_801A4318(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = rewriteGlyphCellIfLineOffset(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 5) & 0xFF)) < 5U)
       {
-        var_v0_3 = func_801A4C04(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
+        var_v0_3 = updateGlyphCell(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
         goto block_11;
       }
       if (((u32) ((var_a2 - 0xA) & 0xFF)) < 3U)
       {
-        var_v0_3 = func_801A41D4(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
+        var_v0_3 = rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
         goto block_11;
       }
       if (((u32) ((var_a2 - 0xD) & 0xFF)) < 3U)
       {
-        var_v0_3 = func_801A4318(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
+        var_v0_3 = rewriteGlyphCellIfLineOffset(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
         block_11:
         if (var_v0_3 != 0)
         {
@@ -432,20 +432,20 @@ s32 func_801A5610(void)
       }
       if (((u32) ((var_a2 - 0x10) & 0xFF)) < 3U)
       {
-        if (func_801A41D4(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = func_801A4C04(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = updateGlyphCell(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x13) & 0xFF)) < 3U)
       {
-        if (func_801A4318(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLineOffset(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = func_801A4C04(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = updateGlyphCell(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x16) & 0xFF)) < 5U)
@@ -488,7 +488,7 @@ s32 func_801A5610(void)
           {
             var_s4 = 1;
           }
-          var_s6 = func_801A41D4(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
+          var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
           *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
           var_v0_4 = D_801C6BB8 * 5;
           var_v1 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -504,12 +504,12 @@ s32 func_801A5610(void)
             *(glyphCode + temp_v1) = (*(glyphCode + temp_v1)) + 0x2E;
           }
         }
-        var_v0_2 = func_801A4318(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = rewriteGlyphCellIfLineOffset(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x1B) & 0xFF)) < 5U)
       {
-        if (func_801A41D4(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
@@ -543,7 +543,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = func_801A4318(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0x3C;
             *(glyphCode + (D_801C707A * 5)) = *(D_801C5EB8 + (temp_s3 & 0xFF));
             var_s0 |= 2;
@@ -613,7 +613,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s6 = func_801A4C04(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
+            var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
             *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
             var_v0_5 = D_801C6BB8 * 5;
             var_v1_2 = *(glyphTableC + (temp_s1 & 0xFF));
@@ -630,13 +630,13 @@ s32 func_801A5610(void)
             }
           }
           block_88:
-          var_v0_2 = func_801A4D4C(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+          var_v0_2 = updateGlyphCellFromB(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
 
           goto block_1016;
         }
         if (((u32) ((var_a2 - 0x25) & 0xFF)) < 5U)
         {
-          if (func_801A4C04(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+          if (updateGlyphCell(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
           {
             var_s0 = 1;
           }
@@ -672,7 +672,7 @@ s32 func_801A5610(void)
               }
               do
               {
-                var_s7 = func_801A4D4C(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+                var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
               }
               while (0);
               *(glyphLine + (D_801C707A * 5)) = 0x3C;
@@ -706,16 +706,16 @@ s32 func_801A5610(void)
         {
           switch ((s8) var_a2)
           {
-            func_801A4D4C(D_801CA130, D_801C707A, temp_s3 & 0xFF);
+            updateGlyphCellFromB(D_801CA130, D_801C707A, temp_s3 & 0xFF);
             var_s0 = 2;
             break;
-            func_801A4C04(D_801CA130, D_801C6BB8, temp_s1 & 0xFF);
+            updateGlyphCell(D_801CA130, D_801C6BB8, temp_s1 & 0xFF);
             var_s0 = 1;
             break;
-            func_801A4318(D_801CA130, D_801C707A, temp_s3 & 0xFF);
+            rewriteGlyphCellIfLineOffset(D_801CA130, D_801C707A, temp_s3 & 0xFF);
             var_s0 = 2;
             break;
-            func_801A41D4(D_801CA130, D_801C6BB8, temp_s1 & 0xFF);
+            rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF);
             var_s0 = 1;
             break;
           }
@@ -754,7 +754,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
+            var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
             *(glyphLine + (D_801C6BB8 * 5)) = 0;
             *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
             goto block_137;
@@ -777,7 +777,7 @@ s32 func_801A5610(void)
             }
           }
         }
-        var_a0 = *(u16 *)(D_801C5EA8 + (func_801C34CC(D_801CA130) & 0xFF));
+        var_a0 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
         goto block_201;
       }
       if (((u32) ((var_a2 - 0x1B) & 0xFF)) < 5U)
@@ -820,7 +820,7 @@ s32 func_801A5610(void)
           }
           loop_goto_1:
           {
-            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2) & 0xFF);
+            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2) & 0xFF);
           }
           if (0)
           {
@@ -839,7 +839,7 @@ s32 func_801A5610(void)
             *(glyphCode + temp_v1_10) = (*(glyphCode + temp_v1_10)) + 0x2E;
           }
         }
-        var_a0 = *(u16 *)(D_801C5EA8 + (func_801C34CC(D_801CA130) & 0xFF));
+        var_a0 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
         goto block_201;
       }
       if (((u32) ((var_a2 - 0x20) & 0xFF)) < 5U)
@@ -870,7 +870,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
+            var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
             *(glyphLine + (D_801C6BB8 * 5)) = 0;
             *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
             goto block_178;
@@ -933,7 +933,7 @@ s32 func_801A5610(void)
           {
             var_s4 = 1;
           }
-          var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2) & 0xFF);
+          var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2) & 0xFF);
           *(glyphLine + (D_801C707A * 5)) = 0;
           block_197:
           *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
@@ -948,7 +948,7 @@ s32 func_801A5610(void)
           }
         }
         block_200:
-        var_a0 = *(glyphTableA + (func_801C34CC(D_801CA130) & 0xFF));
+        var_a0 = *(glyphTableA + (findGlyphIndex(D_801CA130) & 0xFF));
 
         block_201:
         hudGlyph = var_a0;
@@ -1020,7 +1020,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = func_801A41D4(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                   var_v0_7 = D_801C6BB8 * 5;
                   var_v1_3 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -1073,7 +1073,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = func_801A4318(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+                var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
                 *(glyphLine + (D_801C707A * 5)) = 0x3C;
                 var_v0_9 = D_801C707A * 5;
                 var_v1_4 = *(D_801C5EB8 + (temp_s3 & 0xFF));
@@ -1144,7 +1144,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = func_801A4C04(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                   var_v0_11 = D_801C6BB8 * 5;
                   var_v1_5 = *(glyphTableC + (temp_s1 & 0xFF));
@@ -1195,7 +1195,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s7 = func_801A4D4C(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+              var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
               *(glyphLine + (D_801C707A * 5)) = 0x3C;
               var_v0_9 = D_801C707A * 5;
               var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
@@ -1273,7 +1273,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = func_801A41D4(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                   var_v0_13 = D_801C6BB8 * 5;
                   var_v1_6 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -1324,7 +1324,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s7 = func_801A4D4C(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+              var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
               *(glyphLine + (D_801C707A * 5)) = 0x3C;
               var_v0_9 = D_801C707A * 5;
               var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
@@ -1380,7 +1380,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = func_801A4318(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = rewriteGlyphCellIfLineOffset(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                 var_v0_15 = D_801C6BB8 * 5;
                 var_v1_7 = *(D_801C5EB8 + (temp_s1 & 0xFF));
@@ -1453,7 +1453,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s7 = func_801A4D4C(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+              var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
               *(glyphLine + (D_801C707A * 5)) = 0x3C;
               var_v0_9 = D_801C707A * 5;
               var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
@@ -1531,7 +1531,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = func_801A41D4(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                   var_v0_17 = D_801C6BB8 * 5;
                   var_v1_8 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -1595,7 +1595,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = func_801A4C04(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = updateGlyphCell(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0x3C;
             var_v0_9 = D_801C707A * 5;
             var_v1_4 = *(glyphTableC + (temp_s3 & 0xFF));
@@ -1638,7 +1638,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = func_801A4318(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = rewriteGlyphCellIfLineOffset(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                 var_v0_19 = D_801C6BB8 * 5;
                 var_v1_9 = *(D_801C5EB8 + (temp_s1 & 0xFF));
@@ -1724,7 +1724,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = func_801A4C04(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = updateGlyphCell(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0x3C;
             var_v0_9 = D_801C707A * 5;
             var_v1_4 = *(glyphTableC + (temp_s3 & 0xFF));
@@ -1760,7 +1760,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = func_801A4318(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C707A * 5)) = 0x3C;
                 var_v0_20 = D_801C707A * 5;
                 var_v1_10 = *(D_801C5EB8 + (temp_s3 & 0xFF));
@@ -1789,7 +1789,7 @@ s32 func_801A5610(void)
                 }
               }
             }
-            var_a0_2 = *(u16 *)(D_801C5EA8 + (func_801C34CC(D_801CA130) & 0xFF));
+            var_a0_2 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
             goto block_506;
           }
           if (((u32) ((var_a2 - 0x1B) & 0xFF)) < 5U)
@@ -1832,7 +1832,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s6 = func_801A41D4(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+              var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
               *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
               var_v0_21 = D_801C6BB8 * 5;
               var_v1_11 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -1848,7 +1848,7 @@ s32 func_801A5610(void)
                 *(glyphCode + temp_v1_20) = (*(glyphCode + temp_v1_20)) + 0x2E;
               }
             }
-            var_a0_2 = *(u16 *)(D_801C5EA8 + (func_801C34CC(D_801CA130) & 0xFF));
+            var_a0_2 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
             goto block_506;
           }
           if (((u32) ((var_a2 - 0x20) & 0xFF)) < 5U)
@@ -1878,7 +1878,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = func_801A4D4C(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C707A * 5)) = 0x3C;
                 var_v0_22 = D_801C707A * 5;
                 var_v1_12 = *(glyphTableB + (temp_s3 & 0xFF));
@@ -1950,7 +1950,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s6 = func_801A4C04(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+              var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
               *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
               var_v0_23 = D_801C6BB8 * 5;
               var_v1_13 = *(glyphTableC + (temp_s1 & 0xFF));
@@ -1967,7 +1967,7 @@ s32 func_801A5610(void)
               }
             }
             block_505:
-            var_a0_2 = *(glyphTableA + (func_801C34CC(D_801CA130) & 0xFF));
+            var_a0_2 = *(glyphTableA + (findGlyphIndex(D_801CA130) & 0xFF));
 
             block_506:
             var_a0 = var_a0_2;
@@ -2006,7 +2006,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s7 = func_801A4D4C(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C707A * 5)) = 0x3C;
                   var_v0_9 = D_801C707A * 5;
                   var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
@@ -2074,7 +2074,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = func_801A4C04(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                 var_v0_24 = D_801C6BB8 * 5;
                 var_v1_14 = *(glyphTableC + (temp_s1 & 0xFF));
@@ -2118,7 +2118,7 @@ s32 func_801A5610(void)
                     {
                       var_s4 = 1;
                     }
-                    var_s7 = func_801A4318(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                    var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                     *(glyphLine + (D_801C707A * 5)) = 0x3C;
                     var_v0_9 = D_801C707A * 5;
                     var_v1_4 = *(D_801C5EB8 + (temp_s3 & 0xFF));
@@ -2181,7 +2181,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = func_801A41D4(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
                 var_v0_24 = D_801C6BB8 * 5;
                 var_v1_14 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -2238,7 +2238,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0;
                 *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_601;
@@ -2323,7 +2323,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0;
             *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
             var_s0 |= 2;
@@ -2371,7 +2371,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0;
                 *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                 goto block_640;
@@ -2460,7 +2460,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0;
             *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
             var_s0 |= 2;
@@ -2508,7 +2508,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0;
                 *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_679;
@@ -2597,7 +2597,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0;
             *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
             var_s0 |= 2;
@@ -2665,7 +2665,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryBoardMoveAlt(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = tryBoardMoveAlt(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0;
                   block_718:
                   *(glyphCode + (D_801C6BB8 * 5)) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -2732,7 +2732,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0;
             *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
             var_s0 |= 2;
@@ -2781,7 +2781,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0;
                 *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_758;
@@ -2850,7 +2850,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s7 = tryReplaceGlyph(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+              var_s7 = tryReplaceGlyph(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
               *(glyphLine + (D_801C707A * 5)) = 0;
               *(glyphCode + (D_801C707A * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
               var_s0 |= 2;
@@ -2933,7 +2933,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryBoardMoveAlt(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = tryBoardMoveAlt(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0;
                   block_797:
                   *(glyphCode + (D_801C6BB8 * 5)) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -2984,7 +2984,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s7 = tryReplaceGlyph(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+              var_s7 = tryReplaceGlyph(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
               *(glyphLine + (D_801C707A * 5)) = 0;
               *(glyphCode + (D_801C707A * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
               var_s0 |= 2;
@@ -3065,7 +3065,7 @@ s32 func_801A5610(void)
             {
               var_s4 = 1;
             }
-            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
             *(glyphLine + (D_801C707A * 5)) = 0;
             *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
             var_s0 |= 2;
@@ -3106,7 +3106,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0;
                 *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_859;
@@ -3185,7 +3185,7 @@ s32 func_801A5610(void)
               {
                 var_s4 = 1;
               }
-              var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D) & 0xFF);
+              var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
               *(glyphLine + (D_801C707A * 5)) = 0;
               *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
               var_s0 |= 2;
@@ -3225,7 +3225,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C6BB8 * 5)) = 0;
                 *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                 goto block_901;
@@ -3307,7 +3307,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C707A * 5)) = 0;
                 *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
                 var_s0 = 2;
@@ -3344,7 +3344,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0;
                   *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                   goto block_981;
@@ -3418,7 +3418,7 @@ s32 func_801A5610(void)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, func_801C34CC(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                 *(glyphLine + (D_801C707A * 5)) = 0;
                 *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
                 var_s0 = 2;
@@ -3455,7 +3455,7 @@ s32 func_801A5610(void)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, func_801C34CC(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
                   *(glyphLine + (D_801C6BB8 * 5)) = 0;
                   *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                   goto block_981;

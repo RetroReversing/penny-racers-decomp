@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s16 objCreate();
-s32 func_801D87FC();
+s32 resetSlotStates();
 s32 func_80209AEC();
-s32 func_8021FCA4();
+s32 initRowBoard();
 extern char D_801D5A90[];
 extern char D_801D6670[];
 extern s16 D_8021EFFA;
@@ -24,9 +24,9 @@ extern char D_8021FE04[];
 extern char D_8022026C[];
 
 /* Runs three scene setup routines, then creates the two scene objects and the two overlay objects. */ void createSceneObjects(void) {
-    func_801D87FC();
+    resetSlotStates();
     func_80209AEC();
-    func_8021FCA4();
+    initRowBoard();
     D_8021EFFA = objCreate(0, 0, 3, 0, 0x50, 0xFF, 0, NULL, &D_8021FE04, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8021F00E = objCreate(0, 0, 3, 0, 0x50, 0xFF, 0, NULL, &D_8022026C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, &D_801D5A90, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0);

@@ -11,7 +11,7 @@ extern s8 D_801E87E3;
 extern u8 D_801E94EC[];
 extern u8 D_801E9500[];
 extern s32 D_801E973C;
-extern u8 D_801E9D80[];
+extern u8 padInputBase[];
 extern u8 D_801E9D81[];
 extern u8 D_801F18E0[];
 extern u8 D_801F18E1[];
@@ -63,12 +63,12 @@ void unpressPairTable(void)
             srcOff += 2;
             runLen = *(u16 *)&D_801F18E0[srcOff];
             for (i = 0; i < runLen; i++) {
-                D_801E9D80[outOff + i * 2] = pairA;
+                padInputBase[outOff + i * 2] = pairA;
                 D_801E9D81[outOff + i * 2] = pairB;
             }
             outOff += runLen * 2;
         } else {
-            D_801E9D80[outOff] = pairA;
+            padInputBase[outOff] = pairA;
             D_801E9D81[outOff] = pairB;
             outOff += 2;
         }
@@ -76,16 +76,16 @@ void unpressPairTable(void)
         pairA = D_801F18E0[srcOff];
         pairB = D_801F18E1[srcOff];
     }
-    D_801E9D80[outOff] = pairA;
+    padInputBase[outOff] = pairA;
     D_801E9D81[outOff] = pairB;
     outOff += 2;
     srcOff += 2;
     debugPrintf(D_801E9500, srcOff, outOff);
     i = 0;
     while (1) {
-        D_801F18E0[i] = D_801E9D80[i];
+        D_801F18E0[i] = padInputBase[i];
         D_801F18E1[i] = D_801E9D81[i];
-        if (D_801E9D80[i] == 0xFF && D_801E9D81[i] == 0xFF) {
+        if (padInputBase[i] == 0xFF && D_801E9D81[i] == 0xFF) {
             break;
         }
         i += 2;

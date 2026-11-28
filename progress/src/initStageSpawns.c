@@ -6,7 +6,7 @@ extern void func_8013DD2C(void);
 extern void runSpawnScript(void);
 extern void func_801D5A90(void);
 extern s8 D_80046832;
-extern s8 D_80190CAA;
+extern s8 boardSlideMode;
 extern s8 D_8021EEB2;
 extern u16 pickLists[];
 extern u32 randomMasks[];
@@ -44,7 +44,7 @@ extern u8 D_8021CA28[];
         }
     }
 
-    D_80190CAA = 0;
+    boardSlideMode = 0;
     D_8021EEB2 = 1;
     D_80046832 = 0;
     objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, func_801D5A90, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);

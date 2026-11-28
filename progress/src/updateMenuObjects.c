@@ -23,7 +23,7 @@ extern s8 cursorX;
 extern u8 D_803156C4[];
 extern u8 D_801B50B0[];
 extern u8 D_801B5F90[];
-void func_801B3CB0();
+void appendCursorGfx();
 void func_801B3E18();
 void func_801B41D8();
 void func_801B42C8();
@@ -44,7 +44,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
     }
     if (D_801C6B29 == 0) {
         initCursorObjects();
-        boardCursorObj = objCreate(0, 0, 3, 0, 0x54, 0xF0, 0, func_801B3E18, func_801B3CB0,
+        boardCursorObj = objCreate(0, 0, 3, 0, 0x54, 0xF0, 0, func_801B3E18, appendCursorGfx,
                                    cursorX * 400.0f * 0.5f, 0.0f, cursorY * 400.0f * 0.5f,
                                    0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
         D_8011F2F0[boardCursorObj].flags |= 0x20;

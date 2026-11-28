@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK playStageSound(M2C_UNK, M2C_UNK, s32);       /* extern */
 extern M2C_UNK menuSelectRow;
-extern M2C_UNK D_80190CAA;
+extern M2C_UNK boardSlideMode;
 extern u8 D_80190CAC;
 
 void func_802174DC(s32 arg0, s8 arg1, u8 arg2) {
@@ -73,8 +73,8 @@ block_15:
         if ((M2C_FIELD(&menuSelectRow, u8 *, 0xC) + 5) != M2C_FIELD(&menuSelectRow, u8 *, 0xE)) {
             M2C_FIELD(&menuSelectRow, s8 *, 0x10) = 0xF;
         }
-        if (M2C_FIELD(&D_80190CAA, u8 *, 0) != 0) {
-            M2C_FIELD(&D_80190CAA, u8 *, 4) = (u8) (M2C_FIELD(&D_80190CAA, u8 *, 4) | 0xF0);
+        if (M2C_FIELD(&boardSlideMode, u8 *, 0) != 0) {
+            M2C_FIELD(&boardSlideMode, u8 *, 4) = (u8) (M2C_FIELD(&boardSlideMode, u8 *, 4) | 0xF0);
         }
     }
 }

@@ -7,7 +7,7 @@ extern s8 D_801C6B24;
 extern u8 D_801C6B25;
 extern u8 D_801C6B26;
 extern s8 cursorY;
-extern u16 D_801C6BDE[];
+extern u16 trackCellGrid[];
 extern s8 finishPos[];
 extern s8 cursorX;
 extern u8 blockDirection;
@@ -31,7 +31,7 @@ void beginLeftTrackStep(u8 *selection)
         *selection = 4;
         return;
       }
-      if (D_801C6BDE[cursorX + cursorY * 0x18] != 0xFFFF) {
+      if (trackCellGrid[cursorX + cursorY * 0x18] != 0xFFFF) {
         *selection = 4;
         return;
       }
@@ -47,7 +47,7 @@ void beginLeftTrackStep(u8 *selection)
         D_801C6B20 = 0x10;
       }
     } else {
-      if (D_801C6BDE[cursorX + cursorY * 0x18] != 0xFFFF) {
+      if (trackCellGrid[cursorX + cursorY * 0x18] != 0xFFFF) {
         *selection = 4;
         return;
       }

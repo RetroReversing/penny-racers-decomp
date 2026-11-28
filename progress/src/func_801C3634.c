@@ -10,8 +10,8 @@ extern s8 blockPos[];
 extern s8 finishPos[];
 extern u8 D_801C7AB7;
 extern u8 D_801C746C;
-extern s32 func_801C5528();
-extern s32 func_801C5664();
+extern s32 getBlockNeighbourPoint();
+extern s32 getFinishNeighbourPoint();
 extern void findTrackCellAbove();
 extern void findPrevTrackNeighbor();
 extern void getTrackJoinPoint();
@@ -88,14 +88,14 @@ void func_801C3634(u8 arg0, u8 *out1, u8 *out2)
         *out1 = trackPointIndexByCell[d + e * 24];
     } else if (a == blockPos[0] && b == blockPos[1]) {
         if (trackInfo->mode == 5) {
-            *out1 = func_801C5528(&a, &b, c);
+            *out1 = getBlockNeighbourPoint(&a, &b, c);
         } else {
             *out1 = trackPointIndexByCell[a + b * 24];
         }
         D_801C7AB7 = *out1;
     } else if (a == finishPos[0] && b == finishPos[1]) {
         if (trackInfo->mode == 5) {
-            *out1 = func_801C5664(&a, &b, c);
+            *out1 = getFinishNeighbourPoint(&a, &b, c);
         } else {
             *out1 = trackPointIndexByCell[a + b * 24];
         }
@@ -117,14 +117,14 @@ void func_801C3634(u8 arg0, u8 *out1, u8 *out2)
         *out2 = trackPointIndexByCell[a + b * 24];
     } else if (d == blockPos[0] && e == blockPos[1]) {
         if (trackInfo->mode == 5) {
-            *out2 = func_801C5528(&d, &e, f);
+            *out2 = getBlockNeighbourPoint(&d, &e, f);
         } else {
             *out2 = trackPointIndexByCell[d + e * 24];
         }
         D_801C7AB7 = *out2;
     } else if (d == finishPos[0] && e == finishPos[1]) {
         if (trackInfo->mode == 5) {
-            *out2 = func_801C5664(&d, &e, f);
+            *out2 = getFinishNeighbourPoint(&d, &e, f);
         } else {
             *out2 = trackPointIndexByCell[d + e * 24];
         }

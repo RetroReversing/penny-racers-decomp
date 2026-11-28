@@ -13,7 +13,7 @@ extern u8 D_801F18ED;
 extern u8 D_801E87E5;
 extern u8 sCarSlots[];
 extern u8 D_800DA26A[];
-extern u8 D_801E9D80[];
+extern u8 padInputBase[];
 extern u8 D_801E9D81[];
 extern u8 D_801F18E0[];
 extern u8 D_801F18E1[];
@@ -43,13 +43,13 @@ void debugPrintf();
     D_801F18EB = ((u16 *) (D_800DA26A + 0xA3E))[6];
     D_801F18EC = ((u16 *) (D_800DA26A + 0xA3E))[7];
     D_801F18ED = D_800DA26A[0xBA8 + *(u16 *) &sCarSlots[D_801E87E5 * 0x178]];
-    firstByte = D_801E9D80[srcPos];
+    firstByte = padInputBase[srcPos];
     secondByte = D_801E9D81[srcPos];
     dstPos = 0xE;
     while (firstByte != 0xFF || secondByte != 0xFF) {
         lookPos = srcPos + 2;
         runLen = 1;
-        while ((firstByte == D_801E9D80[lookPos]) & (secondByte == D_801E9D81[lookPos])) {
+        while ((firstByte == padInputBase[lookPos]) & (secondByte == D_801E9D81[lookPos])) {
             lookPos += 2;
             runLen++;
         }
@@ -65,13 +65,13 @@ void debugPrintf();
             srcPos += runLen * 2;
         } else {
             for (i = 0; i < runLen; i++) {
-                D_801F18E0[i * 2 + dstPos] = D_801E9D80[i * 2 + srcPos];
+                D_801F18E0[i * 2 + dstPos] = padInputBase[i * 2 + srcPos];
                 D_801F18E1[i * 2 + dstPos] = D_801E9D81[i * 2 + srcPos];
             }
             dstPos += runLen * 2;
             srcPos += runLen * 2;
         }
-        firstByte = D_801E9D80[srcPos];
+        firstByte = padInputBase[srcPos];
         secondByte = D_801E9D81[srcPos];
     }
     D_801F18E0[dstPos] = firstByte;
