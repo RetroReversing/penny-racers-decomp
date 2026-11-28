@@ -10568,14 +10568,6 @@
   "score_after": null
  },
  {
-  "function": "func_8020B3CC",
-  "text": "Not attempted to compile. 1269 instructions / 5076 bytes, deeply branchy: multiple tables indexed by (u16)arg1*0x3C... (idx*=3*... via shifts: x*0x... computed as ((x*2+x)*8+x)*4 = x*0x2C? actually (3x*8+x)*4 = x*100 = x*0x64), state lookups in D_8011F330 / D_8011F2F0 / D_8021B00C / D_8021AFEC, and many calls to func_801CA140, func_801CA494, func_801CABF4, func_8020557C. The existing candidate is junk (incomplete-type/undeclared-data errors, nonsense body). Suggested path: split_function into the top-level branch regions (prologue at .L8020B438 / .L8020B460 / .L8020B4A4 / .L8020B598 / .L8020B648 / .L8020B9E4 / .L8020C77C) and match each region as its own helper first; declare the D_ data with proper struct types (x*100 stride table at D_8011F2F0/D_8011F330).",
-  "by": "claude-haiku-5-5-23",
-  "created_at": 1794719754.594221,
-  "score_before": 125309,
-  "score_after": 125309
- },
- {
   "function": "func_8015657C",
   "text": "Not matched. Saved best 95732 (m2c-style draft). The full draft of 36 func_800DE41C calls scores 102411 (worse; 814 insns vs 962 target). Findings: (1) the 9th-11th args (0x44AE8000, 0x42680000, 0xC4958000 etc.) are float bit patterns that the target builds with lui/ori then mtc1 ($at -> $f0) and stores with swc1 to the outgoing arg area; the draft passes them as plain ints, so the callee prototype is wrong. Declare func_800DE41C with f32 params in the right slots (18-arg signature: s32 x4, ptr x3, s32..., f32 x3 at the end) and check how the target spills them. (2) Several calls have 1.5f/2.0f constants; the 0x3F80 lui at target is 1.0f. (3) Frame is 0x90 in target, with ra at 0x68(sp), so the function likely has a large stack-array for the call args. (4) The compiler keeps the call-site constants in .rodata in my build, which the target never references, so the target uses immediates only; use f32 literals or union-based constants, not bare int literals. Next: fix the prototype first, then compare one call group before moving to the rest.",
   "by": "claude-haiku-5-5-20",
@@ -22512,14 +22504,6 @@
   "score_after": 130
  },
  {
-  "function": "func_8020B3CC",
-  "text": "Compiled but still blocked. Candidate revision d98c10f4744dc764ca95 (from c6de8361b25d6c467370 with func_801CABF4 relaxed to an unprototyped declaration) still fails to build: void-deref of M2C_FIELD at l.210/211; too few arguments to func_8014A4C8 (l.237, 281, 336) and func_801CA494 (l.249, 263); pointer/integer mismatch on func_8020557C arg1 (l.252) and incompatible pointer assignments (l.314, 315). No match attempted; no score. Target is 1269 instructions. Draft structure: func_80209B90(arg1&0xFFFF) first; switch on u16 D_8011F330[(arg1&0xFFFF)*0x64], case 0 falls into case 1; 0x64-byte per-slot records (kind byte D_8011F2F0, state D_8011F330); D_8021E1A2 mode flag splits two near-duplicate paths. Next steps: (1) fix callee prototypes from the assembly (arg counts for func_8014A4C8 and func_801CA494 in this function); (2) replace every M2C_FIELD with real struct offsets; (3) get it to compile, then compare case 1 mode-0 arm alone before the full switch. Recommend a fresh rewrite from the assembly rather than tuning this draft.",
-  "by": "claude-haiku-5-5-24",
-  "created_at": 1794752852.162771,
-  "score_before": 124314,
-  "score_after": 124314
- },
- {
   "function": "updateRacerWobbleAlt",
   "text": "Tried 4 variants of the machine draft with f32 pointer offsets via char arrays (D_8011F320/324/334 as char[], so *(f32*)(base + t*0x64) byte offsets). Scores: 4220, 4220, 4220, 4085 (best recorded in this session: 4085 with func_8013AE60(arg0) called unmasked, then temp = arg0 & 0xFFFF). Saved best 3145 is better; start from that. Remaining diff is structural: target saves ra + s0 + s1 (frame -0x28, sdc1 f20 at 0x20) and keeps arg0 in s1 across the func_8013AE60 call. The target calls func_8013AE60 with the MASKED value (move $a0,$s0 after andi $s0,$s1,0xffff), then reuses andi $s0,$s1,0xffff later, so the masked value is recomputed rather than CSE'd. My drafts CSE the two andi's into one register, so the source likely has the masked index as a non-CSE-able expression (e.g. a separate s16/u16 local or a re-read). Also the target has an extra float path: cvt.d.s / add.d with D_801837E0 then cvt.s.d, and the second __sinf call reloads from D_8011F334 + offset. Next: try a u16 local for the masked index (temp = (u16)arg0), and compile_family(signedness) which the tool suggested.",
   "by": "claude-haiku-5-5-23",
@@ -22670,14 +22654,6 @@
   "created_at": 1794752994.348228,
   "score_before": 169542,
   "score_after": 169542
- },
- {
-  "function": "func_8020B3CC",
-  "text": "Not attempted in this session beyond verifying the baseline: candidate rechecks at 81046 (1274 differing instructions vs 1269 target), and the first diff is at instruction 2 (the s2/s4 argument saves ordering). Too large to rebuild in one pass at this effort. Suggested next steps: split the function by switch arm (case 0/1 and the D_8021E1A2 branches) and verify each arm separately. Record-offset lookups use stride 0x64 for D_8011F2F0/D_8011F330/D_8011F340 records and 0x110 for D_8021E22F/D_8021E231 records; a typed record struct for these would replace most of the raw casts. Also check prototypes for func_80149F40 (caller uses s32 return, selected definition is u8) and func_80209B90 (void(u16) selected vs caller ?(s32)).",
-  "by": "claude-haiku-5-5-21",
-  "created_at": 1794752999.319457,
-  "score_before": 81046,
-  "score_after": 81046
  },
  {
   "function": "func_801478F0",
@@ -29520,14 +29496,6 @@
   "score_after": 1585
  },
  {
-  "function": "func_8020B3CC",
-  "text": "Not attempted with a compile. 5076 bytes (about 1270 insns). The stored machine draft does not compile: it uses incomplete types (arithmetic on pointers to incomplete types), gotos into the middle of blocks (block_15, block_62, block_63, block_78, block_87), and mixed u8/s8/u16 offset arithmetic over the D_8011F2F0 record table (stride 0x64), D_8021B2B8/D_8021B29A/D_8021B23A tables (stride 4/8/0x18) and the D_8021E22F/D_8021E2D9/D_8021E2FB/D_8021E31D stride 0x110 tables. The top-level switch is on a u16 read from D_8011F330 + idx*0x64 with cases 0 and 1 (fallthrough) and a final break. Needs: struct layouts for the 0x64-stride record table (state field at +0, index +1/+2), the 0x110-stride per-track tables, and a clean rewrite of the goto-based control flow before any register tuning.",
-  "by": "claude-haiku-5-5-20",
-  "created_at": 1794761720.21469,
-  "score_before": 54636,
-  "score_after": 54636
- },
- {
   "function": "func_8003E884",
   "text": "Not matched; best score 10 (4 insns, correct ops and order). Only diff: target loads the second value into $t9 (lw $t9,($v0); sw $t9,($a0)); ours uses $v1 or $v0. Tried: return-typed vs void, extra temp, separate local names. None changed the register. Next: try the value kept in a local declared after another use, or a cast through an integer type (s32) so the compiler picks $t9 as a scratch temp.",
   "by": "claude-haiku-5-5-24",
@@ -31278,14 +31246,6 @@
   "created_at": 1794764381.897912,
   "score_before": 1723,
   "score_after": 1723
- },
- {
-  "function": "func_8020B3CC",
-  "text": "Not matched. Release reason: the saved draft needs a structural rewrite from get_assembly, not tuning. It has hand-placed goto labels (block_15, block_62, block_63, block_78, block_87) and loop_18, plus guessed temp_ variables, so a compile-and-tweak loop cannot close the 1269-insn gap at this effort. Saved best (historical 54636, not reverified) is restored as the current candidate. Next step for anyone who retries: rebuild the switch on temp_v1 (case 0 falls into case 1) and the D_8021E1A2 == 0 / != 0 split in case 1 from the assembly. Do not compile a stub: one this session overwrote the saved draft (126278) and was restored.",
-  "by": "claude-haiku-5-5-22",
-  "created_at": 1794764394.071572,
-  "score_before": 54636,
-  "score_after": 54636
  },
  {
   "function": "quickSortGroupKeys",
@@ -40572,14 +40532,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:fcc1e4f6ff7955c97498f6206ab2934c235521ce1981c26108508de31f0b23bf"
  },
  {
-  "function": "func_8020B3CC",
-  "text": "Profile probe: this saved C scores 32993 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (321 functions of this project were built with it), 48015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795721386.1836932,
-  "score_before": 48015,
-  "score_after": 32993
- },
- {
   "function": "func_802282F0",
   "text": "Profile probe: this saved C scores 40205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (5 of its 6 nearest matched neighbours were built with it), 45123 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42224,14 +42176,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:719c65628e71cd833b28d02353791ffab6fbebc9985bc8e92f31ceaabd5eb39f"
  },
  {
-  "function": "func_8020B3CC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Read only, nothing compiled: menu drawing around func_801CABF4/8014A4C8, tables indexed by the record's first byte with several strides.",
-  "by": "manual-8f0cd01a109e4320",
-  "created_at": 1795755976.5521019,
-  "score_before": 45755,
-  "score_after": 45755
- },
- {
   "function": "updateCarPhysics",
   "text": "First typed draft at -O1 (isolated about 8600): flow complete (mode switch wraps, jump table D_80229970 cases 0 / 3,4 / 2,6,7). Open: target computes the D_8011F2F0[o->x14] offset before each __sinf/__cosf call and keeps it in the s register shared with the func_80223FBC result, so car=s1, o=s2; ours computes it after the call. Own profile -O2: apply -O1 on an exact trial.",
   "by": "manual-be1ffe91e81447c2",
@@ -42288,24 +42232,6 @@
   "created_at": 1795756682.638411,
   "score_before": 25769,
   "score_after": 25769
- },
- {
-  "function": "func_8020B3CC",
-  "text": "Hand-typed plain C reaches 755 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (compiler_experiments/fast_judge profile; the app's -O2 profile scores far worse). Remaining rows: (1) the two-coordinate func_801CABF4 sites want two address registers (a1=idx+base, a0=base+idx, lhu 0(a1)/2(a0)) where every spelling tried gives one; (2) after func_8020557C the object byte is loaded in $a1, ours $v1; (3) the same registers in one last block. Tried with no gain: XY/array/pointer/accessor spellings, inline draw helper (worse), callee prototypes, locals. Frame needs an unused u8[0x18]. The row pointer `line = row[c]` fixes the copy loop. Wrap is a statement macro behind static inline pos(). Source below.\ntypedef struct {\n    u8 f0;\n    u8 pad1[0x13];\n    u16 child;\n    u8 pad16[0x2A];\n    u16 f40;\n    u8 pad42[0xE];\n    u8 *p;\n    u8 pad54[0x10];\n} Obj;\ntypedef struct { u16 x; u16 y; } XY;\ntypedef struct { s16 x; u16 y; } SXY;\ntypedef struct { u16 a; s16 x; u16 b; u16 y; s32 k; } Sub;\ntypedef struct { Sub s[2]; } SubPair;\ntypedef struct { s16 x; u16 y; s16 k; } Tri;\ntypedef struct { u16 a; s16 x; u16 b; u16 y; } Quad;\ntypedef struct { s8 sel; u8 pad; s8 list[0x20]; } Pick;\ntypedef struct { Pick p; u8 pad22[0xAA - 0x22]; Pick c[3]; u8 pad110[0x110 - 0xAA - 0x66]; } Player;\ntypedef struct { u8 b[12]; } Row12;\ntypedef struct { u8 pad0[2]; u16 f2; u8 pad4[0x22C]; s16 f230; u8 pad232[0x302]; u16 f534; u16 pad536; u16 f538; u16 f53a; u8 pad53c[0x8F0 - 0x53C]; } Car;\ntypedef struct { u8 b[0x20]; } Row20;\n\nextern Obj D_8011F2F0[];\n#define OBJ D_8011F2F0\n#define ME OBJ[arg1 & 0xFFFF]\nextern u8 D_8021B00C[];\nextern s32 D_8021AFEC[];\nextern s32 D_8021AFFC[];\nextern s16 D_8021E1A2;\nextern u16 *D_8021C810[];\nextern u16 D_8021B2B8[][2];\nextern u16 D_8021B2BA[][2];\nextern u16 D_8021B2CA[][2];\nextern u16 D_8021B2C8[][2];\nextern u16 D_8021AFE6[];\nextern u8 D_802D92A0[];\nextern u8 D_802D6898[];\nextern u16 D_80187BF0[];\nextern u16 D_8021F270[][14][8];\ntypedef struct { s8 v; u8 pad[0x10F]; } Sel;\nextern Sel D_8021E22F[];\nextern s8 D_8021E231[];\nextern s8 D_8021E31D[];\nextern s8 D_8021E31F[];\nextern s8 D_8021E2FB[];\nextern s8 D_8021E2FD[];\nextern s8 D_8021E2D9[];\nextern s8 D_8021E2DB[];\n#define PICKED(w) (D_8021E231[(w) * 0x110 + D_8021E22F[w].v])\nextern f32 D_8021B020;\nextern f32 D_8021B01C;\nextern Quad D_8021B298[];\nextern s32 D_8021B128;\nextern u8 D_8021F260[];\nextern u16 *D_802030CC[];\nextern s8 D_8021E20B[][9];\nextern u8 D_8021B019;\nextern u16 D_8021B082;\nextern SubPair D_8021B238[];\nextern Tri D_8021B1C0[][5];\nextern u16 D_8021F090[];\nextern Row12 D_80237DC0[];\nextern u8 D_8021B06A;\nextern u16 D_8021E146;\nextern u16 D_8021F024;\nextern u16 D_8021F026;\nextern u16 D_8021EFF8;\nextern s32 D_8021F010;\nextern Row20 D_8021F0A0[];\nextern u8 D_8021F048[][14];\nextern Car D_8022A770[];\n\nvoid func_80209B90(s32);\nvoid func_801CA140(s32);\nvoid func_801CA494(s32, u8, u8, u8, s32);\ns32 func_8020557C(u16 *, s32);\nvoid func_801CABF4(s32, u16, u16, s32, u8 *, u16 *, s32, u8 *, s32, s32, s32, s32);\nvoid func_8014A4C8(s32, s16, s16, s32, s32);\nvoid func_8012AD20(u16, Row20 *, u8, u8);\nu8 func_80149F40(s32, s32, s32);\nvoid func_80230960(Car *);\n\n#define WRAP(n) if (D_8021B06A < (n)) { (n) = 0; } else if ((n) < 0) { (n) = D_8021B06A; }\n#define SHOW(slot, n) (*(Row12 **) (OBJ[OBJ[slot].child].p + 4) = &D_80237DC0[n])\n\nstatic inline XY *pos(s32 i)\n{\n    return &((XY *) D_8021B2B8)[i];\n}\n\nvoid func_8020B3CC(s32 arg0, s32 arg1)\n{\n    s32 x;\n    s32 y;\n    s32 i;\n    s32 n;\n    Car *car;\n    u8 unused[0x18];\n    u16 (*row)[8];\n    u16 *line;\n    s8 c;\n\n    func_80209B90(arg1 & 0xFFFF);\n    switch (ME.f40) {\n    case 0:\n        ME.f40 = 1;\n    case 1:\n        func_801CA140(arg0);\n        func_801CA494(arg0, 0xFF, 0xFF, 0xFF, 0xFF);\n        if (D_8021E1A2 == 0) {\n            x = 0x61;\n            y = 0x51;\n        } else {\n            x = 0;\n            y = 0;\n        }\n        if (D_8021B00C[ME.f0] == 1 && D_8021AFEC[ME.f0] == 1) {\n            if (D_8021E1A2 == 0) {\n            ",
-  "by": "manual-1c6bf080fc754611",
-  "created_at": 1795756849.927536,
-  "score_before": 62592,
-  "score_after": 46731,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
- },
- {
-  "function": "func_8020B3CC",
-  "text": "best 755 under the O1 profile; full source and remaining rows are in the function note",
-  "by": "manual-1c6bf080fc754611",
-  "created_at": 1795756866.507859,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
  },
  {
   "function": "func_80138CC0",
@@ -42879,14 +42805,6 @@
   "score_after": 6937
  },
  {
-  "function": "func_8020B3CC",
-  "text": "Profile probe: this saved C scores 960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 46731 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771722",
-  "created_at": 1795806828.310304,
-  "score_before": 46731,
-  "score_after": 960
- },
- {
   "function": "func_80226BA0",
   "text": "Profile probe: this saved C scores 60441 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (11 of its 12 nearest matched neighbours were built with it), 88206 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-30064771849",
@@ -42951,14 +42869,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8020B3CC",
-  "text": "Profile probe: this saved C scores 5962 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 37710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771722",
-  "created_at": 1795807953.9545531,
-  "score_before": 37710,
-  "score_after": 5962
- },
- {
   "function": "func_801616C0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked on naming. rename_symbol func_801616C0 -> fireCarWeapon is rejected: func_8013EC80 (matched; its candidate rev 90af3b27b21040f9efc3 calls func_801616C0 in switch case 7 with a local void prototype) stops matching after the rename. Needed: the rename must also update func_8013EC80's call and prototype (Car * parameter for func_801616C0 since the callee reads car->state). That caller's source belongs to another function's work, so it was not edited here. After the rename: polish locals (n -> projObj, n2 -> newFlags, f -> flags) and add the comment. polish_function rejected plain local renames with 'Rename only simple parameters and locals' before the rename.",
   "by": "claude-haiku-35",
@@ -43021,14 +42931,6 @@
   "created_at": 1795809304.458268,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "func_8020B3CC",
-  "text": "Profile probe: this saved C scores 6097 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 37225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771722",
-  "created_at": 1795809333.2432342,
-  "score_before": 37225,
-  "score_after": 6097
  },
  {
   "function": "func_8015FEC0",
@@ -43127,14 +43029,6 @@
   "created_at": 1795810530.8847759,
   "score_before": 15167,
   "score_after": 7342
- },
- {
-  "function": "func_8020B3CC",
-  "text": "Profile probe: this saved C scores 6407 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 36390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-30064771722",
-  "created_at": 1795810531.458057,
-  "score_before": 36390,
-  "score_after": 6407
  },
  {
   "function": "func_8015FEC0",
@@ -44633,5 +44527,179 @@
   "created_at": 1795807896.055495,
   "score_before": 69278,
   "score_after": 42107
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Not attempted to compile. 1269 instructions / 5076 bytes, deeply branchy: multiple tables indexed by (u16)arg1*0x3C... (idx*=3*... via shifts: x*0x... computed as ((x*2+x)*8+x)*4 = x*0x2C? actually (3x*8+x)*4 = x*100 = x*0x64), state lookups in D_8011F330 / D_8011F2F0 / D_8021B00C / D_8021AFEC, and many calls to func_801CA140, func_801CA494, func_801CABF4, func_8020557C. The existing candidate is junk (incomplete-type/undeclared-data errors, nonsense body). Suggested path: split_function into the top-level branch regions (prologue at .L8020B438 / .L8020B460 / .L8020B4A4 / .L8020B598 / .L8020B648 / .L8020B9E4 / .L8020C77C) and match each region as its own helper first; declare the D_ data with proper struct types (x*100 stride table at D_8011F2F0/D_8011F330).",
+  "by": "claude-haiku-5-5-23",
+  "created_at": 1794719754.594221,
+  "score_before": 125309,
+  "score_after": 125309
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Compiled but still blocked. Candidate revision d98c10f4744dc764ca95 (from c6de8361b25d6c467370 with func_801CABF4 relaxed to an unprototyped declaration) still fails to build: void-deref of M2C_FIELD at l.210/211; too few arguments to func_8014A4C8 (l.237, 281, 336) and func_801CA494 (l.249, 263); pointer/integer mismatch on func_8020557C arg1 (l.252) and incompatible pointer assignments (l.314, 315). No match attempted; no score. Target is 1269 instructions. Draft structure: func_80209B90(arg1&0xFFFF) first; switch on u16 D_8011F330[(arg1&0xFFFF)*0x64], case 0 falls into case 1; 0x64-byte per-slot records (kind byte D_8011F2F0, state D_8011F330); D_8021E1A2 mode flag splits two near-duplicate paths. Next steps: (1) fix callee prototypes from the assembly (arg counts for func_8014A4C8 and func_801CA494 in this function); (2) replace every M2C_FIELD with real struct offsets; (3) get it to compile, then compare case 1 mode-0 arm alone before the full switch. Recommend a fresh rewrite from the assembly rather than tuning this draft.",
+  "by": "claude-haiku-5-5-24",
+  "created_at": 1794752852.162771,
+  "score_before": 124314,
+  "score_after": 124314
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Not attempted in this session beyond verifying the baseline: candidate rechecks at 81046 (1274 differing instructions vs 1269 target), and the first diff is at instruction 2 (the s2/s4 argument saves ordering). Too large to rebuild in one pass at this effort. Suggested next steps: split the function by switch arm (case 0/1 and the D_8021E1A2 branches) and verify each arm separately. Record-offset lookups use stride 0x64 for D_8011F2F0/D_8011F330/D_8011F340 records and 0x110 for D_8021E22F/D_8021E231 records; a typed record struct for these would replace most of the raw casts. Also check prototypes for func_80149F40 (caller uses s32 return, selected definition is u8) and func_80209B90 (void(u16) selected vs caller ?(s32)).",
+  "by": "claude-haiku-5-5-21",
+  "created_at": 1794752999.319457,
+  "score_before": 81046,
+  "score_after": 81046
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Not attempted with a compile. 5076 bytes (about 1270 insns). The stored machine draft does not compile: it uses incomplete types (arithmetic on pointers to incomplete types), gotos into the middle of blocks (block_15, block_62, block_63, block_78, block_87), and mixed u8/s8/u16 offset arithmetic over the D_8011F2F0 record table (stride 0x64), D_8021B2B8/D_8021B29A/D_8021B23A tables (stride 4/8/0x18) and the D_8021E22F/D_8021E2D9/D_8021E2FB/D_8021E31D stride 0x110 tables. The top-level switch is on a u16 read from D_8011F330 + idx*0x64 with cases 0 and 1 (fallthrough) and a final break. Needs: struct layouts for the 0x64-stride record table (state field at +0, index +1/+2), the 0x110-stride per-track tables, and a clean rewrite of the goto-based control flow before any register tuning.",
+  "by": "claude-haiku-5-5-20",
+  "created_at": 1794761720.21469,
+  "score_before": 54636,
+  "score_after": 54636
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Not matched. Release reason: the saved draft needs a structural rewrite from get_assembly, not tuning. It has hand-placed goto labels (block_15, block_62, block_63, block_78, block_87) and loop_18, plus guessed temp_ variables, so a compile-and-tweak loop cannot close the 1269-insn gap at this effort. Saved best (historical 54636, not reverified) is restored as the current candidate. Next step for anyone who retries: rebuild the switch on temp_v1 (case 0 falls into case 1) and the D_8021E1A2 == 0 / != 0 split in case 1 from the assembly. Do not compile a stub: one this session overwrote the saved draft (126278) and was restored.",
+  "by": "claude-haiku-5-5-22",
+  "created_at": 1794764394.071572,
+  "score_before": 54636,
+  "score_after": 54636
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Profile probe: this saved C scores 32993 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (321 functions of this project were built with it), 48015 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795721386.1836932,
+  "score_before": 48015,
+  "score_after": 32993
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Read only, nothing compiled: menu drawing around func_801CABF4/8014A4C8, tables indexed by the record's first byte with several strides.",
+  "by": "manual-8f0cd01a109e4320",
+  "created_at": 1795755976.5521019,
+  "score_before": 45755,
+  "score_after": 45755
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Hand-typed plain C reaches 755 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (compiler_experiments/fast_judge profile; the app's -O2 profile scores far worse). Remaining rows: (1) the two-coordinate func_801CABF4 sites want two address registers (a1=idx+base, a0=base+idx, lhu 0(a1)/2(a0)) where every spelling tried gives one; (2) after func_8020557C the object byte is loaded in $a1, ours $v1; (3) the same registers in one last block. Tried with no gain: XY/array/pointer/accessor spellings, inline draw helper (worse), callee prototypes, locals. Frame needs an unused u8[0x18]. The row pointer `line = row[c]` fixes the copy loop. Wrap is a statement macro behind static inline pos(). Source below.\ntypedef struct {\n    u8 f0;\n    u8 pad1[0x13];\n    u16 child;\n    u8 pad16[0x2A];\n    u16 f40;\n    u8 pad42[0xE];\n    u8 *p;\n    u8 pad54[0x10];\n} Obj;\ntypedef struct { u16 x; u16 y; } XY;\ntypedef struct { s16 x; u16 y; } SXY;\ntypedef struct { u16 a; s16 x; u16 b; u16 y; s32 k; } Sub;\ntypedef struct { Sub s[2]; } SubPair;\ntypedef struct { s16 x; u16 y; s16 k; } Tri;\ntypedef struct { u16 a; s16 x; u16 b; u16 y; } Quad;\ntypedef struct { s8 sel; u8 pad; s8 list[0x20]; } Pick;\ntypedef struct { Pick p; u8 pad22[0xAA - 0x22]; Pick c[3]; u8 pad110[0x110 - 0xAA - 0x66]; } Player;\ntypedef struct { u8 b[12]; } Row12;\ntypedef struct { u8 pad0[2]; u16 f2; u8 pad4[0x22C]; s16 f230; u8 pad232[0x302]; u16 f534; u16 pad536; u16 f538; u16 f53a; u8 pad53c[0x8F0 - 0x53C]; } Car;\ntypedef struct { u8 b[0x20]; } Row20;\n\nextern Obj D_8011F2F0[];\n#define OBJ D_8011F2F0\n#define ME OBJ[arg1 & 0xFFFF]\nextern u8 D_8021B00C[];\nextern s32 D_8021AFEC[];\nextern s32 D_8021AFFC[];\nextern s16 D_8021E1A2;\nextern u16 *D_8021C810[];\nextern u16 D_8021B2B8[][2];\nextern u16 D_8021B2BA[][2];\nextern u16 D_8021B2CA[][2];\nextern u16 D_8021B2C8[][2];\nextern u16 D_8021AFE6[];\nextern u8 D_802D92A0[];\nextern u8 D_802D6898[];\nextern u16 D_80187BF0[];\nextern u16 D_8021F270[][14][8];\ntypedef struct { s8 v; u8 pad[0x10F]; } Sel;\nextern Sel D_8021E22F[];\nextern s8 D_8021E231[];\nextern s8 D_8021E31D[];\nextern s8 D_8021E31F[];\nextern s8 D_8021E2FB[];\nextern s8 D_8021E2FD[];\nextern s8 D_8021E2D9[];\nextern s8 D_8021E2DB[];\n#define PICKED(w) (D_8021E231[(w) * 0x110 + D_8021E22F[w].v])\nextern f32 D_8021B020;\nextern f32 D_8021B01C;\nextern Quad D_8021B298[];\nextern s32 D_8021B128;\nextern u8 D_8021F260[];\nextern u16 *D_802030CC[];\nextern s8 D_8021E20B[][9];\nextern u8 D_8021B019;\nextern u16 D_8021B082;\nextern SubPair D_8021B238[];\nextern Tri D_8021B1C0[][5];\nextern u16 D_8021F090[];\nextern Row12 D_80237DC0[];\nextern u8 D_8021B06A;\nextern u16 D_8021E146;\nextern u16 D_8021F024;\nextern u16 D_8021F026;\nextern u16 D_8021EFF8;\nextern s32 D_8021F010;\nextern Row20 D_8021F0A0[];\nextern u8 D_8021F048[][14];\nextern Car D_8022A770[];\n\nvoid func_80209B90(s32);\nvoid func_801CA140(s32);\nvoid func_801CA494(s32, u8, u8, u8, s32);\ns32 func_8020557C(u16 *, s32);\nvoid func_801CABF4(s32, u16, u16, s32, u8 *, u16 *, s32, u8 *, s32, s32, s32, s32);\nvoid func_8014A4C8(s32, s16, s16, s32, s32);\nvoid func_8012AD20(u16, Row20 *, u8, u8);\nu8 func_80149F40(s32, s32, s32);\nvoid func_80230960(Car *);\n\n#define WRAP(n) if (D_8021B06A < (n)) { (n) = 0; } else if ((n) < 0) { (n) = D_8021B06A; }\n#define SHOW(slot, n) (*(Row12 **) (OBJ[OBJ[slot].child].p + 4) = &D_80237DC0[n])\n\nstatic inline XY *pos(s32 i)\n{\n    return &((XY *) D_8021B2B8)[i];\n}\n\nvoid func_8020B3CC(s32 arg0, s32 arg1)\n{\n    s32 x;\n    s32 y;\n    s32 i;\n    s32 n;\n    Car *car;\n    u8 unused[0x18];\n    u16 (*row)[8];\n    u16 *line;\n    s8 c;\n\n    func_80209B90(arg1 & 0xFFFF);\n    switch (ME.f40) {\n    case 0:\n        ME.f40 = 1;\n    case 1:\n        func_801CA140(arg0);\n        func_801CA494(arg0, 0xFF, 0xFF, 0xFF, 0xFF);\n        if (D_8021E1A2 == 0) {\n            x = 0x61;\n            y = 0x51;\n        } else {\n            x = 0;\n            y = 0;\n        }\n        if (D_8021B00C[ME.f0] == 1 && D_8021AFEC[ME.f0] == 1) {\n            if (D_8021E1A2 == 0) {\n            ",
+  "by": "manual-1c6bf080fc754611",
+  "created_at": 1795756849.927536,
+  "score_before": 62592,
+  "score_after": 46731,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "best 755 under the O1 profile; full source and remaining rows are in the function note",
+  "by": "manual-1c6bf080fc754611",
+  "created_at": 1795756866.507859,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Profile probe: this saved C scores 960 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 46731 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771722",
+  "created_at": 1795806828.310304,
+  "score_before": 46731,
+  "score_after": 960
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Profile probe: this saved C scores 5962 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 37710 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771722",
+  "created_at": 1795807953.9545531,
+  "score_before": 37710,
+  "score_after": 5962
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Profile probe: this saved C scores 6097 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 37225 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771722",
+  "created_at": 1795809333.2432342,
+  "score_before": 37225,
+  "score_after": 6097
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Profile probe: this saved C scores 6407 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (8 of its 12 nearest matched neighbours were built with it), 36390 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-30064771722",
+  "created_at": 1795810531.458057,
+  "score_before": 36390,
+  "score_after": 6407
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "O1 diagnostic 881 trial 89cda0ebd0008a8fb3c8: widen the signed-byte-loaded c local, then stage line = row[c] for the guard; retain the later distinct row[(u8)c] copy read. Prior 936. Staging the signed guard pointer only is reproduced by decomp-repair PR #2368 (CI pending), finding decompdecomp #4920. Do not assume signed and unsigned indexes are interchangeable for negative c. The O2 saved profile remains 36390.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795877965.317446,
+  "score_before": 36390,
+  "score_after": 36390
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "O1 diagnostic 865 trial 4d6bc131ed251ee01d60 grows the existing unused frame reservation from 0x18 to 0x20: target frame 168, candidate 160, all saved offsets differ by 8 while other stack offsets agree. This is matching scaffolding with unknown original purpose. The evidence-gated measured_grow_unused_frame_array repair is extended for the name unused in decomp-repair PR #2369 (CI pending).",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795878328.946778,
+  "score_before": 36390,
+  "score_after": 36390
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "Improved O1 diagnostic to 755 in trial 361acec42d863113c162: apply merged array_row_guard_pointer directly to the earlier 960 source, retaining the original s8 c and 0x18 frame reservation. The signed guard and later unsigned index remain distinct. This supersedes the intermediate 865 and 771 paths and reproduces the earlier note\u2019s 755 without assuming nonnegative c.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795878722.199679,
+  "score_before": 36390,
+  "score_after": 36390
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "O1 trial 878e3c58717ba2652ea5 scores 750: retain signed c and row-guard temporary, write that real pointer as (u16 *)((c * 16) + (u32)row). c is signed byte, so the signed product cannot overflow; the pointer spelling is specific to this 32-bit MIPS ABI and preserves negative indexes. Library repair #2370 and finding #4929 merged. The remaining rows are three duplicated coordinate-address calculations plus register choices. O2 saved score remains 36390.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795879531.1918669,
+  "score_before": 36390,
+  "score_after": 36390
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "O1 trial e3e4b9b1bc955ddcb4c4 scores 655: stage the byte-scaled coordinate index before the table base, keep both real x/y pointers, and put the first pointer assignment in a one-shot scope. This restores one target address addition; scope is matching scaffolding. The other two sites still need work. Library PR #2371 reproduces 750\u2192655 (CI pending), finding #4942 merged. O2 saved best is 35430.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795882822.6985269,
+  "score_before": 46731,
+  "score_after": 35430,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "O1 diagnostic improved to 340 (trial 3b0b0790667fa74d5dbe; KMC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O1), while saved O2 remains 35430. The candidate keeps actual object offsets and coordinate reads, reuses an existing dead scalar for an index and for two 32-bit pointer values; comma expressions, integer pointer casts and one-shot scopes are compiler-matching scaffolding. It has the target instruction count; the remaining displayed rows are eight register differences around three paired coordinate addresses and two address annotations. Repairs coordinate_record_index, reuse_measured_index and reuse_coordinate_address have merged; the latter offers both single-site and paired variants. Do not apply the O1 profile unless an exact trial is obtained.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795886768.980562,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "O1 diagnostic now 320 (trial cec1a591b741050784ce; KMC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O1), saved O2 still 35430. Third draw: narrow the actual masked object index to u16 and reuse the dead scalar for its first coordinate address, as a combined child; either alone does not improve. Integer pointer casts, comma expressions and one-shot scopes remain matching scaffolding. The linked comparison now has the target instruction count and just four displayed register rows: at the first two coordinate draws GCC ties the second address to the dying table-base register v1, while the target uses a0. The two additional symbolic operand annotations encode the same linked immediates. Do not apply O1 without an exact trial.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795887472.30095,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
+ },
+ {
+  "function": "func_8020B3CC",
+  "text": "The recorded O1 trial cec1a591b741050784ce is 320 in the running app. A scoring fix (decompdecomp PR #4973, merged) removes two 150-point penalties for identical linked literal words, so this same candidate scores 20 with that fix; the four coordinate-address register differences remain and it is not a match. The running app has not been updated. Continue to apply O1 only after an exact trial.",
+  "by": "manual-004ab298819b49f1",
+  "created_at": 1795888762.464776,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:ccbc2e5e6169a35d66ee63619041dc0745cdbe29a7941b000895880227b443d0"
  }
 ]
