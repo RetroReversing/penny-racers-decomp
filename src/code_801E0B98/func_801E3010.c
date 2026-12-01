@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,8 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800297E8(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK D_801E97A0;
+extern M2C_UNK sSaveData;
 
 void func_801E3010(void) {
-    func_800297E8(0, &D_801E97A0, 0x1B0);
+    func_800297E8(0, &sSaveData, 0x1B0);
 }
+

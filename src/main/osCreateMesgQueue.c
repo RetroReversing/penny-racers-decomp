@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -24,3 +24,4 @@ void osCreateMesgQueue(void *arg0, s32 arg1, s32 arg2) {
     M2C_FIELD(arg0, s32 *, 0x10) = arg2;
     M2C_FIELD(arg0, s32 *, 0x14) = arg1;
 }
+

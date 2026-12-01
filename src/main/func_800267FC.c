@@ -1,5 +1,5 @@
-#include "common_local_source_339302416542.h"
-
+#include "decompdecomp_sync_8e97415cd29f22d6593e.h"
+#line 1 "func.c"
 extern s32 D_80046838;
 void osViSetYScale(f32 arg0);
 s32 nuGfxDisplayOff(void);
@@ -11,3 +11,4 @@ void func_800267FC(void) {
     nuGfxDisplayOff();
     osViBlack(1);
 }
+

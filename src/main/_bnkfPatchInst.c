@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,28 +15,29 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK _bnkfPatchSound(s32, s32, M2C_UNK);           /* extern */
 
-void _bnkfPatchInst(void *arg0, s32 arg1, M2C_UNK arg2) {
+/* Relocates an instrument's sound pointers by offset, once per instrument (patched flag at +3), and patches each sound. */
+void _bnkfPatchInst(void *inst, s32 offset, M2C_UNK base) {
 int __repair_literal;
 
-    s32 temp_a0;
-    s32 var_s1;
-    void *var_s0;
+    s32 soundPtr;
+    s32 i;
+    void *slot;
 
-    if (M2C_FIELD(arg0, u8 *, 3) == 0) {
-        var_s1 = 0;
-        M2C_FIELD(arg0, u8 *, 3) = 1U;
+    if (M2C_FIELD(inst, u8 *, 3) == 0) {
+        i = 0;
+        M2C_FIELD(inst, u8 *, 3) = 1U;
 __repair_literal = 0;
 
-        if (M2C_FIELD(arg0, s16 *, 0xE) > __repair_literal) {
-            var_s0 = arg0;
+        if (M2C_FIELD(inst, s16 *, 0xE) > __repair_literal) {
+            slot = inst;
             __repair_rows: {
-                temp_a0 = M2C_FIELD(var_s0, s32 *, 0x10) + arg1;
-                M2C_FIELD(var_s0, s32 *, 0x10) = temp_a0;
-                _bnkfPatchSound(temp_a0, arg1, arg2);
-                var_s1 += 1;
-                var_s0 += 4;
+                soundPtr = M2C_FIELD(slot, s32 *, 0x10) + offset;
+                M2C_FIELD(slot, s32 *, 0x10) = soundPtr;
+                _bnkfPatchSound(soundPtr, offset, base);
+                i += 1;
+                slot += 4;
             }
-if (var_s1 < M2C_FIELD(arg0, s16 *, 0xE)) goto __repair_rows;
+if (i < M2C_FIELD(inst, s16 *, 0xE)) goto __repair_rows;
         }
     }
 }

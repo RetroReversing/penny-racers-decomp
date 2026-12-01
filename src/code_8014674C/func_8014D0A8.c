@@ -1,22 +1,23 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern u8 racerTimerFlags[];
+extern u8 lastMaterial;
 
-extern u8 D_8011F2FC[];
-extern u8 D_80126FF7;
-
-void func_8014D0A8(u32 **arg0, u16 arg1)
+/* Appends a combine-mode setup and a fill colour taken from racerTimerFlags for the racer to the display list at *gfxp, then marks lastMaterial as unset. */ void func_8014D0A8(u32 **gfxp, u16 racerId)
 {
-    u32 *temp_a2;
-    u32 *temp_v1;
-    u32 off;
+    u32 *cmd1;
+    u32 *cmd0;
+    u32 flagOffset;
 
-    temp_v1 = *arg0;
-    *arg0 = temp_v1 + 2;
-    temp_v1[0] = 0xB6000000;
-    temp_v1[1] = 0x2000;
-    temp_a2 = *arg0;
-    *arg0 = temp_a2 + 2;
-    temp_a2[0] = 0xFA000000;
-    off = (arg1 & 0xFFFF) * 100;
-    temp_a2[1] = D_8011F2FC[off] | 0xFFFF6400;
-    D_80126FF7 = 0xFF;
+    cmd0 = *gfxp;
+    *gfxp = cmd0 + 2;
+    cmd0[0] = 0xB6000000;
+    cmd0[1] = 0x2000;
+    cmd1 = *gfxp;
+    *gfxp = cmd1 + 2;
+    cmd1[0] = 0xFA000000;
+    flagOffset = (racerId & 0xFFFF) * 100;
+    cmd1[1] = racerTimerFlags[flagOffset] | 0xFFFF6400;
+    lastMaterial = 0xFF;
 }
+

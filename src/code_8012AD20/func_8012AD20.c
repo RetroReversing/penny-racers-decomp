@@ -1,15 +1,16 @@
-#include "common_local_source_339302417137.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 extern u8 D_8011F34C[];
 extern void *D_80237F90[];
 
-void func_8012AD20(s32 arg0, u16 *arg1, s32 arg2, s32 arg3) {
-    s32 var_t0;
+/* Records palette as the buffer for a slot, then copies 16 colours from the selected palette set/index into it. */ void func_8012AD20(s32 slot, u16 *palette, s32 paletteSet, s32 paletteIndex) {
+    s32 i;
 
-    *(u16 **)&D_8011F34C[(arg0 & 0xFFFF) * 0x64] = arg1;
-    var_t0 = 0;
+    *(u16 **)&D_8011F34C[(slot & 0xFFFF) * 0x64] = palette;
+    i = 0;
     do {
-        arg1[var_t0] = ((u16 *)((void **)D_80237F90[arg2 & 0xFF])[arg3 & 0xFF])[var_t0];
-        var_t0 += 1;
-    } while (var_t0 < 0x10);
+        palette[i] = ((u16 *)((void **)D_80237F90[paletteSet & 0xFF])[paletteIndex & 0xFF])[i];
+        i += 1;
+    } while (i < 0x10);
 }
+

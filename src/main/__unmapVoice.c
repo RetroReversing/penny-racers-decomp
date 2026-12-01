@@ -1,34 +1,35 @@
-#include "common_local_source_339302416727.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 typedef struct Node { struct Node *next; } Node;
 
-void __unmapVoice(u8 *arg0, s32 arg1) {
-    Node *a2;
-    Node *v1;
-    u8 *v0;
+/* Unlinks a voice from the driver's mapped-voice list (offset 0x64 head, 0x68 tail) and pushes its node onto the free list at 0x6C. */ void __unmapVoice(u8 *driver, s32 voice) {
+    Node *prev;
+    Node *node;
+    u8 *nodeVoice;
 
-    a2 = NULL;
-    v1 = *(Node **)(arg0 + 0x64);
-    if (v1 == NULL) {
+    prev = NULL;
+    node = *(Node **)(driver + 0x64);
+    if (node == NULL) {
         return;
     }
-    v0 = (u8 *)v1 + 4;
+    nodeVoice = (u8 *)node + 4;
     do {
-        if ((s32)v0 == arg1) {
-            if (a2 != NULL) {
-                a2->next = v1->next;
+        if ((s32)nodeVoice == voice) {
+            if (prev != NULL) {
+                prev->next = node->next;
             } else {
-                *(Node **)(arg0 + 0x64) = v1->next;
+                *(Node **)(driver + 0x64) = node->next;
             }
-            if (v1 == *(Node **)(arg0 + 0x68)) {
-                *(Node **)(arg0 + 0x68) = a2;
+            if (node == *(Node **)(driver + 0x68)) {
+                *(Node **)(driver + 0x68) = prev;
             }
-            v1->next = *(Node **)(arg0 + 0x6C);
-            *(Node **)(arg0 + 0x6C) = v1;
+            node->next = *(Node **)(driver + 0x6C);
+            *(Node **)(driver + 0x6C) = node;
             return;
         }
-        a2 = v1;
-        v1 = v1->next;
-        v0 = (u8 *)v1 + 4;
-    } while (v1 != NULL);
+        prev = node;
+        node = node->next;
+        nodeVoice = (u8 *)node + 4;
+    } while (node != NULL);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,10 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK n_alSndpNew(M2C_UNK *, void *);           /* extern */
-extern M2C_UNK D_8006E780;
+extern M2C_UNK audioHeap;
 extern M2C_UNK D_8006FEA0;
 
 void func_80027DC0(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 8) = &D_8006E780;
+    M2C_FIELD(arg0, M2C_UNK **, 8) = &audioHeap;
     n_alSndpNew(&D_8006FEA0, arg0);
 }
+

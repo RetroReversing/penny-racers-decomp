@@ -1,20 +1,21 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 typedef s32 M2C_UNK;
-M2C_UNK func_800294A0(s32, s32, s32);
+M2C_UNK dmaRomToRam(s32, s32, s32);
 extern M2C_UNK D_8006FCAC;
 extern M2C_UNK D_8006FCB0;
-extern s32 D_8006FF00;
+extern s32 sequenceFile;
 
-void func_80027C90(s32 arg0, s32 arg1) {
-    s32 temp_a2;
-    s32 temp_v0;
-    s32 *temp_v1;
+/* Records which sequence a music slot plays and DMAs its sequence data from ROM into the slot's buffer. */
+void func_80027C90(s32 slot, s32 seqIndex) {
+    s32 slotOffset;
+    s32 size;
+    s32 *entry;
 
-    temp_v0 = arg0 * 0x61;
-    *(&D_8006FCB0 + temp_v0) = arg1;
-    temp_v1 = (s32 *)(D_8006FF00 + (arg1 * 8));
-    temp_a2 = temp_v1[2];
-    temp_a2 = temp_a2 + (temp_a2 & 1);
-    func_800294A0(temp_v1[1], *(&D_8006FCAC + temp_v0), temp_a2);
+    slotOffset = slot * 0x61;
+    *(&D_8006FCB0 + slotOffset) = seqIndex;
+    entry = (s32 *)(sequenceFile + (seqIndex * 8));
+    size = entry[2];
+    size = size + (size & 1);
+    dmaRomToRam(entry[1], *(&D_8006FCAC + slotOffset), size);
 }

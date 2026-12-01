@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,18 +17,19 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern f64 D_8004A388;
 
-s32 func_8002CD38(s32 arg0, f32 arg1) {
-    f64 temp_ft0;
-    s32 var_v1;
+/* Divides numerator by denominator as a float and returns the quotient as an s32, clamped to 0x7FFFFFFF; asserts when the denominator is zero. */ s32 func_8002CD38(s32 numerator, f32 denominator) {
+    f64 quotient;
+    s32 result;
 
-    if (arg1 == 0.0f) {
+    if (denominator == 0.0f) {
         func_800346B0("EX", "n_sndplayer.c", 0x113);
     }
-    temp_ft0 = (f64) ((f32) arg0 / arg1);
-    if (D_8004A388 < temp_ft0) {
-        var_v1 = 0x7FFFFFFF;
+    quotient = (f64) ((f32) numerator / denominator);
+    if (D_8004A388 < quotient) {
+        result = 0x7FFFFFFF;
     } else {
-        var_v1 = (s32) temp_ft0;
+        result = (s32) quotient;
     }
-    return var_v1;
+    return result;
 }
+

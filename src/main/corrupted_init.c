@@ -1,7 +1,7 @@
-#include "common.h"
-
-/* identical to corrupted_init in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted_init in V-RALLY (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+/* identical to pfsBuildInodeCache in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsBuildInodeCache in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -2580,7 +2580,7 @@ extern s32 	osVersion;
 extern u32	osMemSize;	 
 extern s32	osAppNMIBuffer[];
 
-extern u64	osClockRate;
+extern u64	usableRamSize;
 
 extern OSIntMask __OSGlobalIntMask;	 
 
@@ -5353,7 +5353,7 @@ extern OSMesgQueue __osEepromTimerQ;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam __osContPifRam;
 extern OSPifRam __osPfsPifRam;
-extern u8 __osMaxControllers;
+extern u8 osMaxControllers;
 
  
 
@@ -5376,14 +5376,14 @@ extern u8 __osMaxControllers;
 
 
 s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache);
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+s32 pfsCountInodePageHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 
 
 
 s32 osPfsChecker(OSPfs* pfs);
 
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
-s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
+s32 pfsCountInodePageHits(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
+/* Builds the inode cache map: for each inode page of every bank, marks in cache->map which banks also hold a page that belongs to another bank (duplicates). Returns 0, or the error from reading an inode. */ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
     int i;
     int n;
     int offset;
@@ -5420,3 +5420,4 @@ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
+

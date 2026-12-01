@@ -1,30 +1,31 @@
-#include "common.h"
-
-void func_8013AE60(u16);
-extern volatile u8 D_8011F32E[];
-void func_80155110(s32 arg0)
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+void liftCopyFlags(u16);
+extern volatile u8 playerSlots[];
+/* Calls liftCopyFlags for the slot, then advances its 16-bit counter by 4 and wraps it at 0x80. */ void func_80155110(s32 slotIndex)
 {
-  u16 temp_s0;
-  s32 temp_v1;
-  u16 temp_a0;
-  if (temp_v1)
+  u16 slot;
+  s32 slotOffset;
+  u16 prevCounter;
+  if (slotOffset)
   {
-    temp_s0 = arg0;
-    func_8013AE60(temp_s0);
-    temp_v1 = temp_s0 * 100;
-    temp_a0 = *((volatile u16 *) (D_8011F32E + temp_v1));
-    *((volatile u16 *) (D_8011F32E + temp_v1)) = temp_a0 + 4;
+    slot = slotIndex;
+    liftCopyFlags(slot);
+    slotOffset = slot * 100;
+    prevCounter = *((volatile u16 *) (playerSlots + slotOffset));
+    *((volatile u16 *) (playerSlots + slotOffset)) = prevCounter + 4;
   }
   else
   {
-    temp_s0 = arg0;
-    func_8013AE60(temp_s0);
-    temp_v1 = temp_s0 * 100;
-    temp_a0 = *((volatile u16 *) (D_8011F32E + temp_v1));
-    *((volatile u16 *) (D_8011F32E + temp_v1)) = temp_a0 + 4;
+    slot = slotIndex;
+    liftCopyFlags(slot);
+    slotOffset = slot * 100;
+    prevCounter = *((volatile u16 *) (playerSlots + slotOffset));
+    *((volatile u16 *) (playerSlots + slotOffset)) = prevCounter + 4;
   }
-  if ((*((volatile u16 *) (D_8011F32E + temp_v1))) >= 0x80)
+  if ((*((volatile u16 *) (playerSlots + slotOffset))) >= 0x80)
   {
-    *((volatile u16 *) (D_8011F32E + temp_v1)) = temp_a0 - 0x7B;
+    *((volatile u16 *) (playerSlots + slotOffset)) = prevCounter - 0x7B;
   }
 }
+

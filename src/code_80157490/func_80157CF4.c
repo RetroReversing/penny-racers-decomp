@@ -1,33 +1,34 @@
-#include "common_local_source_339302417357.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 f32 __sinf(f32);
-s32 func_8013AE60(s32);
-extern u8 D_8011F310[];
-extern u8 D_8011F32E[];
-extern u8 D_8011F33C[];
-extern f32 D_8016D8CC;
+s32 liftCopyFlags(s32);
+extern u8 slotOffsetZ[];
+extern u8 playerSlots[];
+extern u8 slotBaseZ[];
+extern f32 hoverPhaseDeg;
 extern f64 D_80183850;
 extern f64 D_80183858;
 extern f64 D_80183860;
 
-void func_80157CF4(s32 arg0) {
-    f32 temp_fv0;
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_v1;
+/* Advances the shared hover phase by 0.5 degrees per frame (wrapping at 360) and sets the player's slot Z to a 100-unit sine around its base Z. */ void func_80157CF4(s32 playerIndex) {
+    f32 phase;
+    s32 slot;
+    s32 slotByteOffset;
+    s32 slotOffset;
 
-    temp_s0 = arg0 & 0xFFFF;
-    func_8013AE60(temp_s0);
-    temp_v1 = temp_s0 * 0x64;
-    if (*(u16 *)(D_8011F32E + temp_v1) == 0) {
-        *(f32 *)(D_8011F33C + temp_v1) = *(f32 *)(D_8011F310 + temp_v1);
-        *(u16 *)(D_8011F32E + temp_v1) = 1;
+    slot = playerIndex & 0xFFFF;
+    liftCopyFlags(slot);
+    slotOffset = slot * 0x64;
+    if (*(u16 *)(playerSlots + slotOffset) == 0) {
+        *(f32 *)(slotBaseZ + slotOffset) = *(f32 *)(slotOffsetZ + slotOffset);
+        *(u16 *)(playerSlots + slotOffset) = 1;
     }
-    temp_fv0 = (f32)(((f64)D_8016D8CC) + D_80183850);
-    D_8016D8CC = temp_fv0;
-    if (temp_fv0 > 360.0f) {
-        D_8016D8CC = temp_fv0 - 360.0f;
+    phase = (f32)(((f64)hoverPhaseDeg) + D_80183850);
+    hoverPhaseDeg = phase;
+    if (phase > 360.0f) {
+        hoverPhaseDeg = phase - 360.0f;
     }
-    temp_s0_2 = (arg0 & 0xFFFF) * 0x64;
-    *(f32 *)(D_8011F310 + temp_s0_2) = (__sinf((f32)((((f64)D_8016D8CC) * D_80183858) / D_80183860)) * 100.0f) + *(f32 *)(D_8011F33C + temp_s0_2);
+    slotByteOffset = (playerIndex & 0xFFFF) * 0x64;
+    *(f32 *)(slotOffsetZ + slotByteOffset) = (__sinf((f32)((((f64)hoverPhaseDeg) * D_80183858) / D_80183860)) * 100.0f) + *(f32 *)(slotBaseZ + slotByteOffset);
 }
+

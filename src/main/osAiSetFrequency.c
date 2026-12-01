@@ -1,5 +1,5 @@
-#include "common_local_source_339302416877.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 /* identical to osAiSetFrequency in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osAiSetFrequency in V-RALLY (matched), with its names changed by decompdecomp */
 
@@ -4004,7 +4004,7 @@ extern s32 	osVersion;
 extern u32	osMemSize;	 
 extern s32	osAppNMIBuffer[];
 
-extern u64	osClockRate;
+extern u64	usableRamSize;
 
 extern OSIntMask __OSGlobalIntMask;	 
 
@@ -5305,7 +5305,7 @@ extern void __osCleanupThread(void);
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osTimerInterrupt(void);
-extern u32 __osProbeTLB(void *);
+extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
 extern OSThread *__osRunningThread;
@@ -5338,18 +5338,18 @@ extern int __osDpDeviceBusy(void);
 
 
  
-extern s32 D_800470B8;
+extern s32 osViClock;
 
 
 
-s32 osAiSetFrequency(u32 frequency) {
+/* Programs the audio interface DAC rate for the requested sample rate (Hz). Returns the actual rate, or -1 if the rate is too low for the hardware. */ s32 osAiSetFrequency(u32 frequency) {
     register unsigned int dacRate;
     register unsigned char bitRate;
     register float f;
 
 
 
-    f = D_800470B8 / (float)frequency + .5f;
+    f = osViClock / (float)frequency + .5f;
     dacRate = f;
 
     if (dacRate < 132 ) {
@@ -5367,5 +5367,6 @@ s32 osAiSetFrequency(u32 frequency) {
 
     (*(vu32*)((u32)(  (0x04500000  + 0x08)   )|0xA0000000) =(u32)(  1  )) ;
 
-    return D_800470B8 / (s32)dacRate;
+    return osViClock / (s32)dacRate;
 }
+

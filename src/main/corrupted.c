@@ -1,7 +1,7 @@
-#include "common.h"
-
-/* identical to corrupted in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to corrupted in V-RALLY (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+/* identical to pfsCountInodePageHits in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to pfsCountInodePageHits in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -2580,7 +2580,7 @@ extern s32 	osVersion;
 extern u32	osMemSize;	 
 extern s32	osAppNMIBuffer[];
 
-extern u64	osClockRate;
+extern u64	usableRamSize;
 
 extern OSIntMask __OSGlobalIntMask;	 
 
@@ -5353,7 +5353,7 @@ extern OSMesgQueue __osEepromTimerQ;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam __osContPifRam;
 extern OSPifRam __osPfsPifRam;
-extern u8 __osMaxControllers;
+extern u8 osMaxControllers;
 
  
 
@@ -5375,30 +5375,30 @@ extern u8 __osMaxControllers;
 
 
 
-s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache);
+s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
 s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache);
 
 
 
 s32 osPfsChecker(OSPfs* pfs);
-s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache);
+s32 pfsBuildInodeCache(OSPfs* pfs, __OSInodeCache* cache);
 
-s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
+/* Counts how many banks hold the given inode page, stopping at two; returns 2 if it is duplicated (corrupt), otherwise the count. */ s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
     int j;
-    int n;
-    int hit;
+    int cacheSlot;
+    int hits;
     u8 bank;
-    int offset;
+    int firstPage;
     s32 ret;
 
-    hit = 0;
+    hits = 0;
     ret = 0;
-    n = (fpage.inode_t.page / (128 / 32 ) ) + (fpage.inode_t.bank % 8 ) * 32 ;
+    cacheSlot = (fpage.inode_t.page / (128 / 32 ) ) + (fpage.inode_t.bank % 8 ) * 32 ;
 
     for (bank = 0; bank < pfs->banks; bank++) {
-        offset = bank > 0 ? 1 : pfs->inode_start_page;
+        firstPage = bank > 0 ? 1 : pfs->inode_start_page;
 
-        if (bank == fpage.inode_t.bank || cache->map[n] & (1 << (bank % 8 ))) {
+        if (bank == fpage.inode_t.bank || cache->map[cacheSlot] & (1 << (bank % 8 ))) {
             if (bank != cache->bank) {
                 ret = __osPfsRWInode(pfs, &cache->inode, 0, bank);
 
@@ -5409,16 +5409,17 @@ s32 corrupted(OSPfs* pfs, __OSInodeUnit fpage, __OSInodeCache* cache) {
                 cache->bank = bank;
             }
 
-            for (j = offset; hit < 2 && (j < ((s32) (sizeof( cache->inode.inode_page ) / sizeof( cache->inode.inode_page [0]))) ); j++) {
+            for (j = firstPage; hits < 2 && (j < ((s32) (sizeof( cache->inode.inode_page ) / sizeof( cache->inode.inode_page [0]))) ); j++) {
                 if (cache->inode.inode_page[j].ipage == fpage.ipage) {
-                    hit++;
+                    hits++;
                 }
             }
 
-            if (hit >= 2) {
+            if (hits >= 2) {
                 return 2 ;
             }
         }
     }
-    return hit;
+    return hits;
 }
+

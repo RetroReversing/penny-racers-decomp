@@ -1,24 +1,50 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+/* Claims the first free voice in the player's voice table for a sound, sets its defaults and returns its index, or -1 if every voice is in use. */
+typedef struct AlSound {
+    u8 pad00[0xD];
+    u8 volume;
+} AlSound;
+
+typedef struct SndpVoice {
+    u8 pad00[0x1C];
+    void *sound;
+    s16 priority;
+    f32 gain;
+    s32 unk28;
+    s16 volume;
+    s8 unk2E;
+    s8 unk2F;
+} SndpVoice;
+
+typedef struct SndpPlayer {
+    u8 pad00[0x40];
+    s32 voices;
+    s32 voiceCount;
+} SndpPlayer;
 
 extern void *D_80046DF4;
-s32 n_alSndpAllocate(void *arg0) {
- s16 i;
- void *p, *player;
- s32 base;
- player = *(void **)((char *)D_80046DF4+0xC);
- base = *(s32 *)((char *)player+0x40);
- for(i=0;i<*(s32 *)((char *)player+0x44);i++) {
- p=(void *)(i*0x30+base);
- if (*(void **)((char *)p+0x1C)==0) {
- *(void **)((char *)p+0x1C)=arg0;
- *(s16 *)((char *)p+0x20)=5;
- *(s32 *)((char *)p+0x28)=0;
- *(f32 *)((char *)p+0x24)=1.0f;
- *(s8 *)((char *)p+0x2E)=0x40;
- *(s8 *)((char *)p+0x2F)=0;
- *(s16 *)((char *)p+0x2C)=(*(u8 *)((char *)arg0+0xD)*0x7FFF)/127;
- return i;
- }
- }
- return -1;
+
+s32 n_alSndpAllocate(void *sound) {
+    s16 i;
+    SndpVoice *voice;
+    SndpPlayer *player;
+    s32 base;
+
+    player = *(SndpPlayer **)((char *)D_80046DF4 + 0xC);
+    base = player->voices;
+    for (i = 0; i < player->voiceCount; i++) {
+        voice = (SndpVoice *)(i * 0x30 + base);
+        if (voice->sound == NULL) {
+            voice->sound = sound;
+            voice->priority = 5;
+            voice->unk28 = 0;
+            voice->gain = 1.0f;
+            voice->unk2E = 0x40;
+            voice->unk2F = 0;
+            voice->volume = (((AlSound *)sound)->volume * 0x7FFF) / 127;
+            return i;
+        }
+    }
+    return -1;
 }

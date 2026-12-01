@@ -1,26 +1,29 @@
-#include "common_local_source_339302416681.h"
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+s32 swapInterruptEnable(s32);
+void alLink(void *, void *);
+void alUnlink(void *);
 
-s32 func_800339C0(s32);
-void func_800382AC(void *, void *);
-void func_800382CC(void *);
+/* Removes every queued event of the given type from the event queue, folding
+ * each removed event's delta into the event after it, and links it back into
+ * the queue structure. Interrupts are disabled while the list is walked. */
+void alEvtqFlushType(void *evtq, s16 type) {
+    s32 savedInterrupts;
+    void *nextEvent;
+    void *event;
 
-void alEvtqFlushType(void *arg0, s16 arg1) {
-    s32 temp_s4;
-    void *temp_s1;
-    void *var_s0;
-
-    temp_s4 = func_800339C0(1);
-    var_s0 = *(void **)((s8 *)arg0 + 8);
-    while (var_s0 != NULL) {
-        temp_s1 = *(void **)var_s0;
-        if (*(s16 *)((s8 *)var_s0 + 0xC) == arg1) {
-            if (temp_s1 != NULL) {
-                *(s32 *)((s8 *)temp_s1 + 8) += *(s32 *)((s8 *)var_s0 + 8);
+    savedInterrupts = swapInterruptEnable(1);
+    event = *(void **)((s8 *)evtq + 8);
+    while (event != NULL) {
+        nextEvent = *(void **)event;
+        if (*(s16 *)((s8 *)event + 0xC) == type) {
+            if (nextEvent != NULL) {
+                *(s32 *)((s8 *)nextEvent + 8) += *(s32 *)((s8 *)event + 8);
             }
-            func_800382CC(var_s0);
-            func_800382AC(var_s0, arg0);
+            alUnlink(event);
+            alLink(event, evtq);
         }
-        var_s0 = temp_s1;
+        event = nextEvent;
     }
-    func_800339C0(temp_s4);
+    swapInterruptEnable(savedInterrupts);
 }

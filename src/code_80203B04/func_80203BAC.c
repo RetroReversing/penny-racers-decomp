@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 extern u8 D_8021E670[];
 
 void func_80203BAC(void)
@@ -16,3 +16,4 @@ loop:
         goto loop;
     }
 }
+

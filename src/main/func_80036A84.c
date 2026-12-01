@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,32 +14,33 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80036A84(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    f32 var_ft0;
-    f32 var_fv1;
-    s32 var_a1;
-    s32 var_v1;
+/* Scales value by a 16.16 fixed-point ratio raised to the power count >> 3, using repeated squaring. */ f32 func_80036A84(f32 value, s32 count, s32 ratioHi, s32 ratioLo) {
+    f32 result;
+    f32 ratio;
+    s32 steps;
+    s32 bit;
 
-    var_a1 = arg1 >> 3;
-    if (var_a1 == 0) {
-        return arg0;
+    steps = count >> 3;
+    if (steps == 0) {
+        return value;
     }
-    var_ft0 = 1.0f;
-    var_v1 = 0;
-    var_fv1 = ((f32) (arg2 << 0x10) + (f32) (arg3 & 0xFFFF)) / 65536.0f;
+    result = 1.0f;
+    bit = 0;
+    ratio = ((f32) (ratioHi << 0x10) + (f32) (ratioLo & 0xFFFF)) / 65536.0f;
 loop_3:
-    if (var_a1 & 1) {
-        var_ft0 *= var_fv1;
+    if (steps & 1) {
+        result *= ratio;
     }
-    var_a1 = var_a1 >> 1;
-    if (var_a1 != 0) {
-        var_v1 += 1;
-        var_fv1 *= var_fv1;
-        if (var_v1 >= 0x20) {
+    steps = steps >> 1;
+    if (steps != 0) {
+        bit += 1;
+        ratio *= ratio;
+        if (bit >= 0x20) {
 
         } else {
             goto loop_3;
         }
     }
-    return arg0 * var_ft0;
+    return value * result;
 }
+

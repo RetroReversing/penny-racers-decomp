@@ -1,22 +1,25 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+typedef struct N_Voice { struct N_Voice *next; u8 pad04[0x2D]; u8 key; u8 channel; u8 pad33[2]; u8 state; } N_Voice;
 
-void *__lookupVoice(u8 *arg0, s32 arg1, s32 arg2) {
-    u8 *v;
+/* Finds the first voice on the synth's list that matches channel and key and is not in state 3 or 4. */
+void *__lookupVoice(u8 *synth, s32 channel, s32 key) {
+    N_Voice *voice;
 
-    v = *(u8 **)(arg0 + 0x64);
-    if (v == 0) {
+    voice = *(N_Voice **)(synth + 0x64);
+    if (voice == 0) {
         return 0;
     }
-    arg1 &= 0xFF;
-    arg2 &= 0xFF;
+    channel &= 0xFF;
+    key &= 0xFF;
     while (1) {
-        if (v[0x32] == arg1 && v[0x31] == arg2) {
-            if (!((u32)(v[0x35] - 3) < 2)) {
-                return v;
+        if (voice->channel == channel && voice->key == key) {
+            if (!((u32)(voice->state - 3) < 2)) {
+                return voice;
             }
         }
-        v = *(u8 **)v;
-        if (v == 0) {
+        voice = voice->next;
+        if (voice == 0) {
             return 0;
         }
     }

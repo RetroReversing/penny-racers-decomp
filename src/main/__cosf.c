@@ -1,5 +1,5 @@
-#include "common_local_source_339302416750.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 /* identical to __cosf in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __cosf in V-RALLY (matched), with its names changed by decompdecomp */
  
@@ -3438,7 +3438,7 @@ static const fu	zero = {0x00000000};
 
 
 
-float
+/* Cosine of x (radians): reduces x modulo pi/2 in double precision, then evaluates a polynomial. Returns NaN for NaN input and 0 for huge arguments. */ float
 __cosf ( float x )
 {
 float	absx;
@@ -3458,8 +3458,6 @@ int	ix, xpt;
 
 	if ( xpt < 0x136 )
 	{
-		 
-
 		 
 
 
@@ -3491,9 +3489,10 @@ int	ix, xpt;
 		return ( -(float)result );
 	}
 
+
 	if ( x != x )
 	{
-		 
+		
 
 
 
@@ -3504,3 +3503,4 @@ int	ix, xpt;
 
 	return ( zero.f );
 }
+

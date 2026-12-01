@@ -1,5 +1,5 @@
-#include "common_local_source_339302417447.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,28 +14,29 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_801C6BB9;
-extern s8 D_801C7068;
+extern s8 cursorY;
+extern s8 cursorX;
 
-s32 func_8019A4F8(void) {
-    s32 var_v0;
+/* Returns the 4x4 grid cell index (0-15) for the cursor's position on the border ring of the track grid. */ s32 func_8019A4F8(void) {
+    s32 cell;
 
-    if (D_801C7068 == 0) {
-        if (D_801C6BB9 == 0) {
-            var_v0 = 0xA;
+    if (cursorX == 0) {
+        if (cursorY == 0) {
+            cell = 0xA;
         } else {
-            var_v0 = (-(D_801C6BB9 != 0x17) & 0xB) | 9;
+            cell = (-(cursorY != 0x17) & 0xB) | 9;
         }
-    } else if (D_801C7068 == 0x17) {
-        if (D_801C6BB9 == 0) {
-            var_v0 = 6;
+    } else if (cursorX == 0x17) {
+        if (cursorY == 0) {
+            cell = 6;
         } else {
-            var_v0 = (-(D_801C6BB9 != 0x17) & 7) | 5;
+            cell = (-(cursorY != 0x17) & 7) | 5;
         }
-    } else if (D_801C6BB9 == 0) {
-        var_v0 = 0xE;
+    } else if (cursorY == 0) {
+        cell = 0xE;
     } else {
-        var_v0 = (-(D_801C6BB9 != 0x17) & 0xF) | 0xD;
+        cell = (-(cursorY != 0x17) & 0xF) | 0xD;
     }
-    return var_v0 & 0xFF;
+    return cell & 0xFF;
 }
+

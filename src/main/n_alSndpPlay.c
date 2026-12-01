@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 typedef struct Evt
 {
     s16 type;
@@ -12,18 +12,19 @@ typedef struct Evt
 extern u8 *D_80046DF4;
 void alEvtqPostEvent(void *q, Evt *evt, s32 delay);
 
-void n_alSndpPlay(void)
+/* Queues the next pending sound-state event for the sound player when its current state is idle. */ void n_alSndpPlay(void)
 {
-    u8 *a0;
-    s32 base;
+    u8 *sndp;
+    s32 states;
     Evt ev;
 
-    a0 = *(u8 **)(D_80046DF4 + 0xC);
-    base = *(s32 *)(a0 + 0x40);
-    if (*(s32 *)(base + *(s32 *)(a0 + 0x3C) * 0x30 + 0x28) == 0)
+    sndp = *(u8 **)(D_80046DF4 + 0xC);
+    states = *(s32 *)(sndp + 0x40);
+    if (*(s32 *)(states + *(s32 *)(sndp + 0x3C) * 0x30 + 0x28) == 0)
     {
         ev.type = 0;
-        ev.val = base + *(s32 *)(a0 + 0x3C) * 0x30;
-        alEvtqPostEvent(a0 + 0x14, &ev, 0);
+        ev.val = states + *(s32 *)(sndp + 0x3C) * 0x30;
+        alEvtqPostEvent(sndp + 0x14, &ev, 0);
     }
 }
+

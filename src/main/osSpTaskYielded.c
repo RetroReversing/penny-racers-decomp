@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to osSpTaskYielded in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 u32 func_8003F0C0();
 s32 osSpTaskYielded(void *arg0)
@@ -15,3 +15,4 @@ s32 osSpTaskYielded(void *arg0)
   }
   return temp_a0;
 }
+

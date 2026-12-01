@@ -1,27 +1,28 @@
-#include "common_local_source_339302417249.h"
-
+#include "decompdecomp_sync_8e97415cd29f22d6593e.h"
+#line 1 "func.c"
 extern u8 D_80168D20[];
 extern u8 D_80168D28[];
 extern u8 D_80168D30[];
 extern u8 D_80189B34;
-extern s16 D_8021E1A2;
+extern s16 skipFirstRowFlag;
 
-u8 func_801497AC(u8 arg0) {
-    u8 var_a1;
-    u8 temp_a0;
+/* Maps a menu row flag to a row value through one of three tables, chosen by the current mode and skipFirstRowFlag; 0xFF means no row. */ u8 func_801497AC(u8 rowFlag) {
+    u8 result;
+    u8 index;
 
-    var_a1 = 0xFF;
-    if (arg0 != 0xFF) {
-        temp_a0 = arg0 & 7;
+    result = 0xFF;
+    if (rowFlag != 0xFF) {
+        index = rowFlag & 7;
         if (D_80189B34 == 2) {
-            if (D_8021E1A2 == 1) {
-                var_a1 = D_80168D28[temp_a0];
+            if (skipFirstRowFlag == 1) {
+                result = D_80168D28[index];
             } else {
-                var_a1 = D_80168D20[temp_a0];
+                result = D_80168D20[index];
             }
         } else {
-            var_a1 = D_80168D30[temp_a0];
+            result = D_80168D30[index];
         }
     }
-    return var_a1;
+    return result;
 }
+

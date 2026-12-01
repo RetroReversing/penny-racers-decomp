@@ -1,21 +1,22 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern u8 racerTimerFlags[];
 
-extern u8 D_8011F2FC[];
+/* Appends two display list commands that set the color for the racer's timer flag, if it is set (not 0xFF). */ void func_8015E404(s32 **gfxPtr, s32 racer) {
+    s32 *gfx0;
+    s32 *gfx1;
+    s32 offset;
 
-void func_8015E404(s32 **arg0, s32 arg1) {
-    s32 *p;
-    s32 *q;
-    s32 idx;
-
-    idx = (arg1 & 0xFFFF) * 0x64;
-    if (*(D_8011F2FC + idx) != 0xFF) {
-        p = *arg0;
-        *arg0 = p + 2;
-        p[0] = 0xB6000000;
-        p[1] = 0x3000;
-        q = *arg0;
-        *arg0 = q + 2;
-        q[0] = 0xFA000000;
-        q[1] = *(D_8011F2FC + idx) | ~0xFF;
+    offset = (racer & 0xFFFF) * 0x64;
+    if (*(racerTimerFlags + offset) != 0xFF) {
+        gfx0 = *gfxPtr;
+        *gfxPtr = gfx0 + 2;
+        gfx0[0] = 0xB6000000;
+        gfx0[1] = 0x3000;
+        gfx1 = *gfxPtr;
+        *gfxPtr = gfx1 + 2;
+        gfx1[0] = 0xFA000000;
+        gfx1[1] = *(racerTimerFlags + offset) | ~0xFF;
     }
 }
+

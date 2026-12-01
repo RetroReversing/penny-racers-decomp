@@ -1,37 +1,38 @@
-#include "common_local_source_339302416401.h"
+#include "decompdecomp_sync_8e97415cd29f22d6593e.h"
+#line 1 "func.c"
+extern f32 objDepth[];
 
-extern f32 D_800E1EE0[];
+/* Quicksorts order[lo..hi] by ascending objDepth; recurses on both halves. */ /* Quicksorts order[lo..hi] by objDepth, nearest-first; recurses on both halves. */ void func_800E08B4(s32 lo, s32 hi, u16 *order) {
+    s32 left;
+    s32 right;
+    f32 pivotDepth;
+    u16 swap;
 
-void func_800E08B4(s32 arg0, s32 arg1, u16 *arg2) {
-    s32 i;
-    s32 j;
-    f32 pivot;
-    u16 tmp;
-
-    pivot = D_800E1EE0[arg2[(arg0 + arg1) / 2]];
-    i = arg0;
-    j = arg1;
+    pivotDepth = objDepth[order[(lo + hi) / 2]];
+    left = lo;
+    right = hi;
     for (;;) {
-        while (D_800E1EE0[arg2[i]] < pivot) {
-            i++;
+        while (objDepth[order[left]] < pivotDepth) {
+            left++;
         }
-        while (pivot < D_800E1EE0[arg2[j]]) {
-            j--;
+        while (pivotDepth < objDepth[order[right]]) {
+            right--;
         }
-        if (i < j) {
-            tmp = arg2[i];
-            arg2[i] = arg2[j];
-            arg2[j] = tmp;/*__repair_loop_weight*/do {
-            i++;} while (0);
-            j--;
+        if (left < right) {
+            swap = order[left];
+            order[left] = order[right];
+            order[right] = swap;/*__repair_loop_weight*/do {
+            left++;} while (0);
+            right--;
         } else {
             break;
         }
     }
-    if (arg0 < i - 1) {
-        func_800E08B4(arg0, i - 1, arg2);
+    if (lo < left - 1) {
+        func_800E08B4(lo, left - 1, order);
     }
-    if (j + 1 < arg1) {
-        func_800E08B4(j + 1, arg1, arg2);
+    if (right + 1 < hi) {
+        func_800E08B4(right + 1, hi, order);
     }
 }
+

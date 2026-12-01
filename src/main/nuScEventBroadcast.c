@@ -1,24 +1,25 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 typedef struct NuScClient {
     struct NuScClient *next;
     void *msgQ;
     u16 eventMask;
 } NuScClient;
 
-extern NuScClient *D_800DDE88;
+extern NuScClient *nuScWaitList;
 s32 osSendMesg(void *mq, void *msg, s32 flags);
 
-void nuScEventBroadcast(u16 *arg0) {
-    NuScClient *s0;
+/* Sends the event message to every client on nuScWaitList whose event mask overlaps the message's event bits. */ void nuScEventBroadcast(u16 *eventMsg) {
+    NuScClient *client;
 
-    s0 = D_800DDE88;
-    if (s0 != NULL) {
+    client = nuScWaitList;
+    if (client != NULL) {
         do {
-            if (s0->eventMask & *arg0) {
-                osSendMesg(s0->msgQ, arg0, 0);
+            if (client->eventMask & *eventMsg) {
+                osSendMesg(client->msgQ, eventMsg, 0);
             }
-            s0 = s0->next;
-        } while (s0 != NULL);
+            client = client->next;
+        } while (client != NULL);
     }
 }
+

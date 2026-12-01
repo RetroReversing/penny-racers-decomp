@@ -1,22 +1,23 @@
-#include "common_local_source_339302417513.h"
+#include "decompdecomp_sync_8e97415cd29f22d6593e.h"
+#line 1 "func.c"
+/* Returns the signed difference from fromAngle to toAngle in degrees, wrapped into the -180..180 range. */ f32 func_801F9BE8(f32 fromAngle, f32 toAngle) {
+    f32 delta;
 
-f32 func_801F9BE8(f32 arg0, f32 arg1) {
-    f32 var_fa1;
-
-    var_fa1 = arg1 - arg0;
-    if (var_fa1 > 0.0f) {
-        if (var_fa1 > 180.0f) {
+    delta = toAngle - fromAngle;
+    if (delta > 0.0f) {
+        if (delta > 180.0f) {
             goto block_6;
         }
     } else {
-        if (-var_fa1 > 180.0f) {
+        if (-delta > 180.0f) {
 block_6:
-            if (var_fa1 > 0.0f) {
-                var_fa1 -= 360.0f;
+            if (delta > 0.0f) {
+                delta -= 360.0f;
             } else {
-                var_fa1 += 360.0f;
+                delta += 360.0f;
             }
         }
     }
-    return var_fa1;
+    return delta;
 }
+

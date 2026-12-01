@@ -1,18 +1,19 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 void *__n_allocParam(void);
-s32 func_8002E6E4(u8 *, s32, void *);
+s32 voiceParamEvent(u8 *, s32, void *);
 extern void *D_80046DF4;
-void n_alSynStopVoice(void *arg0)
+/* Queues a stop event for the voice's current sound, timed from the synth's sample count plus the sound's sample offset. */ void n_alSynStopVoice(void *voice)
 {
- if (*(void **)((u8 *)arg0+8)) {
- void *p = __n_allocParam();
- if(p) {
- s32 delta = *(s32 *)((u8 *)D_80046DF4+0x28) + *(s32 *)((u8 *)*(void **)((u8 *)arg0+8)+0x88);
- *(s16 *)((u8 *)p+8)=15;
- *(s32 *)p=0;
- *(s32 *)((u8 *)p+4)=delta;
- func_8002E6E4(*(u8 **)((u8 *)arg0+8),3,p);
+ if (*(void **)((u8 *)voice+8)) {
+ void *param = __n_allocParam();
+ if(param) {
+ s32 stopTime = *(s32 *)((u8 *)D_80046DF4+0x28) + *(s32 *)((u8 *)*(void **)((u8 *)voice+8)+0x88);
+ *(s16 *)((u8 *)param+8)=15;
+ *(s32 *)param=0;
+ *(s32 *)((u8 *)param+4)=stopTime;
+ voiceParamEvent(*(u8 **)((u8 *)voice+8),3,param);
  }
  }
 }
+

@@ -1,10 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to guMtxIdent in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct 
 {
   s32 m[4][4];
 } Mtx;
+
+/* Fills a 4x4 float matrix with the identity. */
 static __inline__ void identF(float mf[4][4])
 {
   int i, j;
@@ -13,6 +15,8 @@ static __inline__ void identF(float mf[4][4])
       if (i == j) mf[i][j] = 1.0;
       else mf[i][j] = 0.0;
 }
+
+/* Converts a float matrix to the N64 fixed-point Mtx layout (integer and fraction halves). */
 static __inline__ void f2l(float mf[4][4], Mtx *m)
 {
   int i, j;
@@ -29,9 +33,12 @@ static __inline__ void f2l(float mf[4][4], Mtx *m)
       *(af++) = ((e1 << 16) & 0xffff0000) | (e2 & 0xffff);
     }
 }
-void guMtxIdent(Mtx *m)
+
+/* Sets an N64 fixed-point matrix to the identity. */
+void guMtxIdent(Mtx *mtx)
 {
   float mf[4][4];
   identF(mf);
-  f2l(mf, m);
+  f2l(mf, mtx);
 }
+

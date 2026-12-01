@@ -1,11 +1,13 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 extern char D_8011F2F0;
-void func_8013EBB0(s32 arg0, f32 arg1, f32 arg2, f32 arg3)
+/* Subtracts (dx, dy, dz) from the position floats (offsets 0x18, 0x1C, 0x20) of the 0x64-byte record at objIndex. */ void func_8013EBB0(s32 objIndex, f32 dx, f32 dy, f32 dz)
 {
-  void *temp_v0;
-  temp_v0 = ((arg0 & 0xFFFF) * 0x64) + (&D_8011F2F0);
-  *((f32 *) (((char *) temp_v0) + 0x18)) = (f32) ((*((f32 *) (((char *) temp_v0) + 0x18))) - arg1);
-  *((f32 *) (((char *) temp_v0) + 0x1C)) = (f32) ((*((f32 *) (((char *) temp_v0) + 0x1C))) - arg2);
-  *((f32 *) (((char *) temp_v0) + 0x20)) = (f32) ((*((f32 *) (((char *) temp_v0) + 0x20))) - arg3);
+  void *record;
+  record = ((objIndex & 0xFFFF) * 0x64) + (&D_8011F2F0);
+  *((f32 *) (((char *) record) + 0x18)) = (f32) ((*((f32 *) (((char *) record) + 0x18))) - dx);
+  *((f32 *) (((char *) record) + 0x1C)) = (f32) ((*((f32 *) (((char *) record) + 0x1C))) - dy);
+  *((f32 *) (((char *) record) + 0x20)) = (f32) ((*((f32 *) (((char *) record) + 0x20))) - dz);
 }
+
+

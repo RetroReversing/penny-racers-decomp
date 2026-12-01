@@ -1,5 +1,5 @@
-#include "common_local_source_339302416962.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 /* identical to osJamMesg in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 /* identical to osJamMesg in V-RALLY (matched), with its names changed by decompdecomp */
  
@@ -2580,7 +2580,7 @@ extern s32 	osVersion;
 extern u32	osMemSize;	 
 extern s32	osAppNMIBuffer[];
 
-extern u64	osClockRate;
+extern u64	usableRamSize;
 
 extern OSIntMask __OSGlobalIntMask;	 
 
@@ -3454,7 +3454,7 @@ extern void __osSetCount(u32);
 extern u32  __osGetSR(void);
 extern void __osSetSR(u32);
 extern u32  func_8003EAC0(void);
-extern void func_8003EAE0(u32);
+extern void osRestoreIntMask(u32);
 extern u32  __osGetWatchLo(void);
 extern void __osSetWatchLo(u32);
 
@@ -4039,17 +4039,17 @@ extern struct __osThreadTail
 extern void func_8003E734(OSThread **);
 extern void __osDequeueThread(OSThread **, OSThread *);
 extern void __osEnqueueThread(OSThread **, OSThread *);
-extern OSThread *func_8003E884(OSThread **);
+extern OSThread *__osPopThread(OSThread **);
 extern void __osDispatchThread(void);
 extern void __osCleanupThread(void);
 
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osTimerInterrupt(void);
-extern u32 __osProbeTLB(void *);
+extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
-extern OSThread *D_800470E0;
+extern OSThread *runningThread;
 extern OSThread *__osActiveQueue;
 extern OSThread *__osFaultedThread;
 extern OSThread *__osRunQueue;
@@ -4080,19 +4080,17 @@ extern int __osDpDeviceBusy(void);
 
 
 
-s32 osJamMesg(OSMesgQueue* mq, OSMesg msg, s32 flag) {
+/* Puts a message at the front of a queue. If the queue is full, blocks when block is 1, * otherwise returns -1 without sending. Wakes a waiting thread if there is one. */ s32 osJamMesg(OSMesgQueue* mq, OSMesg msg, s32 block) {
     register u32 saveMask;
-
-
 
     saveMask = func_8003EAC0();
 
     while (mq->validCount >= mq->msgCount) {
-        if (flag == 1 ) {
-            D_800470E0->state = (1 << 3) ;
+        if (block == 1 ) {
+            runningThread->state = (1 << 3) ;
             func_8003E734(&mq->fullqueue);
         } else {
-            func_8003EAE0(saveMask);
+            osRestoreIntMask(saveMask);
             return -1;
         }
     }
@@ -4102,9 +4100,10 @@ s32 osJamMesg(OSMesgQueue* mq, OSMesg msg, s32 flag) {
     mq->validCount++;
 
     if (mq->mtqueue->next != 0 ) {
-        osStartThread(func_8003E884(&mq->mtqueue));
+        osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_8003EAE0(saveMask);
+    osRestoreIntMask(saveMask);
     return 0;
 }
+

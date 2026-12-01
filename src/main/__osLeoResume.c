@@ -1,33 +1,35 @@
-#include "common_local_source_339302417011.h"
-
-/* identical to __osLeoResume in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 extern char D_800D5D66[];
-extern char D_800470D8[];
+extern char __osRunQueue[];
 
-typedef struct Ring {
-    s32 *unk0;
-    s32 unk4;
-    s32 unk8;
-    s32 unkC;
-    s32 unk10;
-    s32 *unk14;
-} Ring;
+/* Message queue as laid out by osCreateMesgQueue. */
+typedef struct OsMesgQueue {
+    s32 *mtqueue;
+    s32 fullqueue;
+    s32 validCount;
+    s32 first;
+    s32 msgCount;
+    s32 *msg;
+} OsMesgQueue;
 
-s32 func_8003E884(void *, void *);
-void func_8003E83C(void *, s32);
+s32 __osPopThread(void *, void *);
+void __osEnqueueThread(void *, s32);
 
+/* Stores the pending message word in the current message queue, and makes a
+ * blocked receiver runnable if one is waiting. */
 void __osLeoResume(void) {
-    Ring *r;
+    OsMesgQueue *mq;
     s32 idx;
 
-    r = *(Ring **)(D_800D5D66 + 0x763A);
-    if (r != NULL) {
-        if (r->unk8 < r->unk10) {
-            idx = (r->unkC + r->unk8) % r->unk10;
-            r->unk14[idx] = *(s32 *)(D_800D5D66 + 0x763E);
-            r->unk8++;
-            if (*r->unk0 != 0) {
-                func_8003E83C(D_800470D8, func_8003E884(r, r));
+    mq = *(OsMesgQueue **)(D_800D5D66 + 0x763A);
+    if (mq != NULL) {
+        if (mq->validCount < mq->msgCount) {
+            idx = (mq->first + mq->validCount) % mq->msgCount;
+            mq->msg[idx] = *(s32 *)(D_800D5D66 + 0x763E);
+            mq->validCount++;
+            if (*mq->mtqueue != 0) {
+                __osEnqueueThread(__osRunQueue, __osPopThread(mq, mq));
             }
         }
     }

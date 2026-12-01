@@ -1,5 +1,5 @@
-#include "common_local_source_339302417542.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,16 +15,17 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_801FDA44();
-s32 func_801FE364();
-extern s32 D_80203AC0;
+s32 drawHighScoreScreen();
+extern s32 soundTestMode;
 
 void func_801FD9F8(s32 arg0, s32 arg1) {
-    switch (D_80203AC0) {                           /* irregular */
+    switch (soundTestMode) {                           /* irregular */
     case 0:
         func_801FDA44(arg0, arg1 & 0xFFFF);
         return;
     case 1:
-        func_801FE364(arg0, arg1 & 0xFFFF);
+        drawHighScoreScreen(arg0, arg1 & 0xFFFF);
         return;
     }
 }
+

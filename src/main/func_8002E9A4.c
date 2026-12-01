@@ -5,40 +5,40 @@ extern f64 D_8004A440;
 extern f64 D_8004A448;
 extern f64 D_8004A450;
 
-s16 func_8002E9A4(f64 arg0, f64 arg1, s32 arg4, u16 *arg5)
+/* Splits a position in [rangeMin, rangeMax] across segmentCount segments: returns the segment index and stores a 16-bit fraction in outFraction; a zero count returns a sentinel. */ s16 func_8002E9A4(f64 rangeMin, f64 rangeMax, s32 segmentCount, u16 *outFraction)
 {
-    f64 scale;
-    f64 d;
-    f64 e;
-    f64 f;
-    s32 i0;
-    s32 i1;
+    f64 segmentScale;
+    f64 scaledPos;
+    f64 roundedPos;
+    f64 fracScaled;
+    s32 segIndex;
+    s32 nextIndex;
     s32 t;
-    s16 ret;
+    s16 result;
 
-    if (arg4 == 0) {
-        if (arg0 <= arg1) {
-            *arg5 = 0xFFFF;
+    if (segmentCount == 0) {
+        if (rangeMin <= rangeMax) {
+            *outFraction = 0xFFFF;
             return 0x7FFF;
         }
-        *arg5 = 0;
+        *outFraction = 0;
         return 0;
     }
-    scale = D_8004A438 / (f64) arg4;
-    if (arg1 < D_8004A438) {
-        arg1 = D_8004A438;
+    segmentScale = D_8004A438 / (f64) segmentCount;
+    if (rangeMax < D_8004A438) {
+        rangeMax = D_8004A438;
     }
-    if (arg0 <= 0.0) {
-        arg0 = D_8004A438;
+    if (rangeMin <= 0.0) {
+        rangeMin = D_8004A438;
     }
-    d = ((arg1 - arg0) * scale) * D_8004A440;
-    i0 = (s32) d;
-    e = (d - (f64) (s16) i0) + D_8004A438;
-    i1 = (s32) e;
-    f = (e - (f64) (s16) i1) * D_8004A448;
-    i0--;
-    ret = (s16) (i0 + i1);
-    *arg5 = (u32) f;
-    return ret;
+    scaledPos = ((rangeMax - rangeMin) * segmentScale) * D_8004A440;
+    segIndex = (s32) scaledPos;
+    roundedPos = (scaledPos - (f64) (s16) segIndex) + D_8004A438;
+    nextIndex = (s32) roundedPos;
+    fracScaled = (roundedPos - (f64) (s16) nextIndex) * D_8004A448;
+    segIndex--;
+    result = (s16) (segIndex + nextIndex);
+    *outFraction = (u32) fracScaled;
+    return result;
 }
 

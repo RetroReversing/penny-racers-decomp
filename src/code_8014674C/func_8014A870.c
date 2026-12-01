@@ -1,50 +1,52 @@
-#include "common_local_source_339302417264.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 extern u32 D_801E9980;
 extern u32 D_801E9984;
 extern u32 D_801E9988;
 extern u32 D_801E998C;
-extern u32 D_801E9990;
-extern u32 D_801E9994;
-extern u32 D_801E99A8;
-extern u32 D_801E99AC;
+extern u32 btnPlayPressed;
+extern u32 btnStopPressed;
+extern u32 btnRightPressed;
+extern u32 btnLeftPressed;
 
-#define ENTRY(base) (*(u32 *)((u8 *)&(base) + arg2 * 0x70))
+#define ITEM_FIELD(base) (*(u32 *)((u8 *)&(base) + itemIndex * 0x70))
 
-s32 func_8014A870(u32 arg0, s32 arg1, s32 arg2)
+/* Builds the 8-bit input mask for menu item itemIndex: bits 0-3 are navigation flags allowed by the item's gate words, bits 4-7 are set for pressed play, stop, right and left buttons. */
+s32 func_8014A870(u32 tick, s32 lockMask, s32 itemIndex)
 {
     s32 flags = 0;
-    u32 v;
+    u32 gate;
 
-    if (arg2 < 4) {
-        v = ENTRY(D_801E9988);
-        if (v == 1 || (arg0 < v && !(v & arg1))) {
+    if (itemIndex < 4) {
+        gate = ITEM_FIELD(D_801E9988);
+        if (gate == 1 || (tick < gate && !(gate & lockMask))) {
             flags |= 0x1;
         }
-        v = ENTRY(D_801E998C);
-        if (v == 1 || (arg0 < v && !(v & arg1))) {
+        gate = ITEM_FIELD(D_801E998C);
+        if (gate == 1 || (tick < gate && !(gate & lockMask))) {
             flags |= 0x2;
         }
-        v = ENTRY(D_801E9980);
-        if (v == 1 || (arg0 < v && !(v & arg1))) {
+        gate = ITEM_FIELD(D_801E9980);
+        if (gate == 1 || (tick < gate && !(gate & lockMask))) {
             flags |= 0x8;
         }
-        v = ENTRY(D_801E9984);
-        if (v == 1 || (arg0 < v && !(v & arg1))) {
+        gate = ITEM_FIELD(D_801E9984);
+        if (gate == 1 || (tick < gate && !(gate & lockMask))) {
             flags |= 0x4;
         }
-        if (ENTRY(D_801E9990) == 1) {
+        if (ITEM_FIELD(btnPlayPressed) == 1) {
             flags |= 0x10;
         }
-        if (ENTRY(D_801E9994) == 1) {
+        if (ITEM_FIELD(btnStopPressed) == 1) {
             flags |= 0x20;
         }
-        if (ENTRY(D_801E99A8) == 1) {
+        if (ITEM_FIELD(btnRightPressed) == 1) {
             flags |= 0x40;
         }
-        if (ENTRY(D_801E99AC) == 1) {
+        if (ITEM_FIELD(btnLeftPressed) == 1) {
             flags |= 0x80;
         }
     }
     return flags & 0xFF;
 }
+

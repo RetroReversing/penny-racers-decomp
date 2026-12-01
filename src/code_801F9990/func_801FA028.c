@@ -1,61 +1,62 @@
-#include "common_local_source_339302417516.h"
+#include "decompdecomp_sync_d5032da1be64316c71f4.h"
+#line 1 "func.c"
+extern u16 atanTable[];
 
-extern u16 D_801FB230[];
+/* Angle of the vector (dx, dy) in whole degrees, 0-359: 0 is along +dx and 90 along +dy, read from a 64-entry atan table. */ s32 func_801FA028(f32 dx, f32 dy) {
+    f32 absDx;
+    f32 absDy;
+    s32 angle;
+    s32 mirrored;
 
-s32 func_801FA028(f32 arg0, f32 arg1) {
-    f32 ft0;
-    f32 fv1;
-    s32 v1;
-    s32 d;
-
-    if (arg0 > 0.0f) {
-        ft0 = arg0;
+    if (dx > 0.0f) {
+        absDx = dx;
     } else {
-        ft0 = -arg0;
+        absDx = -dx;
     }
-    if (arg1 > 0.0f) {
-        fv1 = arg1;
+    if (dy > 0.0f) {
+        absDy = dy;
     } else {
-        fv1 = -arg1;
+        absDy = -dy;
     }
-    if (ft0 == 0.0f) {
-        if (arg1 > 0.0f) {
+    if (absDx == 0.0f) {
+        if (dy > 0.0f) {
             return 0x5A;
         }
         return 0x10E;
     }
-    if (fv1 == 0.0f) {
-        if (arg0 > 0.0f) {
+    if (absDy == 0.0f) {
+        if (dx > 0.0f) {
             return 0;
         }
         return 0xB4;
     }
-    if (ft0 == fv1) {
-        if (arg0 > 0.0f) {
-            if (arg1 > 0.0f) {
+    if (absDx == absDy) {
+        if (dx > 0.0f) {
+            if (dy > 0.0f) {
                 return 0x2D;
             }
             return 0x13B;
         }
-        if (arg1 > 0.0f) {
+        if (dy > 0.0f) {
             return 0x87;
         }
         return 0xE1;
     }
-    if (fv1 < ft0) {
-        v1 = D_801FB230[(s32)((fv1 * 64.0f) / ft0)];
+    if (absDy < absDx) {
+        angle = atanTable[(s32)((absDy * 64.0f) / absDx)];
     } else {
-        v1 = 0x5A - D_801FB230[(s32)((ft0 * 64.0f) / fv1)];
+        angle = 0x5A - atanTable[(s32)((absDx * 64.0f) / absDy)];
     }
-    if (arg1 < 0.0f) {
-        if (arg0 < 0.0f) {
-            return (v1 + 0xB4) & 0xFFFF;
+    if (dy < 0.0f) {
+        if (dx < 0.0f) {
+            return (angle + 0xB4) & 0xFFFF;
         }
-        d = 0x168 - (v1 & 0xFFFF);
-        return (d - (d / 360) * 360) & 0xFFFF;
+        mirrored = 0x168 - (angle & 0xFFFF);
+        return (mirrored - (mirrored / 360) * 360) & 0xFFFF;
     }
-    if (arg0 < 0.0f) {
-        return (0xB4 - v1) & 0xFFFF;
+    if (dx < 0.0f) {
+        return (0xB4 - angle) & 0xFFFF;
     }
-    return v1 & 0xFFFF;
+    return angle & 0xFFFF;
 }
+

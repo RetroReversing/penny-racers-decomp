@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,12 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u32 D_801FB2F0;
+extern u32 randomSeed;
 
 u32 func_801FA30C(void) {
     u32 temp_v0;
 
-    temp_v0 = (D_801FB2F0 * 0x41C64E6D) + 0x3039;
-    D_801FB2F0 = temp_v0;
+    temp_v0 = (randomSeed * 0x41C64E6D) + 0x3039;
+    randomSeed = temp_v0;
     return temp_v0 >> 0x10;
 }
+

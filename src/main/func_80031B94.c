@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 s32 func_80031B94(void *arg0, s32 arg1)
 {
     s32 t;
@@ -10,3 +10,4 @@ s32 func_80031B94(void *arg0, s32 arg1)
     }
     return 0x3E8;
 }
+

@@ -1,5 +1,5 @@
-#include "common_local_source_339302416783.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 typedef u64 OSTime;
 typedef void *OSMesg;
 typedef struct OSMesgQueue_s OSMesgQueue;
@@ -12,53 +12,54 @@ typedef struct OSTimer_s {
     OSMesg msg;
 } OSTimer;
 
-extern OSTimer *D_800470F0;
-extern u32 D_800DA1DC;
+extern OSTimer *timerQueueHead;
+extern u32 lastTimerCount;
 extern s32 osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern void __osSetTimerIntr(OSTime);
-extern void func_8003EBC0(u32);
-extern u32 func_8003EA20(void);
+extern void osSetCompare(u32);
+extern u32 osGetCount(void);
 extern OSTime func_80034530(OSTimer *);
 
-void __osTimerInterrupt(void) {
-    OSTimer* t;
-    u32 count;
-    u32 elapsed_cycles;
+/* Timer interrupt: fires every timer whose remaining time has run out, re-arms periodic timers, and programs the compare register for the next one. */ void __osTimerInterrupt(void) {
+    OSTimer* timer;
+    u32 now;
+    u32 elapsed;
 
-    if (D_800470F0->next == D_800470F0) {
+    if (timerQueueHead->next == timerQueueHead) {
         return;
     }
     for (;;) {
-        t = D_800470F0->next;
+        timer = timerQueueHead->next;
 
-        if (t == D_800470F0) {
-            func_8003EBC0(0);
-            D_800DA1DC = 0;
+        if (timer == timerQueueHead) {
+            osSetCompare(0);
+            lastTimerCount = 0;
             break;
         }
 
-        count = func_8003EA20();
-        elapsed_cycles = count - D_800DA1DC;
-        D_800DA1DC = count;
+        now = osGetCount();
+        elapsed = now - lastTimerCount;
+        lastTimerCount = now;
 
-        if (elapsed_cycles < t->value) {
-            t->value -= elapsed_cycles;
-            __osSetTimerIntr(t->value);
+        if (elapsed < timer->value) {
+            timer->value -= elapsed;
+            __osSetTimerIntr(timer->value);
             break;
         }
 
-        t->prev->next = t->next;
-        t->next->prev = t->prev;
-        t->next = 0;
-        t->prev = 0;
+        timer->prev->next = timer->next;
+        timer->next->prev = timer->prev;
+        timer->next = 0;
+        timer->prev = 0;
 
-        if (t->mq != 0) {
-            osSendMesg(t->mq, t->msg, 0);
+        if (timer->mq != 0) {
+            osSendMesg(timer->mq, timer->msg, 0);
         }
 
-        if (t->interval != 0) {
-            t->value = t->interval;
-            func_80034530(t);
+        if (timer->interval != 0) {
+            timer->value = timer->interval;
+            func_80034530(timer);
         }
     }
 }
+

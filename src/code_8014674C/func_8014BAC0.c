@@ -1,22 +1,24 @@
-#include "common_local_source_339302417280.h"
-
-s32 func_8014A870(s32, s32, s32);
-extern s16 D_8021E1A2;
-s32 func_8014BAC0(void)
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+s32 getMenuNavMask(s32, s32, s32);
+extern s16 skipFirstRowFlag;
+/* ORs the menu navigation mask of every row from 0 to skipFirstRowFlag and returns the low byte. */ s32 func_8014BAC0(void)
 {
-  s32 var_s0;
+  s32 row;
   volatile short pad;
-  s32 var_s1;
-  var_s1 = 0;
-  var_s0 = 0;
-  if ((D_8021E1A2 + 1) > 0)
+  s32 mask;
+  mask = 0;
+  row = 0;
+  if ((skipFirstRowFlag + 1) > 0)
   {
     do
     {
-      var_s1 |= func_8014A870(0x14, 3, var_s0);
-      var_s0 += 1;
+      mask |= getMenuNavMask(0x14, 3, row);
+      row += 1;
     }
-    while (var_s0 < (D_8021E1A2 + 1));
+    while (row < (skipFirstRowFlag + 1));
   }
-  return var_s1 & 0xFF;
+  return mask & 0xFF;
 }
+
+

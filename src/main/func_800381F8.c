@@ -1,7 +1,7 @@
-#include "common.h"
-
-/* identical to func_80032230 (matched), with its names changed by decompdecomp */
-/* identical to func_800381F8 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+/* identical to midiReadVarLen (matched), with its names changed by decompdecomp */
+/* identical to seqReadVarLen (matched), with its names changed by decompdecomp */
 int func_800381F8(void *arg0) {
     u8 *temp_v0;
     u8 *temp_v1_2;
@@ -22,3 +22,4 @@ int func_800381F8(void *arg0) {
     }
     return var_a0;
 }
+

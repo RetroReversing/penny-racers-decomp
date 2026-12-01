@@ -1,7 +1,8 @@
-#include "common_local_source_339302416580.h"
-
-extern volatile int D_80092C00;
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+extern volatile int gfxPendingTasks;
 
 void func_80028B50(void) {
-    while (D_80092C00) {}
+    while (gfxPendingTasks) {}
 }
+

@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* identical to func_8003A9AC (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 typedef struct
 {
       u8 dummy;
@@ -19,9 +18,11 @@ typedef struct {
     u8  errno;
 } OSContStatus;
 
-extern u8 D_800DD3E0[];
-extern u8 D_8006FE78;
+extern u8 osPfsPifRam[];
+extern u8 osMaxControllers;
 
+/* Reads each controller's init response from the PIF RAM into data[], and
+ * sets a bit in *pattern for every controller that is connected. */
 void func_80041100(u8 *pattern, OSContStatus *data)
 {
     u8 *ptr;
@@ -29,9 +30,9 @@ void func_80041100(u8 *pattern, OSContStatus *data)
     int i;
     u8 bits = 0;
 
-    ptr = D_800DD3E0;
+    ptr = osPfsPifRam;
 
-    for (i = 0; i < D_8006FE78; i++, ptr += sizeof(requestformat), data++) {
+    for (i = 0; i < osMaxControllers; i++, ptr += sizeof(requestformat), data++) {
         requestformat = *((__OSContRequesFormat *)ptr);
         data->errno = ((requestformat.rxsize & 0xC0) >> 4);
 

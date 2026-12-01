@@ -1,22 +1,23 @@
-#include "common_local_source_339302417257.h"
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+/* Clears (op 0), sets (op 1) or toggles (op 2) one bit of mask and returns the new mask. */ s32 func_8014A030(s32 mask, s32 bit, s32 op) {
+    s32 bitValue;
+    s32 result;
 
-s32 func_8014A030(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_v1;
-    s32 var_a0;
-
-    temp_v1 = 1;
-    var_a0 = arg0;
-    temp_v1 = temp_v1 << arg1;
-    switch (arg2) {
+    bitValue = 1;
+    result = mask;
+    bitValue = bitValue << bit;
+    switch (op) {
     case 0:
-        var_a0 &= ~temp_v1;
+        result &= ~bitValue;
         break;
     case 2:
-        var_a0 ^= temp_v1;
+        result ^= bitValue;
         break;
     case 1:
-        var_a0 |= temp_v1;
+        result |= bitValue;
         break;
     }
-    return var_a0;
+    return result;
 }
+

@@ -1,9 +1,10 @@
-#include "common.h"
-
-extern s32 D_8006FB30;
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern s32 gfxBlankAfterTask;
 void osViBlack(s32);
 
 void nuGfxDisplayOff(void) {
-    D_8006FB30 = 0;
+    gfxBlankAfterTask = 0;
     osViBlack(1);
 }
+

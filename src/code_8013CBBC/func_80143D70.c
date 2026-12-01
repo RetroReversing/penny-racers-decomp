@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,17 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800294A0();
-extern char D_3B7C00[];
-extern char D_3E4880[];
+s32 dmaRomToRam();
+extern char segmentRomStart[];
+extern char segmentRomEnd[];
 extern s32 D_80168BB0;
-extern u8 D_8021B01A;
-extern char D_802D6890[];
+extern u8 segmentReloadPending;
+extern char segmentRamStart[];
 
-void func_80143D70(void) {
-    func_800294A0(D_3B7C00, D_802D6890, D_3E4880 - D_3B7C00);
-    if (D_8021B01A == 1) {
+/* Copies the game segment from ROM into RAM; if a reload is pending, sets the load progress to 50 and clears the pending flag. */ void func_80143D70(void) {
+    dmaRomToRam(segmentRomStart, segmentRamStart, segmentRomEnd - segmentRomStart);
+    if (segmentReloadPending == 1) {
         D_80168BB0 = 0x32;
-        D_8021B01A = 0;
+        segmentReloadPending = 0;
     }
 }
+

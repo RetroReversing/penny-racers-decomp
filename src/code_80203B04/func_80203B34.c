@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -22,20 +22,21 @@ extern char D_8021E211[];
 extern char D_8021E212[];
 extern char D_8021E213[];
 
-void func_80203B34(void) {
-    s32 temp_v0;
-    s32 var_v1;
+/* Clears the six name-buffer bytes of each of the four slots, plus the per-slot byte at D_8021E185. */ void func_80203B34(void) {
+    s32 slotOff;
+    s32 slot;
 
-    var_v1 = 0;
+    slot = 0;
     do {
-        temp_v0 = var_v1 * 9;
-        *(D_8021E20E + temp_v0) = 0;
-        *(D_8021E20F + temp_v0) = 0;
-        *(D_8021E210 + temp_v0) = 0;
-        *(D_8021E211 + temp_v0) = 0;
-        *(D_8021E212 + temp_v0) = 0;
-        *(D_8021E213 + temp_v0) = 0;
-        *(D_8021E185 + var_v1) = 0;
-        var_v1 += 1;
-    } while (var_v1 < 4);
+        slotOff = slot * 9;
+        *(D_8021E20E + slotOff) = 0;
+        *(D_8021E20F + slotOff) = 0;
+        *(D_8021E210 + slotOff) = 0;
+        *(D_8021E211 + slotOff) = 0;
+        *(D_8021E212 + slotOff) = 0;
+        *(D_8021E213 + slotOff) = 0;
+        *(D_8021E185 + slot) = 0;
+        slot += 1;
+    } while (slot < 4);
 }
+

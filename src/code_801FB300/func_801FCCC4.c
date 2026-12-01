@@ -1,22 +1,23 @@
-#include "common_local_source_339302417534.h"
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+s32 freeObject();
+extern u8 racerTimerFlags[];
 
-s32 func_800DECCC();
-extern u8 D_8011F2FC[];
-
-void func_801FCCC4(void **arg0, s32 arg1)
+/* Steps an object's fade timer down by 2 and emits a G_SETPRIMCOLOR command for it while it is still visible; otherwise frees the object. */ void func_801FCCC4(void **dlPtr, s32 objId)
 {
-  s32 temp_v1;
-  void *temp_a0;
+  s32 offset;
+  void *dl;
 
-  temp_v1 = (arg1 & 0xFFFF) * 0x64;
-  if (((u8)(*(D_8011F2FC + temp_v1))) >= 3U)
+  offset = (objId & 0xFFFF) * 0x64;
+  if (((u8)(*(racerTimerFlags + offset))) >= 3U)
   {
-    *(D_8011F2FC + temp_v1) = (*(D_8011F2FC + temp_v1)) - 2;
-    temp_a0 = *arg0;
-    *arg0 = temp_a0 + 8;
-    *((s32 *)(((char *)temp_a0) + 0)) = 0xFA000000;
-    *((s32 *)(((char *)temp_a0) + 4)) = (s32)((*(D_8011F2FC + temp_v1)) | 0xC8C8C800);
+    *(racerTimerFlags + offset) = (*(racerTimerFlags + offset)) - 2;
+    dl = *dlPtr;
+    *dlPtr = dl + 8;
+    *((s32 *)(((char *)dl) + 0)) = 0xFA000000;
+    *((s32 *)(((char *)dl) + 4)) = (s32)((*(racerTimerFlags + offset)) | 0xC8C8C800);
     return;
   }
-  func_800DECCC(arg1 & 0xFFFF);
+  freeObject(objId & 0xFFFF);
 }
+

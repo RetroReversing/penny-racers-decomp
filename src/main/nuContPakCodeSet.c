@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,10 +15,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8003DAA0();
-extern char D_80046D60[];
-extern char D_80046D64[];
+extern char pfsCompanyCode[];
+extern char pfsGameCode[];
 
 void nuContPakCodeSet(s32 arg0, s32 *arg1) {
-    func_8003DAA0(arg0, &D_80046D60, (s32 *)2);
-    func_8003DAA0(arg1, &D_80046D64, 4);
+    func_8003DAA0(arg0, &pfsCompanyCode, (s32 *)2);
+    func_8003DAA0(arg1, &pfsGameCode, 4);
 }
+

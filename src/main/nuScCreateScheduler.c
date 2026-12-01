@@ -1,12 +1,12 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 extern u8 D_800473F0[];
 extern u8 D_8005FCC0[];
 extern u8 D_80061CC0[];
 extern u8 D_80063CC0[];
-extern u8 D_800DDE8C[];
+extern u8 curGfxTask[];
 extern s16 D_800DD822;
-extern s32 D_800DDE88;
+extern s32 nuScWaitList;
 extern s32 D_800DDE90;
 extern s32 D_800DDE94;
 extern s32 D_800DDE98;
@@ -14,7 +14,7 @@ extern void nuScEventHandler(void *);
 extern void nuScExecuteAudio(void *);
 extern void nuScExecuteGraphics(void *);
 
-void nuScCreateScheduler(s32 arg0, s32 arg1) {
+/* Creates the scheduler: sets up its message queues and VI manager, then starts the event, audio and graphics threads. */ void nuScCreateScheduler(s32 tvType, s32 retraceMsgCount) {
     u8 *base;
     u8 *temp_s2;
     u8 *temp_s4;
@@ -25,13 +25,13 @@ void nuScCreateScheduler(s32 arg0, s32 arg1) {
     u8 *temp_s0;
     s32 temp_s5;
 
-    base = (u8 *)D_800DDE8C;
+    base = (u8 *)curGfxTask;
     temp_s2 = base - 0x5F8;
-    temp_s5 = arg1 & 0xFF;
+    temp_s5 = retraceMsgCount & 0xFF;
     *(s32 *)base = 0;
     D_800DDE90 = 0;
     D_800DDE94 = 0;
-    D_800DDE88 = 0;
+    nuScWaitList = 0;
     *(s16 *)(base - 0x66C) = 1;
     D_800DD822 = 2;
     D_800DDE98 = temp_s5;
@@ -44,7 +44,7 @@ void nuScCreateScheduler(s32 arg0, s32 arg1) {
     osCreateMesgQueue(base - 0x668, base - 0x650, 8);
     osCreateMesgQueue(base - 0x550, base - 0x538, 8);
     osCreateViManager(0xFE);
-    osViSetMode(((arg0 & 0xFF) * 0x50) + D_800473F0);
+    osViSetMode(((tvType & 0xFF) * 0x50) + D_800473F0);
     osViBlack(1);
     osViSetEvent(temp_s2, 0x29A, temp_s5);
     osSetEventMesg(4, temp_s4, 0x29B);
@@ -61,3 +61,4 @@ void nuScCreateScheduler(s32 arg0, s32 arg1) {
     osCreateThread(temp_s0, 0x11, nuScExecuteGraphics, temp_s1, D_80063CC0, 0x64);
     osStartThread(temp_s0);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 void *__mapVoice(u8 *arg0, s8 arg1, s8 arg2, s8 arg3) {
     void *temp_v1;
 
@@ -20,3 +20,4 @@ void *__mapVoice(u8 *arg0, s8 arg1, s8 arg2, s8 arg3) {
     }
     return temp_v1;
 }
+

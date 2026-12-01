@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,24 +16,25 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
-s32 __nextSampleTime(void *arg0, void **arg1) {
-    s32 var_s1;
-    void *var_a0;
+/* Finds the pending synth event with the smallest delay from the current time, stores it in *nextEvent, and returns its time. */ s32 __nextSampleTime(void *synth, void **nextEvent) {
+    s32 bestDelta;
+    void *event;
 
-    var_s1 = 0x7FFFFFFF;
-    if (M2C_FIELD(arg0, void **, 0) == NULL) {
+    bestDelta = 0x7FFFFFFF;
+    if (M2C_FIELD(synth, void **, 0) == NULL) {
         func_800346B0("EX", "synthesizer.c", 0x133);
     }
-    *arg1 = NULL;
-    var_a0 = M2C_FIELD(arg0, void **, 0);
-    if (var_a0 != NULL) {
+    *nextEvent = NULL;
+    event = M2C_FIELD(synth, void **, 0);
+    if (event != NULL) {
         do {
-            if ((M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20)) < var_s1) {
-                *arg1 = var_a0;
-                var_s1 = M2C_FIELD(var_a0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20);
+            if ((M2C_FIELD(event, s32 *, 0x10) - M2C_FIELD(synth, s32 *, 0x20)) < bestDelta) {
+                *nextEvent = event;
+                bestDelta = M2C_FIELD(event, s32 *, 0x10) - M2C_FIELD(synth, s32 *, 0x20);
             }
-            var_a0 = M2C_FIELD(var_a0, void **, 0);
-        } while (var_a0 != NULL);
+            event = M2C_FIELD(event, void **, 0);
+        } while (event != NULL);
     }
-    return M2C_FIELD(*arg1, s32 *, 0x10);
+    return M2C_FIELD(*nextEvent, s32 *, 0x10);
 }
+

@@ -1,59 +1,60 @@
-#include "common.h"
-
-void func_800DE41C(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_800E067C();
-void func_8013ADA8(void);
-void func_801FA338(s32);
-void func_8021F6A0(s32);
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void interpolateObjPositions();
+void maybeSpawnTimerObject(void);
+void seedRandom(s32);
+void initRowTable(s32);
 void func_8022F780(u16);
 void func_8022FE50(s32, s32, s32, s32);
-void func_802306F0(u8);
+void assignCarSlots(u8);
 void func_802312F8(s32);
-void func_80231A0C();
-void func_80231E30();
-void func_80232360(s32, s32);
-extern u16 D_8006FAF0[];
+void initSceneBackdrop();
+void createStageObjects();
+void setPlayerSetType(s32, s32);
+extern u16 stageState[];
 extern s8 D_8006FB14[];
-extern s16 D_800DB1B8[];
+extern s16 sRowBoard[];
 extern u8 D_8012FFF0[];
 extern s8 D_8021E144;
-extern u16 D_8021E18C;
+extern u16 menuCursorState;
 extern u8 D_8021EEB2;
 
-void func_8021A994(void)
+/* Sets up the stage scene: backdrop, stage objects, row board, car slots, and the per-slot and scene objects. */ void func_8021A994(void)
 {
-    u16 i;
-    func_801FA338(0);
-    func_80231A0C();
-    *(u16 *)((u8 *)D_8006FAF0 + 0x20) = (u16) (D_8021E18C + 1);
-    func_80231E30();
+    u16 slot;
+    seedRandom(0);
+    initSceneBackdrop();
+    *(u16 *)((u8 *)stageState + 0x20) = (u16) (menuCursorState + 1);
+    createStageObjects();
     D_8021E144 = 1;
-    func_8022F780(*(u16 *)((u8 *)D_8006FAF0 + 0x20));
+    func_8022F780(*(u16 *)((u8 *)stageState + 0x20));
     D_8021E144 = 0;
-    func_800E067C();
+    interpolateObjPositions();
     func_802312F8(0);
-    func_802306F0(D_8021EEB2);
-    i = 0;
+    assignCarSlots(D_8021EEB2);
+    slot = 0;
     do {
-        func_8022FE50(i & 0xFF, i & 0xFF, i & 0xFF, 1);
-        i += 1;
-    } while (i < 6);
-    func_8021F6A0(1);
+        func_8022FE50(slot & 0xFF, slot & 0xFF, slot & 0xFF, 1);
+        slot += 1;
+    } while (slot < 6);
+    initRowTable(1);
     *(s8 *)((u8 *)D_8006FB14 + 4) = 1;
-    func_800DE41C(0, 0, 3, 0, 0x80, 1, 0, D_8012FFF0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    D_800DB1B8[0x2114 / 2] = 0xA0;
-    D_800DB1B8[0x2116 / 2] = 0x78;
-    D_800DB1B8[0x2110 / 2] = 0xA0;
-    D_800DB1B8[0x2112 / 2] = 0x3C;
-    D_800DB1B8[0x2128 / 2] = 0xA0;
-    D_800DB1B8[0x212A / 2] = 0x3C;
-    D_800DB1B8[0x212C / 2] = 0x140;
-    D_800DB1B8[0x212E / 2] = 0xB4;
-    func_8013ADA8();
-    func_80232360(0, 1);
-    func_80232360(1, 1);
-    func_80232360(2, 0);
-    func_80232360(3, 1);
-    func_80232360(4, 1);
-    func_80232360(5, 2);
+    objCreate(0, 0, 3, 0, 0x80, 1, 0, D_8012FFF0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    sRowBoard[0x2114 / 2] = 0xA0;
+    sRowBoard[0x2116 / 2] = 0x78;
+    sRowBoard[0x2110 / 2] = 0xA0;
+    sRowBoard[0x2112 / 2] = 0x3C;
+    sRowBoard[0x2128 / 2] = 0xA0;
+    sRowBoard[0x212A / 2] = 0x3C;
+    sRowBoard[0x212C / 2] = 0x140;
+    sRowBoard[0x212E / 2] = 0xB4;
+    maybeSpawnTimerObject();
+    setPlayerSetType(0, 1);
+    setPlayerSetType(1, 1);
+    setPlayerSetType(2, 0);
+    setPlayerSetType(3, 1);
+    setPlayerSetType(4, 1);
+    setPlayerSetType(5, 2);
 }
+

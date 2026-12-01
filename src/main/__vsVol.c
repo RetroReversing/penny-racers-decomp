@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __vsVol(void *arg0, void *arg1) {
-    return (s32) (((s32) (M2C_FIELD(arg0, u8 *, 0x36) * M2C_FIELD(arg0, u8 *, 0x33) * M2C_FIELD(arg0, u8 *, 0x30)) >> 6) * ((s32) (M2C_FIELD(M2C_FIELD(arg0, void **, 0x20), u8 *, 0xD) * M2C_FIELD(arg1, s16 *, 0x32) * M2C_FIELD(((M2C_FIELD(arg0, u8 *, 0x31) * 0x10) + M2C_FIELD(arg1, s32 *, 0x60)), u8 *, 9)) >> 0xE) * 2) >> 0x10;
+/* Combines the voice's own volume bytes with its channel and sound volumes into one 16-bit-scaled volume. */ s32 __vsVol(void *voice, void *channel) {
+    return (s32) (((s32) (M2C_FIELD(voice, u8 *, 0x36) * M2C_FIELD(voice, u8 *, 0x33) * M2C_FIELD(voice, u8 *, 0x30)) >> 6) * ((s32) (M2C_FIELD(M2C_FIELD(voice, void **, 0x20), u8 *, 0xD) * M2C_FIELD(channel, s16 *, 0x32) * M2C_FIELD(((M2C_FIELD(voice, u8 *, 0x31) * 0x10) + M2C_FIELD(channel, s32 *, 0x60)), u8 *, 9)) >> 0xE) * 2) >> 0x10;
 }
+

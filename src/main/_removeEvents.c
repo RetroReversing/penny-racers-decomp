@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,29 +14,30 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800339C0(s32);                             /* extern */
+s32 swapInterruptEnable(s32);                             /* extern */
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
 
-void _removeEvents(void *arg0, s32 arg1) {
-    s32 temp_s4;
-    void *temp_s1;
-    void *var_s0;
+/* With interrupts disabled, relinks every event in queue's list whose key equals matchKey, folding its delta into the following event. */ void _removeEvents(void *queue, s32 matchKey) {
+    s32 savedInterrupts;
+    void *nextEvent;
+    void *event;
 
-    temp_s4 = func_800339C0(1);
-    var_s0 = M2C_FIELD(arg0, void **, 8);
-    if (var_s0 != NULL) {
+    savedInterrupts = swapInterruptEnable(1);
+    event = M2C_FIELD(queue, void **, 8);
+    if (event != NULL) {
         do {
-            temp_s1 = M2C_FIELD(var_s0, void **, 0);
-            if (M2C_FIELD(var_s0, s32 *, 0x10) == arg1) {
-                if (temp_s1 != NULL) {
-                    M2C_FIELD(temp_s1, s32 *, 8) = (s32) (M2C_FIELD(temp_s1, s32 *, 8) + M2C_FIELD(var_s0, s32 *, 8));
+            nextEvent = M2C_FIELD(event, void **, 0);
+            if (M2C_FIELD(event, s32 *, 0x10) == matchKey) {
+                if (nextEvent != NULL) {
+                    M2C_FIELD(nextEvent, s32 *, 8) = (s32) (M2C_FIELD(nextEvent, s32 *, 8) + M2C_FIELD(event, s32 *, 8));
                 }
-                alUnlink(var_s0);
-                alLink(var_s0, arg0);
+                alUnlink(event);
+                alLink(event, queue);
             }
-            var_s0 = temp_s1;
-        } while (var_s0 != NULL);
+            event = nextEvent;
+        } while (event != NULL);
     }
-    func_800339C0(temp_s4);
+    swapInterruptEnable(savedInterrupts);
 }
+

@@ -1,24 +1,25 @@
-#include "common_local_source_339302417247.h"
+#include "decompdecomp_sync_461454c3d42fc01f8e99.h"
+#line 1 "func.c"
+extern u16 pickListMatches[];
+extern u16 pickLists[][150];
 
-extern u16 D_8018A288[];
-extern u16 D_8018D140[][150];
+/* Fills pickListMatches with the entries of pickLists[listIdx] (first count) whose category bits match and that are not flagged 0x1000; returns the last match index, or -1 if none. */ s32 func_801496B0(u8 listIdx, u16 category, u8 count) {
+    s32 j;
+    s32 matchCount;
+    u16 entry;
 
-s32 func_801496B0(u8 arg0, u16 arg1, u8 arg2) {
-    s32 i;
-    s32 count;
-    u16 v;
-
-    for (i = 0; i < 32; i++) {
-        D_8018A288[i] = 0xFFFF;
+    for (j = 0; j < 32; j++) {
+        pickListMatches[j] = 0xFFFF;
     }
-    arg1 = (arg1 << 8) & 0x700;
-    count = 0;
-    for (i = 0; i < arg2; i++) {
-        v = D_8018D140[arg0][i];
-        if (((v & 0x700) == arg1) && !(v & 0x1000)) {
-            D_8018A288[count] = v;
-            count++;
+    category = (category << 8) & 0x700;
+    matchCount = 0;
+    for (j = 0; j < count; j++) {
+        entry = pickLists[listIdx][j];
+        if (((entry & 0x700) == category) && !(entry & 0x1000)) {
+            pickListMatches[matchCount] = entry;
+            matchCount++;
         }
     }
-    return count - 1;
+    return matchCount - 1;
 }
+

@@ -1,18 +1,19 @@
-#include "common_local_source_339302417284.h"
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+void liftCopyFlags(s32);
+extern char playerSlots[];
 
-void func_8013AE60(s32);
-extern char D_8011F32E[];
-
-void func_8014C080(u16 arg0)
+/* Calls liftCopyFlags for the slot, then advances its 16-bit phase by 8 and wraps it at 0x100. */ void func_8014C080(u16 slot)
 {
-    u16 v;
-    s32 off;
+    u16 prevPhase;
+    s32 slotOffset;
 
-    func_8013AE60(arg0);
-    off = arg0 * 100;
-    v = *(u16 *)(D_8011F32E + off);
-    *(u16 *)(D_8011F32E + off) = v + 8;
-    if (*(u16 *)(D_8011F32E + off) >= 0x100) {
-        *(u16 *)(D_8011F32E + off) = v - 0xF7;
+    liftCopyFlags(slot);
+    slotOffset = slot * 100;
+    prevPhase = *(u16 *)(playerSlots + slotOffset);
+    *(u16 *)(playerSlots + slotOffset) = prevPhase + 8;
+    if (*(u16 *)(playerSlots + slotOffset) >= 0x100) {
+        *(u16 *)(playerSlots + slotOffset) = prevPhase - 0xF7;
     }
 }
+

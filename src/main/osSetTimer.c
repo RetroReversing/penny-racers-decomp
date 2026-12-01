@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to osSetTimer in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef u64 OSTime;
 typedef void *OSMesg;
@@ -12,13 +12,13 @@ typedef struct OSTimer_s {
     OSMesgQueue *mq;
     OSMesg msg;
 } OSTimer;
-extern OSTimer *D_800470F0;
+extern OSTimer *timerQueueHead;
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osSetTimerIntr(OSTime);
 
 /* Arms timer t. A zero countdown means "first fire after one interval". The timer is linked into the
  * timer list; if it is now the head, the hardware timer interrupt is reprogrammed to its time. */
-int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
+/* Arms a timer with a countdown and repeat interval, queuing it in the timer list; reprograms the hardware timer if it becomes the head. */ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *mq, OSMesg msg) {
     OSTime time;
 
     timer->next = 0;
@@ -29,9 +29,10 @@ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *m
     timer->msg = msg;
 
     time = __osInsertTimer(timer);
-    if (D_800470F0->next == timer) {
+    if (timerQueueHead->next == timer) {
         __osSetTimerIntr(time);
     }
 
     return 0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,16 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void __resetPerfChanState(void *arg0, s32 arg1) {
-    s32 temp_a1;
+/* Resets one performance channel's state block to its defaults (silent, centered pan, full volume, unit ratio). */ void __resetPerfChanState(void *perf, s32 chanIndex) {
+    s32 chanOffset;
 
-    temp_a1 = arg1 * 0x10;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 6) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xA) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 7) = 0x40;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 9) = 0x7F;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 8) = 5;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s8 *, 0xB) = 0;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), s16 *, 4) = 0xC8;
-    M2C_FIELD((temp_a1 + M2C_FIELD(arg0, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
+    chanOffset = chanIndex * 0x10;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), s8 *, 6) = 0;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), s8 *, 0xA) = 0;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), s8 *, 7) = 0x40;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), s8 *, 9) = 0x7F;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), s8 *, 8) = 5;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), s8 *, 0xB) = 0;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), s16 *, 4) = 0xC8;
+    M2C_FIELD((chanOffset + M2C_FIELD(perf, s32 *, 0x60)), f32 *, 0xC) = 1.0f;
 }
+

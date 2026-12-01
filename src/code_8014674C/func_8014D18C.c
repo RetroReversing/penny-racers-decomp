@@ -1,33 +1,34 @@
-#include "common_local_source_339302417295.h"
-
-extern char D_8011F32E[];
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+extern char playerSlots[];
 extern char D_802EFB00[];
 inline static int inline_fn(u32 arg0, u32 arg1, int arg2)
 {
   return (arg0 << 12) | (arg1 | arg2);
 }
 
-void func_8014D18C(u32 **arg0, s32 arg1)
+/* Appends RDP texture, tile and tile-size commands to a display list, using the slot's tile id. */
+void func_8014D18C(u32 **dlPtr, s32 slotIdx)
 {
-  u32 *p;
-  u32 *q;
-  u32 t;
-  p = *arg0;
-  *arg0 = p + 2; p[0] = 0xFD48000F; p[1] = (u32) D_802EFB00;
-  p = *arg0;
-  *arg0 = p + 2; p[0] = 0xF5480400; p[1] = 0x07014050;
-  p = *arg0;
-  *arg0 = p + 2; p[0] = 0xE6000000; p[1] = 0;
-  p = *arg0;
-  *arg0 = p + 2; p[0] = 0xF4000000; p[1] = 0x0703E07C;
-  p = *arg0;
-  *arg0 = p + 2; p[0] = 0xE7000000; p[1] = 0;
-  p = *arg0;
-  *arg0 = p + 2; p[0] = 0xF5400400; p[1] = 0x14050;
-  p = *arg0;
-  *arg0 = p + 2; p[0] = 0xF2000000; p[1] = 0x7C07C;
-  q = *arg0;
-  *arg0 = q + 2;
-  t = (*((u16 *) (D_8011F32E + ((arg1 & 0xFFFF) * 0x64)))) & 0xFFF;
-  q[0] = inline_fn(t, t, 0xF2000000); q[1] = 0x7C07C;
+  u32 *dl;
+  u32 *dlTail;
+  u32 tileId;
+  dl = *dlPtr;
+  *dlPtr = dl + 2; dl[0] = 0xFD48000F; dl[1] = (u32) D_802EFB00;
+  dl = *dlPtr;
+  *dlPtr = dl + 2; dl[0] = 0xF5480400; dl[1] = 0x07014050;
+  dl = *dlPtr;
+  *dlPtr = dl + 2; dl[0] = 0xE6000000; dl[1] = 0;
+  dl = *dlPtr;
+  *dlPtr = dl + 2; dl[0] = 0xF4000000; dl[1] = 0x0703E07C;
+  dl = *dlPtr;
+  *dlPtr = dl + 2; dl[0] = 0xE7000000; dl[1] = 0;
+  dl = *dlPtr;
+  *dlPtr = dl + 2; dl[0] = 0xF5400400; dl[1] = 0x14050;
+  dl = *dlPtr;
+  *dlPtr = dl + 2; dl[0] = 0xF2000000; dl[1] = 0x7C07C;
+  dlTail = *dlPtr;
+  *dlPtr = dlTail + 2;
+  tileId = (*((u16 *) (playerSlots + ((slotIdx & 0xFFFF) * 0x64)))) & 0xFFF;
+  dlTail[0] = inline_fn(tileId, tileId, 0xF2000000); dlTail[1] = 0x7C07C;
 }

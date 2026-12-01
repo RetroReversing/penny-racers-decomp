@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,24 +15,26 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alLink(s32, void *);                 /* extern */
 
-void alEvtqNew(void *arg0, s32 arg1, s32 arg2) {
-    s32 var_s0;
-    s32 var_s2;
+/* Clears the five header words of an event queue, then links count events of 0x1C bytes starting at events into it. */
+void alEvtqNew(void *queue, s32 events, s32 count) {
+    s32 i;
+    s32 ev;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    var_s2 = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    if (arg2 > 0) {
-        var_s0 = arg1;
+    i = 0;
+    M2C_FIELD(queue, s32 *, 0x10) = 0;
+    M2C_FIELD(queue, s32 *, 8) = 0;
+    M2C_FIELD(queue, s32 *, 0xC) = 0;
+    M2C_FIELD(queue, s32 *, 0) = 0;
+    M2C_FIELD(queue, s32 *, 4) = 0;
+    if (count > 0) {
+        ev = events;
         do {
-            alLink(var_s0, arg0);
-            var_s2 += 1;
-            var_s0 += 0x1C;
-        } while (var_s2 < arg2);
+            alLink(ev, queue);
+            i += 1;
+            ev += 0x1C;
+        } while (i < count);
     }
 }
+

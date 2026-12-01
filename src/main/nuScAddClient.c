@@ -1,20 +1,21 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 typedef struct { void *next; s32 field_4; s16 field_8; } Node;
-extern void *D_800DDE88;
-s32 func_800339C0();
+extern void *nuScWaitList;
+s32 swapInterruptEnable();
 
-void nuScAddClient(void *arg0, s32 arg1, s16 arg2) {
-    Node *node;
-    void **head;
-    s32 temp_v0;
+/* Adds a client entry to the head of nuScWaitList with interrupts disabled, so the scheduler thread can't race the update. */ void nuScAddClient(void *client, s32 msgQueue, s16 msgType) {
+    Node *entry;
+    void **waitList;
+    s32 savedIntr;
 
-    node = arg0;
-    head = &D_800DDE88;
-    temp_v0 = func_800339C0(1);
-    node->field_4 = arg1;
-    node->next = *head;
-    node->field_8 = arg2;
-    *head = node;
-    func_800339C0(temp_v0, head);
+    entry = client;
+    waitList = &nuScWaitList;
+    savedIntr = swapInterruptEnable(1);
+    entry->field_4 = msgQueue;
+    entry->next = *waitList;
+    entry->field_8 = msgType;
+    *waitList = entry;
+    swapInterruptEnable(savedIntr, waitList);
 }
+

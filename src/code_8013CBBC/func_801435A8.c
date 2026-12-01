@@ -1,13 +1,15 @@
-#include "common.h"
-
-extern u8 D_8011F2FC[];
-extern volatile unsigned char D_80126FF7;
-void func_801435A8(void **arg0, s32 arg1)
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern u8 racerTimerFlags[];
+extern volatile unsigned char lastMaterial;
+/* Display-list callback for ring particles: appends a G_SETPRIMCOLOR (0xFA) built from the racer's timer flag, then resets lastMaterial to 0xFF. */ void func_801435A8(void **dlPtr, s32 racerIndex)
 {
-  void *temp_a2;
-  temp_a2 = *arg0;
-  *arg0 = temp_a2 + 8;
-  *((s32 *) (((char *) temp_a2) + 0)) = 0xFA000000;
-  *((s32 *) (((char *) temp_a2) + 4)) = (s32) ((*(D_8011F2FC + ((arg1 & 0xFFFF) * 0x64))) | 0xC8C8E600);
-  D_80126FF7 = 0xFF;
+  void *cmd;
+  cmd = *dlPtr;
+  *dlPtr = cmd + 8;
+  *((s32 *) (((char *) cmd) + 0)) = 0xFA000000;
+  *((s32 *) (((char *) cmd) + 4)) = (s32) ((*(racerTimerFlags + ((racerIndex & 0xFFFF) * 0x64))) | 0xC8C8E600);
+  lastMaterial = 0xFF;
 }
+
+

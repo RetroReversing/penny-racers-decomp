@@ -1,48 +1,49 @@
-#include "common.h"
-
-extern u8 D_8005D7A0;
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern u8 auDmaInitCount;
 extern char D_8005D7B0[];
-extern char *D_8005D7A8;
-extern s32 D_8005D7A4;
+extern char *auDmaFree;
+extern s32 auDmaActive;
 extern s32 D_8005D7B4;
 extern char D_8005D7C0[];
 extern s32 D_8005DCB0;
-extern char D_8006E780[];
+extern char audioHeap[];
 extern char auDmaCallBack[];
 extern void alLink();
 extern void *alHeapDBAlloc();
 
-void *auDmaNew(void **arg0) {
-    char *s0;
-    char *s3;
-    s32 s1;
-    s32 s2;
-    s32 size;
-    u8 *flag;
+/* Builds the audio DMA buffer pool on first call, links its free list, and returns the DMA callback with a handle to the pool. */ /* Builds the audio DMA buffer pool on first call, links its free list, and returns the DMA callback with a handle to the pool. */ void *auDmaNew(void **handle) {
+    char *node;
+    char *link;
+    s32 i;
+    s32 offset;
+    s32 bufSize;
+    u8 *initCountPtr;
 
-    if (D_8005D7A0 == 0) {
-        s1 = 0;
-        size = 0x400;
-        D_8005D7A8 = D_8005D7B0;
-        s0 = D_8005D7A8;
-        s3 = s0 + 0x14;
-        s2 = 0;
-        D_8005D7A4 = 0;
+    if (auDmaInitCount == 0) {
+        i = 0;
+        bufSize = 0x400;
+        auDmaFree = D_8005D7B0;
+        node = auDmaFree;
+        link = node + 0x14;
+        offset = 0;
+        auDmaActive = 0;
         D_8005D7B4 = 0;
-        *(s32 *)s0 = 0;
+        *(s32 *)node = 0;
         do {
-            alLink(s3, s0);
-            *(void **)(D_8005D7C0 + s2) = alHeapDBAlloc(0, 0, D_8006E780, 1, size);
-            s0 += 0x14;
-            s3 += 0x14;
-            s2 += 0x14;
-            s1 += 1;
-        } while (s1 < 0x3F);
-        *(void **)(D_8005D7C0 + s1 * 0x14) = alHeapDBAlloc(0, 0, D_8006E780, 1, 0x400);
-        flag = &D_8005D7A0;
-        *flag = *flag + 1;
+            alLink(link, node);
+            *(void **)(D_8005D7C0 + offset) = alHeapDBAlloc(0, 0, audioHeap, 1, bufSize);
+            node += 0x14;
+            link += 0x14;
+            offset += 0x14;
+            i += 1;
+        } while (i < 0x3F);
+        *(void **)(D_8005D7C0 + i * 0x14) = alHeapDBAlloc(0, 0, audioHeap, 1, 0x400);
+        initCountPtr = &auDmaInitCount;
+        *initCountPtr = *initCountPtr + 1;
     }
     D_8005DCB0 = 0;
-    *arg0 = &D_8005D7A0;
+    *handle = &auDmaInitCount;
     return auDmaCallBack;
 }
+

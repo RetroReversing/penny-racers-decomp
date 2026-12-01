@@ -1,35 +1,36 @@
-#include "common_local_source_339302417703.h"
-
-extern u8 D_8006FAF0[];
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+extern u8 stageState[];
 extern u8 D_80229B20[];
 extern u8 D_8022B050[];
 extern u32 D_802328C0[];
 extern u8 D_8023306C[];
 extern u8 D_80233084[];
-extern void func_8003DE60();
+extern void debugPrintf();
 
-void func_80232360(u16 arg0, u16 arg1) {
+/* Sets a player's entry in the player table to the entry for its current mode and set type, falling back to the default entry for an unknown mode or type. */ void func_80232360(u16 player, u16 setType) {
     u16 mode;
-    u16 s2;
-    u16 s1;
-    u16 s0;
-    u32 val;
+    u16 index;
+    u16 playerIndex;
+    u16 typeIndex;
+    u32 entry;
 
-    s2 = arg0;
-    mode = *(u16 *)(D_8006FAF0 + 0x20);
+    index = player;
+    mode = *(u16 *)(stageState + 0x20);
     if ((mode == 0) | (mode >= 0xA)) {
-        *(u32 *)(D_8022B050 + (s2 & 0xFFFF) * 0x8F0) = (u32)D_80229B20;
+        *(u32 *)(D_8022B050 + (index & 0xFFFF) * 0x8F0) = (u32)D_80229B20;
         return;
     }
-    s1 = s2 & 0xFFFF;
-    s0 = arg1 & 0xFFFF;
-    func_8003DE60(D_8023306C, s1, s0);
-    mode = *(u16 *)(D_8006FAF0 + 0x20);
-    val = D_802328C0[mode * 16 + s0];
-    if (val != 0) {
-        *(u32 *)(D_8022B050 + s1 * 0x8F0) = val;
+    playerIndex = index & 0xFFFF;
+    typeIndex = setType & 0xFFFF;
+    debugPrintf(D_8023306C, playerIndex, typeIndex);
+    mode = *(u16 *)(stageState + 0x20);
+    entry = D_802328C0[mode * 16 + typeIndex];
+    if (entry != 0) {
+        *(u32 *)(D_8022B050 + playerIndex * 0x8F0) = entry;
         return;
     }
-    *(u32 *)(D_8022B050 + (s2 & 0xFFFF) * 0x8F0) = (u32)D_80229B20;
-    func_8003DE60(D_80233084);
+    *(u32 *)(D_8022B050 + (index & 0xFFFF) * 0x8F0) = (u32)D_80229B20;
+    debugPrintf(D_80233084);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -17,35 +17,36 @@ typedef s32 M2C_UNK32;
 
 extern void *D_80046DF4;
 
-s32 __n_nextSampleTime(void **arg0) {
-    s32 temp_v1;
-    s32 temp_v1_2;
-    s32 var_a2;
-    void *temp_a1;
-    void *temp_a1_2;
-    void *temp_a1_3;
+/* Returns the time until the soonest pending audio event across three event lists, and stores that event in *nextEvent. */ s32 __n_nextSampleTime(void **nextEvent) {
+    s32 firstDelta;
+    s32 secondDelta;
+    s32 bestDelta;
+    void *firstList;
+    void *secondList;
+    void *thirdList;
 
-    *arg0 = NULL;
-    temp_a1 = M2C_FIELD(D_80046DF4, void **, 0xC);
-    var_a2 = 0x7FFFFFFF;
-    if (temp_a1 != NULL) {
-        temp_v1 = M2C_FIELD(temp_a1, s32 *, 0x10) - M2C_FIELD(D_80046DF4, s32 *, 0x2C);
-        if (__repair_inline(0x7FFFFFFF, temp_v1)) {
-            *arg0 = temp_a1;
-            var_a2 = temp_v1;
+    *nextEvent = NULL;
+    firstList = M2C_FIELD(D_80046DF4, void **, 0xC);
+    bestDelta = 0x7FFFFFFF;
+    if (firstList != NULL) {
+        firstDelta = M2C_FIELD(firstList, s32 *, 0x10) - M2C_FIELD(D_80046DF4, s32 *, 0x2C);
+        if (__repair_inline(0x7FFFFFFF, firstDelta)) {
+            *nextEvent = firstList;
+            bestDelta = firstDelta;
         }
     }
-    temp_a1_2 = M2C_FIELD(D_80046DF4, void **, 4);
-    if (temp_a1_2 != NULL) {
-        temp_v1_2 = M2C_FIELD(temp_a1_2, s32 *, 0x10) - M2C_FIELD(D_80046DF4, s32 *, 0x2C);
-        if (temp_v1_2 < var_a2) {
-            *arg0 = temp_a1_2;
-            var_a2 = temp_v1_2;
+    secondList = M2C_FIELD(D_80046DF4, void **, 4);
+    if (secondList != NULL) {
+        secondDelta = M2C_FIELD(secondList, s32 *, 0x10) - M2C_FIELD(D_80046DF4, s32 *, 0x2C);
+        if (secondDelta < bestDelta) {
+            *nextEvent = secondList;
+            bestDelta = secondDelta;
         }
     }
-    temp_a1_3 = M2C_FIELD(D_80046DF4, void **, 8);
-    if ((temp_a1_3 != NULL) && ((M2C_FIELD(temp_a1_3, s32 *, 0x10) - M2C_FIELD(D_80046DF4, s32 *, 0x2C)) < var_a2)) {
-        *arg0 = temp_a1_3;
+    thirdList = M2C_FIELD(D_80046DF4, void **, 8);
+    if ((thirdList != NULL) && ((M2C_FIELD(thirdList, s32 *, 0x10) - M2C_FIELD(D_80046DF4, s32 *, 0x2C)) < bestDelta)) {
+        *nextEvent = thirdList;
     }
-    return M2C_FIELD(*arg0, s32 *, 0x10);
+    return M2C_FIELD(*nextEvent, s32 *, 0x10);
 }
+

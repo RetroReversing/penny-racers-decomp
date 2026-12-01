@@ -1,42 +1,46 @@
-#include "common_local_source_339302416778.h"
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+/* Sets a thread's priority (NULL means the running thread), requeues it if it is waiting, and switches threads if a higher-priority one is now runnable. */
+typedef struct OSThread {
+    struct OSThread *next;
+    s32 priority;
+    struct OSThread **queue;
+    struct OSThread *tlnext;
+    u16 state;
+} OSThread;
 
-/* adapted from similar verified C in osSetThreadPri in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 func_8003E734();
-s32 func_8003E83C();
+s32 __osEnqueueThread();
 s32 __osDisableInt();
-s32 func_8003EAE0();
+s32 osRestoreIntMask();
 s32 __osDequeueThread();
-extern void *D_800470D8;
-extern void *D_800470E0;
-static inline s32 *inline_fn(int arg0)
-{
-  return (s32 *) (((char *) D_800470D8) + arg0);
-}
+extern OSThread *__osRunQueue;
+extern OSThread *runningThread;
 
-void osSetThreadPri(void *arg0, s32 arg1)
+void osSetThreadPri(OSThread *thread, s32 newPri)
 {
-  int new_var;
-  s32 temp_s2;
-  arg0 = arg0;
-  temp_s2 = __osDisableInt();
-  if (arg0 == NULL)
+  s32 savedMask;
+  s32 notRunning;
+
+  savedMask = __osDisableInt();
+  if (thread == NULL)
   {
-    arg0 = D_800470E0;
+    thread = runningThread;
   }
-  if ((*((s32 *) (((char *) arg0) + 4))) != arg1)
+  if (thread->priority != newPri)
   {
-    new_var = arg0 != D_800470E0;
-    *((s32 *) (((char *) arg0) + 4)) = arg1;
-    if (new_var && ((*((u16 *) (((char *) arg0) + 0x10))) != 1))
+    notRunning = thread != runningThread;
+    thread->priority = newPri;
+    if (notRunning && (thread->state != 1))
     {
-      __osDequeueThread(*((s32 *) (((char *) arg0) + 8)), arg0);
-      func_8003E83C(*((s32 *) (((char *) arg0) + 8)), arg0);
+      __osDequeueThread(thread->queue, thread);
+      __osEnqueueThread(thread->queue, thread);
     }
-    if ((*((s32 *) (((char *) D_800470E0) + 4))) < (*inline_fn(4)))
+    if (runningThread->priority < __osRunQueue->priority)
     {
-      *((s16 *) (((char *) D_800470E0) + 0x10)) = 2;
-      func_8003E734(&D_800470D8);
+      runningThread->state = 2;
+      func_8003E734(&__osRunQueue);
     }
   }
-  func_8003EAE0(temp_s2);
+  osRestoreIntMask(savedMask);
 }

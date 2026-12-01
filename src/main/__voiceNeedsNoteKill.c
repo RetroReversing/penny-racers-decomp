@@ -1,60 +1,64 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 typedef struct Voice Voice;
 struct Voice
 {
   Voice *next;
   u8 pad04[4];
-  s32 field08;
-  s16 field0C;
+  s32 delta;
+  s16 type;
   s16 pad0E;
-  s32 field10;
+  s32 noteId;
 };
 void alUnlink(Voice *node);
 void alLink(Voice *node, Voice **list);
-s32 __voiceNeedsNoteKill(void *arg0, s32 arg1, s32 arg2)
+
+/* Walks the synth's active voice list for a voice playing noteId with type 5.
+ * If its accumulated delay is within timeLimit, the voice is moved to the
+ * synth's free list and the function returns 1; otherwise returns 0. */
+s32 __voiceNeedsNoteKill(void *synth, s32 noteId, s32 timeLimit)
 {
-  Voice *v = *((Voice **) (((u8 *) arg0) + 0x50));
-  s32 total = 0;
-  s32 ret = 1;
-  s32 d;
-  while (v != NULL)
+  Voice *voice = *((Voice **) (((u8 *) synth) + 0x50));
+  s32 totalDelta = 0;
+  s32 result = 1;
+  s32 delta;
+  while (voice != NULL)
   {
-    Voice *next;
-    next = (*v).next;
-    d = v->field08;
-    total += d;
-    if ((v->field0C == 5) && ((*v).field10 == arg1))
+    Voice *nextVoice;
+    nextVoice = (*voice).next;
+    delta = voice->delta;
+    totalDelta += delta;
+    if ((voice->type == 5) && ((*voice).noteId == noteId))
     {
-      if (arg2 < total)
+      if (timeLimit < totalDelta)
       {
-        if (next != NULL)
+        if (nextVoice != NULL)
         {
-          if (arg0)
+          if (synth)
           {
-            next->field08 += d;
+            nextVoice->delta += delta;
           }
           else
           {
-            next->field08 += d;
+            nextVoice->delta += delta;
           }
         }
-        alUnlink(v);
-        alLink(v, (Voice **) (((u8 *) arg0) + 0x48));
-        return ret;
+        alUnlink(voice);
+        alLink(voice, (Voice **) (((u8 *) synth) + 0x48));
+        return result;
       }
-      ret = 0;
+      result = 0;
       break;
     }
-    v = next;
+    voice = nextVoice;
   }
 
-  if ((*v).field10 || total)
+  if ((*voice).noteId || totalDelta)
   {
-    return ret;
+    return result;
   }
   else
   {
-    return ret;
+    return result;
   }
 }

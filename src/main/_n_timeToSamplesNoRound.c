@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -21,3 +21,4 @@ extern f64 D_8004A258;
 s32 _n_timeToSamplesNoRound(s32 arg0) {
     return (s32) (f32) (((f64) ((f32) arg0 * (f32) M2C_FIELD(D_80046DF4, s32 *, 0x4C)) / D_8004A250) + D_8004A258);
 }
+

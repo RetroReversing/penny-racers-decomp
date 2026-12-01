@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 u8 __osContAddressCrc(u16 addr)
 {
     u8 temp = 0;
@@ -15,3 +15,4 @@ u8 __osContAddressCrc(u16 addr)
     }
     return temp & 0x1f;
 }
+

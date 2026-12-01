@@ -1,6 +1,6 @@
-#include "common_local_source_339302416705.h"
-
-Acmd *_n_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, Acmd *p)
+#include "decompdecomp_sync_7f811939edd240dfe2a7.h"
+#line 1 "func.c"
+/* Appends the DMA commands that save a delay-line segment to DMEM, splitting the copy in two when it wraps past the end of the buffer. */ Acmd *_n_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, Acmd *p)
 {
     Acmd *ptr = p;
     s32 after_end, before_end;
@@ -18,3 +18,4 @@ Acmd *_n_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, Acmd *p)
     }
     return ptr;
 }
+

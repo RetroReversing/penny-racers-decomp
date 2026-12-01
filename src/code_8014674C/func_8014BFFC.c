@@ -1,28 +1,29 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern u32 randomMasksDefault[];
+extern u32 randomMasks[];
+extern s16 skipFirstRowFlag;
 
-extern u32 D_8018A3B8[];
-extern u32 D_8018D3A0[];
-extern s16 D_8021E1A2;
+/* Restores random mask rows from the default table, starting after the row selected by skipFirstRowFlag. */ void func_8014BFFC(void) {
+    s32 row;
+    s32 word;
+    u32 *defaults;
+    u32 *mask;
 
-void func_8014BFFC(void) {
-    s32 i;
-    s32 j;
-    u32 *src;
-    u32 *dst;
-
-    i = D_8021E1A2 + 1;
-    if (i != 4) {
-        if (i < 4) {
+    row = skipFirstRowFlag + 1;
+    if (row != 4) {
+        if (row < 4) {
             do {
-                j = 0;
-                dst = (u32 *)((u8 *)D_8018D3A0 + (i << 5));
-                src = (u32 *)((u8 *)D_8018A3B8 + (i << 5));
+                word = 0;
+                mask = (u32 *)((u8 *)randomMasks + (row << 5));
+                defaults = (u32 *)((u8 *)randomMasksDefault + (row << 5));
                 do {
-                    dst[j] = src[j];
-                    j++;
-                } while (j < 8);
-                i++;
-            } while (i < 4);
+                    mask[word] = defaults[word];
+                    word++;
+                } while (word < 8);
+                row++;
+            } while (row < 4);
         }
     }
 }
+

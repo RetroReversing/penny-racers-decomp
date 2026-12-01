@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 s32 alEvtqPostEvent(s32, s16 *, s32);
 
 void func_8002C240(s32 arg0, s32 arg1, s8 arg2)
@@ -20,3 +20,4 @@ void func_8002C240(s32 arg0, s32 arg1, s8 arg2)
     m.b = 7;
     alEvtqPostEvent(arg0 + 0x48, &m.type, 0);
 }
+

@@ -1,27 +1,28 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 extern s32 D_8006FB38;
 extern s32 D_8006FCB4[];
 extern s16 D_8006FCB8;
 extern s16 D_8006FCBA;
-s16 func_8002C1D0(void *);
+s16 seqpGetVolume(void *);
 
-void func_80028100(s32 arg0, s32 arg1) {
+/* Starts a fade on a sequence player over frames ticks; frames 0 just saves the current volume. */ void func_80028100(s32 player, s32 frames) {
 char *__repair_addr;
 
-    s16 temp_v0;
+    s16 volume;
 
-    temp_v0 = func_8002C1D0((void *)((s8 *)&D_8006FB38 + arg0 * 0x184));
-    if (arg1 != 0) {
-        *(s16 *)((s8 *)&D_8006FCB8 + arg0 * 0x184) = arg1;
-        *(s16 *)((s8 *)&D_8006FCBA + arg0 * 0x184) = (u32)temp_v0 / (u32)arg1;
+    volume = seqpGetVolume((void *)((s8 *)&D_8006FB38 + player * 0x184));
+    if (frames != 0) {
+        *(s16 *)((s8 *)&D_8006FCB8 + player * 0x184) = frames;
+        *(s16 *)((s8 *)&D_8006FCBA + player * 0x184) = (u32)volume / (u32)frames;
     } else {
-        *(s16 *)((s8 *)&D_8006FCBA + arg0 * 0x184) = temp_v0;
-        *(s16 *)((s8 *)&D_8006FCB8 + arg0 * 0x184) = 0;
+        *(s16 *)((s8 *)&D_8006FCBA + player * 0x184) = volume;
+        *(s16 *)((s8 *)&D_8006FCB8 + player * 0x184) = 0;
     }
 {
-        s32 off = arg0 * 0x184;
-        s32 v = *(s32 *)((u8 *)&D_8006FCB4 + off);
-        *(s32 *)((u8 *)&D_8006FCB4 + off) = v | 1;
+        s32 offset = player * 0x184;
+        s32 flags = *(s32 *)((u8 *)&D_8006FCB4 + offset);
+        *(s32 *)((u8 *)&D_8006FCB4 + offset) = flags | 1;
     }
 }
+

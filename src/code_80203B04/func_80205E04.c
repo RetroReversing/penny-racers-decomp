@@ -1,5 +1,5 @@
-#include "common_local_source_339302417570.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,26 +14,27 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern f32 D_8021B09C;
-extern u8 D_8021B0A0;
-extern f64 D_8021DBB0;
+extern f32 dropVelocity;
+extern u8 dropState;
+extern f64 dropGravity;
 
-void func_80205E04(f32 *arg0, f32 arg1, u8 arg2) {
-    if (!(arg2 & 0xFF)) {
-        D_8021B0A0 = 0;
+/* Bounce animation: sets the value to target, dips it with velocity -2, then accelerates it by gravity each frame until it passes back above target, and restarts when reset is set. */ /* Drops a value onto its target with a bounce: starts it above the target with upward-pushing velocity, then applies gravity each frame until it passes the target, and restarts on reset. */ void func_80205E04(f32 *value, f32 target, u8 reset) {
+    if (!(reset & 0xFF)) {
+        dropState = 0;
     }
-    switch (D_8021B0A0) {                           /* irregular */
+    switch (dropState) {                           /* irregular */
     case 0:
-        *arg0 = arg1;
-        D_8021B09C = -2.0f;
-        D_8021B0A0 = 1;
+        *value = target;
+        dropVelocity = -2.0f;
+        dropState = 1;
         return;
     case 1:
-        *arg0 += D_8021B09C;
-        D_8021B09C = (f32) ((f64) D_8021B09C + D_8021DBB0);
-        if (arg1 < *arg0) {
-            D_8021B0A0 = 0;
+        *value += dropVelocity;
+        dropVelocity = (f32) ((f64) dropVelocity + dropGravity);
+        if (target < *value) {
+            dropState = 0;
         }
         return;
     }
 }
+

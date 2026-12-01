@@ -1,30 +1,31 @@
-#include "common_local_source_339302417571.h"
-
-extern f32 D_8021B0A4;
-extern u8 D_8021B0A8;
-void func_80205EBC(f32 *arg0, f32 arg1, f32 arg2, f32 arg3, u8 arg4)
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+extern f32 bounceVelocity;
+extern u8 bounceState;
+/* Drops a value from restPos on a repeating bounce: restarts with startVelocity when restart is zero, adds gravity each frame, and resets once pos passes restPos. */ void func_80205EBC(f32 *pos, f32 restPos, f32 startVelocity, f32 gravity, u8 restart)
 {
-  if (arg4 == 0)
+  if (restart == 0)
   {
-    D_8021B0A8 = 0;
+    bounceState = 0;
   }
-  switch (D_8021B0A8)
+  switch (bounceState)
   {
     case 0:
- do { *arg0 = arg1; } while (0);
-      D_8021B0A4 = arg2;
-      D_8021B0A8 = 1;
+ do { *pos = restPos; } while (0);
+      bounceVelocity = startVelocity;
+      bounceState = 1;
       return;
 
     case 1:
-      *arg0 += D_8021B0A4;
-      D_8021B0A4 += arg3;
-      if (arg1 < (*arg0))
+      *pos += bounceVelocity;
+      bounceVelocity += gravity;
+      if (restPos < (*pos))
     {
-      D_8021B0A8 = 0;
+      bounceState = 0;
     }
       return;
 
   }
 
 }
+

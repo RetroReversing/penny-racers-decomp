@@ -1,5 +1,5 @@
-#include "common_local_source_339302417566.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,17 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8020557C(u16 *arg0, s32 arg1) {
-    s32 var_a2;
+/* Returns the x offset that centers a 0xFFFF-terminated glyph string on a 320-pixel line, ignoring trailing zero glyphs. */ s32 func_8020557C(u16 *text, s32 scale) {
+    s32 lastIndex;
 
-    var_a2 = 0;
-    if (*arg0 != 0xFFFF) {
+    lastIndex = 0;
+    if (*text != 0xFFFF) {
         do {
-            var_a2 += 1;
-        } while (arg0[var_a2 & 0xFFFF] != 0xFFFF);
+            lastIndex += 1;
+        } while (text[lastIndex & 0xFFFF] != 0xFFFF);
     }
     do {
-        var_a2 -= 1;
-    } while (arg0[var_a2 & 0xFFFF] == 0);
-    return ((s32) (0x140 - (((var_a2 & 0xFFFF) + 1) * (arg1 & 0xFF))) / 2) & 0xFFFF;
+        lastIndex -= 1;
+    } while (text[lastIndex & 0xFFFF] == 0);
+    return ((s32) (0x140 - (((lastIndex & 0xFFFF) + 1) * (scale & 0xFF))) / 2) & 0xFFFF;
 }
+

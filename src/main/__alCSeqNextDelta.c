@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,34 +14,35 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __alCSeqNextDelta(void *arg0, u32 *arg1) {
-    u32 temp_v1;
-    u32 var_a3;
-    u32 var_t0;
-    void *var_a2;
+/* Finds the soonest pending delta among the sequence's active tracks, subtracting elapsed time when the flag at 0x14 is set; returns 0 if no tracks are active. */ s32 __alCSeqNextDelta(void *seq, u32 *nextDelta) {
+    u32 delta;
+    u32 track;
+    u32 minDelta;
+    void *trackSlot;
 
-    s32 previous = M2C_FIELD(arg0, s32 *, 0x10);
-    var_t0 = -1U;
-    if (M2C_FIELD(arg0, u32 *, 4) == 0) {
+    s32 elapsed = M2C_FIELD(seq, s32 *, 0x10);
+    minDelta = -1U;
+    if (M2C_FIELD(seq, u32 *, 4) == 0) {
         return 0;
     }
-    var_a3 = 0;
-    var_a2 = arg0;
+    track = 0;
+    trackSlot = seq;
     __repair_rows: {
-        if (((u32) M2C_FIELD(arg0, u32 *, 4) >> var_a3) & 1) {
-            if (M2C_FIELD(arg0, s32 *, 0x14) != 0) {
-                M2C_FIELD(var_a2, u32 *, 0xB8) = (u32) (M2C_FIELD(var_a2, u32 *, 0xB8) - previous);
+        if (((u32) M2C_FIELD(seq, u32 *, 4) >> track) & 1) {
+            if (M2C_FIELD(seq, s32 *, 0x14) != 0) {
+                M2C_FIELD(trackSlot, u32 *, 0xB8) = (u32) (M2C_FIELD(trackSlot, u32 *, 0xB8) - elapsed);
             }
-            temp_v1 = M2C_FIELD(var_a2, u32 *, 0xB8);
-            if (temp_v1 < var_t0) {
-                var_t0 = temp_v1;
+            delta = M2C_FIELD(trackSlot, u32 *, 0xB8);
+            if (delta < minDelta) {
+                minDelta = delta;
             }
         }
-        var_a3 += 1;
-        var_a2 += 4;
+        track += 1;
+        trackSlot += 4;
     }
-if (var_a3 < 0x10U) goto __repair_rows;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    *arg1 = var_t0;
+if (track < 0x10U) goto __repair_rows;
+    M2C_FIELD(seq, s32 *, 0x14) = 0;
+    *nextDelta = minDelta;
     return 1;
 }
+

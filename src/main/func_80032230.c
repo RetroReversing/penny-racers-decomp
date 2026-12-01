@@ -1,6 +1,6 @@
-#include "common.h"
-
-/* identical to func_800381F8 (matched), with its names changed by decompdecomp */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+/* identical to seqReadVarLen (matched), with its names changed by decompdecomp */
 int func_80032230(void *arg0) {
     u8 *temp_v0;
     u8 *temp_v1_2;
@@ -21,3 +21,4 @@ int func_80032230(void *arg0) {
     }
     return var_a0;
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to guRotateF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 f32 __cosf(f32);
 /* identical to guRotateF in V-RALLY (matched), with its names changed by decompdecomp */
@@ -3407,43 +3407,40 @@ extern float	__libm_qnan_f;
 
 
 void guRotate(Mtx *m, float a, float x, float y, float z);
-void guRotateF(float mf[4][4], float a, float x, float y, float z)
+/* Builds a 4x4 rotation matrix in mf for angle a (degrees) about the axis (x, y, z). */ void guRotateF(float mf[4][4], float a, float x, float y, float z)
 {
-	static float	dtor = 3.1415926 / 180.0;
+	static float	kDegToRad = 3.1415926 / 180.0;
 	float	sine;
 	float	cosine;
-	float	ab, bc, ca, t;
+	float	xyT, yzT, zxT, tmp;
 
 
 	guNormalize(&x, &y, &z);
-	a *= dtor;
+	a *= kDegToRad;
 	sine = __sinf(a);
 	cosine = __cosf(a);
-	t = (1-cosine);
-	ab = x*y*t;
-	bc = y*z*t;
-	ca = z*x*t;
+	tmp = (1-cosine);
+	xyT = x*y*tmp;
+	yzT = y*z*tmp;
+	zxT = z*x*tmp;
 
 	guMtxIdentF(mf);
 
 
-    
-    
-    
 
+	tmp = x*x;
+	mf[0][0] = tmp+cosine*(1-tmp);
+	mf[2][1] = yzT- (x * sine) ;
+	mf[1][2] = yzT+ (x * sine) ;
 
-	t = x*x;
-	mf[0][0] = t+cosine*(1-t);
-	mf[2][1] = bc- (x * sine) ;
-	mf[1][2] = bc+ (x * sine) ;
+	tmp = y*y;
+	mf[1][1] = tmp+cosine*(1-tmp);
+	mf[2][0] = zxT+ (y * sine) ;
+	mf[0][2] = zxT- (y * sine) ;
 
-	t = y*y;
-	mf[1][1] = t+cosine*(1-t);
-	mf[2][0] = ca+ (y * sine) ;
-	mf[0][2] = ca- (y * sine) ;
-
-	t = z*z;
-	mf[2][2] = t+cosine*(1-t);
-	mf[1][0] = ab- (z * sine) ;
-	mf[0][1] = ab+ (z * sine) ;
+	tmp = z*z;
+	mf[2][2] = tmp+cosine*(1-tmp);
+	mf[1][0] = xyT- (z * sine) ;
+	mf[0][1] = xyT+ (z * sine) ;
 }
+

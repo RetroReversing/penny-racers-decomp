@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to guMtxIdentF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 void guMtxIdentF(s32 *arg0)
 {
@@ -29,3 +29,4 @@ void guMtxIdentF(s32 *arg0)
     arg0 += 4;
   } while (i < 4);
 }
+

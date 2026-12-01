@@ -1,20 +1,21 @@
-#include "common_local_source_339302417260.h"
-
+#include "decompdecomp_sync_8e97415cd29f22d6593e.h"
+#line 1 "func.c"
 extern char D_8011F308[];
-extern char D_8011F30C[];
-extern char D_8011F310[];
+extern char sPrimColorG[];
+extern char slotOffsetZ[];
 
-f32 func_8014A204(s32 arg0, s32 arg1) {
-    s32 off0;
-    s32 off1;
+/* Returns the 3D distance between two slots, reading each slot's three float values from its 100-byte record. */ f32 func_8014A204(s32 slotA, s32 slotB) {
+    s32 offA;
+    s32 offB;
     f32 dx;
     f32 dy;
     f32 dz;
 
-    off0 = (arg0 & 0xFFFF) * 100;
-    off1 = (arg1 & 0xFFFF) * 100;
-    dx = *(f32 *)(D_8011F308 + off0) - *(f32 *)(D_8011F308 + off1);
-    dy = *(f32 *)(D_8011F30C + off0) - *(f32 *)(D_8011F30C + off1);
-    dz = *(f32 *)(D_8011F310 + off0) - *(f32 *)(D_8011F310 + off1);
+    offA = (slotA & 0xFFFF) * 100;
+    offB = (slotB & 0xFFFF) * 100;
+    dx = *(f32 *)(D_8011F308 + offA) - *(f32 *)(D_8011F308 + offB);
+    dy = *(f32 *)(sPrimColorG + offA) - *(f32 *)(sPrimColorG + offB);
+    dz = *(f32 *)(slotOffsetZ + offA) - *(f32 *)(slotOffsetZ + offB);
     return sqrtf(dx * dx + dy * dy + dz * dz);
 }
+

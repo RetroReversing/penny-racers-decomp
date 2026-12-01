@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,19 +13,20 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003EA20();                                /* extern */
-extern s32 D_801FB2F0;
+s32 osGetCount();
+extern s32 randomSeed;
 
-void func_801FA338(s32 arg0) {
-    switch (arg0) {                                 /* irregular */
+/* Sets the random seed: 0 for a fixed seed, the CPU counter for mode 1, otherwise the given value. */
+void func_801FA338(s32 mode) {
+    switch (mode) {                                 /* irregular */
     case 0:
-        D_801FB2F0 = 0;
+        randomSeed = 0;
         return;
     case 1:
-        D_801FB2F0 = func_8003EA20();
+        randomSeed = osGetCount();
         return;
     default:
-        D_801FB2F0 = arg0;
+        randomSeed = mode;
         return;
     }
 }

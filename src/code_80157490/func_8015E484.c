@@ -1,5 +1,5 @@
-#include "common_local_source_339302417381.h"
-
+#include "decompdecomp_sync_461454c3d42fc01f8e99.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xC];
     u8 alpha;
@@ -10,17 +10,18 @@ extern Ent8015E484 D_8011F2F0[];
 
 typedef struct { u32 w0, w1; } GfxW;
 
-void func_8015E484(GfxW **gp, u16 idx)
+/* Appends display-list commands that set the primitive colour (with alpha) for an object whose alpha is not fully opaque. */ void func_8015E484(GfxW **gfxPtr, u16 objIndex)
 {
-    u8 *c = D_8011F2F0[idx].col;
-    GfxW *g;
+    u8 *colour = D_8011F2F0[objIndex].col;
+    GfxW *cmd;
 
-    if (D_8011F2F0[idx].alpha != 0xFF) {
-        g = (*gp)++;
-        g->w0 = 0xB6000000;
-        g->w1 = 0x3000;
-        g = (*gp)++;
-        g->w0 = 0xFA000000;
-        g->w1 = (c[0x17] << 24) | (c[0x18] << 16) | (c[0x19] << 8) | D_8011F2F0[idx].alpha;
+    if (D_8011F2F0[objIndex].alpha != 0xFF) {
+        cmd = (*gfxPtr)++;
+        cmd->w0 = 0xB6000000;
+        cmd->w1 = 0x3000;
+        cmd = (*gfxPtr)++;
+        cmd->w0 = 0xFA000000;
+        cmd->w1 = (colour[0x17] << 24) | (colour[0x18] << 16) | (colour[0x19] << 8) | D_8011F2F0[objIndex].alpha;
     }
 }
+

@@ -1,19 +1,23 @@
-#include "common.h"
-
-s32 func_800339C0();
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+#define NULL ((void *)0)
+s32 swapInterruptEnable();
 extern s8 *D_80046DF4;
+typedef struct N_ALSndpNode { struct N_ALSndpNode *next; u8 pad04[0xC]; s32 chainLink; } N_ALSndpNode;
+typedef struct N_ALSynthList { N_ALSndpNode *head; u8 pad04[8]; N_ALSndpNode *tail; u8 pad10[0x1C]; s32 pendingLink; } N_ALSynthList;
 
-void n_alSynAddSndPlayer(s8 *arg0) {
-    s32 temp_v0;
-    s8 *temp_a1;
+/* Pushes a sound player onto the front of the synth's player list, with interrupts off. */
+void n_alSynAddSndPlayer(N_ALSndpNode *sndPlayer) {
+    s32 savedInterruptState;
+    N_ALSynthList *synth;
 
-    temp_v0 = func_800339C0(1);
-    temp_a1 = D_80046DF4;
-    *(s32 *)(arg0 + 0x10) = *(s32 *)(temp_a1 + 0x2C);
-    *(s8 **)(arg0 + 0) = *(s8 **)(temp_a1 + 0);
-    *(s8 **)(temp_a1 + 0) = arg0;
-    if (*(s8 **)(temp_a1 + 0xC) == NULL) {
-        *(s8 **)(temp_a1 + 0xC) = arg0;
+    savedInterruptState = swapInterruptEnable(1);
+    synth = (N_ALSynthList *)D_80046DF4;
+    sndPlayer->chainLink = synth->pendingLink;
+    sndPlayer->next = synth->head;
+    synth->head = sndPlayer;
+    if (synth->tail == NULL) {
+        synth->tail = sndPlayer;
     }
-    func_800339C0(temp_v0, temp_a1);
+    swapInterruptEnable(savedInterruptState, synth);
 }

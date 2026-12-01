@@ -1,19 +1,20 @@
-#include "common_local_source_339302417319.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 typedef struct { u32 w0; u32 w1; } Gfx;
 typedef struct { u16 v; u8 pad[98]; } SlotE;
 extern u8 D_802E0CA0[];
-extern SlotE D_8011F32E[];
+extern SlotE playerSlots[];
 
-void func_80152374(Gfx **g, u16 i)
+/* Appends the display list that loads the player slot texture and sets its tile size from the slot value. */ void func_80152374(Gfx **gfxList, u16 slotIndex)
 {
-    Gfx *p;
-    p = (*g)++; p->w0 = 0xFD48001F; p->w1 = (u32)D_802E0CA0;
-    p = (*g)++; p->w0 = 0xF5480800; p->w1 = 0x07018050;
-    p = (*g)++; p->w0 = 0xE6000000; p->w1 = 0;
-    p = (*g)++; p->w0 = 0xF4000000; p->w1 = 0x0707C0FC;
-    p = (*g)++; p->w0 = 0xE7000000; p->w1 = 0;
-    p = (*g)++; p->w0 = 0xF5480800; p->w1 = 0x00018050;
-    p = (*g)++; p->w0 = 0xF2000000; p->w1 = 0x0007C0FC;
-    p = (*g)++; p->w0 = (D_8011F32E[i].v & 0xFFF) | 0xF2000000; p->w1 = 0x0007C0FC;
+    Gfx *gfx;
+    gfx = (*gfxList)++; gfx->w0 = 0xFD48001F; gfx->w1 = (u32)D_802E0CA0;
+    gfx = (*gfxList)++; gfx->w0 = 0xF5480800; gfx->w1 = 0x07018050;
+    gfx = (*gfxList)++; gfx->w0 = 0xE6000000; gfx->w1 = 0;
+    gfx = (*gfxList)++; gfx->w0 = 0xF4000000; gfx->w1 = 0x0707C0FC;
+    gfx = (*gfxList)++; gfx->w0 = 0xE7000000; gfx->w1 = 0;
+    gfx = (*gfxList)++; gfx->w0 = 0xF5480800; gfx->w1 = 0x00018050;
+    gfx = (*gfxList)++; gfx->w0 = 0xF2000000; gfx->w1 = 0x0007C0FC;
+    gfx = (*gfxList)++; gfx->w0 = (playerSlots[slotIndex].v & 0xFFF) | 0xF2000000; gfx->w1 = 0x0007C0FC;
 }
+

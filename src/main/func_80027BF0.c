@@ -1,22 +1,23 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 s32 alHeapDBAlloc(s32, s32, s32 *, s32, s32);
 void alSeqFileNew(void *arg0, s32 arg1);
-void func_800294A0(s32, s32, s32);
-extern s32 D_8006E780;
-extern s32 D_8006FF00;
+void dmaRomToRam(s32, s32, s32);
+extern s32 audioHeap;
+extern s32 sequenceFile;
 
-void func_80027BF0(s32 arg0) {
-    u8 sp27[0x20];
-    s32 temp_s0;
-    s32 temp_s0_2;
-    s32 temp_v0;
+/* Loads a sequence file from ROM address romAddr: reads its header to size the file, allocates it from the audio heap, DMAs it in, and registers it with alSeqFileNew. */
+void func_80027BF0(s32 romAddr) {
+    u8 headerBuf[0x20];
+    s32 headerAligned;
+    s32 fileSize;
+    s32 fileAddr;
 
-    temp_s0 = ((((u32)&sp27) + 0xF) >> 4) * 0x10;
-    func_800294A0(arg0, temp_s0, 4);
-    temp_s0_2 = ((s32)(*(u16 *)(temp_s0 + 2) << 0x10) >> 0xD) + 4;
-    temp_v0 = alHeapDBAlloc(0, 0, &D_8006E780, 1, temp_s0_2);
-    D_8006FF00 = temp_v0;
-    func_800294A0(arg0, temp_v0, temp_s0_2);
-    alSeqFileNew((void *)D_8006FF00, arg0);
+    headerAligned = ((((u32)&headerBuf) + 0xF) >> 4) * 0x10;
+    dmaRomToRam(romAddr, headerAligned, 4);
+    fileSize = ((s32)(*(u16 *)(headerAligned + 2) << 0x10) >> 0xD) + 4;
+    fileAddr = alHeapDBAlloc(0, 0, &audioHeap, 1, fileSize);
+    sequenceFile = fileAddr;
+    dmaRomToRam(romAddr, fileAddr, fileSize);
+    alSeqFileNew((void *)sequenceFile, romAddr);
 }

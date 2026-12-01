@@ -1,25 +1,27 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern s32 nuContPakInitialized;
+extern s32 nuSiMesgQueue;
 
-extern s32 D_80046D6C;
-extern s32 D_80092BE0;
-
-void nuContPakRepairId(s32 arg0)
+/* Asks the SI thread to repair the controller pak pakId and waits for its reply, if the controller library is initialised. */
+void nuContPakRepairId(s32 pakId)
 {
-    s32 queue[6];
+    s32 replyQueue[6];
     struct {
         s16 type;
         s16 pad;
-        s32 q;
-        s32 r;
-    } f;
-    s32 buf;
+        s32 replyQueue;
+        s32 pakId;
+    } request;
+    s32 replyMsg;
 
-    if (D_80046D6C) {
-        osCreateMesgQueue(queue, &buf, 1);
-        f.r = arg0;
-        f.type = 0x2008;
-        f.q = (s32)queue;
-        osSendMesg(&D_80092BE0, &f, 1);
-        osRecvMesg(queue, NULL, 1);
+    if (nuContPakInitialized) {
+        osCreateMesgQueue(replyQueue, &replyMsg, 1);
+        request.pakId = pakId;
+        request.type = 0x2008;
+        request.replyQueue = (s32)replyQueue;
+        osSendMesg(&nuSiMesgQueue, &request, 1);
+        osRecvMesg(replyQueue, NULL, 1);
     }
 }
+

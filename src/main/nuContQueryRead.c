@@ -1,27 +1,28 @@
-#include "common_local_source_339302416621.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 extern s32 D_8006FEF8;
-extern u8 D_80092BE0[];
+extern u8 nuSiMesgQueue[];
 extern void osCreateMesgQueue(void *mq, void *msg, s32 count);
 extern s32 osSendMesg(void *mq, void *msg, s32 flag);
 extern s32 osRecvMesg(void *mq, void *msg, s32 flag);
 
-void nuContQueryRead(void)
+/* Asks the nusys SI thread to read the controllers, then waits on a private reply queue until it finishes. */ void nuContQueryRead(void)
 {
     struct {
         s16 type;
         s16 pad;
         void *mq;
     } msg;
-    u8 queue[24];
-    u8 buf[8];
+    u8 replyQueue[24];
+    u8 replyBuf[8];
 
     if (D_8006FEF8 != 0)
     {
-        osCreateMesgQueue(queue, buf, 1);
+        osCreateMesgQueue(replyQueue, replyBuf, 1);
         msg.type = 0x1002;
-        msg.mq = queue;
-        osSendMesg(D_80092BE0, &msg, 1);
-        osRecvMesg(queue, 0, 1);
+        msg.mq = replyQueue;
+        osSendMesg(nuSiMesgQueue, &msg, 1);
+        osRecvMesg(replyQueue, 0, 1);
     }
 }
+

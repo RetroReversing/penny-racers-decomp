@@ -1,32 +1,33 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 s16 *func_80038340(s32, s32, char *, s32, s32);
-void func_800294A0(s32, s16 *, s32);
+void dmaRomToRam(s32, s16 *, s32);
 void func_80035B50(s16 *, s32);
 extern s16 *D_80046C34;
-extern s16 *D_80046C38;
-extern char D_8006E780[];
-extern s32 D_8006FEE4;
+extern s16 *assetSlotIds;
+extern char audioHeap[];
+extern s32 assetSlotCount;
 
-void func_80027DF0(s32 arg0, s32 arg1, s32 arg2) {
+/* Loads a table of romSize bytes from romAddr into RAM, runs the fixup pass with fixupArg, then allocates assetSlotIds with one entry per slot, all set to -1. */
+void func_80027DF0(s32 romAddr, s32 romSize, s32 fixupArg) {
     s32 *count;
     s32 i;
     s32 pad[2];
 
-    count = &D_8006FEE4;
-    D_80046C34 = func_80038340(0, 0, D_8006E780, 1, arg1);
-    func_800294A0(arg0, D_80046C34, arg1);
-    func_80035B50(D_80046C34, arg2);
-    D_80046C38 = func_80038340(0, 0, D_8006E780, 1, *count * 2);
+    count = &assetSlotCount;
+    D_80046C34 = func_80038340(0, 0, audioHeap, 1, romSize);
+    dmaRomToRam(romAddr, D_80046C34, romSize);
+    func_80035B50(D_80046C34, fixupArg);
+    assetSlotIds = func_80038340(0, 0, audioHeap, 1, *count * 2);
     i = 0;
     if (*count > 0) {
-        s32 fill = -1;
-        s32 *cp = count;
-        s16 *p = D_80046C38;
+        s32 emptyId = -1;
+        s32 *countRef = count;
+        s16 *slotPtr = assetSlotIds;
         __repair_rows: {
-            *p++ = fill;
+            *slotPtr++ = emptyId;
             i++;
         }
-if (i < *cp) goto __repair_rows;
+if (i < *countRef) goto __repair_rows;
     }
 }

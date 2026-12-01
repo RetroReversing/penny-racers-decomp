@@ -1,7 +1,7 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 extern s32 D_80046D74;
-extern s32 D_80092BE0;
+extern s32 nuSiMesgQueue;
 
 static inline s32 siSendRecv(s16 type)
 {
@@ -27,7 +27,7 @@ static inline s32 siSendRecv(s16 type)
     f.err = 0;
     f.flag16 = 0;
     f.q = (s32)queue;
-    osSendMesg(&D_80092BE0, &f, 1);
+    osSendMesg(&nuSiMesgQueue, &f, 1);
     osRecvMesg(queue, NULL, 1);
     return f.ret;
 }
@@ -36,3 +36,4 @@ s32 func_80029938(void)
 {
     return siSendRecv(0x4000);
 }
+

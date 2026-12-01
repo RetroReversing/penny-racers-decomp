@@ -1,27 +1,28 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+s32 swapInterruptEnable(s32);
+extern void *nuSiClientList;
 
-s32 func_800339C0(s32);
-extern void *D_80092BF8;
+/* Unlinks a callback client from nuSiClientList, matching on its second word, with interrupts disabled during the unlink. */ void nuSiCallBackRemove(void *client) {
+    void *node;
+    void **prevLink;
+    void **listHead;
+    s32 oldIntState;
 
-void nuSiCallBackRemove(void *arg0) {
-    void *var_a0;
-    void **var_s1;
-    void **tmp;
-    s32 temp_a0;
-
-    tmp = &D_80092BF8;
-    var_a0 = *tmp;
-    var_s1 = tmp;
-    while (var_a0 != NULL) {
-        if (((s32 *)var_a0)[1] == ((s32 *)arg0)[1]) {
-            temp_a0 = func_800339C0(1);
-            *var_s1 = ((void **)arg0)[0];
-            ((void **)arg0)[0] = NULL;
-            ((s32 *)arg0)[1] = 0;
-            func_800339C0(temp_a0);
+    listHead = &nuSiClientList;
+    node = *listHead;
+    prevLink = listHead;
+    while (node != NULL) {
+        if (((s32 *)node)[1] == ((s32 *)client)[1]) {
+            oldIntState = swapInterruptEnable(1);
+            *prevLink = ((void **)client)[0];
+            ((void **)client)[0] = NULL;
+            ((s32 *)client)[1] = 0;
+            swapInterruptEnable(oldIntState);
             return;
         }
-        var_s1 = (void **)var_a0;
-        var_a0 = ((void **)var_a0)[0];
+        prevLink = (void **)node;
+        node = ((void **)node)[0];
     }
 }
+

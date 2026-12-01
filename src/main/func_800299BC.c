@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 s32 osEepromProbe(s32 arg0);
 s32 osEepromLongRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 osEepromLongWrite(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 osSendMesg(s32 arg0, s32 arg1, s32 arg2);
-extern char D_800DE058[];
+extern char contStartMesgQ[];
 
 typedef struct {
     s16 type;
@@ -17,27 +17,29 @@ typedef struct {
     u16 size;
 } EepromReq;
 
-s32 func_800299BC(EepromReq *arg0)
+/* Runs one EEPROM request (probe, long read or long write) on the controller queue, stores the result and posts completion to the request's queue. Returns 0 for unknown types. */
+s32 func_800299BC(EepromReq *req)
 {
-    s32 r;
-    s16 type = arg0->type;
+    s32 result;
+    s16 type = req->type;
 
     switch (type) {
     case 0x3FFF:
         return 0;
     case 0x4000:
-        r = osEepromProbe((s32)D_800DE058);
+        result = osEepromProbe((s32)contStartMesgQ);
         break;
     case 0x4001:
-        r = osEepromLongRead((s32)D_800DE058, arg0->addr, arg0->len, arg0->size);
+        result = osEepromLongRead((s32)contStartMesgQ, req->addr, req->len, req->size);
         break;
     case 0x4002:
-        r = osEepromLongWrite((s32)D_800DE058, arg0->addr, arg0->len, arg0->size);
+        result = osEepromLongWrite((s32)contStartMesgQ, req->addr, req->len, req->size);
         break;
     default:
         return 0;
     }
-    arg0->result = r;
-    osSendMesg(arg0->queue, 0, 1);
+    req->result = result;
+    osSendMesg(req->queue, 0, 1);
     return 1;
 }
+

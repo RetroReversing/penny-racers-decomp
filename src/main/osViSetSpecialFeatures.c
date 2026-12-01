@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to osViSetSpecialFeatures in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s OSMesgQueue;
 typedef void *OSMesg;
@@ -48,53 +48,54 @@ typedef struct {
     __OSViScale y;
 } __OSViContext;
 
-extern __OSViContext *D_800481F4;
+extern __OSViContext *viNext;
 u32 __osDisableInt(void);
-void func_8003EAE0(u32);
+void osRestoreIntMask(u32);
 
 /* Turns VI special features on or off (bit set = on, bit clear = off) in the current
    VI context's control word, then marks the context as changed. Interrupts are
    disabled while the context is edited. */
-void osViSetSpecialFeatures(u32 func) {
+/* Turns VI special features on or off (bit set = on, bit clear = off) in the current VI context's control word, then marks the context as changed. Interrupts are disabled while the context is edited. */ void osViSetSpecialFeatures(u32 flags) {
     register u32 saveMask;
 
     saveMask = __osDisableInt();
 
-    if ((func & 0x0001) != 0) {
-        D_800481F4->control |= 0x00008;
+    if ((flags & 0x0001) != 0) {
+        viNext->control |= 0x00008;
     }
 
-    if ((func & 0x0002) != 0) {
-        D_800481F4->control &= ~0x00008;
+    if ((flags & 0x0002) != 0) {
+        viNext->control &= ~0x00008;
     }
 
-    if ((func & 0x0004) != 0) {
-        D_800481F4->control |= 0x00004;
+    if ((flags & 0x0004) != 0) {
+        viNext->control |= 0x00004;
     }
 
-    if ((func & 0x0008) != 0) {
-        D_800481F4->control &= ~0x00004;
+    if ((flags & 0x0008) != 0) {
+        viNext->control &= ~0x00004;
     }
 
-    if ((func & 0x0010) != 0) {
-        D_800481F4->control |= 0x00010;
+    if ((flags & 0x0010) != 0) {
+        viNext->control |= 0x00010;
     }
 
-    if ((func & 0x0020) != 0) {
-        D_800481F4->control &= ~0x00010;
+    if ((flags & 0x0020) != 0) {
+        viNext->control &= ~0x00010;
     }
 
-    if ((func & 0x0040) != 0) {
-        D_800481F4->control |= 0x10000;
-        D_800481F4->control &= ~0x00300;
+    if ((flags & 0x0040) != 0) {
+        viNext->control |= 0x10000;
+        viNext->control &= ~0x00300;
     }
 
-    if ((func & 0x0080) != 0) {
-        D_800481F4->control &= ~0x10000;
-        D_800481F4->control |= D_800481F4->modep->comRegs.ctrl & 0x00300;
+    if ((flags & 0x0080) != 0) {
+        viNext->control &= ~0x10000;
+        viNext->control |= viNext->modep->comRegs.ctrl & 0x00300;
     }
 
-    D_800481F4->state |= 0x08;
+    viNext->state |= 0x08;
 
-    func_8003EAE0(saveMask);
+    osRestoreIntMask(saveMask);
 }
+

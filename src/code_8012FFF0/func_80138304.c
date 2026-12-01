@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,18 +14,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_8011F2FC[];
+extern u8 racerTimerFlags[];
 
-void func_80138304(void **arg0, s32 arg1) {
-    void *temp_v1;
-    void *temp_v1_2;
+/* Appends a pipe-sync (0xE7) command, then a G_SETPRIMCOLOR (0xFA) carrying the racer's raw timer flag byte. */ void func_80138304(void **dlPtr, s32 racerIndex) {
+    void *cmd;
+    void *cmd2;
 
-    temp_v1 = *arg0;
-    *arg0 = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
-    temp_v1_2 = *arg0;
-    *arg0 = temp_v1_2 + 8;
-    M2C_FIELD(temp_v1_2, s32 *, 0) = 0xFA000000;
-    M2C_FIELD(temp_v1_2, s32 *, 4) = (s32) *(D_8011F2FC + ((arg1 & 0xFFFF) * 0x64));
+    cmd = *dlPtr;
+    *dlPtr = cmd + 8;
+    M2C_FIELD(cmd, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(cmd, s32 *, 4) = 0;
+    cmd2 = *dlPtr;
+    *dlPtr = cmd2 + 8;
+    M2C_FIELD(cmd2, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(cmd2, s32 *, 4) = (s32) *(racerTimerFlags + ((racerIndex & 0xFFFF) * 0x64));
 }
+

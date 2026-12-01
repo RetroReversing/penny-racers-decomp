@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,14 +15,15 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 __osDisableInt();                                /* extern */
-M2C_UNK func_8003EAE0(s32);                         /* extern */
-extern void *D_800481F4;
+M2C_UNK osRestoreIntMask(s32);                         /* extern */
+extern void *viNext;
 
 void osViSwapBuffer(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = __osDisableInt();
-    M2C_FIELD(D_800481F4, s32 *, 4) = arg0;
-    M2C_FIELD(D_800481F4, u16 *, 0) = (u16) (M2C_FIELD(D_800481F4, u16 *, 0) | 0x10);
-    func_8003EAE0(temp_v0);
+    M2C_FIELD(viNext, s32 *, 4) = arg0;
+    M2C_FIELD(viNext, u16 *, 0) = (u16) (M2C_FIELD(viNext, u16 *, 0) | 0x10);
+    osRestoreIntMask(temp_v0);
 }
+

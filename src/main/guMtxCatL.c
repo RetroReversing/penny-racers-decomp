@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -17,13 +17,14 @@ M2C_UNK func_8003DE90(M2C_UNK *, M2C_UNK *, M2C_UNK *);
 M2C_UNK func_80032B80(M2C_UNK *, M2C_UNK);
 M2C_UNK func_80032C18(M2C_UNK *, s32);
 
-void guMtxCatL(s32 arg0, s32 arg1, M2C_UNK arg2) {
-    M2C_UNK sp10[16];
-    M2C_UNK sp50[16];
-    M2C_UNK sp90[16];
+/* Multiplies fixed-point matrices mtxA and mtxB via float temporaries and writes the fixed-point product to dst. */ void guMtxCatL(s32 mtxA, s32 mtxB, M2C_UNK dst) {
+    M2C_UNK floatA[16];
+    M2C_UNK floatB[16];
+    M2C_UNK product[16];
 
-    func_80032C18(sp10, arg0);
-    func_80032C18(sp50, arg1);
-    func_8003DE90(sp10, sp50, sp90);
-    func_80032B80(sp90, arg2);
+    func_80032C18(floatA, mtxA);
+    func_80032C18(floatB, mtxB);
+    func_8003DE90(floatA, floatB, product);
+    func_80032B80(product, dst);
 }
+

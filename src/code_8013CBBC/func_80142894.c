@@ -1,20 +1,49 @@
-#include "common_local_source_339302417213.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 extern char D_8011F2F0[];
 extern char D_8011F2FD[];
-typedef struct { unsigned char pad_0[12]; unsigned char field_C; unsigned char pad_D[11]; float field_18; float field_1C; float field_20; unsigned char pad_24[12]; float field_30; float field_34; float field_38; unsigned char pad_3C[8]; float field_44; float field_48; float field_4C; } __repair_record_temp_v1;
-void func_80142894(s32 arg0)
+
+typedef struct {
+    u8 unk0[0xC];
+    u8 life;
+    u8 state;
+    u8 unkE[0x18 - 0xE];
+    f32 x;
+    f32 y;
+    f32 z;
+    u8 unk24[0x30 - 0x24];
+    f32 spinX;
+    f32 spinY;
+    f32 spinZ;
+    u8 unk3C[0x44 - 0x3C];
+    f32 vx;
+    f32 vy;
+    f32 vz;
+} DebrisPiece;
+
+/* Advances one debris piece (0x64-byte pool entry): drag on velocity, gravity on vy, spin decay, position step, and fade life by 5. Sets state 2 once life drops below 10. */
+void func_80142894(s32 pieceIndex)
 {
-  s32 temp_a0;
-  void *temp_v1;
-  temp_a0 = (arg0 & 0xFFFF) * 0x64;
-  temp_v1 = (char *) temp_a0; temp_v1 += (s32) (&D_8011F2F0);
-  ((__repair_record_temp_v1*)temp_v1)->field_44 = (f32) ((((__repair_record_temp_v1*)temp_v1)->field_44) * 0.95f);
-  ((__repair_record_temp_v1*)temp_v1)->field_48 -= 0.5f;
-  ((__repair_record_temp_v1*)temp_v1)->field_4C = (f32) ((((__repair_record_temp_v1*)temp_v1)->field_4C) * 0.95f);
- do { ((__repair_record_temp_v1*)temp_v1)->field_18 += ((__repair_record_temp_v1*)temp_v1)->field_44; ((__repair_record_temp_v1*)temp_v1)->field_1C += ((__repair_record_temp_v1*)temp_v1)->field_48; ((__repair_record_temp_v1*)temp_v1)->field_20 += ((__repair_record_temp_v1*)temp_v1)->field_4C; ((__repair_record_temp_v1*)temp_v1)->field_30 = (f32) ((((__repair_record_temp_v1*)temp_v1)->field_30) * 0.95f); ((__repair_record_temp_v1*)temp_v1)->field_34 = (f32) ((((__repair_record_temp_v1*)temp_v1)->field_34) * 0.95f); ((__repair_record_temp_v1*)temp_v1)->field_38 = (f32) ((((__repair_record_temp_v1*)temp_v1)->field_38) * 0.95f); ((__repair_record_temp_v1*)temp_v1)->field_C -= 5; } while (0);
-  if (((u8) (((__repair_record_temp_v1*)temp_v1)->field_C)) < 0xAU)
-  {
-    *(D_8011F2FD + temp_a0) = 2;
-  }
+    s32 byteOffset;
+    void *piece;
+
+    byteOffset = (pieceIndex & 0xFFFF) * 0x64;
+    piece = (char *) byteOffset;
+    piece += (s32) (&D_8011F2F0);
+    ((DebrisPiece *) piece)->vx = (f32) ((((DebrisPiece *) piece)->vx) * 0.95f);
+    ((DebrisPiece *) piece)->vy -= 0.5f;
+    ((DebrisPiece *) piece)->vz = (f32) ((((DebrisPiece *) piece)->vz) * 0.95f);
+    do {
+        ((DebrisPiece *) piece)->x += ((DebrisPiece *) piece)->vx;
+        ((DebrisPiece *) piece)->y += ((DebrisPiece *) piece)->vy;
+        ((DebrisPiece *) piece)->z += ((DebrisPiece *) piece)->vz;
+        ((DebrisPiece *) piece)->spinX = (f32) ((((DebrisPiece *) piece)->spinX) * 0.95f);
+        ((DebrisPiece *) piece)->spinY = (f32) ((((DebrisPiece *) piece)->spinY) * 0.95f);
+        ((DebrisPiece *) piece)->spinZ = (f32) ((((DebrisPiece *) piece)->spinZ) * 0.95f);
+        ((DebrisPiece *) piece)->life -= 5;
+    } while (0);
+    if (((u8) (((DebrisPiece *) piece)->life)) < 0xAU)
+    {
+        *(D_8011F2FD + byteOffset) = 2;
+    }
 }

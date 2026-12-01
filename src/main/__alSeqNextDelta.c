@@ -1,17 +1,17 @@
-#include "common_local_source_339302416833.h"
-
-s32 func_800381F8();
-s32 __alSeqNextDelta(void *arg0, s32 *arg1)
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+s32 seqReadVarLen();
+/* If the track has more events before its end, reads the next delta into delta, advances the read position, and returns 1; otherwise returns 0. */ s32 __alSeqNextDelta(void *track, s32 *delta)
 {
-  u32 temp_s1;
-  temp_s1 = *((u32 *) (((char *) arg0) + 8));
-  if (temp_s1 < ((u32) ((*((s32 *) (((char *) arg0) + 0))) + (*((s32 *) (((char *) arg0) + 0x10))))))
+  u32 readPos;
+  readPos = *((u32 *) (((char *) track) + 8));
+  if (readPos < ((u32) ((*((s32 *) (((char *) track) + 0))) + (*((s32 *) (((char *) track) + 0x10))))))
   {
-    *arg1 = func_800381F8();
-    *((u32 *) (((char *) arg0) + 8)) = temp_s1;
+    *delta = seqReadVarLen();
+    *((u32 *) (((char *) track) + 8)) = readPos;
     return 1;
   }
-  if (arg1)
+  if (delta)
   {
     return 0;
   }
@@ -20,3 +20,5 @@ s32 __alSeqNextDelta(void *arg0, s32 *arg1)
     return 0;
   }
 }
+
+

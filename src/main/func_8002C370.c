@@ -1,5 +1,5 @@
-#include "common_local_source_339302416658.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 s32 alEvtqPostEvent(s32, void *, s32);
 
 void func_8002C370(s32 arg0, s32 arg1, s8 arg2) {
@@ -19,3 +19,4 @@ void func_8002C370(s32 arg0, s32 arg1, s8 arg2) {
     ev.c = 0;
     alEvtqPostEvent(arg0 + 0x48, &ev, 0);
 }
+

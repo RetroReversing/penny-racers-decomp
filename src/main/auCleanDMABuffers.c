@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,37 +16,38 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alLink(void *, void *);              /* extern */
 M2C_UNK alUnlink(void *);                      /* extern */
-extern u32 D_80046C30;
-extern M2C_UNK D_8005D7A4;
+extern u32 auFrameCount;
+extern M2C_UNK auDmaActive;
 extern s32 D_8005DCB0;
 
-void auCleanDMABuffers(void) {
-    void *temp_s1;
-    void *var_s0;
+/* Moves DMA buffers that have been idle for more than two frames from the active list to the free list, then advances the frame counter. */ void auCleanDMABuffers(void) {
+    void *nextBuf;
+    void *buf;
 
-    var_s0 = M2C_FIELD(&D_8005D7A4, void **, 0);
-    if (var_s0 != NULL) {
+    buf = M2C_FIELD(&auDmaActive, void **, 0);
+    if (buf != NULL) {
         do {
-            temp_s1 = M2C_FIELD(var_s0, void **, 0);
-            if ((u32) (M2C_FIELD(var_s0, s32 *, 0xC) + 2) < (u32) D_80046C30) {
-                if (M2C_FIELD(&D_8005D7A4, void **, 0) == var_s0) {
-                    M2C_FIELD(&D_8005D7A4, void **, 0) = temp_s1;
+            nextBuf = M2C_FIELD(buf, void **, 0);
+            if ((u32) (M2C_FIELD(buf, s32 *, 0xC) + 2) < (u32) auFrameCount) {
+                if (M2C_FIELD(&auDmaActive, void **, 0) == buf) {
+                    M2C_FIELD(&auDmaActive, void **, 0) = nextBuf;
                 }
-                alUnlink(var_s0);
-                if (M2C_FIELD(&D_8005D7A4, void **, 4) == NULL) {
-                    M2C_FIELD(&D_8005D7A4, void **, 4) = var_s0;
-                    M2C_FIELD(var_s0, void **, 0) = NULL;
-                    M2C_FIELD(var_s0, s32 *, 4) = 0;
+                alUnlink(buf);
+                if (M2C_FIELD(&auDmaActive, void **, 4) == NULL) {
+                    M2C_FIELD(&auDmaActive, void **, 4) = buf;
+                    M2C_FIELD(buf, void **, 0) = NULL;
+                    M2C_FIELD(buf, s32 *, 4) = 0;
                     goto block_10;
                 }
-                alLink(var_s0, M2C_FIELD(&D_8005D7A4, void **, 4));
-                var_s0 = temp_s1;
+                alLink(buf, M2C_FIELD(&auDmaActive, void **, 4));
+                buf = nextBuf;
             } else {
 block_10:
-                var_s0 = temp_s1;
+                buf = nextBuf;
             }
-        } while (var_s0 != NULL);
+        } while (buf != NULL);
     }
     D_8005DCB0 = 0;
-    D_80046C30 += 1;
+    auFrameCount += 1;
 }
+

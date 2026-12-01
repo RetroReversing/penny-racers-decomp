@@ -1,5 +1,5 @@
-#include "common_local_source_339302417660.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 extern u16 D_8018BC3C;
 extern void *D_8021C0F8[];
 extern u8 D_8021C110;
@@ -7,47 +7,48 @@ extern u8 D_8021C112;
 extern s8 D_8021E144;
 extern u8 D_8021F260[];
 extern u8 D_8022B060[];
-extern u8 D_8006FAF0[];
+extern u8 stageState[];
 
 void func_801CF468(u16, s32, s32, s32);
-void func_801FA338(s32);
-void func_80231A0C(void);
-void func_80231E30(void);
+void seedRandom(s32);
+void initSceneBackdrop(void);
+void createStageObjects(void);
 void func_8022F780(u16);
-void func_800E067C(void);
+void interpolateObjPositions(void);
 void func_802312F8(s32);
-void func_80217F44(s32);
-void func_8021F6A0(s32);
-void func_800DE41C(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_8013ADA8(void);
-void func_80232360(s32, s32);
-void func_8013DE3C(void *);
-extern void func_80218288(void);
-extern void func_80218788(void);
+void placeCarsFromSteps(s32);
+void initRowTable(s32);
+void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+void maybeSpawnTimerObject(void);
+void setPlayerSetType(s32, s32);
+void initCarSlotRecord(void *);
+extern void updateChaseCamera(void);
+extern void drawTrackOverlay(void);
 extern void func_802178B4(void);
 
+/* Builds one race scene (backdrop, stage objects, cars, row table, camera), then advances the track index, wrapping after 6 tracks. */
 void func_80217660(void) {
     func_801CF468(D_8018BC3C, 0xFF, 0xFF, 0xFF);
-    func_801FA338(0);
-    func_80231A0C();
-    *(u16 *)(D_8006FAF0 + 0x20) = ((u8 *)D_8021C0F8[D_8021C112])[0x1E];
-    func_80231E30();
+    seedRandom(0);
+    initSceneBackdrop();
+    *(u16 *)(stageState + 0x20) = ((u8 *)D_8021C0F8[D_8021C112])[0x1E];
+    createStageObjects();
     D_8021E144 = 1;
-    func_8022F780(*(u16 *)(D_8006FAF0 + 0x20));
-    func_800E067C();
+    func_8022F780(*(u16 *)(stageState + 0x20));
+    interpolateObjPositions();
     func_802312F8(0);
-    func_80217F44((s32)D_8021C0F8[D_8021C112]);
-    func_8021F6A0(1);
-    *(s8 *)(D_8006FAF0 + 0x28) = 1;
-    func_800DE41C(0, 0, 3, 0, 0x80, 1, 0, func_80218288, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    func_8013ADA8();
-    func_80232360(0, 1);
-    func_80232360(1, 2);
-    func_80232360(2, 1);
-    func_80232360(3, 2);
-    func_80232360(4, 1);
-    func_80232360(5, 2);
-    func_800DE41C(0, 0, 3, 0, 0x5E, 0, 0, func_802178B4, func_80218788, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    placeCarsFromSteps((s32)D_8021C0F8[D_8021C112]);
+    initRowTable(1);
+    *(s8 *)(stageState + 0x28) = 1;
+    objCreate(0, 0, 3, 0, 0x80, 1, 0, updateChaseCamera, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    maybeSpawnTimerObject();
+    setPlayerSetType(0, 1);
+    setPlayerSetType(1, 2);
+    setPlayerSetType(2, 1);
+    setPlayerSetType(3, 2);
+    setPlayerSetType(4, 1);
+    setPlayerSetType(5, 2);
+    objCreate(0, 0, 3, 0, 0x5E, 0, 0, func_802178B4, drawTrackOverlay, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (D_8021C112 >= 5) {
         D_8021C112 = 0;
     } else {
@@ -59,6 +60,6 @@ void func_80217660(void) {
     D_8021F260[2] = 0;
     D_8021F260[4] = 0;
     if (D_8021C112 == 3) {
-        func_8013DE3C(D_8022B060);
+        initCarSlotRecord(D_8022B060);
     }
 }

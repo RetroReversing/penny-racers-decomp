@@ -1,19 +1,21 @@
-#include "common.h"
-
-u32 func_8019A31C();
-extern s8 D_801C7068;
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+u32 getCursorGridCell();
+extern s8 cursorX;
 inline static int inline_fn()
 {
-  return (func_8019A31C() >> 2) & 1;
+  return (getCursorGridCell() >> 2) & 1;
 }
 
 s32 func_801987A8(void)
 {
   s32 var_v1;
   var_v1 = 0;
-  if (D_801C7068 != 0)
+  if (cursorX != 0)
   {
     var_v1 = inline_fn();
   }
   return var_v1 & 0xFF;
 }
+
+

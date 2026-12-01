@@ -1,22 +1,23 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern u8 menuSlotCount;
+extern u8 menuSlotMap;
 
-extern u8 D_80190CAC;
-extern u8 D_8021F080;
-
-void func_80217600(void)
+/* Fills menuSlotMap for the 16 grid slots: slots below menuSlotCount map to their own index, the rest to 0xFF (empty). */ /* Fills menuSlotMap for the 16 grid slots: slots below menuSlotCount map to their own index, the rest to 0xFF (empty). */ void func_80217600(void)
 {
-    s32 i;
-    u8 *n;
+    s32 slot;
+    u8 *countPtr;
 
-    i = 0;
-    n = &D_80190CAC;
+    slot = 0;
+    countPtr = &menuSlotCount;
     do {
-        if (i < (s32) *n) {
-            *(&D_8021F080 + i) = i;
-            i += 1;
+        if (slot < (s32) *countPtr) {
+            *(&menuSlotMap + slot) = slot;
+            slot += 1;
         } else {
-            *(&D_8021F080 + i) = 0xFF;
-            i += 1;
+            *(&menuSlotMap + slot) = 0xFF;
+            slot += 1;
         }
-    } while (i < 0x10);
+    } while (slot < 0x10);
 }
+

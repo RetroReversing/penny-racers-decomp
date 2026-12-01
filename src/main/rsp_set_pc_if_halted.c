@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 extern s32 D_A4080000;
 
 s32 rsp_set_pc_if_halted(s32 arg0) {
@@ -9,3 +9,4 @@ s32 rsp_set_pc_if_halted(s32 arg0) {
     *(volatile s32 *)0xA4080000 = arg0;
     return 0;
 }
+

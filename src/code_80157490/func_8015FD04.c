@@ -1,5 +1,5 @@
-#include "common_local_source_339302417387.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,17 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_8011F2FC[];
+extern char racerTimerFlags[];
 
-void func_8015FD04(void **arg0, s32 arg1) {
-    s32 temp_a1;
-    void *temp_v1;
+/* Appends a G_SETPRIMCOLOR (0xFA) command to the display list for one racer, using the low byte of that racer's timer flag entry (stride 0x64) doubled. Skips the command when the value is 0xFE. */
+void func_8015FD04(void **dlPtr, s32 racerIndex) {
+    s32 primAlpha;
+    void *cmd;
 
-    temp_a1 = (*(D_8011F2FC + ((arg1 & 0xFFFF) * 0x64)) * 2) & 0xFF;
-    if (temp_a1 != 0xFE) {
-        temp_v1 = *arg0;
-        *arg0 = temp_v1 + 8;
-        M2C_FIELD(temp_v1, s32 *, 0) = 0xFA000000;
-        M2C_FIELD(temp_v1, s32 *, 4) = (s32) (temp_a1 | ~0xFF);
+    primAlpha = (*(racerTimerFlags + ((racerIndex & 0xFFFF) * 0x64)) * 2) & 0xFF;
+    if (primAlpha != 0xFE) {
+        cmd = *dlPtr;
+        *dlPtr = cmd + 8;
+        M2C_FIELD(cmd, s32 *, 0) = 0xFA000000;
+        M2C_FIELD(cmd, s32 *, 4) = (s32) (primAlpha | ~0xFF);
     }
 }

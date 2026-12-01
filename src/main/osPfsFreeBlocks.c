@@ -1,49 +1,49 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+s32 __osCheckId(void *pfs);
+s32 __osPfsRWInode(void *pfs, u16 *page, s32 rw, s32 inodePage);
 
-/* identical to func_8000A900 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
-s32 __osCheckId(void *arg0);
-s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
 typedef struct {
     u32 unk0;
     u8 pad[0x5C];
     s32 unk60;
     u8 unk64;
-} S0A900;
+} PfsState;
 
-s32 __osCheckId(void *arg0);
-s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
+/* Counts the free blocks on the controller pack by scanning every inode page; the total is stored in freeBytes as bytes. */
+s32 osPfsFreeBlocks(PfsState *pfs, s32 *freeBytes)
+{
+    u16 inodePage[128];
+    u32 pageIdx;
+    s32 blockIdx;
+    s32 firstBlock;
+    u32 page;
+    u32 freeBlocks;
+    s32 err;
 
-s32 osPfsFreeBlocks(S0A900 *arg0, s32 *arg1) {
-    u16 buf[128];
-    u32 i;
-    s32 j;
-    s32 start;
-    u32 k;
-    u32 count;
-    s32 r;
-
-    count = 0;
-    if ((arg0->unk0 & 1) == 0) {
+    freeBlocks = 0;
+    if ((pfs->unk0 & 1) == 0) {
         return 5;
     }
-    if (__osCheckId(arg0) == 2) {
+    if (__osCheckId(pfs) == 2) {
         return 2;
     }
-    i = 0;
-    if (count < arg0->unk64) {
+    pageIdx = 0;
+    if (freeBlocks < pfs->unk64) {
         do {
-            k = i & 0xFF;
-            r = __osPfsRWInode(arg0, buf, 0, k);
-            if (r != 0) {
-                return r;
+            page = pageIdx & 0xFF;
+            err = __osPfsRWInode(pfs, inodePage, 0, page);
+            if (err != 0) {
+                return err;
             }
-            start = k ? 1 : arg0->unk60;
-            for (j = start; j < 0x80; j++) {
-                count += (buf[j] == 3);
+            firstBlock = page ? 1 : pfs->unk60;
+            for (blockIdx = firstBlock; blockIdx < 0x80; blockIdx++) {
+                freeBlocks += (inodePage[blockIdx] == 3);
             }
-            i++;
-        } while ((i & 0xFF) < arg0->unk64);
+            pageIdx++;
+        } while ((pageIdx & 0xFF) < pfs->unk64);
     }
-    *arg1 = count << 8;
+    *freeBytes = freeBlocks << 8;
     return 0;
 }
+

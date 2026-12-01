@@ -1,5 +1,5 @@
-#include "common_local_source_339302416406.h"
-
+#include "decompdecomp_sync_461454c3d42fc01f8e99.h"
+#line 1 "func.c"
 typedef struct {
     u8 pad0[0xD];
     u8 unkD;
@@ -9,27 +9,28 @@ typedef struct {
     s32 unk54;
     u8 pad58[100 - 0x58];
 } Ent800E15CC;
-extern u16 func_800E1850;
-extern u16 D_8011F068[];
+extern u16 objListHead;
+extern u16 visibleObjList[];
 extern Ent800E15CC D_8011F2F0[];
-void func_800E0A00(s32, s32, u16 *);
-void func_800E15CC(void) {
-    u16 n;
-    u16 cur;
-    Ent800E15CC *e;
+void sortObjIndicesByGroup(s32, s32, u16 *);
+/* Fills visibleObjList with the indices of active, unhidden objects that have an update handler, then sorts them by group. */ void func_800E15CC(void) {
+    u16 count;
+    u16 idx;
+    Ent800E15CC *obj;
 
-    n = 0;
-    cur = func_800E1850;
+    count = 0;
+    idx = objListHead;
     do {
-        e = &D_8011F2F0[cur];
-        if (e->unk54 != 0 && e->unkD == 0) {
-            D_8011F068[n] = cur;
-            n++;
+        obj = &D_8011F2F0[idx];
+        if (obj->unk54 != 0 && obj->unkD == 0) {
+            visibleObjList[count] = idx;
+            count++;
         }
-        cur = e->next;
-    } while (cur != 0xFFFF);
-    D_8011F068[n] = 0xFFFF;
-    if (n - 1 > 0) {
-        func_800E0A00(0, n - 1, D_8011F068);
+        idx = obj->next;
+    } while (idx != 0xFFFF);
+    visibleObjList[count] = 0xFFFF;
+    if (count - 1 > 0) {
+        sortObjIndicesByGroup(0, count - 1, visibleObjList);
     }
 }
+

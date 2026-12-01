@@ -1,36 +1,37 @@
-#include "common.h"
-
-extern int D_80046D6C;
-extern char D_80092BE0[];
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern int nuContPakInitialized;
+extern char nuSiMesgQueue[];
 extern void osCreateMesgQueue(void *, void *, int);
 extern int osRecvMesg(void *, int, int);
 extern int osSendMesg(void *, void *, int);
 
-struct NuMsg {
+struct NuPakMsg {
     short type;
-    void *q;
-    int a0;
-    int a1;
-    int a2;
-    char c;
-    int a3;
+    void *replyQueue;
+    int pakNo;
+    int offset;
+    int size;
+    char isWrite;
+    int buffer;
 };
 
-void nuContPakFileReadWrite(int arg0, int arg1, int arg2, int arg3, int arg4) {
-    char sp10[0x18];
-    struct NuMsg sp28;
-    char sp48[4];
+/* Sends a controller-pak file read/write request to the pak thread and waits for the reply. */
+void nuContPakFileReadWrite(int pakNo, int offset, int size, int buffer, int isWrite) {
+    char replyQueue[0x18];
+    struct NuPakMsg msg;
+    char replyMsg[4];
 
-    if (D_80046D6C != 0) {
-        osCreateMesgQueue(sp10, sp48, 1);
-        sp28.a0 = arg0;
-        sp28.type = 0x2004;
-        sp28.q = sp10;
-        sp28.a1 = arg1;
-        sp28.a2 = arg2;
-        sp28.c = (char) arg4;
-        sp28.a3 = arg3;
-        osSendMesg(D_80092BE0, &sp28, 1);
-        osRecvMesg(sp10, 0, 1);
+    if (nuContPakInitialized != 0) {
+        osCreateMesgQueue(replyQueue, replyMsg, 1);
+        msg.pakNo = pakNo;
+        msg.type = 0x2004;
+        msg.replyQueue = replyQueue;
+        msg.offset = offset;
+        msg.size = size;
+        msg.isWrite = (char) isWrite;
+        msg.buffer = buffer;
+        osSendMesg(nuSiMesgQueue, &msg, 1);
+        osRecvMesg(replyQueue, 0, 1);
     }
 }

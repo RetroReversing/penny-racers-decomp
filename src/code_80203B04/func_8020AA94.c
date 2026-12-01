@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,8 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80209D74();
+s32 updateCarouselEntry();
 
 void func_8020AA94(s32 arg0, s32 arg1) {
-    func_80209D74(arg1 & 0xFFFF);
+    updateCarouselEntry(arg1 & 0xFFFF);
 }
+

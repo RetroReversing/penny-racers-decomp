@@ -1,5 +1,5 @@
-#include "common_local_source_30064771848.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -14,43 +14,44 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801D7028();
-s32 func_80221AD0();
-extern char D_801E995A[];
-extern char D_801E995B[];
-extern char D_801E9990[];
-extern char D_801E9994[];
-extern char D_801E999C[];
-extern char D_801E99C4[];
+s32 queueObjEvent();
+s32 updateCarPhysics();
+extern char stickY[];
+extern char stickX[];
+extern char btnPlayPressed[];
+extern char btnStopPressed[];
+extern char btnCycleNextPressed[];
+extern char btnCyclePrevPressed[];
 
-void func_80226A60(s32 arg0, void *arg1) {
-    s32 temp_v1;
+/* Copies a player's stick and button state into the car record, updates hold counters, queues a cycle event on first press, then runs car physics. */ void func_80226A60(s32 objId, void *car) {
+    s32 cycleNextHeld;
 
-    M2C_FIELD(arg1, u8 *, 0x87B) = (u8) *(D_801E995A + (M2C_FIELD(arg1, u16 *, 4) * 0x70));
-    M2C_FIELD(arg1, u8 *, 0x87C) = (u8) *(D_801E995B + (M2C_FIELD(arg1, u16 *, 4) * 0x70));
-    if (*(s32 *)(D_801E9990 + (M2C_FIELD(arg1, u16 *, 4) * 0x70)) != 0) {
-        M2C_FIELD(arg1, s32 *, 0x890) += 1;
+    M2C_FIELD(car, u8 *, 0x87B) = (u8) *(stickY + (M2C_FIELD(car, u16 *, 4) * 0x70));
+    M2C_FIELD(car, u8 *, 0x87C) = (u8) *(stickX + (M2C_FIELD(car, u16 *, 4) * 0x70));
+    if (*(s32 *)(btnPlayPressed + (M2C_FIELD(car, u16 *, 4) * 0x70)) != 0) {
+        M2C_FIELD(car, s32 *, 0x890) += 1;
     } else {
-        M2C_FIELD(arg1, s32 *, 0x890) = 0;
+        M2C_FIELD(car, s32 *, 0x890) = 0;
     }
-    if (*(s32 *)(D_801E9994 + (M2C_FIELD(arg1, u16 *, 4) * 0x70)) != 0) {
-        M2C_FIELD(arg1, s32 *, 0x894) += 1;
+    if (*(s32 *)(btnStopPressed + (M2C_FIELD(car, u16 *, 4) * 0x70)) != 0) {
+        M2C_FIELD(car, s32 *, 0x894) += 1;
     } else {
-        M2C_FIELD(arg1, s32 *, 0x894) = 0;
+        M2C_FIELD(car, s32 *, 0x894) = 0;
     }
-    temp_v1 = *(s32 *)(D_801E999C + (M2C_FIELD(arg1, u16 *, 4) * 0x70));
-    if (temp_v1 != 0) {
-        if (temp_v1 == 1) {
-            func_801D7028(arg0 & 0xFFFF, 0x37);
+    cycleNextHeld = *(s32 *)(btnCycleNextPressed + (M2C_FIELD(car, u16 *, 4) * 0x70));
+    if (cycleNextHeld != 0) {
+        if (cycleNextHeld == 1) {
+            queueObjEvent(objId & 0xFFFF, 0x37);
         }
-        M2C_FIELD(arg1, s32 *, 0x89C) += 1;
+        M2C_FIELD(car, s32 *, 0x89C) += 1;
     } else {
-        M2C_FIELD(arg1, s32 *, 0x89C) = 0;
+        M2C_FIELD(car, s32 *, 0x89C) = 0;
     }
-    if (*(s32 *)(D_801E99C4 + (M2C_FIELD(arg1, u16 *, 4) * 0x70)) != 0) {
-        M2C_FIELD(arg1, s32 *, 0x898) += 1;
+    if (*(s32 *)(btnCyclePrevPressed + (M2C_FIELD(car, u16 *, 4) * 0x70)) != 0) {
+        M2C_FIELD(car, s32 *, 0x898) += 1;
     } else {
-        M2C_FIELD(arg1, s32 *, 0x898) = 0;
+        M2C_FIELD(car, s32 *, 0x898) = 0;
     }
-    func_80221AD0(arg1);
+    updateCarPhysics(car);
 }
+

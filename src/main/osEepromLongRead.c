@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,27 +16,28 @@ typedef s32 M2C_UNK32;
 
 s32 osEepromRead(s32, s32, s32);                   /* extern */
 
-s32 osEepromLongRead(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_s2;
-    s32 var_v0;
+/* Reads nbytes from EEPROM in 8-byte blocks starting at address, stopping at the first error. */ s32 osEepromLongRead(s32 handle, s32 address, s32 buffer, s32 nbytes) {
+    s32 bytesLeft;
+    s32 blockAddr;
+    s32 dst;
+    s32 status;
 
-    var_s2 = arg2;
-    var_s0 = arg3;
-    var_s1 = arg1;
-    var_v0 = 0;
-    if (var_s0 > 0) {
+    dst = buffer;
+    bytesLeft = nbytes;
+    blockAddr = address;
+    status = 0;
+    if (bytesLeft > 0) {
 loop_1:
-        var_v0 = osEepromRead(arg0, var_s1 & 0xFF, var_s2);
-        var_s0 -= 8;
-        if (var_v0 == 0) {
-            var_s1 += 1;
-            var_s2 += 8;
-            if (var_s0 > 0) {
+        status = osEepromRead(handle, blockAddr & 0xFF, dst);
+        bytesLeft -= 8;
+        if (status == 0) {
+            blockAddr += 1;
+            dst += 8;
+            if (bytesLeft > 0) {
                 goto loop_1;
             }
         }
     }
-    return var_v0;
+    return status;
 }
+

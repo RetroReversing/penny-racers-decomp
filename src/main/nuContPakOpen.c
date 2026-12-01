@@ -1,10 +1,10 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 s32 osCreateMesgQueue(void *, void *, s32);
 s32 osRecvMesg(void *, void *, s32);
 s32 osSendMesg(void *, void *, s32);
-extern s32 D_80046D6C;
-extern s32 D_80092BE0;
+extern s32 nuContPakInitialized;
+extern s32 nuSiMesgQueue;
 extern s32 D_800DDEB8;
 
 typedef struct {
@@ -17,23 +17,24 @@ typedef struct {
   void **arg;
 } PakMsg;
 
-void nuContPakOpen(void **arg0, s32 arg1)
+/* Opens controller pak slot `slot`: points *pakOut at its state block and sends a PFS open request to the pak thread, waiting for the reply. */
+void nuContPakOpen(void **pakOut, s32 slot)
 {
-  MsgQueue sp10;
-  PakMsg sp28;
-  s32 sp38;
-  void *temp_v0;
+  MsgQueue replyQueue;
+  PakMsg msg;
+  s32 replyBuf;
+  void *pak;
 
-  if (D_80046D6C != 0)
+  if (nuContPakInitialized != 0)
   {
-    osCreateMesgQueue(&sp10, &sp38, 1);
-    temp_v0 = (char *) (arg1 * 0x68) + (s32) (&D_800DDEB8);
-    *arg0 = temp_v0;
-    *((s32 *) (((char *) temp_v0) + 8)) = arg1;
-    sp28.type = 0x2001;
-    sp28.arg = arg0;
-    sp28.data = (s32 *) &sp10;
-    osSendMesg(&D_80092BE0, &sp28, 1);
-    osRecvMesg(&sp10, 0, 1);
+    osCreateMesgQueue(&replyQueue, &replyBuf, 1);
+    pak = (char *) (slot * 0x68) + (s32) (&D_800DDEB8);
+    *pakOut = pak;
+    *((s32 *) (((char *) pak) + 8)) = slot;
+    msg.type = 0x2001;
+    msg.arg = pakOut;
+    msg.data = (s32 *) &replyQueue;
+    osSendMesg(&nuSiMesgQueue, &msg, 1);
+    osRecvMesg(&replyQueue, 0, 1);
   }
 }

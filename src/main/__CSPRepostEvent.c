@@ -1,37 +1,38 @@
-#include "common.h"
-
-extern s32 func_800339C0(s32);
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern s32 swapInterruptEnable(s32);
 extern void alLink(void *arg0, void *arg1);
 
-void __CSPRepostEvent(u8 *arg0, u8 *arg1) {
-    u8 **var;
-    u8 *temp_a2;
-    s32 temp_s0;
-    s32 a0v;
-    s32 v1v;
+/* Reinserts an event into the CSP's time-ordered queue with interrupts masked, storing each event's delay relative to the one before it. */
+void __CSPRepostEvent(u8 *csp, u8 *event) {
+    u8 **link;
+    u8 *nextEvent;
+    s32 savedInterrupts;
+    s32 eventDelay;
+    s32 queuedDelay;
 
-    temp_s0 = func_800339C0(1);
-    var = (u8 **)(arg0 + 8);
-    if (var != 0) {
+    savedInterrupts = swapInterruptEnable(1);
+    link = (u8 **)(csp + 8);
+    if (link != 0) {
         for (;;) {
-            temp_a2 = *var;
-            if (temp_a2 == 0) {
-                alLink(arg1, var);
+            nextEvent = *link;
+            if (nextEvent == 0) {
+                alLink(event, link);
                 break;
             }
-            a0v = *(s32 *)(arg1 + 8);
-            v1v = *(s32 *)(temp_a2 + 8);
-            if (a0v < v1v) {
-                *(s32 *)(temp_a2 + 8) = v1v - a0v;
-                alLink(arg1, var);
+            eventDelay = *(s32 *)(event + 8);
+            queuedDelay = *(s32 *)(nextEvent + 8);
+            if (eventDelay < queuedDelay) {
+                *(s32 *)(nextEvent + 8) = queuedDelay - eventDelay;
+                alLink(event, link);
                 break;
             }
-            *(s32 *)(arg1 + 8) = a0v - v1v;
-            var = (u8 **)*var;
-            if (var == 0) {
+            *(s32 *)(event + 8) = eventDelay - queuedDelay;
+            link = (u8 **)*link;
+            if (link == 0) {
                 break;
             }
         }
     }
-    func_800339C0(temp_s0);
+    swapInterruptEnable(savedInterrupts);
 }

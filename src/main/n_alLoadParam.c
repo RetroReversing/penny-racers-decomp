@@ -1,36 +1,36 @@
-#include "common_local_source_339302416697.h"
-
+#include "decompdecomp_sync_2c3beeeeca30295138d1.h"
+#line 1 "func.c"
 /* Same-name source lead: n_alLoadParam in BattleTanx-Global-Assault; donor defaults. Destination verification required. */
-void n_alLoadParam(N_PVoice *filter, s32 paramID, void *param)
+/* Handles two parameter ids for a voice's decompression state: id 5 binds a wave table and sets up its ADPCM or raw loop; id 4 restarts decoding at the current table's loop count. */ /* Loads a parameter into an N64 audio voice: for AL_FILTER_START_BEGIN-style cases it binds a wave table (setting up DPCM/raw loop state) or resets the decoder state for a restart. */ void n_alLoadParam(N_PVoice *pvoice, s32 paramID, void *data)
 {
-    N_PVoice *a = filter;
+    N_PVoice *voice = pvoice;
 
     switch (paramID) {
     case 5:
-        a->dc_table = (ALWaveTable *)param;
-        a->dc_memin = (s32)a->dc_table->base;
-        a->dc_sample = 0;
-        switch (a->dc_table->type) {
+        voice->dc_table = (ALWaveTable *)data;
+        voice->dc_memin = (s32)voice->dc_table->base;
+        voice->dc_sample = 0;
+        switch (voice->dc_table->type) {
         case 0:
-            a->dc_table->len = 9  * ((s32)(a->dc_table->len / 9 ));
-            a->dc_bookSize = 2 * a->dc_table->waveInfo.adpcmWave.book->order *
-                             a->dc_table->waveInfo.adpcmWave.book->npredictors * 8 ;
-            if (a->dc_table->waveInfo.adpcmWave.loop) {
-                a->dc_loop.start = a->dc_table->waveInfo.adpcmWave.loop->start;
-                a->dc_loop.end = a->dc_table->waveInfo.adpcmWave.loop->end;
-                a->dc_loop.count = a->dc_table->waveInfo.adpcmWave.loop->count;
-                alCopy(a->dc_table->waveInfo.adpcmWave.loop->state, a->dc_lstate, 32);
+            voice->dc_table->len = 9  * ((s32)(voice->dc_table->len / 9 ));
+            voice->dc_bookSize = 2 * voice->dc_table->waveInfo.adpcmWave.book->order *
+                             voice->dc_table->waveInfo.adpcmWave.book->npredictors * 8 ;
+            if (voice->dc_table->waveInfo.adpcmWave.loop) {
+                voice->dc_loop.start = voice->dc_table->waveInfo.adpcmWave.loop->start;
+                voice->dc_loop.end = voice->dc_table->waveInfo.adpcmWave.loop->end;
+                voice->dc_loop.count = voice->dc_table->waveInfo.adpcmWave.loop->count;
+                alCopy(voice->dc_table->waveInfo.adpcmWave.loop->state, voice->dc_lstate, 32);
             } else {
-                a->dc_loop.start = a->dc_loop.end = a->dc_loop.count = 0;
+                voice->dc_loop.start = voice->dc_loop.end = voice->dc_loop.count = 0;
             }
             break;
         case 1:
-            if (a->dc_table->waveInfo.rawWave.loop) {
-                a->dc_loop.start = a->dc_table->waveInfo.rawWave.loop->start;
-                a->dc_loop.end = a->dc_table->waveInfo.rawWave.loop->end;
-                a->dc_loop.count = a->dc_table->waveInfo.rawWave.loop->count;
+            if (voice->dc_table->waveInfo.rawWave.loop) {
+                voice->dc_loop.start = voice->dc_table->waveInfo.rawWave.loop->start;
+                voice->dc_loop.end = voice->dc_table->waveInfo.rawWave.loop->end;
+                voice->dc_loop.count = voice->dc_table->waveInfo.rawWave.loop->count;
             } else {
-                a->dc_loop.start = a->dc_loop.end = a->dc_loop.count = 0;
+                voice->dc_loop.start = voice->dc_loop.end = voice->dc_loop.count = 0;
             }
             break;
         default:
@@ -38,17 +38,17 @@ void n_alLoadParam(N_PVoice *filter, s32 paramID, void *param)
         }
         break;
     case 4:
-        a->dc_lastsam = 0;
-        a->dc_first = 1;
-        a->dc_sample = 0;
-        if (a->dc_table) {
-            a->dc_memin = (s32)a->dc_table->base;
-            if (a->dc_table->type == 0) {
-                if (a->dc_table->waveInfo.adpcmWave.loop)
-                    a->dc_loop.count = a->dc_table->waveInfo.adpcmWave.loop->count;
-            } else if (a->dc_table->type == 1) {
-                if (a->dc_table->waveInfo.rawWave.loop)
-                    a->dc_loop.count = a->dc_table->waveInfo.rawWave.loop->count;
+        voice->dc_lastsam = 0;
+        voice->dc_first = 1;
+        voice->dc_sample = 0;
+        if (voice->dc_table) {
+            voice->dc_memin = (s32)voice->dc_table->base;
+            if (voice->dc_table->type == 0) {
+                if (voice->dc_table->waveInfo.adpcmWave.loop)
+                    voice->dc_loop.count = voice->dc_table->waveInfo.adpcmWave.loop->count;
+            } else if (voice->dc_table->type == 1) {
+                if (voice->dc_table->waveInfo.rawWave.loop)
+                    voice->dc_loop.count = voice->dc_table->waveInfo.rawWave.loop->count;
             }
         }
         break;
@@ -56,3 +56,4 @@ void n_alLoadParam(N_PVoice *filter, s32 paramID, void *param)
         break;
     }
 }
+

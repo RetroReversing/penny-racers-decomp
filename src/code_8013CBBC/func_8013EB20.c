@@ -1,15 +1,16 @@
-#include "common_local_source_339302417187.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 extern f32 D_8011F2F0[];
 
-void func_8013EB20(u16 arg0, f32 *arg1, f32 arg2, f32 arg3, f32 arg4) {
-    f32 *temp_v0;
+/* Moves an emitter position by a delta, then adds the new position into the effect slot's offset fields (slot size 0x64). */ void func_8013EB20(u16 slotIndex, f32 *emitterPos, f32 deltaX, f32 deltaY, f32 deltaZ) {
+    f32 *slot;
 
-    temp_v0 = (f32 *)((u8 *)D_8011F2F0 + arg0 * 0x64);
-    arg1[2] = arg1[2] + arg2;
-    arg1[3] = arg1[3] + arg3;
-    arg1[4] = arg1[4] + arg4;
-    temp_v0[6] = temp_v0[6] + arg1[2];
-    temp_v0[7] = temp_v0[7] + arg1[3];
-    temp_v0[8] = temp_v0[8] + arg1[4];
+    slot = (f32 *)((u8 *)D_8011F2F0 + slotIndex * 0x64);
+    emitterPos[2] = emitterPos[2] + deltaX;
+    emitterPos[3] = emitterPos[3] + deltaY;
+    emitterPos[4] = emitterPos[4] + deltaZ;
+    slot[6] = slot[6] + emitterPos[2];
+    slot[7] = slot[7] + emitterPos[3];
+    slot[8] = slot[8] + emitterPos[4];
 }
+

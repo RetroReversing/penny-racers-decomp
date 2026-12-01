@@ -1,55 +1,56 @@
-#include "common_local_source_339302417396.h"
-
-extern void func_80129918(void *, s32, f32, s32, f32, f32, f32);
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+extern void ballMoveCollide(void *, s32, f32, s32, f32, f32, f32);
 extern void func_8013E49C(u16);
-extern s32 func_8013F050(s32, void *);
-extern void func_8015CB40(s32);
-extern void func_801D7028(s32, s32);
-extern u8 D_8006FAF0[];
+extern s32 ballCheckZoneHit(s32, void *);
+extern void spawnCrashEffect(s32);
+extern void queueObjEvent(s32, s32);
+extern u8 stageState[];
 extern u8 D_8011F2F0[];
 extern u8 D_8011F2FD[];
 extern f32 D_80168574[];
 
-void func_801614D8(s32 arg0) {
-    u8 *rec;
-    u8 *obj;
-    u16 t;
-    u16 old;
-    u16 lo;
-    u8 *ctl;
-    s32 idx;
+/* Per-frame update for a ball fired by a car: moves it, expires it on timeout or zone hit, and releases the owner's active-ball count. */ void func_801614D8(s32 ballSlot) {
+    u8 *ball;
+    u8 *object;
+    u16 life;
+    u16 carFlags;
+    u16 activeCount;
+    u8 *car;
+    s32 slot;
 
-    rec = D_8011F2F0 + (arg0 & 0xFFFF) * 0x64;
-    obj = *(u8 **)(rec + 0x60);
-    func_80129918(obj + 0x1C, *(s32 *)(rec + 0x18), *(f32 *)(rec + 0x1C), *(s32 *)(rec + 0x20), *(f32 *)(obj + 8), *(f32 *)(obj + 0xC), *(f32 *)(obj + 0x10));
-    *(f32 *)(rec + 0x18) = *(f32 *)(obj + 0x24);
-    *(f32 *)(rec + 0x1C) = *(f32 *)(obj + 0x28);
-    *(f32 *)(rec + 0x20) = *(f32 *)(obj + 0x2C);
-    t = *(u16 *)(obj + 0x14) - 1;
-    *(u16 *)(obj + 0x14) = t;
-    if ((t << 16) == 0 || *(f32 *)(rec + 0x1C) < D_80168574[*(u16 *)(D_8006FAF0 + 0x20)]) {
-        ctl = *(u8 **)(obj + 4);
-        old = *(u16 *)(ctl + 0x560);
-        lo = old & 7;
-        *(u16 *)(ctl + 0x560) = old & 0xF8;
-        ctl = *(u8 **)(obj + 4);
-        *(u16 *)(ctl + 0x560) = *(u16 *)(ctl + 0x560) | (lo - 1);
-        idx = arg0 & 0xFFFF;
-        func_8013E49C(*(u16 *)(obj + 0x76));
-        func_8015CB40(idx);
-        D_8011F2FD[idx * 0x64] = 2;
+    ball = D_8011F2F0 + (ballSlot & 0xFFFF) * 0x64;
+    object = *(u8 **)(ball + 0x60);
+    ballMoveCollide(object + 0x1C, *(s32 *)(ball + 0x18), *(f32 *)(ball + 0x1C), *(s32 *)(ball + 0x20), *(f32 *)(object + 8), *(f32 *)(object + 0xC), *(f32 *)(object + 0x10));
+    *(f32 *)(ball + 0x18) = *(f32 *)(object + 0x24);
+    *(f32 *)(ball + 0x1C) = *(f32 *)(object + 0x28);
+    *(f32 *)(ball + 0x20) = *(f32 *)(object + 0x2C);
+    life = *(u16 *)(object + 0x14) - 1;
+    *(u16 *)(object + 0x14) = life;
+    if ((life << 16) == 0 || *(f32 *)(ball + 0x1C) < D_80168574[*(u16 *)(stageState + 0x20)]) {
+        car = *(u8 **)(object + 4);
+        carFlags = *(u16 *)(car + 0x560);
+        activeCount = carFlags & 7;
+        *(u16 *)(car + 0x560) = carFlags & 0xF8;
+        car = *(u8 **)(object + 4);
+        *(u16 *)(car + 0x560) = *(u16 *)(car + 0x560) | (activeCount - 1);
+        slot = ballSlot & 0xFFFF;
+        func_8013E49C(*(u16 *)(object + 0x76));
+        spawnCrashEffect(slot);
+        D_8011F2FD[slot * 0x64] = 2;
     }
-    if ((*(s32 *)(obj + 0x1C) & 0xFFFF00) || (func_8013F050(arg0 & 0xFFFF, obj) & 0xFF)) {
-        ctl = *(u8 **)(obj + 4);
-        old = *(u16 *)(ctl + 0x560);
-        lo = old & 7;
-        *(u16 *)(ctl + 0x560) = old & 0xF8;
-        ctl = *(u8 **)(obj + 4);
-        *(u16 *)(ctl + 0x560) = *(u16 *)(ctl + 0x560) | (lo - 1);
-        idx = arg0 & 0xFFFF;
-        func_8013E49C(*(u16 *)(obj + 0x76));
-        func_8015CB40(idx);
-        func_801D7028(idx, 0x33);
-        D_8011F2FD[idx * 0x64] = 2;
+    if ((*(s32 *)(object + 0x1C) & 0xFFFF00) || (ballCheckZoneHit(ballSlot & 0xFFFF, object) & 0xFF)) {
+        car = *(u8 **)(object + 4);
+        carFlags = *(u16 *)(car + 0x560);
+        activeCount = carFlags & 7;
+        *(u16 *)(car + 0x560) = carFlags & 0xF8;
+        car = *(u8 **)(object + 4);
+        *(u16 *)(car + 0x560) = *(u16 *)(car + 0x560) | (activeCount - 1);
+        slot = ballSlot & 0xFFFF;
+        func_8013E49C(*(u16 *)(object + 0x76));
+        spawnCrashEffect(slot);
+        queueObjEvent(slot, 0x33);
+        D_8011F2FD[slot * 0x64] = 2;
     }
 }
+

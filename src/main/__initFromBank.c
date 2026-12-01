@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,32 +15,33 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK __resetPerfChanState(void *, s32);                 /* extern */
-M2C_UNK __setInstChanState(void *, s32, s32);            /* extern */
+M2C_UNK setInstChanState(void *, s32, s32);            /* extern */
 
-void __initFromBank(void *arg0, void *arg1) {
+/* Sets up a sound player's channel states from a bank: the first non-zero entry in the bank table is used for every channel, then the optional extra channel is set from the bank's field at +8. */
+void __initFromBank(void *player, void *bank) {
 int __repair_literal;
 
-    s32 temp_s2;
-    s32 var_s0;
-    void *var_v0;
+    s32 instTable;
+    s32 channel;
+    void *entry;
 
-    var_v0 = arg1;
+    entry = bank;
     do {
-        temp_s2 = M2C_FIELD(var_v0, s32 *, 0xC);
-        var_v0 += 4;
-    } while (temp_s2 == 0);
-    var_s0 = 0;
+        instTable = M2C_FIELD(entry, s32 *, 0xC);
+        entry += 4;
+    } while (instTable == 0);
+    channel = 0;
 __repair_literal = 0;
 
-    if ((s32) M2C_FIELD(arg0, u8 *, 0x34) > __repair_literal) {
+    if ((s32) M2C_FIELD(player, u8 *, 0x34) > __repair_literal) {
         do {
-            __resetPerfChanState(arg0, var_s0);
-            __setInstChanState(arg0, temp_s2, var_s0);
-            var_s0 += 1;
-        } while (var_s0 < (s32) M2C_FIELD(arg0, u8 *, 0x34));
+            __resetPerfChanState(player, channel);
+            setInstChanState(player, instTable, channel);
+            channel += 1;
+        } while (channel < (s32) M2C_FIELD(player, u8 *, 0x34));
     }
-    if (M2C_FIELD(arg1, s32 *, 8) != 0) {
-        __resetPerfChanState(arg0, var_s0);
-        __setInstChanState(arg0, M2C_FIELD(arg1, s32 *, 8), 9);
+    if (M2C_FIELD(bank, s32 *, 8) != 0) {
+        __resetPerfChanState(player, channel);
+        setInstChanState(player, M2C_FIELD(bank, s32 *, 8), 9);
     }
 }

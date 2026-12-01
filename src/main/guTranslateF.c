@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,9 +15,10 @@ typedef s32 M2C_UNK32;
 
 s32 guMtxIdentF();
 
-void guTranslateF(void *arg0, f32 arg1, f32 arg2, f32 arg3) {
-    guMtxIdentF(arg0);
-    M2C_FIELD(arg0, f32 *, 0x30) = arg1;
-    M2C_FIELD(arg0, f32 *, 0x34) = arg2;
-    M2C_FIELD(arg0, f32 *, 0x38) = arg3;
+/* Sets a 4x4 float matrix to a pure translation by (x, y, z). */
+void guTranslateF(void *mf, f32 x, f32 y, f32 z) {
+    guMtxIdentF(mf);
+    M2C_FIELD(mf, f32 *, 0x30) = x;
+    M2C_FIELD(mf, f32 *, 0x34) = y;
+    M2C_FIELD(mf, f32 *, 0x38) = z;
 }

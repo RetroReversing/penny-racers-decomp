@@ -1,5 +1,5 @@
-#include "common_local_source_339302416642.h"
-
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
 void __n_setUsptFromTempo(void *arg0, f32 arg1) {
     void *temp_v0;
 
@@ -10,3 +10,4 @@ void __n_setUsptFromTempo(void *arg0, f32 arg1) {
         *(s32 *)((s8 *)arg0 + 0x24) = 0x1E8;
     }
 }
+

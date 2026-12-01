@@ -1,42 +1,43 @@
-#include "common.h"
-
-s16 func_8002C508(s32, s32);
-void func_8002D030(s16);
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+s16 allocSoundState(s32, s32);
+void sndSetActiveVoice(s16);
 void n_alSndpDeallocate(s16);
 s32 n_alSndpGetState(void);
 void n_alSndpPlay(void);
 extern void *D_80046C34;
-extern s16 *D_80046C38;
-extern u32 D_8006FEE4;
+extern s16 *assetSlotIds;
+extern u32 assetSlotCount;
 
-s16 func_80027EE0(s32 arg0) {
-    s32 i;
-    s16 temp_v0;
-    s32 *tbl;
+/* Finds a free voice slot (releasing the first finished voice it meets), then starts the sound on it; returns the voice id or -1. */ /* Frees finished voices, then claims a free voice slot and starts the sound on it; returns the voice id or -1. */ s16 func_80027EE0(s32 soundId) {
+    s32 slot;
+    s16 voiceId;
+    s32 *soundTable;
 
-    tbl = *(s32 **)((u8 *)(*(void **)((u8 *)D_80046C34 + 4)) + 0xC);
-    i = 0;
-    while (i < D_8006FEE4) {
-        if (D_80046C38[i] != -1) {
-            func_8002D030(D_80046C38[i]);
+    soundTable = *(s32 **)((u8 *)(*(void **)((u8 *)D_80046C34 + 4)) + 0xC);
+    slot = 0;
+    while (slot < assetSlotCount) {
+        if (assetSlotIds[slot] != -1) {
+            sndSetActiveVoice(assetSlotIds[slot]);
             if (n_alSndpGetState() == 0) {
-                n_alSndpDeallocate(D_80046C38[i]);
-                D_80046C38[i] = -1;
+                n_alSndpDeallocate(assetSlotIds[slot]);
+                assetSlotIds[slot] = -1;
                 break;
             }
         } else {
             break;
         }
-        i++;
+        slot++;
     }
-    if (i == D_8006FEE4) {
+    if (slot == assetSlotCount) {
         return -1;
     }
-    temp_v0 = func_8002C508(tbl[arg0 + 4], arg0);
-    D_80046C38[i] = temp_v0;
-    if (temp_v0 != -1) {
-        func_8002D030(temp_v0);
+    voiceId = allocSoundState(soundTable[soundId + 4], soundId);
+    assetSlotIds[slot] = voiceId;
+    if (voiceId != -1) {
+        sndSetActiveVoice(voiceId);
         n_alSndpPlay();
     }
-    return D_80046C38[i];
+    return assetSlotIds[slot];
 }
+

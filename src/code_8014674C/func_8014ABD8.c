@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 extern u8 D_8011F2F0[];
 typedef struct 
 {
@@ -11,27 +11,28 @@ typedef struct
   u8 *data;
   u8 pad[96];
 } Ptr100;
-extern Flags100 D_8011F2F2[];
-extern Ptr100 D_8011F340[];
-void func_8014ABD8(s32 arg0)
+extern Flags100 sNodeFlags[];
+extern Ptr100 sPathNodes[];
+/* Racer path-state step: state 0 flags the racer's path node and moves to state 1; state 1 turns the racer's angle down by 1 degree while its node is clear. */ void func_8014ABD8(s32 racerIndex)
 {
-  u8 *p;
-  f32 t;
-  p = D_8011F2F0 + ((arg0 & 0xFFFF) * 100);
-  switch (*((u16 *) (p + 0x3E)))
+  u8 *racer;
+  f32 angle;
+  racer = D_8011F2F0 + ((racerIndex & 0xFFFF) * 100);
+  switch (*((u16 *) (racer + 0x3E)))
   {
     case 0:
-      D_8011F2F2[arg0 & 0xFFFF].flags |= 0x8000;
-      *((u16 *) (p + 0x3E)) = 1;
+      sNodeFlags[racerIndex & 0xFFFF].flags |= 0x8000;
+      *((u16 *) (racer + 0x3E)) = 1;
       return;
 
     case 1:
-      if ((*D_8011F340[(u16) arg0].data) == 0)
+      if ((*sPathNodes[(u16) racerIndex].data) == 0)
     {
- t = (*((f32 *) (p + 0x28))) - 1.0f; *((f32 *) (p + 0x28)) = t; if (t < 0.0f) { *((f32 *) (p + 0x28)) = t + 360.0f; }
+ angle = (*((f32 *) (racer + 0x28))) - 1.0f; *((f32 *) (racer + 0x28)) = angle; if (angle < 0.0f) { *((f32 *) (racer + 0x28)) = angle + 360.0f; }
     }
       return;
 
   }
 
 }
+

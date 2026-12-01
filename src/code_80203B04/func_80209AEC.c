@@ -1,5 +1,5 @@
-#include "common_local_source_339302417592.h"
-
+#include "decompdecomp_sync_461454c3d42fc01f8e99.h"
+#line 1 "func.c"
 typedef struct {
     s32 f0;
     s32 f4;
@@ -12,20 +12,21 @@ typedef struct {
     s32 f20;
 } Entry;
 
-extern Entry D_80221080[];
+extern Entry savedPoses[];
 
-void func_80209AEC(void) {
-    s32 i;
+/* Resets all 12 saved pose slots to their default values. */ void func_80209AEC(void) {
+    s32 slot;
 
-    for (i = 0; i < 12; i++) {
-        D_80221080[i].f0 = 0;
-        D_80221080[i].f4 = 0;
-        D_80221080[i].f8 = 50.0f;
-        D_80221080[i].fC = 0;
-        D_80221080[i].f10 = 0;
-        D_80221080[i].f14 = 0;
-        D_80221080[i].f18 = 0;
-        D_80221080[i].f1C = 1.0f;
-        D_80221080[i].f20 = 0;
+    for (slot = 0; slot < 12; slot++) {
+        savedPoses[slot].f0 = 0;
+        savedPoses[slot].f4 = 0;
+        savedPoses[slot].f8 = 50.0f;
+        savedPoses[slot].fC = 0;
+        savedPoses[slot].f10 = 0;
+        savedPoses[slot].f14 = 0;
+        savedPoses[slot].f18 = 0;
+        savedPoses[slot].f1C = 1.0f;
+        savedPoses[slot].f20 = 0;
     }
 }
+

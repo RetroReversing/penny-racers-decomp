@@ -1,31 +1,32 @@
-#include "common.h"
-
-extern u16 func_800E1850;
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern u16 objListHead;
 extern u8 D_8011F2F0[];
-void func_800DECCC(s32);
+void freeObject(s32);
 
-void func_800E1510(void)
+/* Counts down each active object's life timer (byte 0xD) and frees objects whose timer reaches zero; restarts the walk after a free. */ void func_800E1510(void)
 {
-    u8 flag;
-    u16 idx;
-    u8 *ent;
+    u8 freedAny;
+    u16 objIdx;
+    u8 *obj;
 
-    idx = func_800E1850;
-    flag = 0;
+    objIdx = objListHead;
+    freedAny = 0;
     do {
-        ent = D_8011F2F0 + (idx & 0xFFFF) * 0x64;
-        if (ent[0xD] != 0) {
-            ent[0xD] = ent[0xD] - 1;
-            if (ent[0xD] == 0) {
-                func_800DECCC(idx);
-                flag = 1;
+        obj = D_8011F2F0 + (objIdx & 0xFFFF) * 0x64;
+        if (obj[0xD] != 0) {
+            obj[0xD] = obj[0xD] - 1;
+            if (obj[0xD] == 0) {
+                freeObject(objIdx);
+                freedAny = 1;
             }
         }
-        if (flag == 0) {
-            idx = *(u16 *)(ent + 0x10);
+        if (freedAny == 0) {
+            objIdx = *(u16 *)(obj + 0x10);
         } else {
-            flag = 0;
-            idx = func_800E1850;
+            freedAny = 0;
+            objIdx = objListHead;
         }
-    } while (idx != 0xFFFF);
+    } while (objIdx != 0xFFFF);
 }
+

@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -16,12 +16,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_80048160;
-extern M2C_UNK D_8006E760;
-extern M2C_UNK D_8006FF50;
+extern s32 piAccessInited;
+extern M2C_UNK piAccessMsgBuf;
+extern M2C_UNK piAccessQueue;
 
-void func_8003D9B0(void) {
-    D_80048160 = 1;
-    osCreateMesgQueue(&D_8006FF50, &D_8006E760, 1);
-    osSendMesg(&D_8006FF50, 0, 0);
+/* Sets up the PI access message queue with one slot and marks it free by sending a token. */ void func_8003D9B0(void) {
+    piAccessInited = 1;
+    osCreateMesgQueue(&piAccessQueue, &piAccessMsgBuf, 1);
+    osSendMesg(&piAccessQueue, 0, 0);
 }
+

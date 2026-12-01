@@ -1,19 +1,20 @@
-#include "common_local_source_339302417375.h"
-
-extern u8 D_8011F2FC[];
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+extern u8 racerTimerFlags[];
 extern u8 D_8011F350[];
 
-void func_8015D368(void **arg0, s32 arg1) {
-    u8 *temp_a1;
-    u8 *temp_v1;
+/* Appends a set-primitive-color display list command for a racer; if its one-shot skip flag is set, clears it and emits nothing. */ void func_8015D368(void **dlPtr, s32 racerIndex) {
+    u8 *cmd;
+    u8 *colorBlock;
 
-    temp_v1 = *(u8 **)(D_8011F350 + ((arg1 & 0xFFFF) * 0x64));
-    if (temp_v1[0x16] != 0) {
-        temp_v1[0x16] = 0;
+    colorBlock = *(u8 **)(D_8011F350 + ((racerIndex & 0xFFFF) * 0x64));
+    if (colorBlock[0x16] != 0) {
+        colorBlock[0x16] = 0;
         return;
     }
-    temp_a1 = *arg0;
-    *arg0 = temp_a1 + 8;
-    *(s32 *)temp_a1 = 0xFA000000;
-    *(s32 *)(temp_a1 + 4) = (temp_v1[0x17] << 0x18) | (temp_v1[0x18] << 0x10) | (temp_v1[0x19] << 8) | D_8011F2FC[(arg1 & 0xFFFF) * 0x64];
+    cmd = *dlPtr;
+    *dlPtr = cmd + 8;
+    *(s32 *)cmd = 0xFA000000;
+    *(s32 *)(cmd + 4) = (colorBlock[0x17] << 0x18) | (colorBlock[0x18] << 0x10) | (colorBlock[0x19] << 8) | racerTimerFlags[(racerIndex & 0xFFFF) * 0x64];
 }
+

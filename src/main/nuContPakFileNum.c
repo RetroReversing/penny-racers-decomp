@@ -1,9 +1,9 @@
-#include "common.h"
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
+extern s32 nuContPakInitialized;
+extern s32 nuSiMesgQueue;
 
-extern s32 D_80046D6C;
-extern s32 D_80092BE0;
-
-void nuContPakFileNum(s32 arg0, s32 arg1, s32 arg2)
+/* Sends a 0x2007 pak file request to the SI manager queue and waits for its reply. */ void nuContPakFileNum(s32 fileNum, s32 offset, s32 length)
 {
     s32 queue[6];
     struct {
@@ -16,14 +16,15 @@ void nuContPakFileNum(s32 arg0, s32 arg1, s32 arg2)
     } f;
     s32 buf;
 
-    if (D_80046D6C) {
+    if (nuContPakInitialized) {
         osCreateMesgQueue(queue, &buf, 1);
-        f.a = arg0;
+        f.a = fileNum;
         f.type = 0x2007;
         f.q = (s32)queue;
-        f.b = arg1;
-        f.c = arg2;
-        osSendMesg(&D_80092BE0, &f, 1);
+        f.b = offset;
+        f.c = length;
+        osSendMesg(&nuSiMesgQueue, &f, 1);
         osRecvMesg(queue, NULL, 1);
     }
 }
+

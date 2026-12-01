@@ -1,38 +1,39 @@
-#include "common_local_source_339302417528.h"
-
-s32 func_801CA140(void **);
-s32 func_801CB74C(void **, s32, s32, s32, s32 *, s32 *);
-extern u8 D_8011F330[];
-extern s32 D_801D4FC0;
-extern s32 D_8020352C;
-extern u16 D_802038C0;
+#include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
+#line 1 "func.c"
+s32 gfxSetup2DState(void **);
+s32 drawText(void **, s32, s32, s32, s32 *, s32 *);
+extern u8 noticeStates[];
+extern s32 fontPalette;
+extern s32 noticeText;
+extern u16 noticeFrameCount;
 extern s16 D_802038C2;
-extern s32 D_80220ED8;
+extern s32 noticeBackgroundDl;
 
-void func_801FC3B0(void **arg0, s32 arg1) {
-    u16 temp_v1;
-    void *temp_v1_2;
+/* Runs one step of a notice's state machine: resets on state 0, draws the notice for 10 frames on state 1, then wraps the timer. */ void func_801FC3B0(void **dlPtr, s32 slot) {
+    u16 state;
+    void *dl;
 
-    temp_v1 = *(u16 *)(D_8011F330 + ((s16)arg1 & 0xFFFF) * 0x64);
-    switch (temp_v1) {
+    state = *(u16 *)(noticeStates + ((s16)slot & 0xFFFF) * 0x64);
+    switch (state) {
     case 0:
         D_802038C2 = 0;
-        D_802038C0 = 0;
-        *(u16 *)(D_8011F330 + (arg1 & 0xFFFF) * 0x64) = 1;
+        noticeFrameCount = 0;
+        *(u16 *)(noticeStates + (slot & 0xFFFF) * 0x64) = 1;
         return;
     case 1:
-        D_802038C0 += 1;
-        if (D_802038C0 < 0xA) {
-            func_801CA140(arg0);
-            temp_v1_2 = *arg0;
-            *arg0 = (char *)temp_v1_2 + 8;
-            *(s32 *)temp_v1_2 = 0x06000000;
-            *(s32 *)((char *)temp_v1_2 + 4) = (s32)&D_80220ED8;
-            func_801CB74C(arg0, 0x18, 0x10, 8, &D_801D4FC0, &D_8020352C);
+        noticeFrameCount += 1;
+        if (noticeFrameCount < 0xA) {
+            gfxSetup2DState(dlPtr);
+            dl = *dlPtr;
+            *dlPtr = (char *)dl + 8;
+            *(s32 *)dl = 0x06000000;
+            *(s32 *)((char *)dl + 4) = (s32)&noticeBackgroundDl;
+            drawText(dlPtr, 0x18, 0x10, 8, &fontPalette, &noticeText);
         }
-        if (D_802038C0 >= 0x15) {
-            D_802038C0 = 0;
+        if (noticeFrameCount >= 0x15) {
+            noticeFrameCount = 0;
         }
         return;
     }
 }
+

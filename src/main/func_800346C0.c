@@ -1,5 +1,5 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to func_80091D80 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800978E0 in V-RALLY (matched), with its names changed by decompdecomp */
  
@@ -4176,7 +4176,7 @@ typedef struct PVoice_s {
 ALParam         *__allocParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -6668,7 +6668,7 @@ extern s32 	osVersion;
 extern u32	osMemSize;	 
 extern s32	osAppNMIBuffer[];
 
-extern u64	osClockRate;
+extern u64	usableRamSize;
 
 extern OSIntMask __OSGlobalIntMask;	 
 
@@ -7516,3 +7516,4 @@ void func_800346C0 (ALLowPass *lp)
 	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
     }
 }
+

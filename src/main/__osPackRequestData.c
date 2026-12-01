@@ -1,8 +1,8 @@
-#include "common.h"
-
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 /* identical to __osPackRequestData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 extern char D_8006E740[];
-extern u8 D_8006FE78;
+extern u8 osMaxControllers;
 
 typedef struct {
     u8 b[8];
@@ -14,18 +14,18 @@ void __osPackRequestData(u8 cmd)
 {
     Pkt packet;
     s32 i;
-    s32 *slot;
-    Pkt *out;
+    s32 *slotWord;
+    Pkt *outPkt;
 
     i = 0xE;
-    slot = (s32 *) (D_8006E740 + 0x1288);
+    slotWord = (s32 *) (D_8006E740 + 0x1288);
     do {
-        *slot = 0;
+        *slotWord = 0;
         i -= 1;
-        slot -= 1;
+        slotWord -= 1;
     } while (i >= 0);
     *(s32 *) (D_8006E740 + 0x128C) = 1;
-    out = (Pkt *) (D_8006E740 + 0x128C - 0x3C);
+    outPkt = (Pkt *) (D_8006E740 + 0x128C - 0x3C);
     packet.b[0] = 0xFF;
     packet.b[1] = 1;
     packet.b[2] = 3;
@@ -34,9 +34,10 @@ void __osPackRequestData(u8 cmd)
     packet.b[5] = 0xFF;
     packet.b[6] = 0xFF;
     packet.b[7] = 0xFF;
-    for (i = 0; i < D_8006FE78; i++) {
-        *out = packet;
-        out += 1;
+    for (i = 0; i < osMaxControllers; i++) {
+        *outPkt = packet;
+        outPkt += 1;
     }
-    *(u8 *) out = 0xFE;
+    *(u8 *) outPkt = 0xFE;
 }
+

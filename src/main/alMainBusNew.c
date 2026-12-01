@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,13 +13,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80036B10();
+s32 alFilterNew();
 extern s32 alMainBusPull;
-extern s32 func_80036C70;
+extern s32 alMainBusParam;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_80036B10(arg0, &alMainBusPull, &func_80036C70, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises the main bus: no sources yet, room for maxSources entries in the sources array, and registered as a filter of type 7 (main bus). */
+void alMainBusNew(void *bus, void *sources, s32 maxSources) {
+    alFilterNew(bus, &alMainBusPull, &alMainBusParam, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = maxSources;
+    M2C_FIELD(bus, s32 *, 0x1C) = sources;
 }
