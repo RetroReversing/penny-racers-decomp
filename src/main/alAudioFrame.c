@@ -3268,7 +3268,7 @@ typedef struct {
     ALSynth     drvr;
 } ALGlobals;
 
-extern ALGlobals *D_800473B0;
+extern ALGlobals *alOpenFlag;
 
 void    alInit(ALGlobals *glob, ALSynConfig *c);
 void    alClose(ALGlobals *glob);
@@ -4170,7 +4170,7 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocAudioParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
 void            collectPVoices(ALSynth *drvr);
@@ -4200,7 +4200,7 @@ extern void __assert(const char *, const char *, int);
 
 
 static s32 nAlSynNextEventTime(ALSynth *drvr, ALPlayer **client);
-static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
+static s32 timeUsToSamplesRounded(ALSynth *ALSynth, s32 micros);
 
  
 
@@ -4216,7 +4216,7 @@ void alSynNew(ALSynth *drvr, ALSynConfig *c);
 
 
 
-ALParam *__allocParam();
+ALParam *allocAudioParam();
 void __freeParam(ALParam *param);
 void collectPVoices(ALSynth *drvr);
 void _freePVoice(ALSynth *drvr, PVoice *pvoice);
@@ -4225,7 +4225,7 @@ void _freePVoice(ALSynth *drvr, PVoice *pvoice);
 
 
 
-s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
+s32 timeUsToSamplesRounded(ALSynth *synth, s32 micros);
 s32 _timeToSamples(ALSynth *synth, s32 micros);
 static s32 nAlSynNextEventTime(ALSynth *drvr, ALPlayer **client);
 
@@ -4235,7 +4235,7 @@ static s32 nAlSynNextEventTime(ALSynth *drvr, ALPlayer **client);
 {
     ALPlayer    *client;
     ALFilter    *output;
-    ALSynth     *drvr = &D_800473B0->drvr;
+    ALSynth     *drvr = &alOpenFlag->drvr;
     s16         tmp = 0;
     Acmd        *cmdlEnd = cmdList;
     Acmd        *cmdPtr;
@@ -4252,7 +4252,7 @@ static s32 nAlSynNextEventTime(ALSynth *drvr, ALPlayer **client);
          drvr->paramSamples = nAlSynNextEventTime(drvr, &client))
     {
         drvr->paramSamples &= ~0xf;
-        client->samplesLeft += _timeToSamplesNoRound(drvr, (*client->handler)(client));
+        client->samplesLeft += timeUsToSamplesRounded(drvr, (*client->handler)(client));
     }
 
     drvr->paramSamples &= ~0xf;

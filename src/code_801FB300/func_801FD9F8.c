@@ -18,13 +18,13 @@ s32 func_801FDA44();
 s32 drawHighScoreScreen();
 extern s32 soundTestMode;
 
-void func_801FD9F8(s32 arg0, s32 arg1) {
+/* Draws the screen for soundTestMode: 0 draws the table screen, 1 the sound test screen. */ void func_801FD9F8(s32 gfxp, s32 param) {
     switch (soundTestMode) {                           /* irregular */
     case 0:
-        func_801FDA44(arg0, arg1 & 0xFFFF);
+        func_801FDA44(gfxp, param & 0xFFFF);
         return;
     case 1:
-        drawHighScoreScreen(arg0, arg1 & 0xFFFF);
+        drawHighScoreScreen(gfxp, param & 0xFFFF);
         return;
     }
 }

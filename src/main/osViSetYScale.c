@@ -18,12 +18,12 @@ s32 __osDisableInt();                                /* extern */
 M2C_UNK osRestoreIntMask(s32);                         /* extern */
 extern void *viNext;
 
-void osViSetYScale(f32 arg0) {
-    s32 temp_v0;
+/* Sets the vertical scale on the next VI context (f32 at +0x24) and enables the scale flag bit in its control word, with interrupts disabled. */ void osViSetYScale(f32 yScale) {
+    s32 savedIntMask;
 
-    temp_v0 = __osDisableInt();
-    M2C_FIELD(viNext, f32 *, 0x24) = arg0;
+    savedIntMask = __osDisableInt();
+    M2C_FIELD(viNext, f32 *, 0x24) = yScale;
     M2C_FIELD(viNext, u16 *, 0) = (u16) (M2C_FIELD(viNext, u16 *, 0) | 4);
-    osRestoreIntMask(temp_v0);
+    osRestoreIntMask(savedIntMask);
 }
 

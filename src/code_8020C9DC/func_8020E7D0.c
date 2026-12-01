@@ -47,7 +47,7 @@ extern f32 D_80220E40;
 extern Part D_8018F5D0[][8];
 extern Part D_80238EC0[];
 extern u16 previewObjIndex;
-void func_80203B04();
+void clearSelectionBytes();
 void dmaRomToRam(void *, void *, s32);
 u8 getMenuSlotValue(u8, u8, u8);
 void initRowBoard();
@@ -75,7 +75,7 @@ void captureViewThumbnail();
     D_8011F2F0[noticeColorId].y = 0.0f;
     D_8011F2F0[noticeColorId].z = 255.0f;
     if (D_8021E200 == 0) {
-        func_80203B04();
+        clearSelectionBytes();
     }
     noticeFlag.f7B = noticeFlag.f1A;
     noticeFlag.f0 = 0;

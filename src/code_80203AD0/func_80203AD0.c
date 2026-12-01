@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK sMenu;
 
-void func_80203AD0(void) {
+/* Resets the menu state block sMenu to its default values (fields are not yet named). */ void func_80203AD0(void) {
     M2C_FIELD(&sMenu, s8 *, 0) = 0;
     M2C_FIELD(&sMenu, s8 *, 9) = 0;
     M2C_FIELD(&sMenu, s16 *, 0xC) = 0;

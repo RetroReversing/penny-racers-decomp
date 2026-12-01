@@ -2,22 +2,23 @@
 #line 1 "func.c"
 s32 alEvtqPostEvent(s32, s16 *, s32);
 
-void func_8002C240(s32 arg0, s32 arg1, s8 arg2)
+/* Posts a MIDI channel-volume (controller 7) event for a channel to the sound driver's event queue. */
+void func_8002C240(s32 driver, s32 channel, s8 volume)
 {
     struct {
         s16 type;
         s16 pad;
         s32 val;
-        s8 a;
-        s8 b;
-        s8 c;
-    } m;
+        s8 status;
+        s8 controller;
+        s8 value;
+    } event;
 
-    m.type = 2;
-    m.a = arg1 | 0xB0;
-    m.c = arg2;
-    m.val = 0;
-    m.b = 7;
-    alEvtqPostEvent(arg0 + 0x48, &m.type, 0);
+    event.type = 2;
+    event.status = channel | 0xB0;
+    event.value = volume;
+    event.val = 0;
+    event.controller = 7;
+    alEvtqPostEvent(driver + 0x48, &event.type, 0);
 }
 

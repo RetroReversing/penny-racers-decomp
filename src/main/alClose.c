@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80039520();                            /* extern */
-extern s32 D_800473B0;
+extern s32 alOpenFlag;
 
+/* Closes the audio library if it is open: runs the teardown call and clears alOpenFlag. */
 void alClose(void) {
-    if (D_800473B0 != 0) {
+    if (alOpenFlag != 0) {
         func_80039520();
-        D_800473B0 = 0;
+        alOpenFlag = 0;
     }
 }
-

@@ -17,13 +17,13 @@ typedef s32 M2C_UNK32;
 s32 getCursorGridCell();                                /* extern */
 extern s8 cursorY;
 
-s32 func_80198774(void) {
-    s32 var_v1;
+/* Returns the low bit of the cursor's grid cell when the cursor is active (cursorY set), otherwise 0. */ s32 func_80198774(void) {
+    s32 flag;
 
-    var_v1 = 0;
+    flag = 0;
     if (cursorY != 0) {
-        var_v1 = getCursorGridCell() & 1;
+        flag = getCursorGridCell() & 1;
     }
-    return var_v1 & 0xFF;
+    return flag & 0xFF;
 }
 

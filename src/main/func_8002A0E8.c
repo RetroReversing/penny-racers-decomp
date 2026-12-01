@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK contSiMesgQ;
 
-void func_8002A0E8(void) {
+/* Takes a message from the controller SI queue without blocking; the result is discarded. */ void func_8002A0E8(void) {
     osRecvMesg(&contSiMesgQ, 0, 1);
 }
 

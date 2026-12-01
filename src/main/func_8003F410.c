@@ -1,6 +1,5 @@
-#include "common.h"
-
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#include "decompdecomp_sync_93c1ce65df4f02381f12.h"
+#line 1 "func.c"
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,12 +15,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern s32 D_80048200;
-extern M2C_UNK D_8006E770;
-extern M2C_UNK D_800DE2B0;
+extern s32 siAccessInited;
+extern M2C_UNK siAccessMsgBuf;
+extern M2C_UNK siAccessQueue;
 
+/* Sets up the SI access message queue with one slot and marks it free by sending a token. */
 void func_8003F410(void) {
-    D_80048200 = 1;
-    osCreateMesgQueue(&D_800DE2B0, &D_8006E770, 1);
-    osSendMesg(&D_800DE2B0, 0, 0);
+    siAccessInited = 1;
+    osCreateMesgQueue(&siAccessQueue, &siAccessMsgBuf, 1);
+    osSendMesg(&siAccessQueue, 0, 0);
 }

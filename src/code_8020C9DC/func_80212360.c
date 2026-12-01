@@ -13,7 +13,7 @@ extern s32 D_8030BD90;
 void dmaRomToRam(void *, void *, s32);
 void createSceneObjects(void);
 void setScreenTransition(s32, s32, s32, s32, s32);
-void func_80214204(s32);
+void resetMenuFlags(s32);
 void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void spawnRecordSprite(s32, s32, s32, s32, s32, s32);
 
@@ -30,7 +30,7 @@ void func_80212360(void) {
     state = D_8021AFDC;
     if (state == 2 || state == 6 || state == 0x18) {
         menuInputLock = 0;
-        func_80214204(state);
+        resetMenuFlags(state);
     }
     if (D_8021AFDC == 0x10) {
         D_8021E160 = 1;

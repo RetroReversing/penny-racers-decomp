@@ -3,7 +3,7 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 void *lookupVoice(void *, u8, u8);
-void *__mapVoice(void *, s32, s32, s32);
+void *allocVoice(void *, s32, s32, s32);
 void __n_seqpReleaseVoice(void *, void *, s32);
 void setInstChanState(void *, s32, u8);
 s32 __vsPan(void *, void *);
@@ -79,7 +79,7 @@ u32 __repair_phase_temp_s4_3;
                     temp_s4_2 = temp_s0_2 * 0x10;
                     config.priority = (s16) M2C_FIELD((temp_s4_2 + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 8);
                     config.fxBus = 0; config.unityPitch = 0;
-                    temp_v0_3 = __mapVoice(arg0, temp_s3 & 0xFF, temp_s0, temp_s0_2);
+                    temp_v0_3 = allocVoice(arg0, temp_s3 & 0xFF, temp_s0, temp_s0_2);
                     temp_s7 = (u8 *) temp_v0_3 + 4;
                     if (temp_v0_3 != NULL) {
                         acquireVoice(temp_s7, (s16 *)&config);

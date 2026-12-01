@@ -7,7 +7,7 @@ extern s8 cursorY;
 extern s8 cursorX;
 extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
-u8 func_801987A8(void);
+u8 getCursorCellLeftHalf(void);
 u8 isCursorOffBlock(void);
 s32 isCursorCellPlaceable(void);
 s32 updateCursorLeftColour(s32 arg0);
@@ -20,7 +20,7 @@ s32 updateCursorLeftColour(s32 arg0);
     D_8011F2F0[arg0].y = 0.0f;
     D_8011F2F0[arg0].z = cursorY * 400.0f * 0.5f;
     if (D_8011F2F0[hudSlotIndex].state == 7 || D_8011F2F0[hudSlotIndex].state == 8 || D_8011F2F0[hudSlotIndex].state == 6) {
-        D_801C6B31 = func_801987A8();
+        D_801C6B31 = getCursorCellLeftHalf();
     } else if (D_8011F2F0[hudSlotIndex].state == 9 || D_8011F2F0[hudSlotIndex].state == 10 || D_8011F2F0[hudSlotIndex].state == 13) {
         D_801C6B31 = isCursorOffBlock();
     } else if (D_8011F2F0[hudSlotIndex].state == 11 || D_8011F2F0[hudSlotIndex].state == 12) {

@@ -10,7 +10,7 @@ extern s8 D_8021F260[];
 void dmaRomToRam(void *, void *, s32);
 void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void createSceneObjects(void);
-void func_80203B04(void);
+void clearSelectionBytes(void);
 void clearNameSlots(void);
 void setScreenTransition(s32, s32, s32, s32, s32);
 void updateCupUnlockTier(void);
@@ -20,7 +20,7 @@ extern char func_80207440[];
 /* Loads the menu scene: DMAs its assets, builds scene objects, resets menu state and registers the menu selection update object. */ /* Loads the menu scene: DMA's its assets, builds scene objects, resets menu state and registers the menu selection update object. */ void func_80206F20(void) {
     dmaRomToRam(D_3EACF0, D_8030BD90, D_3ED8F0 - D_3EACF0);
     createSceneObjects();
-    func_80203B04();
+    clearSelectionBytes();
     clearNameSlots();
     D_8021B068 = 0;
     menuCursorState = 0;

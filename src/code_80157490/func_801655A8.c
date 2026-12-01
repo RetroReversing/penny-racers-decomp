@@ -20,7 +20,7 @@ typedef struct {
 } Obj;
 extern Obj D_8011F2F0[];
 void stepEffectSlot(s32, Part *, f32, f32, f32);
-void func_8013EC48(s32, f32);
+void setNodeUniformScale(s32, f32);
 
 /* Runs a car part's burst effect: fling it outward, grow it, then fade it out and play its sound. */
 void func_801655A8(u16 objIndex)
@@ -37,7 +37,7 @@ void func_801655A8(u16 objIndex)
         }
         break;
     case 1:
-        func_8013EC48(objIndex, (4.0f - D_8011F2F0[objIndex].scale) * 0.2f + D_8011F2F0[objIndex].scale);
+        setNodeUniformScale(objIndex, (4.0f - D_8011F2F0[objIndex].scale) * 0.2f + D_8011F2F0[objIndex].scale);
         if (D_8011F2F0[objIndex].scale > 3.9f) {
             D_8011F2F0[objIndex].phase = 2;
         }

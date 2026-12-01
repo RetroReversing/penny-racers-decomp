@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 swapInterruptEnable(s32);                             /* extern */
-extern s32 D_8006F9D4;
+extern s32 nuContDataLocked;
 
-void nuContDataUnLock(void) {
-    s32 temp_v0;
+/* Releases the controller data lock: clears nuContDataLocked with interrupts masked, then restores the previous interrupt state. */ void nuContDataUnLock(void) {
+    s32 savedInterrupts;
 
-    temp_v0 = swapInterruptEnable(1);
-    D_8006F9D4 = 0;
-    swapInterruptEnable(temp_v0);
+    savedInterrupts = swapInterruptEnable(1);
+    nuContDataLocked = 0;
+    swapInterruptEnable(savedInterrupts);
 }
 

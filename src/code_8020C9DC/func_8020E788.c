@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-extern s32 D_8021B384[];
-extern u8 D_8021E1BC[];
+extern s32 sMenuLabelPtrs[];
+extern u8 sMenuLabelState[];
 
-void func_8020E788(void) {
-    *(s32 *)D_8021E1BC = D_8021B384[*(s16 *)(D_8021E1BC - 0x30)];
+/* Stores the label pointer for the current menu state (sMenuLabelState), looked up by the s16 index 0x30 bytes before it in sMenuLabelPtrs. */ void func_8020E788(void) {
+    *(s32 *)sMenuLabelState = sMenuLabelPtrs[*(s16 *)(sMenuLabelState - 0x30)];
 }
 

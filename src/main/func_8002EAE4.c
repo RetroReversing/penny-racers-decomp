@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002EAE4(s32 arg0, s32 arg1, s16 arg2, s32 arg3) {
-    s32 temp_a1;
-    s32 var_v0;
+/* Advances a voice volume by the elapsed time: steps = elapsed/8 units, each adding volStep plus a 16.16 fractional step. */ s32 func_8002EAE4(s32 vol, s32 elapsed, s16 volStep, s32 volFrac) {
+    s32 steps;
+    s32 newVol;
 
-    temp_a1 = arg1 >> 3;
-    if (temp_a1 != 0) {
-        var_v0 = (arg0 + (((s32) ((arg3 & 0xFFFF) * temp_a1) >> 0x10) + (arg2 * temp_a1))) << 0x10;
+    steps = elapsed >> 3;
+    if (steps != 0) {
+        newVol = (vol + (((s32) ((volFrac & 0xFFFF) * steps) >> 0x10) + (volStep * steps))) << 0x10;
     } else {
-        var_v0 = arg0 << 0x10;
+        newVol = vol << 0x10;
     }
-    return var_v0 >> 0x10;
+    return newVol >> 0x10;
 }
 

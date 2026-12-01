@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern char D_8011F350[];
 
-void func_801CF468(s32 arg0, s8 arg1, s8 arg2, s8 arg3) {
-    s32 temp_v0;
+/* Sets the red, green and blue bytes (offsets 6-8) of the object record for entryIdx. */ void func_801CF468(s32 entryIdx, s8 red, s8 green, s8 blue) {
+    s32 recOffset;
 
-    temp_v0 = (arg0 & 0xFFFF) * 0x64;
-    M2C_FIELD(*(s32 *)(D_8011F350 + temp_v0), s8 *, 6) = arg1;
-    M2C_FIELD(*(s32 *)(D_8011F350 + temp_v0), s8 *, 7) = arg2;
-    M2C_FIELD(*(s32 *)(D_8011F350 + temp_v0), s8 *, 8) = arg3;
+    recOffset = (entryIdx & 0xFFFF) * 0x64;
+    M2C_FIELD(*(s32 *)(D_8011F350 + recOffset), s8 *, 6) = red;
+    M2C_FIELD(*(s32 *)(D_8011F350 + recOffset), s8 *, 7) = green;
+    M2C_FIELD(*(s32 *)(D_8011F350 + recOffset), s8 *, 8) = blue;
 }
 

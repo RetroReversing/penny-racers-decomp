@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern char racerTimerFlags[];
 
-void func_80155F30(void **arg0, s32 arg1) {
-    void *temp_a2;
+/* Appends a G_SETPRIMCOLOR display list command with a dark base colour, using the racer's timer flag byte. */ void func_80155F30(void **dlPtr, s32 racerIndex) {
+    void *cmd;
 
-    temp_a2 = *arg0;
-    *arg0 = temp_a2 + 8;
-    M2C_FIELD(temp_a2, s32 *, 0) = 0xFA000000;
-    M2C_FIELD(temp_a2, s32 *, 4) = (s32) (*(racerTimerFlags + ((arg1 & 0xFFFF) * 0x64)) | 0x14141400);
+    cmd = *dlPtr;
+    *dlPtr = cmd + 8;
+    M2C_FIELD(cmd, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(cmd, s32 *, 4) = (s32) (*(racerTimerFlags + ((racerIndex & 0xFFFF) * 0x64)) | 0x14141400);
 }
 

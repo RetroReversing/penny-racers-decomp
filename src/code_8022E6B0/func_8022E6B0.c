@@ -15,16 +15,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK loadStageSegment();                            /* extern */
-M2C_UNK func_8022E748();                            /* extern */
+M2C_UNK setupStageObjects();                            /* extern */
 extern M2C_UNK stageState;
 extern s8 D_8021E144;
 
+/* Clears the stage-ready flag, then loads the stage segment if it is not loaded yet, otherwise sets up the stage objects. */
 void func_8022E6B0(void) {
     D_8021E144 = 0;
     if (M2C_FIELD(&stageState, u16 *, 0x20) == 0) {
         loadStageSegment();
         return;
     }
-    func_8022E748();
+    setupStageObjects();
 }
 

@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8011F2F0;
 
-void func_8013EC14(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    void *temp_v0;
+/* Stores the x, y and z position words (float bit patterns) of a camera fly pool entry. */ void func_8013EC14(s32 flyIndex, s32 x, s32 y, s32 z) {
+    void *entry;
 
-    temp_v0 = (char *)(((arg0 & 0xFFFF) * 0x64)); temp_v0 += (s32)(&D_8011F2F0);
-    M2C_FIELD(temp_v0, s32 *, 0x30) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0x34) = arg2;
-    M2C_FIELD(temp_v0, s32 *, 0x38) = arg3;
+    entry = (char *)(((flyIndex & 0xFFFF) * 0x64)); entry += (s32)(&D_8011F2F0);
+    M2C_FIELD(entry, s32 *, 0x30) = x;
+    M2C_FIELD(entry, s32 *, 0x34) = y;
+    M2C_FIELD(entry, s32 *, 0x38) = z;
 }
 

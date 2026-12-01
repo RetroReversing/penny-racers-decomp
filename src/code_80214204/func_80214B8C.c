@@ -20,7 +20,7 @@ void requestMenuScreen(s32, s32);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 
 /* Sound options screen: moves the cursor, changes the music and effects volume
  * (0..21, applied to the sequencer as vol * 1086) and the stereo setting. Press
@@ -117,7 +117,7 @@ void func_80214B8C(u16 id) {
             initModelTransforms();
             initObjList();
             createNoticeScreenObj();
-            func_801CF468(D_8018BC3C, 0, 0, 0);
+            setEntryColor(D_8018BC3C, 0, 0, 0);
             D_8021AFDC = 0x26;
             D_80168BB0 = D_8021AFE0;
         }

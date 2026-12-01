@@ -2,7 +2,8 @@
 #line 1 "func.c"
 s32 alEvtqPostEvent(s32, void *, s32);
 
-void func_8002C370(s32 arg0, s32 arg1, s8 arg2) {
+/* Posts a MIDI program-change event (status 0xC0 | channel) for the given program to the event queue at seqPlayer+0x48. */
+void func_8002C370(s32 seqPlayer, s32 channel, s8 program) {
     struct {
         s16 type;
         s32 word;
@@ -10,13 +11,12 @@ void func_8002C370(s32 arg0, s32 arg1, s8 arg2) {
         u8 b;
         u8 c;
         u8 pad[5];
-    } ev;
+    } event;
 
-    ev.type = 2;
-    ev.a = arg1 | 0xC0;
-    ev.b = arg2;
-    ev.word = 0;
-    ev.c = 0;
-    alEvtqPostEvent(arg0 + 0x48, &ev, 0);
+    event.type = 2;
+    event.a = channel | 0xC0;
+    event.b = program;
+    event.word = 0;
+    event.c = 0;
+    alEvtqPostEvent(seqPlayer + 0x48, &event, 0);
 }
-

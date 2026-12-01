@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8021E15C;
 
-void func_80214204(void) {
+/* Clears the menu state block at D_8021E15C (eight flag bytes, offset 3 untouched) when a menu screen starts. */ void func_80214204(void) {
     M2C_FIELD(&D_8021E15C, s8 *, 0) = 0;
     M2C_FIELD(&D_8021E15C, s8 *, 2) = 0;
     M2C_FIELD(&D_8021E15C, s8 *, 1) = 0;

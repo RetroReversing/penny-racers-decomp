@@ -69,7 +69,7 @@ extern u16 D_8021F026;
 extern u16 D_8021EFF8;
 extern s32 D_8021F010;
 extern Row20 D_8021F0A0[];
-extern u8 D_8021F048[][14];
+extern u8 noticeSlotBytes[][14];
 extern Car sCars[];
 
 void setObjectPartFlags(s32);
@@ -227,7 +227,7 @@ void func_8020B3CC(s32 arg0, s32 arg1)
         } else {
             SHOW(D_8021F090[ME.f0], PICKED(ME.f0));
             D_8021F010 = PICKED(ME.f0);
-            loadColorPalette(OBJ[D_8021F090[ME.f0]].child, &D_8021F0A0[ME.f0], D_8021F010, D_8021F048[ME.f0][D_8021F010]);
+            loadColorPalette(OBJ[D_8021F090[ME.f0]].child, &D_8021F0A0[ME.f0], D_8021F010, noticeSlotBytes[ME.f0][D_8021F010]);
             car = &sCars[ME.f0];
             car->f2 = D_8021F090[ME.f0];
             car->f534 = func_80149F40(ME.f0, 5, D_8021E2DB[ME.f0 * 0x110 + D_8021E2D9[ME.f0 * 0x110]]);

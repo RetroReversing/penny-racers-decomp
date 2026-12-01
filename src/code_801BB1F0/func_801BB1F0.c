@@ -19,7 +19,7 @@ extern u8 D_80315940[];
 extern u8 D_80315974[];
 extern u8 D_803159A8[];
 extern u8 D_803159DC[];
-void func_801C1C04(void);
+void appendCyanPrimColourCommand(void);
 
 void func_801BB1F0(u8 arg0)
 {
@@ -42,7 +42,7 @@ void func_801BB1F0(u8 arg0)
     sx = sy = sz = 0.5f;
     type = ((E931 *) ((u8 *) trackPointTable + n))->e;
     if (type == 0x2 || type == 0x30) {
-        ids[0] = objCreate(0, arg0, 0x1, 0, 0x5B, 0xFF, D_803158A4, 0, func_801C1C04, (x + 0.0f) * sz, (y + 0.0f) * sz, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sz, sz, sz);
+        ids[0] = objCreate(0, arg0, 0x1, 0, 0x5B, 0xFF, D_803158A4, 0, appendCyanPrimColourCommand, (x + 0.0f) * sz, (y + 0.0f) * sz, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sz, sz, sz);
     } else if (type == 0x3) {
         ids[0] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315870, 0, 0, (x + 50.0f) * sx, (y + 1.0f) * sy, (z + -74.0f) * sz, 0, 0, 0, sx, sy, sz);
         ids[1] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315870, 0, 0, (x + -50.0f) * sx, (y + 1.0f) * sy, (z + -10.0f) * sz, 0, 0, 0, sx, sy, sz);
@@ -54,7 +54,7 @@ void func_801BB1F0(u8 arg0)
         ids[2] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315808, 0, 0, (x + 150.0f) * sx, (y + 1.0f) * sy, (z + 45.0f) * sz, 0, 0, 0, sx, sy, sz);
         ids[3] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315808, 0, 0, (x + -150.0f) * sx, (y + 1.0f) * sy, (z + 20.0f) * sz, 0, 0, 0, sx, sy, sz);
     } else if (type == 0x7 || type == 0x35) {
-        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803158D8, 0, func_801C1C04, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
+        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803158D8, 0, appendCyanPrimColourCommand, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
     } else if (type == 0x8 || type == 0x36) {
         ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159DC, 0, 0, (x + -10.0f) * sx, (y + 0.0f) * sy, (z + 50.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
         ids[1] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159DC, 0, 0, (x + -45.0f) * sx, (y + 0.0f) * sy, (z + -150.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
@@ -74,7 +74,7 @@ void func_801BB1F0(u8 arg0)
     } else if (type == 0x14 || type == 0x42) {
         ids[0] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_803157A0, 0, 0, (x + 28.0f) * sx, (y + 1.0f) * sy, (z + -28.0f) * sz, 0, 0, 0, sx, sy, sz);
     } else if (type == 0x18 || type == 0x46) {
-        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159A8, 0, func_801C1C04, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
+        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159A8, 0, appendCyanPrimColourCommand, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
     } else if (type == 0x19) {
         ids[0] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315870, 0, 0, (x + 50.0f) * sx, (y + 22.5f) * sy, (z + 10.0f) * sz, 0, 0, 0, sx, sy, sz);
         ids[1] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315870, 0, 0, (x + -50.0f) * sx, (y + 37.5f) * sy, (z + 76.5f) * sz, 0, 0, 0, sx, sy, sz);
@@ -86,7 +86,7 @@ void func_801BB1F0(u8 arg0)
         ids[2] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315808, 0, 0, (x + 150.0f) * sx, (y + 7.5f) * sy, (z + 74.0f) * sz, 0, 0, 0, sx, sy, sz);
         ids[3] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315808, 0, 0, (x + -150.0f) * sx, (y + 52.5f) * sy, (z + 20.0f) * sz, 0, 0, 0, sx, sy, sz);
     } else if (type == 0x1D || type == 0x4B) {
-        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_80315940, 0, func_801C1C04, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
+        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_80315940, 0, appendCyanPrimColourCommand, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
     } else if (type == 0x1E) {
         ids[0] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315870, 0, 0, (x + 50.0f) * sx, (y + 37.5f) * sy, (z + -76.5f) * sz, 0, 0, 0, sx, sy, sz);
         ids[1] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315870, 0, 0, (x + -50.0f) * sx, (y + 22.5f) * sy, (z + -10.0f) * sz, 0, 0, 0, sx, sy, sz);
@@ -98,7 +98,7 @@ void func_801BB1F0(u8 arg0)
         ids[2] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315808, 0, 0, (x + 150.0f) * sx, (y + 52.5f) * sy, (z + 14.0f) * sz, 0, 0, 0, sx, sy, sz);
         ids[3] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_80315808, 0, 0, (x + -150.0f) * sx, (y + 7.5f) * sy, (z + 24.0f) * sz, 0, 0, 0, sx, sy, sz);
     } else if (type == 0x22 || type == 0x50) {
-        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_80315974, 0, func_801C1C04, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
+        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_80315974, 0, appendCyanPrimColourCommand, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
     } else if (type == 0x23 || type == 0x51) {
         ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159DC, 0, 0, (x + 24.0f) * sx, (y + 7.5f) * sy, (z + 150.0f) * sz, 8.529999732971191f, 0, 0, sx, sy, sz);
         ids[1] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159DC, 0, 0, (x + 24.0f) * sx, (y + 52.5f) * sy, (z + -150.0f) * sz, 8.529999732971191f, 0, 0, sx, sy, sz);
@@ -110,7 +110,7 @@ void func_801BB1F0(u8 arg0)
         ids[2] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_8031583C, 0, 0, (x + -48.5f) * sx, (y + 7.5f) * sy, (z + 150.0f) * sz, 0, 0, 0, sx, sy, sz);
         ids[3] = objCreate(0, arg0, 0x1, 0x80, alpha, 0xFF, D_8031583C, 0, 0, (x + -76.5f) * sx, (y + 37.5f) * sy, (z + -50.0f) * sz, 0, 0, 0, sx, sy, sz);
     } else if (type == 0x27 || type == 0x55) {
-        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_8031590C, 0, func_801C1C04, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
+        ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_8031590C, 0, appendCyanPrimColourCommand, (x + 0.0f) * sx, (y + 0.0f) * sy, (z + 0.0f) * sz, 0.0f, 0.0f, 0.0f, sx, sy, sz);
     } else if (type == 0x28 || type == 0x56) {
         ids[0] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159DC, 0, 0, (x + 10.0f) * sx, (y + 22.5f) * sy, (z + -50.0f) * sz, -8.529999732971191f, 0, 0, sx, sy, sz);
         ids[1] = objCreate(0, arg0, 0x1, 0, alpha, 0xFF, D_803159DC, 0, 0, (x + 10.0f) * sx, (y + 52.5f) * sy, (z + 150.0f) * sz, -8.529999732971191f, 0, 0, sx, sy, sz);

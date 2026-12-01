@@ -9,7 +9,7 @@ void advancePlayerSlotPhase();
 void appendRacerViewGfx();
 void advanceRacerAnim();
 void appendObjTextureCmds();
-void func_8014C77C();
+void appendPrimColourCommand();
 void func_80167510();
 
 void func_8014C7A0(void)
@@ -28,7 +28,7 @@ void func_8014C7A0(void)
         objCreate(0, 16, 2, 0, 0x51, 0xff, D_80168DD0[7], func_80167510, 0, 1920.1600341796875f, 0.0f, 1026.239990234375f, 0.0f, 0.0f, 0.0f, 0.4000000059604645f, 0.5f, 0.5f);
         objCreate(0, 16, 2, 0, 0x51, 0xff, D_80168DD0[7], func_80167510, 0, 1829.3699951171875f, 0.0f, 1135.52001953125f, 0.0f, 90.0f, 0.0f, 0.4000000059604645f, 0.5f, 0.5f);
     }
-    objCreate(0, 0, 2, 0, 0x51, 0x96, D_80168E50[0], liftCopyFlags, func_8014C77C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0, 2, 0, 0x51, 0x96, D_80168E50[0], liftCopyFlags, appendPrimColourCommand, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 10, 2, 0, 0x51, 0xff, D_80168E50[1], liftCopyFlags, 0, -1660.0f, 1.0f, 1661.0f, 0.0f, -90.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 19, 2, 0, 0x51, 0xff, D_80168E50[1], liftCopyFlags, 0, 2106.0f, 1.0f, -1614.0f, 0.0f, 40.5f, 0.0f, 1.0f, 1.0f, 1.0f);
 }

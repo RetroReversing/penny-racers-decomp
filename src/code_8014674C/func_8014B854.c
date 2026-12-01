@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playStageSound(u8, s32);                     /* extern */
-extern u8 D_8018A240;
+extern u8 menuSoundSlot;
 
-void func_8014B854(s32 arg0) {
-    D_8018A240 = (D_8018A240 + 1) & 7;
-    playStageSound(D_8018A240, arg0);
+/* Advances the rotating menu sound slot (0-7) and queues the sound in it. */ void func_8014B854(s32 soundId) {
+    menuSoundSlot = (menuSoundSlot + 1) & 7;
+    playStageSound(menuSoundSlot, soundId);
 }
 

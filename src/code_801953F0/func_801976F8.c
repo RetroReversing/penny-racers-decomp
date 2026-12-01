@@ -7,7 +7,7 @@ extern s8 cursorY;
 extern s8 cursorX;
 extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
-s32 func_80198774(void);
+s32 getCursorBelowFlag(void);
 u8 isCursorNotNextToBlock(void);
 s32 isCursorBlockedAtFinish(void);
 u8 updateCursorBelowColour(u16 arg0);
@@ -20,7 +20,7 @@ u8 updateCursorBelowColour(u16 arg0);
     D_8011F2F0[arg0].y = 0.0f;
     D_8011F2F0[arg0].z = (cursorY - 1) * 400.0f * 0.5f;
     if (D_8011F2F0[hudSlotIndex].state == 7 || D_8011F2F0[hudSlotIndex].state == 8 || D_8011F2F0[hudSlotIndex].state == 6) {
-        D_801C6B30 = func_80198774();
+        D_801C6B30 = getCursorBelowFlag();
     } else if (D_8011F2F0[hudSlotIndex].state == 9 || D_8011F2F0[hudSlotIndex].state == 10 || D_8011F2F0[hudSlotIndex].state == 13) {
         D_801C6B30 = isCursorNotNextToBlock();
     } else if (D_8011F2F0[hudSlotIndex].state == 11 || D_8011F2F0[hudSlotIndex].state == 12) {

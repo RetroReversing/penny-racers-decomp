@@ -11,8 +11,8 @@ extern void func_801D5A90(void);
 extern void updateCarSounds(void);
 extern void func_801D69D0(void);
 extern void updateAmbientSound(void);
-extern void func_8013FDC0(void);
-extern void func_8013FDEC(void);
+extern void setObjectEntryState2(void);
+extern void setStageObjectState2(void);
 extern void updateRaceStart(void);
 extern void updateNearCarSpawner(void);
 extern void spawnLiftPlatforms(void);
@@ -47,11 +47,11 @@ extern u8 stageState[];
         switch (*(u16 *)(stageState + 0x20)) {
         case 1:
             debugPrintf(D_80232F70);
-            objCreate(0, 0, 3, 0, 0x7F, 0, 0, func_8013FDC0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
+            objCreate(0, 0, 3, 0, 0x7F, 0, 0, setObjectEntryState2, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
             break;
         case 2:
             debugPrintf(D_80232F88);
-            objCreate(0, 0, 3, 0, 0x7F, 0, 0, func_8013FDEC, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
+            objCreate(0, 0, 3, 0, 0x7F, 0, 0, setStageObjectState2, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
             break;
         case 3:
             debugPrintf(D_80232FA0);

@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __osIdCheckSum(u16 *arg0, u16 *arg1, u16 *arg2) {
-    char *var_a0;
-    u16 temp_v1;
-    u32 temp_a3;
+/* Computes a checksum over the first 0x1C bytes at data: sum of the 16-bit words into *sum, and sum of their complements into *invSum. Returns 0. */ s32 __osIdCheckSum(u16 *data, u16 *sum, u16 *invSum) {
+    char *cursor;
+    u16 halfword;
+    u32 end;
 
-    var_a0 = arg0;
-    temp_a3 = var_a0 + 0x1C;
-    *arg2 = 0;
-    *arg1 = 0;
+    cursor = data;
+    end = cursor + 0x1C;
+    *invSum = 0;
+    *sum = 0;
     do {
-        temp_v1 = *(u16 *)var_a0;
-        *arg1 += temp_v1;
-        var_a0 += 2;
-        *arg2 += ~temp_v1;
-    } while ((u32) var_a0 < temp_a3);
+        halfword = *(u16 *)cursor;
+        *sum += halfword;
+        cursor += 2;
+        *invSum += ~halfword;
+    } while ((u32) cursor < end);
     return 0;
 }
 

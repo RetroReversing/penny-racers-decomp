@@ -1,16 +1,16 @@
 #include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
 #line 1 "func.c"
-extern f32 D_801FAE30[];
+extern f32 sSineTable[];
 
-f32 func_801F99F0(s32 arg0) {
-    s32 v0;
+/* Returns cos(angle) from sSineTable; angle is 256 steps per turn, negative values are wrapped. */ f32 func_801F99F0(s32 angle) {
+    s32 index;
 
-    if (arg0 < 0) {
+    if (angle < 0) {
         do {
-            arg0 += 0x100;
-        } while (arg0 < 0);
+            angle += 0x100;
+        } while (angle < 0);
     }
-    v0 = arg0 + 0x5A;
-    return D_801FAE30[v0 & 0xFF];
+    index = angle + 0x5A;
+    return sSineTable[index & 0xFF];
 }
 

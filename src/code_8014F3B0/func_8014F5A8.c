@@ -20,7 +20,7 @@ extern M2C_UNK D_80239748;
 extern M2C_UNK liftCopyFlags;
 extern M2C_UNK bumpSlotCounter;
 extern M2C_UNK appendRacerSlotGfx;
-extern M2C_UNK func_8014F55C;
+extern M2C_UNK gfxSetRacerPrimColorDim;
 
 void func_8014F5A8(void) {
     M2C_UNK *temp_s3;
@@ -78,7 +78,7 @@ void func_8014F5A8(void) {
     objCreate(0, 0x11, 2, 0x80, 0x51, 0xFF, temp_s3_4, &liftCopyFlags, NULL, 3995.0f, 129.0f, -1510.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x14, 2, 0x80, 0x51, 0xFF, temp_s3_4, &liftCopyFlags, NULL, -299.0f, 94.0f, -125.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x2C, 2, 0x80, 0x51, 0xFF, temp_s3_4, &liftCopyFlags, NULL, -2540.0f, 59.0f, -350.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 0, 2, 0, 0x51, 0x96, D_8016BAE0 + 0xF0, &liftCopyFlags, &func_8014F55C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0, 2, 0, 0x51, 0x96, D_8016BAE0 + 0xF0, &liftCopyFlags, &gfxSetRacerPrimColorDim, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0, 1.0f, 1.0f, 1.0f);
     objCreate(0, 6, 2, 0, 0x51, 0xFF, (temp_s4 = D_8016BAE0 + 0xE0), &liftCopyFlags, NULL, 845.0f, 30.0f, -590.0f, 5.14f, 0.0f, 0, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0xF, 2, 0, 0x51, 0xFF, temp_s4, &liftCopyFlags, NULL, 3056.0f, 107.5f, -1847.0f, -2.78f, -112.0f, 0, 0.8f, 1.0f, 1.0f);
     objCreate(0, 0x1B, 2, 0, 0x51, 0xFF, temp_s4, &liftCopyFlags, NULL, 2195.0f, 20.0f, 930.0f, -2.5f, -191.0f, 0, 1.0f, 1.0f, 1.0f);

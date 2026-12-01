@@ -18,12 +18,12 @@ s32 __osDisableInt();                                /* extern */
 M2C_UNK osRestoreIntMask(s32);                         /* extern */
 extern void *viNext;
 
-void osViSwapBuffer(s32 arg0) {
-    s32 temp_v0;
+/* Points the next VI context at a new frame buffer (origin at +0x04) and sets the update bit in its control word, with interrupts disabled. */ void osViSwapBuffer(s32 frameBuffer) {
+    s32 savedIntMask;
 
-    temp_v0 = __osDisableInt();
-    M2C_FIELD(viNext, s32 *, 4) = arg0;
+    savedIntMask = __osDisableInt();
+    M2C_FIELD(viNext, s32 *, 4) = frameBuffer;
     M2C_FIELD(viNext, u16 *, 0) = (u16) (M2C_FIELD(viNext, u16 *, 0) | 0x10);
-    osRestoreIntMask(temp_v0);
+    osRestoreIntMask(savedIntMask);
 }
 

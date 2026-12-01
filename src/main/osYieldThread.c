@@ -14,14 +14,14 @@ static inline char *inline_fn()
   return ((char *) runningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Yields the running thread: marks its state as runnable (2) and saves its context into the run queue, with interrupts masked. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 temp_s0;
-  temp_s0 = __osDisableInt();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
+  int yieldState;
+  s32 savedMask;
+  savedMask = __osDisableInt();
+  yieldState = 2;
+  *((s16 *) inline_fn()) = yieldState;
   func_8003E734(&__osRunQueue, 2);
-  osRestoreIntMask(temp_s0);
+  osRestoreIntMask(savedMask);
 }
 

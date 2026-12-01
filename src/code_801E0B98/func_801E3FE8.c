@@ -4,7 +4,7 @@ typedef struct { u8 state; u8 min; u8 sec; u8 x3; u8 frac; } Time;
 typedef struct { u8 pad[0x562]; Time time[4]; } Race;
 typedef struct { u8 cur[3]; u8 best[3]; u16 curRows[9]; u16 bestRows[9]; u8 pad2A[6]; } Rec;
 extern Race sCars;
-extern Rec sSaveData[];
+extern Rec sSaveDataBuffer[];
 extern u8 stageState[];
 extern u8 newLapRecord;
 extern u8 newTotalRecord;
@@ -36,23 +36,23 @@ void func_801DD938(s16, s16, s16, s16, u8, u16, u16, u16, u8, u16);
     entry = race->time;
     if (entry[0].state == 0) {
         newVal = entry->min;
-        oldVal = sSaveData[courseIndex].best[0];
+        oldVal = sSaveDataBuffer[courseIndex].best[0];
         if (newVal <= oldVal) {
             lessSoFar = newVal < oldVal;
             newVal = entry->sec;
-            oldVal = sSaveData[courseIndex].best[1];
+            oldVal = sSaveDataBuffer[courseIndex].best[1];
             if ((newVal <= oldVal) || lessSoFar) {
                 if (newVal < oldVal) lessSoFar = 1;
                 newVal = entry->frac;
-                oldVal = sSaveData[courseIndex].best[2];
+                oldVal = sSaveDataBuffer[courseIndex].best[2];
                 if ((newVal < oldVal) || lessSoFar) {
             debugPrintf(D_801E9698);
             newTotalRecord = 1;
-            sSaveData[courseIndex].best[0] = entry->min;
-            sSaveData[courseIndex].best[1] = entry->sec;
-            sSaveData[courseIndex].best[2] = entry->frac;
+            sSaveDataBuffer[courseIndex].best[0] = entry->min;
+            sSaveDataBuffer[courseIndex].best[1] = entry->sec;
+            sSaveDataBuffer[courseIndex].best[2] = entry->frac;
             for (row = 0; row < 8; row++) {
-                sSaveData[courseIndex].bestRows[row] = D_800DA26A[0].rows[sCarSlots[0]][row];
+                sSaveDataBuffer[courseIndex].bestRows[row] = D_800DA26A[0].rows[sCarSlots[0]][row];
             }
                 }
             }
@@ -61,23 +61,23 @@ void func_801DD938(s16, s16, s16, s16, u8, u16, u16, u16, u8, u16);
     for (lap = 1; lap < 4; lap++) {
         entry = &race->time[lap];
         newVal = entry->min;
-        oldVal = sSaveData[courseIndex].cur[0];
+        oldVal = sSaveDataBuffer[courseIndex].cur[0];
         if (newVal <= oldVal) {
             lessSoFar = newVal < oldVal;
             newVal = entry->sec;
-            oldVal = sSaveData[courseIndex].cur[1];
+            oldVal = sSaveDataBuffer[courseIndex].cur[1];
             if ((newVal <= oldVal) || lessSoFar) {
                 if (newVal < oldVal) lessSoFar = 1;
                 newVal = entry->frac;
-                oldVal = sSaveData[courseIndex].cur[2];
+                oldVal = sSaveDataBuffer[courseIndex].cur[2];
                 if ((newVal < oldVal) || lessSoFar) {
             debugPrintf(D_801E96B4, lap);
             newLapRecord = lap;
-            sSaveData[courseIndex].cur[0] = entry->min;
-            sSaveData[courseIndex].cur[1] = entry->sec;
-            sSaveData[courseIndex].cur[2] = entry->frac;
+            sSaveDataBuffer[courseIndex].cur[0] = entry->min;
+            sSaveDataBuffer[courseIndex].cur[1] = entry->sec;
+            sSaveDataBuffer[courseIndex].cur[2] = entry->frac;
             for (row = 0; row < 8; row++) {
-                sSaveData[courseIndex].curRows[row] = D_800DA26A[0].rows[sCarSlots[0]][row];
+                sSaveDataBuffer[courseIndex].curRows[row] = D_800DA26A[0].rows[sCarSlots[0]][row];
             }
                 }
             }

@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80214230(s8 *arg0, s32 arg1) {
-    if (*arg0 >= arg1) {
-        *arg0 = 0;
+/* Wraps a menu index into 0..count-1: values past the end reset to 0, values below zero go to the last entry. */ void func_80214230(s8 *index, s32 count) {
+    if (*index >= count) {
+        *index = 0;
         return;
     }
-    if (*arg0 < 0) {
-        *arg0 = arg1 - 1;
+    if (*index < 0) {
+        *index = count - 1;
     }
 }
 

@@ -14,9 +14,9 @@ extern f32 D_8021EEB4;
 void dmaRomToRam();
 void objCreate();
 void createSceneObjects();
-void func_80203AD0();
+void resetMenuState();
 void setScreenTransition();
-void func_80214204();
+void resetMenuFlags();
 void updateTitleSequence();
 void drawNoticeMenu();
 
@@ -26,8 +26,8 @@ void func_80205FB0(void)
     eventQueueCount = 0;
     dmaRomToRam(D_3E9850, D_8030BD90, D_3EA210 - D_3E9850);
     createSceneObjects();
-    func_80203AD0();
-    func_80214204();
+    resetMenuState();
+    resetMenuFlags();
     if (D_8021AFDC == 2) {
         D_8021EEA0 = 0;
         D_8021EEB4 = 0;

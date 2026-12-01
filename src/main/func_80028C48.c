@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK nuSiCallBackRemove(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_80046D68;
+extern M2C_UNK pfsSiCallbackNode;
 
 void func_80028C48(void) {
-    nuSiCallBackRemove(&D_80046D68);
+    nuSiCallBackRemove(&pfsSiCallbackNode);
 }
 

@@ -1,12 +1,12 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-s32 alCSPGetTempo(void *arg0) {
-    void *temp_v0;
+/* Returns the tempo of a sequence player, or 0 when the player has no sequence attached. */ s32 alCSPGetTempo(void *seqp) {
+    void *seq;
 
-    temp_v0 = *(void **)((u8 *)arg0 + 0x18);
-    if (temp_v0 == NULL) {
+    seq = *(void **)((u8 *)seqp + 0x18);
+    if (seq == NULL) {
         return 0;
     }
-    return (s32) ((f32) *(s32 *)((u8 *)arg0 + 0x24) / *(f32 *)((u8 *)temp_v0 + 8));
+    return (s32) ((f32) *(s32 *)((u8 *)seqp + 0x24) / *(f32 *)((u8 *)seq + 8));
 }
 

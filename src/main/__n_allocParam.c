@@ -16,17 +16,17 @@ typedef s32 M2C_UNK32;
 
 extern void *D_80046DF4;
 
-M2C_UNK *__n_allocParam(void) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *var_v1;
+/* Pops a parameter block off the free list at synth+0x38 and returns it, or NULL if the list is empty. */ M2C_UNK *__n_allocParam(void) {
+    M2C_UNK *freeHead;
+    M2C_UNK *param;
 
-    temp_v0 = M2C_FIELD(D_80046DF4, M2C_UNK **, 0x38);
-    var_v1 = NULL;
-    if (temp_v0 != NULL) {
-        var_v1 = temp_v0;
-        M2C_FIELD(D_80046DF4, M2C_UNK **, 0x38) = (M2C_UNK *) *var_v1;
-        *var_v1 = NULL;
+    freeHead = M2C_FIELD(D_80046DF4, M2C_UNK **, 0x38);
+    param = NULL;
+    if (freeHead != NULL) {
+        param = freeHead;
+        M2C_FIELD(D_80046DF4, M2C_UNK **, 0x38) = (M2C_UNK *) *param;
+        *param = NULL;
     }
-    return var_v1;
+    return param;
 }
 

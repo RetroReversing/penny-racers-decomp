@@ -34,7 +34,7 @@ s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
 void ballMoveCollide(void *, s32, s32, s32, f32, f32, f32);
 void queueObjEvent(s32, s32);
 void updateEffectObject(void);
-void func_80164324(void);
+void appendBallTimerPrimColorGfx(void);
 
 /* Advances a thrown ball projectile: moves it under gravity, collides it with cars and the track, and on impact or timeout clears the owning car's flag bits and spawns the impact effect. */ void func_80163588(u16 recIdx)
 {
@@ -97,7 +97,7 @@ void func_80164324(void);
   }
   else if (liftHitCars(recIdx, obj) & 0xFF)
   {
-    newObjId = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, updateEffectObject, func_80164324, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+    newObjId = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, updateEffectObject, appendBallTimerPrimColorGfx, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
     if ((u16) (newObjId + 2) >= 2)
     {
       D_8011F2F0[(u16) newObjId].unk2 = D_8011F2F0[(u16) newObjId].unk4 = D_8011F2F0[(u16) newObjId].unk6 = D_8011F2F0[(u16) newObjId].unk8 = 0x40;

@@ -1,6 +1,5 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,17 +13,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alHeapInit(void *arg0, s32 arg1, s32 arg2) {
-    s32 temp_v1;
+/* Sets up a sound heap over [base, base + size), rounding the size up to a 16-byte multiple. */
+void alHeapInit(void *heap, s32 size, s32 base) {
+    s32 padding;
 
-    temp_v1 = 0x10 - (arg1 & 0xF);
-    if (temp_v1 != 0x10) {
-        M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 + temp_v1);
+    padding = 0x10 - (size & 0xF);
+    if (padding != 0x10) {
+        M2C_FIELD(heap, s32 *, 0) = (s32) (size + padding);
     } else {
-        M2C_FIELD(arg0, s32 *, 0) = arg1;
+        M2C_FIELD(heap, s32 *, 0) = size;
     }
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s32 *, 0xC) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);
+    M2C_FIELD(heap, s32 *, 8) = base;
+    M2C_FIELD(heap, s32 *, 0xC) = 0;
+    M2C_FIELD(heap, s32 *, 4) = (s32) M2C_FIELD(heap, s32 *, 0);
 }
 

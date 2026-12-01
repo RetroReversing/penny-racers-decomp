@@ -1,9 +1,9 @@
 #include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
 #line 1 "func.c"
-extern u16 D_8021E1A4[];
-extern u8 D_80168CF8[];
+extern u16 randomState[];
+extern u8 randomByteTable[];
 
-u8 func_80148230(void) {
-    return D_80168CF8[(D_8021E1A4[0] & 1) + ((D_8021E1A4[-1] & 3) << 1)];
+/* Returns a random byte from randomByteTable, indexed by the low bits of the two most recent RNG state words. */ u8 func_80148230(void) {
+    return randomByteTable[(randomState[0] & 1) + ((randomState[-1] & 3) << 1)];
 }
 

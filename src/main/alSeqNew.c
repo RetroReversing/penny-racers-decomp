@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 read16();
-s32 read32();
+s16 readBigEndian16();
+s32 readBe32();
 extern f64 D_8004A8B0;
 
 typedef struct {
@@ -38,15 +38,15 @@ void alSeqNew(void *seq, s32 base, s32 length) {
     ((AlSeqLayout *) seq)->status = 0;
     ((AlSeqLayout *) seq)->unkC = 0;
     ((AlSeqLayout *) seq)->start = base;
-    if (read32() == 0x4D546864) {
-        read32(seq);
-        if (((read16(seq) << 0x10) == 0) && (read16(seq) == 1)) {
-            division = read16(seq);
+    if (readBe32() == 0x4D546864) {
+        readBe32(seq);
+        if (((readBigEndian16(seq) << 0x10) == 0) && (readBigEndian16(seq) == 1)) {
+            division = readBigEndian16(seq);
             ((AlSeqLayout *) seq)->division = division;
             if (!(division & 0x8000)) {
                 ((AlSeqLayout *) seq)->secsPerTick = (f32) (D_8004A8B0 / (f64) (f32) division);
-                if (read32(seq) == 0x4D54726B) {
-                    read32(seq);
+                if (readBe32(seq) == 0x4D54726B) {
+                    readBe32(seq);
                     ((AlSeqLayout *) seq)->cursor = (s32) ((AlSeqLayout *) seq)->start;
                 }
             }

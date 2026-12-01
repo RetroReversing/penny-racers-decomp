@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-s32 func_80028AF0(void *);
-s32 func_80028B50(void);
+s32 setGfxFrameDoneCallback(void *);
+s32 waitForGfxTasks(void);
 s32 nuGfxSetCfb(void *, s32);
 s32 nuGfxThreadStart(void);
 s32 nuGfxTaskMgrInit(void);
@@ -21,7 +21,7 @@ extern s32 func_80028B30;
     nuGfxThreadStart();
     nuGfxSetCfb(&D_80046C70, 2);
     boardColourImage = 0x80000400;
-    func_80028AF0(&func_80028B30);
+    setGfxFrameDoneCallback(&func_80028B30);
     D_8006FF68 = &D_80046C60;
     nuGfxTaskMgrInit();
     dlist[0] = 0x06000000;
@@ -31,6 +31,6 @@ extern s32 func_80028B30;
     dlist[4] = 0xB8000000;
     dlist[5] = 0;
     nuGfxTaskStart(dlist, 0x18, 0, 0);
-    func_80028B50();
+    waitForGfxTasks();
 }
 

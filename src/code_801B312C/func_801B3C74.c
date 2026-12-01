@@ -19,7 +19,7 @@ extern s32 D_802038D0;
 extern s32 D_802038D4;
 extern s32 D_80203AB0;
 
-void func_801B3C74(void) {
+/* Clears the HUD state words and rebuilds the HUD objects. */ void func_801B3C74(void) {
     D_80203AB0 = 0;
     D_802038D0 = 0;
     D_802038D4 = 0;

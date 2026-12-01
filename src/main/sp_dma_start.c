@@ -4,7 +4,7 @@
 /* identical to func_80095990 in V-RALLY (matched), with its names changed by decompdecomp */
 s32 osVirtualToPhysical();
 s32 func_800346B0();
-s32 func_8003F0A0();
+s32 spStatusBusy();
 extern char D_8004AA60[];
 extern char D_8004AA64[];
 
@@ -18,7 +18,7 @@ extern char D_8004AA64[];
     if (length & 7) {
         func_800346B0(D_8004AA60, D_8004AA64, 0x3C);
     }
-    if (func_8003F0A0() != 0) {
+    if (spStatusBusy() != 0) {
         return -1;
     }
     *(vs32 *)0xA4040000 = spAddr;

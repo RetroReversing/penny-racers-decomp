@@ -24,7 +24,7 @@ void drawWaveObject(void);
 void animateWaveVertices(void);
 void drawWaveObjectB(void);
 void updateWaveVertices(void);
-void func_801C1C04(void);
+void appendCyanPrimColourCommand(void);
 
 void func_801B7970(H *arg0, E *arg1)
 {
@@ -55,7 +55,7 @@ void func_801B7970(H *arg0, E *arg1)
                 }
             }
         } else if (arg1[i].e == 0x2 || arg1[i].e == 0x30) {
-            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803158A4, liftCopyFlags, func_801C1C04, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803158A4, liftCopyFlags, appendCyanPrimColourCommand, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x3) {
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315870, liftCopyFlags, 0, x + 50.0f, y + 1.0f, z + -74.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315870, liftCopyFlags, 0, x + -50.0f, y + 1.0f, z + -10.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
@@ -83,7 +83,7 @@ void func_801B7970(H *arg0, E *arg1)
                 }
             }
         } else if (arg1[i].e == 0x7 || arg1[i].e == 0x35) {
-            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803158D8, liftCopyFlags, func_801C1C04, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803158D8, liftCopyFlags, appendCyanPrimColourCommand, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x8 || arg1[i].e == 0x36) {
             objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159DC, liftCopyFlags, 0, x + -10.0f, y + 0.0f, z + 50.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159DC, liftCopyFlags, 0, x + -45.0f, y + 0.0f, z + -150.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
@@ -103,7 +103,7 @@ void func_801B7970(H *arg0, E *arg1)
         } else if (arg1[i].e == 0x14 || arg1[i].e == 0x42) {
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_803157A0, liftCopyFlags, 0, x + 28.0f, y + 1.0f, z + -28.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x18 || arg1[i].e == 0x46) {
-            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159A8, liftCopyFlags, func_801C1C04, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159A8, liftCopyFlags, appendCyanPrimColourCommand, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x19) {
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315870, liftCopyFlags, 0, x + 50.0f, y + 22.5f, z + 10.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315870, liftCopyFlags, 0, x + -50.0f, y + 37.5f, z + 76.5f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
@@ -115,7 +115,7 @@ void func_801B7970(H *arg0, E *arg1)
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315808, liftCopyFlags, 0, x + 150.0f, y + 7.5f, z + 74.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315808, liftCopyFlags, 0, x + -150.0f, y + 52.5f, z + 20.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x1D || arg1[i].e == 0x4B) {
-            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_80315940, liftCopyFlags, func_801C1C04, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_80315940, liftCopyFlags, appendCyanPrimColourCommand, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x1E) {
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315870, liftCopyFlags, 0, x + 50.0f, y + 37.5f, z + -76.5f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315870, liftCopyFlags, 0, x + -50.0f, y + 22.5f, z + -10.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
@@ -127,7 +127,7 @@ void func_801B7970(H *arg0, E *arg1)
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315808, liftCopyFlags, 0, x + 150.0f, y + 52.5f, z + 14.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_80315808, liftCopyFlags, 0, x + -150.0f, y + 7.5f, z + 24.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x22 || arg1[i].e == 0x50) {
-            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_80315974, liftCopyFlags, func_801C1C04, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_80315974, liftCopyFlags, appendCyanPrimColourCommand, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x23 || arg1[i].e == 0x51) {
             objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159DC, liftCopyFlags, 0, x + 24.0f, y + 7.5f, z + 150.0f, 8.53f, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159DC, liftCopyFlags, 0, x + 24.0f, y + 52.5f, z + -150.0f, 8.53f, 0, 0, 1.0f, 1.0f, 1.0f);
@@ -139,7 +139,7 @@ void func_801B7970(H *arg0, E *arg1)
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_8031583C, liftCopyFlags, 0, x + -48.5f, y + 7.5f, z + 150.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0x80, 0x52, 0xFF, D_8031583C, liftCopyFlags, 0, x + -76.5f, y + 37.5f, z + -50.0f, 0, 0, 0, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x27 || arg1[i].e == 0x55) {
-            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_8031590C, liftCopyFlags, func_801C1C04, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+            objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_8031590C, liftCopyFlags, appendCyanPrimColourCommand, x + 0.0f, y + 0.0f, z + 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
         } else if (arg1[i].e == 0x28 || arg1[i].e == 0x56) {
             objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159DC, liftCopyFlags, 0, x + 10.0f, y + 22.5f, z + -50.0f, -8.53f, 0, 0, 1.0f, 1.0f, 1.0f);
             objCreate(0, i, 0x1, 0, 0x52, 0xFF, D_803159DC, liftCopyFlags, 0, x + 10.0f, y + 52.5f, z + 150.0f, -8.53f, 0, 0, 1.0f, 1.0f, 1.0f);

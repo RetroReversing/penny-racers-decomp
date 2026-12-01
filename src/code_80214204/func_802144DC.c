@@ -2,17 +2,17 @@
 #line 1 "func.c"
 extern unsigned char menuArrowAlpha;
 
-void func_802144DC(void)
+/* Raises menuArrowAlpha by 5 per call, clamped to 255. */ void func_802144DC(void)
 {
-    unsigned char *p;
-    unsigned char v;
+    unsigned char *alpha;
+    unsigned char newAlpha;
 
-    p = &menuArrowAlpha;
-    if (*p >= 0xFF) {
-        v = 0xFF;
+    alpha = &menuArrowAlpha;
+    if (*alpha >= 0xFF) {
+        newAlpha = 0xFF;
     } else {
-        v = *p + 5;
+        newAlpha = *alpha + 5;
     }
-    *p = v;
+    *alpha = newAlpha;
 }
 

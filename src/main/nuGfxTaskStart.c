@@ -1,14 +1,14 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-extern u32 D_80046D90;
+extern u32 nuGfxCfbNum;
 extern s32 *gfxThreadStack;
 extern u16 D_8006A144;
 extern u16 D_8006A146;
-extern u32 D_8006FB24;
+extern u32 nuGfxCfbIndex;
 extern s32 *D_8006FF68;
 extern volatile s32 gfxPendingTasks;
 extern s32 screenColourImage;
-extern s32 *D_800DD3D8;
+extern s32 *nuGfxCfbPtr;
 extern s32 gfxMsgQueues;
 
 s32 swapInterruptEnable();
@@ -34,11 +34,11 @@ void osSendMesg();
     useColourRing = arg3 & 1;
     dataPtr = (s32 *)arg1;
     if (useColourRing != 0) {
-        ringIdx = D_8006FB24 + 1;
-        dataPtr = D_800DD3D8;
+        ringIdx = nuGfxCfbIndex + 1;
+        dataPtr = nuGfxCfbPtr;
         task[21] = (s32)&D_8006A146;
-        D_8006FB24 = ringIdx;
-        screenColourImage = dataPtr[ringIdx % D_80046D90];
+        nuGfxCfbIndex = ringIdx;
+        screenColourImage = dataPtr[ringIdx % nuGfxCfbNum];
     } else {
         task[21] = (s32)&D_8006A144;
     }

@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern u8 racerTimerFlags[];
 
-void func_8013BB0C(void **arg0, s32 arg1) {
-    void *temp_a2;
+/* Writes a set-prim-colour command into the display list at *gfxPtr, using the timer entry's first byte as the colour value. */ void func_8013BB0C(void **gfxPtr, s32 timerIndex) {
+    void *dl;
 
-    temp_a2 = *arg0;
-    *arg0 = temp_a2 + 8;
-    M2C_FIELD(temp_a2, s32 *, 0) = 0xFA000000;
-    M2C_FIELD(temp_a2, s32 *, 4) = (s32) (*(racerTimerFlags + ((arg1 & 0xFFFF) * 0x64)) | ~0xFF);
+    dl = *gfxPtr;
+    *gfxPtr = dl + 8;
+    M2C_FIELD(dl, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(dl, s32 *, 4) = (s32) (*(racerTimerFlags + ((timerIndex & 0xFFFF) * 0x64)) | ~0xFF);
 }
 

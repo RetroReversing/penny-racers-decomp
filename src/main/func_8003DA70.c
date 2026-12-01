@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK piAccessQueue;
 
-void func_8003DA70(void) {
+/* Posts a zero message to the PI access queue, blocking until there is room. */ void func_8003DA70(void) {
     osSendMesg(&piAccessQueue, 0, 0);
 }
 

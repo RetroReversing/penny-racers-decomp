@@ -1,32 +1,32 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
 /* identical to guMtxIdentF in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void guMtxIdentF(s32 *arg0)
+/* Sets a 4x4 float matrix to the identity matrix, writing 1.0 on the diagonal and 0 elsewhere. */ void guMtxIdentF(s32 *mtx)
 {
   s32 i;
   s32 j;
-  s32 *p;
-  s32 *diag;
+  s32 *elem;
+  s32 *diagonal;
   f32 one;
 
   i = 0;
   one = 1.0f;
-  diag = arg0;
+  diagonal = mtx;
   do {
     j = 0;
-    p = arg0;
+    elem = mtx;
     do {
       if (i == j) {
-        *(f32 *)diag = one;
+        *(f32 *)diagonal = one;
       } else {
-        *p = 0;
+        *elem = 0;
       }
       j++;
-      p++;
+      elem++;
     } while (j < 4);
-    diag += 5;
+    diagonal += 5;
     i++;
-    arg0 += 4;
+    mtx += 4;
   } while (i < 4);
 }
 

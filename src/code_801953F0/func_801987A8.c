@@ -7,15 +7,15 @@ inline static int inline_fn()
   return (getCursorGridCell() >> 2) & 1;
 }
 
-s32 func_801987A8(void)
+/* Returns bit 2 of the cursor grid cell, or 0 when the cursor is off the grid. */ s32 func_801987A8(void)
 {
-  s32 var_v1;
-  var_v1 = 0;
+  s32 leftHalf;
+  leftHalf = 0;
   if (cursorX != 0)
   {
-    var_v1 = inline_fn();
+    leftHalf = inline_fn();
   }
-  return var_v1 & 0xFF;
+  return leftHalf & 0xFF;
 }
 
 

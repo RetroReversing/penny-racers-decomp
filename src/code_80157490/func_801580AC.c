@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-/* identical to func_8013BB0C (matched), with its names changed by decompdecomp */
+/* identical to setRacerTimerPrimColorDl (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,12 +17,12 @@ typedef s32 M2C_UNK32;
 
 extern u8 racerTimerFlags[];
 
-void func_801580AC(void **arg0, s32 arg1) {
-    void *temp_a2;
+/* Writes a set-prim-colour command into the display list at *gfxPtr, using the timer entry's first byte as the colour value (same body as setRacerTimerPrimColorDl). */ void func_801580AC(void **gfxPtr, s32 timerIndex) {
+    void *dl;
 
-    temp_a2 = *arg0;
-    *arg0 = temp_a2 + 8;
-    M2C_FIELD(temp_a2, s32 *, 0) = 0xFA000000;
-    M2C_FIELD(temp_a2, s32 *, 4) = (s32) (*(racerTimerFlags + ((arg1 & 0xFFFF) * 0x64)) | ~0xFF);
+    dl = *gfxPtr;
+    *gfxPtr = dl + 8;
+    M2C_FIELD(dl, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(dl, s32 *, 4) = (s32) (*(racerTimerFlags + ((timerIndex & 0xFFFF) * 0x64)) | ~0xFF);
 }
 

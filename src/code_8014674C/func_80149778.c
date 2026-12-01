@@ -2,20 +2,20 @@
 #line 1 "func.c"
 extern u8 D_80189B34;
 extern s16 skipFirstRowFlag;
-inline static int inline_fn(s16 arg0)
+inline static int flagIsSet(s16 flag)
 {
-  return arg0 != 0;
+  return flag != 0;
 }
 
-s32 func_80149778(s32 arg0)
+/* Returns 1 normally; in race mode 2 it returns whether skipFirstRowFlag is at least the slot number. */
+s32 func_80149778(s32 slot)
 {
-  s32 var_a1;
-  var_a1 = 1;
+  s32 result;
+  result = 1;
   if (D_80189B34 == 2)
   {
-    var_a1 = inline_fn(skipFirstRowFlag) >= (arg0 & 0xFF);
+    result = flagIsSet(skipFirstRowFlag) >= (slot & 0xFF);
   }
-  return var_a1 & 0xFF;
+  return result & 0xFF;
 }
-
 

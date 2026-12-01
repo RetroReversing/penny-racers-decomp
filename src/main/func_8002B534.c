@@ -12,7 +12,7 @@ typedef struct { s16 type,pad; union { Midi midi; struct { VS *vs; void *state; 
 typedef struct { s16 priority,fxBus; u8 unityPitch; } Config;
 typedef struct { u8 pad0[0x1c]; s32 curTime; Bank *bank; s32 uspt,nextDelta,state; u16 mask; s16 vol; u8 maxChannels, debugFlags; u8 pad1[0x2a]; Chan *chanState; VS *vAllocHead,*vAllocTail,*vFreeList; s32 (*initOsc)(void **,f32 *,u8,u8,u8,u8); } Player;
 void *lookupVoice(void *, u8, u8);
-void *__mapVoice(void *, u8, u8, u8);
+void *allocVoice(void *, u8, u8, u8);
 void __n_seqpReleaseVoice(void *, void *, s32);
 void setInstChanState(void *, void *, u8);
 s32 __vsPan(void *, void *);
@@ -60,7 +60,7 @@ void func_8002B534(Player *seqp, Event *event) {
             config.priority = seqp->chanState[chan].priority;
             config.fxBus = 0;
             config.unityPitch = 0;
-            vstate = __mapVoice(seqp,key,vel,chan);
+            vstate = allocVoice(seqp,key,vel,chan);
             if (!vstate) break;
             do { voice = &vstate->voice; } while (0);
             acquireVoice(voice,&config);

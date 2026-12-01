@@ -4,11 +4,11 @@ extern s8 boardSlideRecord;
 extern u8 menuArrowAlpha;
 s32 getEaseOscillation(f32, f32, s32);
 
-void func_80215800(void) {
-    u8 *p;
+/* Fades the menu arrow by 8 per step and sets boardSlideRecord to the inverted slide oscillation. */ void func_80215800(void) {
+    u8 *arrowAlpha;
 
-    p = &menuArrowAlpha;
-    *p -= 8;
+    arrowAlpha = &menuArrowAlpha;
+    *arrowAlpha -= 8;
     boardSlideRecord = ~getEaseOscillation(100.0f, 2.0f, 1);
 }
 

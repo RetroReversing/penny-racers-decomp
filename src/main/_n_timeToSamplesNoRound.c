@@ -18,7 +18,7 @@ extern void *D_80046DF4;
 extern f64 D_8004A250;
 extern f64 D_8004A258;
 
-s32 _n_timeToSamplesNoRound(s32 arg0) {
-    return (s32) (f32) (((f64) ((f32) arg0 * (f32) M2C_FIELD(D_80046DF4, s32 *, 0x4C)) / D_8004A250) + D_8004A258);
+/* Converts a time in microseconds to samples using the audio sample rate, without rounding to an integer. */ s32 _n_timeToSamplesNoRound(s32 timeUs) {
+    return (s32) (f32) (((f64) ((f32) timeUs * (f32) M2C_FIELD(D_80046DF4, s32 *, 0x4C)) / D_8004A250) + D_8004A258);
 }
 

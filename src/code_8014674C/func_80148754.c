@@ -8,10 +8,10 @@ extern u16 D_80189CC4;
 extern u8 D_80189CC5;
 extern void *randomMasks[][8];
 extern u16 D_80189C9E[];
-extern u8 D_8021F048[][14];
+extern u8 noticeSlotBytes[][14];
 extern u16 carSlotRowBuf[][14][8];
 void *updateMaskBit(void *, u8, s32);
-u8 func_80149778(u8);
+u8 shouldUpdateSlotRows(u8);
 
 /* Swaps the race state of sCars slotA and slotB when they overtake: copies the rows and selection data where the flags say a move happened, updates the display slots, and refreshes the saved copies of both sCars. */ void func_80148754(slotA, slotB)
 u8 slotA;
@@ -60,17 +60,17 @@ u8 slotB;
     D_80189C9E[slotA] = D_80189C9E[0x13];
     D_80189C9E[slotB + 6] = D_80189C9E[0x13];
     D_80189C9E[slotA + 6] = D_80189C9E[0xF];
-    if (func_80149778(slotB) == 1) {
+    if (shouldUpdateSlotRows(slotB) == 1) {
         for (i = 0; i < 14; i++) {
-            D_8021F048[slotB][i] = carB->sel[i];
+            noticeSlotBytes[slotB][i] = carB->sel[i];
             for (j = 0; j < 8; j++) {
                 carSlotRowBuf[slotB][i][j] = carB->rows[i][j];
             }
         }
     }
-    if (func_80149778(slotA) == 1) {
+    if (shouldUpdateSlotRows(slotA) == 1) {
         for (i = 0; i < 14; i++) {
-            D_8021F048[slotA][i] = carA->sel[i];
+            noticeSlotBytes[slotA][i] = carA->sel[i];
             for (j = 0; j < 8; j++) {
                 carSlotRowBuf[slotA][i][j] = carA->rows[i][j];
             }

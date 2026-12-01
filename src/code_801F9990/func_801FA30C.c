@@ -16,11 +16,11 @@ typedef s32 M2C_UNK32;
 
 extern u32 randomSeed;
 
-u32 func_801FA30C(void) {
-    u32 temp_v0;
+/* Advances the linear congruential generator randomSeed and returns its high 16 bits. */ u32 func_801FA30C(void) {
+    u32 newSeed;
 
-    temp_v0 = (randomSeed * 0x41C64E6D) + 0x3039;
-    randomSeed = temp_v0;
-    return temp_v0 >> 0x10;
+    newSeed = (randomSeed * 0x41C64E6D) + 0x3039;
+    randomSeed = newSeed;
+    return newSeed >> 0x10;
 }
 

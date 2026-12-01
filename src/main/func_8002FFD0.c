@@ -6,7 +6,7 @@ typedef struct V { u8 pad[8]; PV *pvoice; void *table; void *clientPrivate; s16 
 typedef struct { s16 priority; s16 unityPitch; u8 fxBus; } CFG;
 typedef struct { u8 pad[0x28]; s32 paramSamples; } SYN;
 extern SYN *D_80046DF4;
-void *__n_allocParam();
+void *synAllocParam();
 s32 allocatePVoice();
 s32 voiceParamEvent();
 
@@ -30,13 +30,13 @@ voice->pvoice = 0;
             pvoice->vvoice->pvoice = 0;
             pvoice->vvoice = voice;
             voice->pvoice = pvoice;
-            param = __n_allocParam();
+            param = synAllocParam();
             param->delta = D_80046DF4->paramSamples;
             param->type = 0xB;
             param->data = 0;
             param->moreData = pvoice->offset - 64;
             voiceParamEvent(voice->pvoice, 3, param);
-            param = __n_allocParam();
+            param = synAllocParam();
             if (param) {
                 param->delta = D_80046DF4->paramSamples + pvoice->offset;
                 param->type = 0xF;

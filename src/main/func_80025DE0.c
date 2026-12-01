@@ -92,7 +92,7 @@ extern void func_800341C0(u64);
       break;
 
     case 0x14:
-      func_8022E6B0();
+      prepareStage();
       gameState = 0x15;
       break;
 
@@ -112,7 +112,7 @@ extern void func_800341C0(u64);
       break;
 
     case 0x16:
-      func_801B3C74();
+      resetHudState();
       gameState = 0x17;
       alSeqpStop(D_8006FB38);
       break;

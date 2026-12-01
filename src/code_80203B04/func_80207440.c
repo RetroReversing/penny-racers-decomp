@@ -65,7 +65,7 @@ extern u8 noticeFlag;
 extern Menu menuArrowAlpha;
 extern s16 slotFlags[];
 extern s16 skipFirstRowFlag;
-extern s16 D_8021E1A4;
+extern s16 randomState;
 extern s16 carClassIndex;
 extern u8 menuBgTex[], menuBgTlut[], D_802D92A0[], D_802D6898[];
 extern u8 D_8021F260[];

@@ -3,7 +3,7 @@
 typedef struct { u8 pad0[8]; f32 unk8; u8 padC[0xA]; u8 unk16; u8 pad17[0x59]; f32 unk70; u8 pad74[2]; u16 unk76; } Ctl;
 typedef struct { u8 pad0[0xC]; u8 unkC; u8 unkD; u8 padE[0x1A]; f32 unk28; u8 pad2C[4]; f32 unk30; f32 unk34; u8 pad38[6]; u16 unk3E; u8 pad40[0x20]; Ctl *ctl; } Cam;
 extern Cam D_8011F2F0[];
-void func_8013EC14(s32, f32, f32, f32);
+void setCameraFlyPosition(s32, f32, f32, f32);
 
 /* Advances one camera's fly-in: eases toward the target, then flips to phase 2 and sets a random flash color. */ void func_8015DD80(u16 arg0)
 {
@@ -16,7 +16,7 @@ void func_8013EC14(s32, f32, f32, f32);
         {
             s32 id = arg0;
             f32 x = cam->unk30 + (ctl->unk8 * 6.0f - cam->unk30) * 0.3f;
-            func_8013EC14(id, x, cam->unk34 + (ctl->unk8 * 12.0f - cam->unk34) * 0.3f, x);
+            setCameraFlyPosition(id, x, cam->unk34 + (ctl->unk8 * 12.0f - cam->unk34) * 0.3f, x);
         }
         if (ctl->unk8 * 4.2f < cam->unk30) {
             D_8011F2F0[arg0].unk3E = 1;
@@ -26,7 +26,7 @@ void func_8013EC14(s32, f32, f32, f32);
         {
             s32 id = arg0;
             f32 x = cam->unk30 + (ctl->unk8 * 6.0f - cam->unk30) * 0.3f;
-            func_8013EC14(id, x, cam->unk34 + (ctl->unk8 * 12.0f - cam->unk34) * 0.3f, x);
+            setCameraFlyPosition(id, x, cam->unk34 + (ctl->unk8 * 12.0f - cam->unk34) * 0.3f, x);
         }
         cam->unkC -= 4;
         if (cam->unkC < 5) {

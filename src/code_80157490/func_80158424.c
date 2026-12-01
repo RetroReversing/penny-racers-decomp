@@ -7,7 +7,7 @@ extern u8 D_8023991C[];
 s32 objCreate(u8 arg0, u8 arg1, u8 arg2, u16 arg3, u8 arg4, u8 arg5, void *arg6, void *arg7, void *arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15, f32 arg16, f32 arg17);
 void liftCopyFlags();
 void pulseRacerTimerFlag();
-void func_80157490();
+void gfxAppendRacerDimPrimColor();
 void bumpSlotTileCounter();
 void appendSlotTileLoadGfx();
 void bumpSlotTextureCounter();
@@ -43,7 +43,7 @@ void func_80158424(void)
     objCreate(0, 20, 2, 128, 0x51, 0xff, D_8016D748[0x10], liftCopyFlags, 0, 300.0f, -150.0f, -4302.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 1, 2, 128, 0x51, 0xff, D_8016D748[0x11], liftCopyFlags, 0, -300.0f, -50.0f, 4725.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 30, 2, 0, 0x53, 0xff, D_8016D748[0x12], bumpRacerViewCounter, appendRacerViewGfxO1, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 0, 2, 0, 0x53, 0x96, D_8016D748[0x13], liftCopyFlags, func_80157490, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0, 2, 0, 0x53, 0x96, D_8016D748[0x13], liftCopyFlags, gfxAppendRacerDimPrimColor, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 20, 2, 0, 0x51, 0xff, D_8016D748[0x14], liftCopyFlags, 0, -380.0f, -99.0f, -3180.0f, 0.0f, 90.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 5, 2, 0, 0x51, 0xff, D_8016D748[0x14], liftCopyFlags, 0, -557.0f, 2.0f, 2150.0f, 0.0f, 134.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 37, 2, 0, 0x51, 0xff, D_8016D748[0x14], liftCopyFlags, 0, 1200.0f, 2.0f, 3795.0f, 0.0f, -90.0f, 0.0f, 1.0f, 1.0f, 1.0f);

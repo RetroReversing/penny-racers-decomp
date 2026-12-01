@@ -42,7 +42,7 @@ void func_8002ABC8(s32 *arg0);
 void _n_freePVoice(s32 arg0);
 void voiceParamEvent(void *arg0, s16 arg1, s32 arg2);
 s32 func_8002E784(void *arg0, s16 *arg1, u16 *arg2, s32 arg3, s32 arg4);
-s32 _getVol(s32 arg0, s32 arg1, s16 arg2, s32 arg3);
+s32 stepVoiceVolume(s32 arg0, s32 arg1, s16 arg2, s32 arg3);
 void n_alLoadParam(void *arg0, s32 arg1, s32 arg2);
 void func_800346B0(char *arg0, char *arg1, s32 arg2);
 extern u16 D_80046F90[];
@@ -119,8 +119,8 @@ s32 func_8002E120(Voice *voice, s32 startPos, s32 resIn) {
                 curVoice->s5C = curVoice->u68;
                 curVoice->s5E = curVoice->u6E;
             } else {
-                curVoice->s5C = (s16) _getVol(curVoice->s5C, curVoice->i70, curVoice->s66, curVoice->u64);
-                curVoice->s5E = (s16) _getVol(curVoice->s5E, curVoice->i70, curVoice->s6C, curVoice->u6A);
+                curVoice->s5C = (s16) stepVoiceVolume(curVoice->s5C, curVoice->i70, curVoice->s66, curVoice->u64);
+                curVoice->s5E = (s16) stepVoiceVolume(curVoice->s5E, curVoice->i70, curVoice->s6C, curVoice->u6A);
             }
             if (curVoice->s5C == 0) {
                 curVoice->s5C = 1;

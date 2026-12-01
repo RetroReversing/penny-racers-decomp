@@ -9,7 +9,7 @@ extern u8 D_8021F260[];
 extern u8 D_8022B060[];
 extern u8 stageState[];
 
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 void seedRandom(s32);
 void initSceneBackdrop(void);
 void createStageObjects(void);
@@ -28,7 +28,7 @@ extern void func_802178B4(void);
 
 /* Builds one race scene (backdrop, stage objects, cars, row table, camera), then advances the track index, wrapping after 6 tracks. */
 void func_80217660(void) {
-    func_801CF468(D_8018BC3C, 0xFF, 0xFF, 0xFF);
+    setEntryColor(D_8018BC3C, 0xFF, 0xFF, 0xFF);
     seedRandom(0);
     initSceneBackdrop();
     *(u16 *)(stageState + 0x20) = ((u8 *)D_8021C0F8[D_8021C112])[0x1E];

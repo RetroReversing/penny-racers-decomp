@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern char D_8011F2FD[];
 
-void func_8013FDC0(s32 arg0) {
-    *(D_8011F2FD + ((arg0 & 0xFFFF) * 0x64)) = 2;
+/* Sets the state byte (offset 0) of stage object entry `index` (0x64-byte entries, index taken as 16 bits) to 2. */
+void func_8013FDC0(s32 index) {
+    *(D_8011F2FD + ((index & 0xFFFF) * 0x64)) = 2;
 }
-

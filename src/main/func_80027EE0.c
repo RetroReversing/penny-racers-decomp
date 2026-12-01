@@ -2,8 +2,8 @@
 #line 1 "func.c"
 s16 allocSoundState(s32, s32);
 void sndSetActiveVoice(s16);
-void n_alSndpDeallocate(s16);
-s32 n_alSndpGetState(void);
+void sndpDeallocate(s16);
+s32 sndpGetState(void);
 void n_alSndpPlay(void);
 extern void *D_80046C34;
 extern s16 *assetSlotIds;
@@ -19,8 +19,8 @@ extern u32 assetSlotCount;
     while (slot < assetSlotCount) {
         if (assetSlotIds[slot] != -1) {
             sndSetActiveVoice(assetSlotIds[slot]);
-            if (n_alSndpGetState() == 0) {
-                n_alSndpDeallocate(assetSlotIds[slot]);
+            if (sndpGetState() == 0) {
+                sndpDeallocate(assetSlotIds[slot]);
                 assetSlotIds[slot] = -1;
                 break;
             }

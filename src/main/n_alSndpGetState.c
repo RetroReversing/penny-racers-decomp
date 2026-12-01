@@ -16,10 +16,10 @@ typedef s32 M2C_UNK32;
 
 extern void *D_80046DF4;
 
-s32 n_alSndpGetState(void) {
-    void *temp_v0;
+/* Returns the state field of the current sound-player entry, found through the sound driver's index and entry table. */ s32 n_alSndpGetState(void) {
+    void *sndp;
 
-    temp_v0 = M2C_FIELD(D_80046DF4, void **, 0xC);
-    return M2C_FIELD(((M2C_FIELD(temp_v0, s32 *, 0x3C) * 0x30) + M2C_FIELD(temp_v0, s32 *, 0x40)), s32 *, 0x28);
+    sndp = M2C_FIELD(D_80046DF4, void **, 0xC);
+    return M2C_FIELD(((M2C_FIELD(sndp, s32 *, 0x3C) * 0x30) + M2C_FIELD(sndp, s32 *, 0x40)), s32 *, 0x28);
 }
 

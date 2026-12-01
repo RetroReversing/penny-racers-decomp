@@ -18,9 +18,10 @@ s32 alFilterNew();
 extern s32 alSavePull;
 extern s32 alSaveParam;
 
-void alSaveNew(void *arg0) {
-    alFilterNew(arg0, &alSavePull, &alSaveParam, 3);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = 1;
+/* Initialises an audio save filter: creates its filter with the save pull and param callbacks, then clears its state. */
+void alSaveNew(void *save) {
+    alFilterNew(save, &alSavePull, &alSaveParam, 3);
+    M2C_FIELD(save, s32 *, 0x14) = 0;
+    M2C_FIELD(save, s32 *, 0x18) = 1;
 }
 

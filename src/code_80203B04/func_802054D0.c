@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8021E148;
+extern M2C_UNK menuCallbacks;
 extern M2C_UNK drawMenuFocusArrows;
 extern M2C_UNK drawMenuIcons;
 extern M2C_UNK drawOptionIcons;
 extern M2C_UNK drawMenuIconSet3;
 extern M2C_UNK drawMenuArrows;
 
-void func_802054D0(void) {
-    M2C_FIELD(&D_8021E148, M2C_UNK **, 0) = &drawMenuFocusArrows;
-    M2C_FIELD(&D_8021E148, M2C_UNK **, 4) = &drawMenuIcons;
-    M2C_FIELD(&D_8021E148, M2C_UNK **, 8) = &drawOptionIcons;
-    M2C_FIELD(&D_8021E148, M2C_UNK **, 0xC) = &drawMenuIconSet3;
-    M2C_FIELD(&D_8021E148, M2C_UNK **, 0x10) = &drawMenuArrows;
+/* Fills the menuCallbacks table with the five menu draw/update callbacks (focus arrows, icons, option icons, icon set 3, arrows). */ void func_802054D0(void) {
+    M2C_FIELD(&menuCallbacks, M2C_UNK **, 0) = &drawMenuFocusArrows;
+    M2C_FIELD(&menuCallbacks, M2C_UNK **, 4) = &drawMenuIcons;
+    M2C_FIELD(&menuCallbacks, M2C_UNK **, 8) = &drawOptionIcons;
+    M2C_FIELD(&menuCallbacks, M2C_UNK **, 0xC) = &drawMenuIconSet3;
+    M2C_FIELD(&menuCallbacks, M2C_UNK **, 0x10) = &drawMenuArrows;
 }
 

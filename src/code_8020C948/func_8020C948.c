@@ -19,7 +19,7 @@ M2C_UNK updateColorCycle(M2C_UNK);                     /* extern */
 extern u8 menuArrowStarted;
 extern M2C_UNK D_8021B30C;
 
-void func_8020C948(void) {
+/* Per-frame menu arrow update: cycles the colour, runs the bounce animation on D_8021B30C, and marks the arrow started on its first frame. */ /* Per-frame menu arrow update: cycles its colour, bounces it down from height 43, and marks the arrow as started on the first frame. */ void func_8020C948(void) {
     do { updateColorCycle(0x14); } while (0);
     animateBounceDrop(&D_8021B30C, 43.0f, menuArrowStarted);
     if (menuArrowStarted == 0) {

@@ -1,5 +1,12 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-/* identical to func_80094580 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_80035ADC(char *arg0, int arg1, int arg2) { char *q = *(char **)(arg0 + 0x1C); if (arg1 == 2) { int n = *(int *)(arg0 + 0x14); *(int *)(arg0 + 0x14) = n + 1; ((int *)q)[n] = arg2; } return 0; }
-
+/* Aux bus parameter hook: parameter 2 appends a source to the bus's source array (count at 0x14, array pointer at 0x1C). */
+int func_80035ADC(u8 *bus, s32 param, s32 source) {
+    s32 *sources = *(s32 **)(bus + 0x1C);
+    if (param == 2) {
+        s32 count = *(s32 *)(bus + 0x14);
+        *(s32 *)(bus + 0x14) = count + 1;
+        sources[count] = source;
+    }
+    return 0;
+}

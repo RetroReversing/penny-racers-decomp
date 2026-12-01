@@ -17,11 +17,11 @@ typedef s32 M2C_UNK32;
 s32 swapInterruptEnable(s32);                             /* extern */
 extern s32 gfxFrameDoneCallback;
 
-void func_80028AF0(s32 arg0) {
-    s32 temp_v0;
+/* Stores the graphics frame-done callback with interrupts disabled, then restores the previous interrupt state. */ void func_80028AF0(s32 callback) {
+    s32 prevInterruptEnable;
 
-    temp_v0 = swapInterruptEnable(1);
-    gfxFrameDoneCallback = arg0;
-    swapInterruptEnable(temp_v0);
+    prevInterruptEnable = swapInterruptEnable(1);
+    gfxFrameDoneCallback = callback;
+    swapInterruptEnable(prevInterruptEnable);
 }
 

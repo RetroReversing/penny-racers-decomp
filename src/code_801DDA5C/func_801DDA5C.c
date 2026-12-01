@@ -9,7 +9,7 @@ extern u16 D_801E9B32;
 extern u16 D_801E979C;
 extern u8 fadeBlock[];
 extern u16 objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-extern void func_800DF170(u16);
+extern void setNodeFlag20(u16);
 extern u8 updatePlayerFade[];
 extern u8 func_801CEC2C[];
 extern u8 func_801D8EF0[];
@@ -20,7 +20,7 @@ void func_801DDA5C(void)
 {
     D_801E9B32 = objCreate(0, 0, 3, 0, 0xE1, 0xFF, 0, updatePlayerFade, func_801CEC2C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8011F350[D_801E9B32].p = fadeBlock;
-    func_800DF170(D_801E9B32);
+    setNodeFlag20(D_801E9B32);
     D_8011F350[D_801E9B32].p[0] = 0;
     *(s16 *)(D_8011F350[D_801E9B32].p + 2) = 0x14;
     *(s16 *)(D_8011F350[D_801E9B32].p + 4) = 0;

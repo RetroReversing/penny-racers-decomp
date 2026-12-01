@@ -1,17 +1,13 @@
 #include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
 #line 1 "func.c"
 s32 func_800297E8(u8, void *, s32);
-extern s32 D_801E91C8;
-extern volatile unsigned char sSaveData;
-inline static int inline_fn(s32 arg0)
+extern u8 saveSlotBlocks[];
+extern volatile unsigned char sSaveDataBuffer;
+/* Reads one save slot's 0x30-byte record back from the save chip into sSaveDataBuffer. Returns the chip status (nonzero on failure). */
+s32 func_801E2FCC(u16 slot)
 {
-  return arg0 * 0x30;
-}
-
-void func_801E2FCC(s32 arg0)
-{
-  s32 temp_a0;
-  temp_a0 = arg0 & 0xFFFF;
-  func_800297E8(*((u8 *)&D_801E91C8 + temp_a0), inline_fn(temp_a0) + (&sSaveData), 0x30);
+    s32 slotIdx;
+    slotIdx = slot & 0xFFFF;
+    return func_800297E8(saveSlotBlocks[slotIdx], &sSaveDataBuffer + slotIdx * 0x30, 0x30);
 }
 

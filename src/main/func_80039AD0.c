@@ -4,13 +4,13 @@ s32 func_8003EAC0(void);
 void osRestoreIntMask(s32);
 extern s32 *viCurr;
 
-s32 func_80039AD0(void) {
-    s32 temp_s0;
-    s32 temp_v0;
+/* Returns viCurr[1] read with interrupts disabled, then restores the previous interrupt mask. */ /* Reads the VI status word (viCurr[1]) with interrupts disabled, then restores the previous interrupt mask. */ s32 func_80039AD0(void) {
+    s32 status;
+    s32 savedIntMask;
 
-    temp_v0 = func_8003EAC0();
-    temp_s0 = viCurr[1];
-    osRestoreIntMask(temp_v0);
-    return temp_s0;
+    savedIntMask = func_8003EAC0();
+    status = viCurr[1];
+    osRestoreIntMask(savedIntMask);
+    return status;
 }
 

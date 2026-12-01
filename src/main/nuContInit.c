@@ -2,15 +2,15 @@
 #line 1 "func.c"
 extern s32 nuSiMgrInit(void);
 extern void nuContMgrInit(void);
-extern void func_80028C20(void);
+extern void pfsRegisterSiCallback(void);
 
-s32 nuContInit(void)
+/* Starts the SI manager and controller manager, registers the PFS callback, and returns the connected pad mask. */ s32 nuContInit(void)
 {
-  s32 temp_s0;
+  s32 padMask;
 
-  temp_s0 = nuSiMgrInit();
+  padMask = nuSiMgrInit();
   nuContMgrInit();
-  func_80028C20();
-  return temp_s0 & 0xFF;
+  pfsRegisterSiCallback();
+  return padMask & 0xFF;
 }
 

@@ -1,13 +1,13 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
 s32 swapInterruptEnable(s32);
-extern s32 D_8006F9D4;
+extern s32 nuContDataLocked;
 
-void nuContDataLock(void) {
-    s32 temp_v0;
+/* Sets nuContDataLocked with interrupts disabled, then restores the previous interrupt state. */ void nuContDataLock(void) {
+    s32 prevInterruptState;
 
-    temp_v0 = swapInterruptEnable(1);
-    D_8006F9D4 = 1;
-    swapInterruptEnable(temp_v0);
+    prevInterruptState = swapInterruptEnable(1);
+    nuContDataLocked = 1;
+    swapInterruptEnable(prevInterruptState);
 }
 

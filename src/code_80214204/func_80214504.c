@@ -13,7 +13,7 @@ extern s8 noticeFlag;
 void initObjList(void);
 void initModelTransforms(void);
 void createNoticeScreenObj(void);
-void func_801CF468(s32, s8, s8, s8);
+void setEntryColor(s32, s8, s8, s8);
 void setScreenTransition();
 
 /* One step of the notice screen for a player slot: fades in, holds, fades out, then resets the race state. */
@@ -53,7 +53,7 @@ void func_80214504(u16 slot)
         initModelTransforms();
         initObjList();
         createNoticeScreenObj();
-        func_801CF468(D_8018BC3C, 0, 0, 0);
+        setEntryColor(D_8018BC3C, 0, 0, 0);
         D_8021AFDC = 0x28;
         D_80168BB0 = 0x28;
         break;

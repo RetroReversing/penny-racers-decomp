@@ -17,8 +17,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK nextRandom();                            /* extern */
 M2C_UNK seedRandom();                            /* extern */
 
-void func_801FA38C(s32 arg0) {
-    if (arg0 != 0) {
+/* Optionally reseeds the random generator, then advances it one step. */ void func_801FA38C(s32 reseed) {
+    if (reseed != 0) {
         seedRandom();
     }
     nextRandom();

@@ -1,15 +1,15 @@
 #include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
 #line 1 "func.c"
-extern f32 D_801FAE30[];
+extern f32 sSineTable[];
 
-f32 func_801F99A8(s32 arg0)
+/* Returns sin of a 256-step angle from sSineTable, wrapping negative angles into range. */ f32 func_801F99A8(s32 angle)
 {
-  s32 a0 = arg0;
+  s32 index = angle;
 
-  while (a0 < 0)
+  while (index < 0)
   {
-    a0 += 0x100;
+    index += 0x100;
   }
-  return D_801FAE30[a0 & 0xFF];
+  return sSineTable[index & 0xFF];
 }
 

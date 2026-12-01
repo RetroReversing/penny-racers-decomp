@@ -15,11 +15,11 @@ void dmaRomToRam();
 s16 objCreate();
 void createSceneObjects();
 void setScreenTransition();
-void func_8020E788();
+void updateMenuLabelPtr();
 void func_8020E7AC();
 void func_8020CAF4();
 void func_8020D1AC();
-void func_8020C994();
+void updateMenuArrowOffset();
 void drawCenteredLabel();
 
 /* Loads the menu code from ROM, builds the scene objects and resets the menu state, then spawns the menu and its overlay objects. */ void func_8020C7A0(void)
@@ -31,7 +31,7 @@ void drawCenteredLabel();
     D_8021B304 = 0;
     D_8021B300 = 0;
     func_8020E7AC();
-    func_8020E788();
+    updateMenuLabelPtr();
     slot = 0;
     do {
         *(s32 *)(carouselSelected + (slot & 0xFF) * 4) = 0;
@@ -42,7 +42,7 @@ void drawCenteredLabel();
     }
     setScreenTransition(1, 6, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x40, 0, 0, func_8020CAF4, func_8020D1AC, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    D_8021E110 = objCreate(0, 0, 3, 0, 0x41, 0, 0, func_8020C994, drawCenteredLabel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    D_8021E110 = objCreate(0, 0, 3, 0, 0x41, 0, 0, updateMenuArrowOffset, drawCenteredLabel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8021F260[0] = 0;
     D_8021F260[1] = 0;
     D_8021F260[2] = 0;

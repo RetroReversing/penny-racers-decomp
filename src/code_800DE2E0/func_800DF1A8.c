@@ -3,8 +3,8 @@
 typedef struct { unsigned short flags; unsigned char pad[98]; } Slot;
 extern Slot sNodeFlags[];
 
-void func_800DF1A8(unsigned short arg0)
+/* Clears flag 0x20 on the node at nodeIndex. */ void func_800DF1A8(unsigned short nodeIndex)
 {
-  sNodeFlags[arg0].flags &= ~0x20;
+  sNodeFlags[nodeIndex].flags &= ~0x20;
 }
 

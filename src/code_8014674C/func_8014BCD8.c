@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-s32 func_80149778(s32);
+s32 shouldUpdateSlotRows(s32);
 u32 nextRandom(void);
 typedef struct { u8 mode; u8 pad1; u8 flags; u8 pad3; } Hdr;
 extern Hdr D_80189B34;
@@ -20,7 +20,7 @@ extern s16 carClassIndex;
             rnd = nextRandom() & 3;
             slot = rnd != 3; slot = -slot; slot &= rnd;
             maskIdx = menuRowFlags[slot] & 0xF;
-        } while (func_80149778((u8) maskIdx) & 0xFF);
+        } while (shouldUpdateSlotRows((u8) maskIdx) & 0xFF);
         menuRowFlags[slot] |= 0x20;
         if (D_8018A27C & 1) randomMasks[maskIdx].f[1] |= 0x200000;
         if (D_8018A27C & 2) randomMasks[maskIdx].f[1] |= 0x400000;

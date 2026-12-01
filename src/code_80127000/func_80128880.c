@@ -19,7 +19,7 @@ extern Vec3 D_8012AB7C;
 extern Vec3 D_8012AB88;
 extern Vec3 D_8012AB98[];
 extern f64 D_8012AA30;
-f32 func_80127000(Vec3 *, Vec3 *);
+f32 vec3Dot(Vec3 *, Vec3 *);
 Vec3 vec3Cross(Vec3, Vec3);
 Vec3 vec3Sub(Vec3 *, Vec3 *);
 s32 segmentCrossesQuad(void);
@@ -107,7 +107,7 @@ void func_80128880(Result *res, Obj *obj, f32 x, f32 y, f32 z, f32 dx, f32 dy, f
                             a = vec3Sub(&D_8012AB4C, &D_8012AB64);
                             b = vec3Sub(&D_8012AB7C, &D_8012AB64);
                             n = vec3Cross(a, b);
-                            s = D_8012AA30 / sqrtf(func_80127000(&n, &n));
+                            s = D_8012AA30 / sqrtf(vec3Dot(&n, &n));
                             n.x = s * n.x;
                             n.y = s * n.y;
                             n.z = s * n.z;

@@ -6,7 +6,7 @@ extern s8 D_8021E15D;
 extern s8 menuInputLock;
 extern s8 D_8021E160;
 extern u8 menuArrowAlpha[];
-extern void (*D_8021E148[])(s32);
+extern void (*menuCallbacks[])(s32);
 extern s32 D_8021B664[];
 extern u8 D_8021B674;
 extern u8 D_8021B678;
@@ -48,9 +48,9 @@ void func_802134EC(s32 gfx, u16 id)
         gfxSetPrimColor(gfx, 0, 0, 0, 0x64);
         gfxDrawSprite(gfx, 0x24, 0xC6, 0xB, 0x57);
         for (i = 4; i >= 0; i--) {
-            D_8021E148[i](gfx);
+            menuCallbacks[i](gfx);
         }
-        D_8021E148[menuInputLock](gfx);
+        menuCallbacks[menuInputLock](gfx);
         gfxSetPrimColor(gfx, 0xFF, 0xFF, 0xFF, 0xFF);
         gfxDrawSprite(gfx, 0x28, 0xCB, 8, 0xF);
         gfxDrawSprite(gfx, 0xA1, 0xCB, 8, 0x10);

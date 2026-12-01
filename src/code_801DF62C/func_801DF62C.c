@@ -39,7 +39,7 @@ void playStageSound(s32, s16);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 
 void func_801DF62C(u16 id) {
     s32 i;
@@ -199,7 +199,7 @@ pak = 0;
         initModelTransforms();
         initObjList();
         createNoticeScreenObj();
-        func_801CF468(D_8018BC3C, 0, 0, 0);
+        setEntryColor(D_8018BC3C, 0, 0, 0);
         D_8021AFDC = 0x22;
         D_80168BB0 = 0x22;
         D_80046832 = 0;

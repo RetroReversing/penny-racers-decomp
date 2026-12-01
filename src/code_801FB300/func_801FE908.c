@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801FE954(s32);                         /* extern */
+M2C_UNK updateSoundTestMusic(s32);                         /* extern */
 M2C_UNK updateSoundTestSfx(s32);                         /* extern */
 extern s32 soundTestMode;
 
-void func_801FE908(s32 arg0) {
+/* Runs the sound test update for the current soundTestMode: 0 updates the music browser, 1 the sound effect editor. */ void func_801FE908(s32 param) {
     switch (soundTestMode) {                           /* irregular */
     case 0:
-        func_801FE954(arg0 & 0xFFFF);
+        updateSoundTestMusic(param & 0xFFFF);
         return;
     case 1:
-        updateSoundTestSfx(arg0 & 0xFFFF);
+        updateSoundTestSfx(param & 0xFFFF);
         return;
     }
 }

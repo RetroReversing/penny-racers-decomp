@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-s32 alEvtqPostEvent(void *arg0, void *arg1, s32 arg2);
+s32 alEvtqPostEvent(void *queue, void *evt, s32 delay);
 
 typedef union {
     s16 vol;
@@ -14,27 +14,11 @@ typedef struct {
     ALEventMsg msg;
 } ALEvent;
 
-void alSeqpSetBank(s32 arg0, s32 arg1) {
-    ALEvent evt;
+/* Posts an AL_SEQP_SET_BANK event (type 0xE) that switches the sequence player to a new bank. */
+void alSeqpSetBank(s32 seqp, s32 bank) {
+    ALEvent event;
 
-    evt.type = 0xE;
-    evt.msg.bank = (void *)arg1;
-    alEvtqPostEvent((void *)(arg0 + 0x48), &evt, 0);
+    event.type = 0xE;
+    event.msg.bank = (void *)bank;
+    alEvtqPostEvent((void *)(seqp + 0x48), &event, 0);
 }
-
-void alSeqpSetSeq(s32 arg0, s32 arg1) {
-    ALEvent evt;
-
-    evt.type = 0xD;
-    evt.msg.seq = arg1;
-    alEvtqPostEvent((void *)(arg0 + 0x48), &evt, 0);
-}
-
-void alSeqpSetVol(s32 arg0, s16 arg1) {
-    ALEvent evt;
-
-    evt.type = 0xA;
-    evt.msg.vol = arg1;
-    alEvtqPostEvent((void *)(arg0 + 0x48), &evt, 0);
-}
-

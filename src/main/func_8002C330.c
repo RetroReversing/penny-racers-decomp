@@ -9,14 +9,14 @@ typedef struct {
     s8 b;
 } Ev;
 
-void func_8002C330(s32 arg0, s8 arg1, s8 arg2) {
-    Ev ev;
+/* Posts a channel event (type 12) carrying a channel index and value to the sequence player's event queue. */ void func_8002C330(s32 csp, s8 chan, s8 value) {
+    Ev event;
 /* Inferred frame reservation; original purpose unknown. */
 char __repair_stack_padding[8];
 
-    ev.type = 0xC;
-    ev.a = arg1;
-    ev.b = arg2;
-    alEvtqPostEvent(arg0 + 0x48, &ev, 0);
+    event.type = 0xC;
+    event.a = chan;
+    event.b = value;
+    alEvtqPostEvent(csp + 0x48, &event, 0);
 }
 

@@ -18,8 +18,8 @@ M2C_UNK n_alSndpNew(M2C_UNK *, void *);           /* extern */
 extern M2C_UNK audioHeap;
 extern M2C_UNK D_8006FEA0;
 
-void func_80027DC0(void *arg0) {
-    M2C_FIELD(arg0, M2C_UNK **, 8) = &audioHeap;
-    n_alSndpNew(&D_8006FEA0, arg0);
+/* Points the sound player at the audio heap and creates its sndp with n_alSndpNew. */ void func_80027DC0(void *player) {
+    M2C_FIELD(player, M2C_UNK **, 8) = &audioHeap;
+    n_alSndpNew(&D_8006FEA0, player);
 }
 

@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-void *__n_allocParam(void);
+void *synAllocParam(void);
 void _n_freePVoice(void *);
 s32 voiceParamEvent(void *, s32, void *);
 extern u8 *D_80046DF4;
@@ -13,7 +13,7 @@ void n_alSynFreeVoice(void *voice) {
 
     if (pVoice) {
         if (FIELD(pVoice, s32, 0x88)) {
-            event = __n_allocParam();
+            event = synAllocParam();
             if (event) {
                 FIELD(event, s32, 4) = FIELD(D_80046DF4, s32, 0x28) + FIELD(FIELD(voice, void *, 8), s32, 0x88);
                 FIELD(event, s16, 8) = 0;

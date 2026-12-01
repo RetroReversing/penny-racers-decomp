@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK D_8021C4B4;
-extern M2C_UNK *D_8021E1BC;
+extern M2C_UNK *sMenuLabelState;
 
 void func_8020E7AC(void) {
-    D_8021E1BC = &D_8021C4B4;
+    sMenuLabelState = &D_8021C4B4;
 }
 

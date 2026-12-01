@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK contSiMesgQ;
 
-void func_8002A0C0(void) {
+/* Posts a message to the controller SI queue without blocking. */ void func_8002A0C0(void) {
     osSendMesg(&contSiMesgQ, 0, 1);
 }
 

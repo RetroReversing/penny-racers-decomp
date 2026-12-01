@@ -12,7 +12,7 @@ extern u8 D_8021B420[];
 extern u8 D_8021B430[];
 extern u16 nameBuffer[][9];
 extern u16 carSlotRowBuf[][14][8];
-extern u8 D_8021F048[][14];
+extern u8 noticeSlotBytes[][14];
 extern u8 D_8021F036[];
 extern s32 D_8021AFDC;
 extern s32 D_80168BB0;
@@ -23,7 +23,7 @@ void setScreenTransition(s32, s32, s32, s32, s32);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 
 /* Name entry screen: the cursor moves over the character grid, a press on a
  * character writes it into the name and advances the digit. Ok leaves the screen;
@@ -102,12 +102,12 @@ void func_80211094(u16 id) {
                 for (j = 0; j < 8; j++) {
                     carSlotRowBuf[menuInputLock.v][i][j] = nameBuffer[i][j];
                 }
-                D_8021F048[menuInputLock.v][i] = D_8021F036[i];
+                noticeSlotBytes[menuInputLock.v][i] = D_8021F036[i];
             }
             initModelTransforms();
             initObjList();
             createNoticeScreenObj();
-            func_801CF468(D_8018BC3C, 0, 0, 0);
+            setEntryColor(D_8018BC3C, 0, 0, 0);
             D_8021AFDC = 0x12;
             D_80168BB0 = 0x10;
         }

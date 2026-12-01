@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern char D_8011F2F0[];
 
-void func_8013EC48(s32 arg0, f32 arg1) {
-    void *temp_v0;
+/* Sets the three scale floats of the node at nodeIndex to the same value. */ void func_8013EC48(s32 nodeIndex, f32 scale) {
+    void *node;
 
-    temp_v0 = ((arg0 & 0xFFFF) * 0x64) + D_8011F2F0;
-    M2C_FIELD(temp_v0, f32 *, 0x38) = arg1;
-    M2C_FIELD(temp_v0, f32 *, 0x34) = arg1;
-    M2C_FIELD(temp_v0, f32 *, 0x30) = arg1;
+    node = ((nodeIndex & 0xFFFF) * 0x64) + D_8011F2F0;
+    M2C_FIELD(node, f32 *, 0x38) = scale;
+    M2C_FIELD(node, f32 *, 0x34) = scale;
+    M2C_FIELD(node, f32 *, 0x30) = scale;
 }
 

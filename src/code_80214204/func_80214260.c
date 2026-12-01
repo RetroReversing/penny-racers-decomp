@@ -24,8 +24,8 @@ void clearSlotWords(void);
 void initRandomSlot(s32);
 void resetSlotFlags(void);
 void clearSlotStates(void);
-void func_802054D0(void);
-void func_80205F64(s32);
+void initMenuCallbacks(void);
+void clearNoticeSlotBytes(s32);
 void copyCarSlotRows(s32);
 void createNoticeScreenObj(void);
 extern u8 segmentRomEnd[];
@@ -77,10 +77,10 @@ void drawNoticeSlot(void);
         initRandomSlot(i);
         func_80149FA8(i);
         copyCarSlotRows(i);
-        func_80205F64(i & 0xFF);
+        clearNoticeSlotBytes(i & 0xFF);
     }
     createNoticeScreenObj();
-    func_802054D0();
+    initMenuCallbacks();
     objCreate(0, 0, 3, 0, 0x40, 0, 0, &updateNoticeScreen, &drawNoticeSlot, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 

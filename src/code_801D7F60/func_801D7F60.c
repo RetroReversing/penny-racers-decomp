@@ -6,7 +6,7 @@ extern u8 contReadData[];
 extern Pad D_801E96E0[];
 extern Input slotStates[];
 extern u8 D_801E4420;
-extern void func_8003DAA0();
+extern void bcopy();
 
 void func_801D7F60(void)
 {
@@ -14,7 +14,7 @@ void func_801D7F60(void)
     u16 j;
     Pad *pad;
 
-    func_8003DAA0(contReadData, D_801E96E0, 0x18);
+    bcopy(contReadData, D_801E96E0, 0x18);
     j = 0;
     for (i = 0; i < 4; i++) {
         if (!((D_801E4420 >> i) & 1)) {

@@ -3,12 +3,12 @@
 extern u8 menuArrowAlpha;
 void updateColorCycle(s32);
 
-void func_80207014(void)
+/* Fades the menu arrow alpha by 8 and advances the colour cycle by 20. */ void func_80207014(void)
 {
-    u8 *p;
+    u8 *alpha;
 
-    p = &menuArrowAlpha;
-    *p = *p - 8;
+    alpha = &menuArrowAlpha;
+    *alpha = *alpha - 8;
     updateColorCycle(0x14);
 }
 

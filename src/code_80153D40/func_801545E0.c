@@ -6,7 +6,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
 void liftCopyFlags();
 void pulseRacerTimerFlag();
 void updateRacerBob();
-void func_80153EA8();
+void appendRacerTimerPrimColorGfx();
 void bumpPlayerSlotCounterB();
 void appendPlayerTileRectDl();
 void bumpPlayerSlotCounterC();
@@ -33,10 +33,10 @@ void func_801545E0(void)
     objCreate(0, 13, 2, 0, 0x51, 0xff, D_8016D2C8[11], liftCopyFlags, 0, 735.489990234375f, 51.0f, -3842.360107421875f, 0.0f, -90.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 17, 2, 0, 0x51, 0xff, D_8016D2C8[11], liftCopyFlags, 0, -1100.0f, 1.0f, -1747.6199951171875f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 38, 2, 0, 0x51, 0xff, D_8016D2C8[11], liftCopyFlags, 0, 2384.60009765625f, -99.0f, 3806.800048828125f, 0.0f, 90.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 9, 2, 0, 0x51, 0x96, D_8016D2C8[12], liftCopyFlags, func_80153EA8, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 9, 2, 0, 0x51, 0x96, D_8016D2C8[12], liftCopyFlags, appendRacerTimerPrimColorGfx, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0, 2, 128, 0x51, 0xff, D_8016D2C8[13], liftCopyFlags, 0, 2296.0f, 58.0f, 1204.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0, 2, 128, 0x51, 0xff, D_8016D2C8[13], liftCopyFlags, 0, 2504.0f, 58.0f, 1204.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 0, 2, 0, 0x51, 0x96, D_8016D2C8[14], liftCopyFlags, func_80153EA8, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0, 2, 0, 0x51, 0x96, D_8016D2C8[14], liftCopyFlags, appendRacerTimerPrimColorGfx, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 11, 2, 0, 0x51, 0xff, D_8023991C, liftCopyFlags, 0, 600.4000244140625f, 181.9600067138672f, -3150.56005859375f, -10.199999809265137f, 98.16000366210938f, 0.0f, 2.0f, 2.0f, 1.0f);
     objCreate(0, 12, 2, 0, 0x51, 0xff, D_8023991C, liftCopyFlags, 0, 1198.72998046875f, 149.1199951171875f, -4496.2099609375f, 0.0f, -18.440000534057617f, -180.0f, 3.0f, 3.0f, 1.0f);
     objCreate(0, 32, 2, 0, 0x51, 0xff, D_8023991C, liftCopyFlags, 0, 392.9700012207031f, 75.0f, 4557.2998046875f, 0.0f, -157.57000732421875f, -180.0f, 2.0f, 2.0f, 1.0f);

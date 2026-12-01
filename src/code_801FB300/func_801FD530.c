@@ -1,14 +1,14 @@
 #include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
 #line 1 "func.c"
-extern u8 *D_80202560[];
+extern u8 *sTableRows[];
 
-s32 func_801FD530(s32 arg0, s32 arg1) {
-    u8 var_v0;
+/* Returns one byte from a row of sTableRows; row 0 has no table and yields 1. */ s32 func_801FD530(s32 row, s32 column) {
+    u8 value;
 
-    var_v0 = 1;
-    if (arg0 != 0) {
-        var_v0 = D_80202560[arg0][arg1];
+    value = 1;
+    if (row != 0) {
+        value = sTableRows[row][column];
     }
-    return var_v0 & 0xFF;
+    return value & 0xFF;
 }
 

@@ -41,7 +41,7 @@ extern f32 D_8021B2E8[];
 extern void func_8020AAB0();
 extern void func_8020B3CC();
 extern void captureViewThumbnail();
-extern void func_8020AA48();
+extern void updateCarouselEntryIfIdle();
 extern void addThumbnailLoadCommands();
 s32 objCreate(u8 arg0, u8 arg1, u8 arg2, u16 arg3, u8 arg4, u8 arg5, void *arg6, void *arg7, void *arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15, f32 arg16, f32 arg17);
 
@@ -59,7 +59,7 @@ void func_8020A160(s32 arg0) {
             }
         }
         objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, 0, captureViewThumbnail, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        D_8021F090[0] = objCreate(0, 0, 1, 0, 0x64, 0xFF, D_8021E680[0], func_8020AA48, addThumbnailLoadCommands, carouselX[0], carouselY[0], carouselZ[0], 15.0f, 0.0f, 0.0f, 0.3f, 0.3f, 0.3f);
+        D_8021F090[0] = objCreate(0, 0, 1, 0, 0x64, 0xFF, D_8021E680[0], updateCarouselEntryIfIdle, addThumbnailLoadCommands, carouselX[0], carouselY[0], carouselZ[0], 15.0f, 0.0f, 0.0f, 0.3f, 0.3f, 0.3f);
         D_8011F2F0[D_8011F2F0[D_8021F090[arg0]].child].def->unk4 = &D_80237DC0[D_8021E231[arg0 * 0x110 + randomSequenceTable[arg0].sel]];
         D_8021E146 = objCreate(0, 0, 1, 0, 0x64, 0xFF, D_8021E680[1], 0, addThumbnailLoadCommands, carouselX[1], 0.0f, carouselZ[1], 15.0f, 0.0f, 0.0f, 0.3f, 0.3f, 0.3f);
         D_8011F2F0[D_8011F2F0[D_8021E146].child].def->unk4 = &D_80237DC0[D_8021E231[arg0 * 0x110 + randomSequenceTable[arg0].sel]];
@@ -79,7 +79,7 @@ void func_8020A160(s32 arg0) {
             D_8021E680[arg0][j] = D_80238EC0[j];
         }
         objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, 0, captureViewThumbnail, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-        D_8021F090[arg0] = objCreate(0, arg0, 1, 0, 0x64, 0xFF, D_8021E680[arg0], func_8020AA48, addThumbnailLoadCommands, 12.0f, y + D_8021B2D8[arg0], 0.0f, D_8021B2E8[arg0], 0.0f, 0.0f, 0.4f, 0.4f, 0.4f);
+        D_8021F090[arg0] = objCreate(0, arg0, 1, 0, 0x64, 0xFF, D_8021E680[arg0], updateCarouselEntryIfIdle, addThumbnailLoadCommands, 12.0f, y + D_8021B2D8[arg0], 0.0f, D_8021B2E8[arg0], 0.0f, 0.0f, 0.4f, 0.4f, 0.4f);
         D_8011F2F0[D_8011F2F0[D_8021F090[arg0]].child].def->unk4 = &D_80237DC0[D_8021E231[arg0 * 0x110 + randomSequenceTable[arg0].sel]];
     }
 }

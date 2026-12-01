@@ -18,8 +18,8 @@ M2C_UNK alLink(s32, s32);                    /* extern */
 M2C_UNK alUnlink();                            /* extern */
 extern s32 D_80046DF4;
 
-void _n_freePVoice(s32 arg0) {
+/* Unlinks a voice from its current list and puts it on the synth's free voice list. */ void _n_freePVoice(s32 voice) {
     alUnlink();
-    alLink(arg0, D_80046DF4 + 0x20);
+    alLink(voice, D_80046DF4 + 0x20);
 }
 

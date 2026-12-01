@@ -14,13 +14,13 @@ u8 func_8002C090(u8 *, s32);
 s32 alCSPGetChlProgram(u8 *, s32);
 u8 func_8002C0B0(u8 *, s32);
 u8 func_8002C0F0(u8 *, s32);
-void func_8002C2E0(u8 *, s32, u8);
-void func_8002C240(u8 *, s32, u8);
-void func_8002C370(u8 *, s32, u8);
+void setSoundChannelPan(u8 *, s32, u8);
+void setSoundChannelVolume(u8 *, s32, u8);
+void postSeqProgramChange(u8 *, s32, u8);
 void alSeqpSetChlFXMix(u8 *, s32, u8);
-void func_8002C330(u8 *, s32, u8);
+void cspPostChannelEvent(u8 *, s32, u8);
 void sndSetActiveVoice(s16);
-s32 n_alSndpGetState(void);
+s32 sndpGetState(void);
 
 /* Snapshots the sequencer's tempo, volume and per-channel settings, then restores pending overrides and refreshes sound slot states. */ void func_801FF978(void) {
     u32 i;
@@ -43,17 +43,17 @@ s32 n_alSndpGetState(void);
     }
     for (i = 0; i < 16; i++) {
         if (D_802038D8.chan[i].useA) {
-            func_8002C2E0(D_8006FB38, (u8) i, D_802038D8.chan[i].panSet);
+            setSoundChannelPan(D_8006FB38, (u8) i, D_802038D8.chan[i].panSet);
         } else {
             D_802038D8.chan[i].panSet = D_802038D8.chan[i].pan;
         }
         if (D_802038D8.chan[i].useB) {
-            func_8002C240(D_8006FB38, (u8) i, D_802038D8.chan[i].volSet);
+            setSoundChannelVolume(D_8006FB38, (u8) i, D_802038D8.chan[i].volSet);
         } else {
             D_802038D8.chan[i].volSet = D_802038D8.chan[i].vol;
         }
         if (D_802038D8.chan[i].useC) {
-            func_8002C370(D_8006FB38, (u8) i, D_802038D8.chan[i].programSet);
+            postSeqProgramChange(D_8006FB38, (u8) i, D_802038D8.chan[i].programSet);
         } else {
             D_802038D8.chan[i].programSet = D_802038D8.chan[i].program;
         }
@@ -63,14 +63,14 @@ s32 n_alSndpGetState(void);
             D_802038D8.chan[i].fxSet = D_802038D8.chan[i].fx;
         }
         if (D_802038D8.chan[i].useE) {
-            func_8002C330(D_8006FB38, (u8) i, D_802038D8.chan[i].prioSet);
+            cspPostChannelEvent(D_8006FB38, (u8) i, D_802038D8.chan[i].prioSet);
         } else {
             D_802038D8.chan[i].prioSet = D_802038D8.chan[i].prio;
         }
     }
     for (i = 0; i < 8; i++) {
         sndSetActiveVoice(i);
-        sndState = n_alSndpGetState();
+        sndState = sndpGetState();
         (&stageSoundSlots[i])->state = sndState;
         if (sndState == 0) {
             stageSoundSlots[i].kind = -1;

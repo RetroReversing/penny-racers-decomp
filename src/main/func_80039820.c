@@ -21,13 +21,13 @@ typedef struct RspTask {
 
 extern RspTask sRspTaskCopy;
 
-void func_8003DAA0(void *, void *, s32);
+void bcopy(void *, void *, s32);
 u32 osVirtualToPhysical(void *);
 void osWritebackDCache(void *, s32);
-void func_8003F0D0(s32);
-s32 rsp_set_pc_if_halted(u32);
+void spWriteStatus(s32);
+s32 rspSetPcIfHalted(u32);
 s32 spDmaStart(s32, u32, void *, u32);
-s32 func_8003F0A0(void);
+s32 spStatusBusy(void);
 
 /* Loads an RSP task: copies it to a DMA-safe buffer, converts its pointers to physical
    addresses, handles yield-resume, then starts the boot microcode via DMA. */
@@ -35,7 +35,7 @@ void func_80039820(RspTask *task) {
     RspTask *p;
 
     p = &sRspTaskCopy;
-    func_8003DAA0(task, p, 0x40);
+    bcopy(task, p, 0x40);
     if (p->ucode) {
         p->ucode = osVirtualToPhysical((void *)p->ucode);
     }
@@ -66,13 +66,13 @@ void func_80039820(RspTask *task) {
         }
     }
     osWritebackDCache(p, 0x40);
-    func_8003F0D0(0x2B00);
+    spWriteStatus(0x2B00);
     do {
-    } while (rsp_set_pc_if_halted(0x04001000) == -1);
+    } while (rspSetPcIfHalted(0x04001000) == -1);
     do {
     } while (spDmaStart(1, 0x04000FC0, p, 0x40) == -1);
     do {
-    } while (func_8003F0A0() != 0);
+    } while (spStatusBusy() != 0);
     do {
     } while (spDmaStart(1, 0x04001000, (void *)p->boot, p->bootSize) == -1);
 }

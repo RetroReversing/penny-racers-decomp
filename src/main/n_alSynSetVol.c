@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-void *__n_allocParam(void);
+void *synAllocParam(void);
 s32 timeToSamples(s32);
 s32 voiceParamEvent(void *,s32,void *);
 extern u8 *D_80046DF4;
@@ -9,7 +9,7 @@ extern u8 *D_80046DF4;
 void *param;
 s32 eventTime;
 if(F(player,void *,8)) {
- param=__n_allocParam();
+ param=synAllocParam();
  if(param) {
  eventTime=F(D_80046DF4,s32,0x28)+F(F(player,void *,8),s32,0x88);
  F(param,s16,8)=0xb;

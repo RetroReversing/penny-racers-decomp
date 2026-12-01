@@ -16,12 +16,12 @@ typedef s32 M2C_UNK32;
 
 extern char racerTimerFlags[];
 
-void func_80153EA8(void **arg0, s32 arg1) {
-    void *temp_v1;
+/* Appends two words to the display list at *gfxPtr: a 0xFA (set primitive color) command, then the color byte taken from racerTimerFlags for timerIndex. */ void func_80153EA8(void **gfxPtr, s32 timerIndex) {
+    void *dl;
 
-    temp_v1 = *arg0;
-    *arg0 = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xFA000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = (s32) *(racerTimerFlags + ((arg1 & 0xFFFF) * 0x64));
+    dl = *gfxPtr;
+    *gfxPtr = dl + 8;
+    M2C_FIELD(dl, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(dl, s32 *, 4) = (s32) *(racerTimerFlags + ((timerIndex & 0xFFFF) * 0x64));
 }
 

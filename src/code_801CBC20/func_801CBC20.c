@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-void func_801CA4DC(u8 *, u8 *, u16);
+void mapStringToGlyphs(u8 *, u8 *, u16);
 void drawGlyphCell(s32 *, u16, u16, u16, s32, s32);
 extern u8 glyphSheetImage[];
 
@@ -24,8 +24,8 @@ typedef struct { u8 pad[0xA]; u8 num[4]; u8 name[16]; } Rec801CBC20;
     for (j = 0; j < 5; j++) {
         num[j] = 0;
     }
-    func_801CA4DC(arg5->name, text, 0x10);
-    func_801CA4DC(arg5->num, num, 4);
+    mapStringToGlyphs(arg5->name, text, 0x10);
+    mapStringToGlyphs(arg5->num, num, 4);
     for (; (arg5->name[i] != 0) & (i < 0x10); i++) {
         drawGlyphCell(&dl, penX, penY, text[i], glyphSheetImage, palette);
         do { penX += charAdvance; } while (0);

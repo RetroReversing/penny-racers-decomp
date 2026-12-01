@@ -7,7 +7,7 @@ typedef struct {
 
 extern Slot sNodeFlags[];
 
-void func_800DF100(s32 arg0) {
-    sNodeFlags[arg0 & 0xFFFF].flags |= 0x10;
+/* Sets flag 0x10 on the node at nodeIndex. */ void func_800DF100(s32 nodeIndex) {
+    sNodeFlags[nodeIndex & 0xFFFF].flags |= 0x10;
 }
 

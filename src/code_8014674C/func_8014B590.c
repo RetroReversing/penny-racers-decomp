@@ -11,7 +11,7 @@ typedef struct {
     u8 e[4];
 } Src80189B38;
 extern Src80189B38 D_80189B38;
-extern u8 D_8021F048[][14];
+extern u8 noticeSlotBytes[][14];
 extern u16 carSlotRowBuf[][14][8];
 extern s32 randomMasks[][8];
 extern u8 randomSequenceTable[][8][0x22];
@@ -30,7 +30,7 @@ u8 func_8014B590(u8 setIndex)
         result = 0;
         state = &D_80189B38;
         for (i = 0; i < 14; i++) {
-            state->a[i] = D_8021F048[setIndex][i];
+            state->a[i] = noticeSlotBytes[setIndex][i];
             for (j = 0; j < 8; j++) {
                 state->c[i][j] = carSlotRowBuf[setIndex][i][j];
             }

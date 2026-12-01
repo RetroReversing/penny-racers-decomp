@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSeqPlayer(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_80027DC0(M2C_UNK *);                   /* extern */
-M2C_UNK func_80028030(M2C_UNK *);                   /* extern */
+M2C_UNK initSndpPlayer(M2C_UNK *);                   /* extern */
+M2C_UNK setAuCallback(M2C_UNK *);                   /* extern */
 M2C_UNK debugPrintf(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK nuAuStlMgrInit(M2C_UNK, M2C_UNK, M2C_UNK *); /* extern */
 extern M2C_UNK D_801D7590;
@@ -33,7 +33,7 @@ extern M2C_UNK onMusicFadeEvent;
     debugPrintf(&D_801D7AE8, 0x80375000, 0x40000);
     nuAuStlMgrInit(0x80375000, 0x40000, &D_801D75B8);
     initSeqPlayer(&D_801D7590, 0x8000, 0);
-    func_80027DC0(&D_801D75AC);
-    func_80028030(&onMusicFadeEvent);
+    initSndpPlayer(&D_801D75AC);
+    setAuCallback(&onMusicFadeEvent);
 }
 

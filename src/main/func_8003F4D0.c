@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 extern M2C_UNK siAccessQueue;
 
-void func_8003F4D0(void) {
+/* Releases the SI bus by posting a zero message to siAccessQueue. */ void func_8003F4D0(void) {
     osSendMesg(&siAccessQueue, 0, 0);
 }
 

@@ -1,18 +1,18 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-u8 __osContAddressCrc(u16 addr)
+/* Computes the 5-bit CRC of a controller pak address, shifting its bits through a polynomial feedback register. */ u8 __osContAddressCrc(u16 address)
 {
-    u8 temp = 0;
-    u8 temp2;
-    int i;
+    u8 crc = 0;
+    u8 feedback;
+    int bit;
 
-    for (i = 0; i < 16; i++) {
-        temp2 = (temp & 0x10) ? 0x15 : 0;
-        temp <<= 1;
-        temp |= (u8)((addr & 0x400) ? 1 : 0);
-        addr <<= 1;
-        temp ^= temp2;
+    for (bit = 0; bit < 16; bit++) {
+        feedback = (crc & 0x10) ? 0x15 : 0;
+        crc <<= 1;
+        crc |= (u8)((address & 0x400) ? 1 : 0);
+        address <<= 1;
+        crc ^= feedback;
     }
-    return temp & 0x1f;
+    return crc & 0x1f;
 }
 

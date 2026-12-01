@@ -16,16 +16,16 @@ typedef s32 M2C_UNK32;
 
 extern void *D_80046DF4;
 
-void n_alSndpDeallocate(s16 arg0) {
-    void *temp_a1;
-    void *temp_v1;
+/* Frees a sound-player voice slot once its status is clear, and clears the active-voice marker if it pointed here. */ void n_alSndpDeallocate(s16 voiceIndex) {
+    void *sndpState;
+    void *voice;
 
-    temp_a1 = M2C_FIELD(D_80046DF4, void **, 0xC);
-    temp_v1 = (arg0 * 0x30) + M2C_FIELD(temp_a1, s32 *, 0x40);
-    if (M2C_FIELD(temp_v1, s32 *, 0x28) == 0) {
-        M2C_FIELD(temp_v1, s32 *, 0x1C) = 0;
-        if (M2C_FIELD(temp_a1, s32 *, 0x3C) == arg0) {
-            M2C_FIELD(temp_a1, s32 *, 0x3C) = -1;
+    sndpState = M2C_FIELD(D_80046DF4, void **, 0xC);
+    voice = (voiceIndex * 0x30) + M2C_FIELD(sndpState, s32 *, 0x40);
+    if (M2C_FIELD(voice, s32 *, 0x28) == 0) {
+        M2C_FIELD(voice, s32 *, 0x1C) = 0;
+        if (M2C_FIELD(sndpState, s32 *, 0x3C) == voiceIndex) {
+            M2C_FIELD(sndpState, s32 *, 0x3C) = -1;
         }
     }
 }

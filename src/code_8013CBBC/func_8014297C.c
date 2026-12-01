@@ -1,14 +1,14 @@
 #include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
 #line 1 "func.c"
-/* identical to func_80140A0C (matched), with its names changed by decompdecomp */
+/* identical to emitWhitePrimColor (matched), with its names changed by decompdecomp */
 extern unsigned char lastMaterial;
-void func_8014297C(void **arg0)
+/* Draw callback for the bouncing ball: appends a white set-prim-colour command to the display list and sets lastMaterial to 0xFF. */ void func_8014297C(void **dlCursor)
 {
-  void *temp_v1;
-  temp_v1 = *arg0;
-  *arg0 = temp_v1 + 8;
-  *((s32 *) (((char *) temp_v1) + 0)) = 0xFA000000;
-  *((s32 *) (((char *) temp_v1) + 4)) = -1;
+  void *cmd;
+  cmd = *dlCursor;
+  *dlCursor = cmd + 8;
+  *((s32 *) (((char *) cmd) + 0)) = 0xFA000000;
+  *((s32 *) (((char *) cmd) + 4)) = -1;
   lastMaterial = 0xFF;
 }
 

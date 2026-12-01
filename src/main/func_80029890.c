@@ -1,6 +1,6 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-extern s32 D_80046D74;
+extern s32 eepromCallbackQueued;
 extern s32 nuSiMesgQueue;
 
 static inline s32 siSendRecv(s16 type, s8 flag, s32 data, s16 flag16)
@@ -18,7 +18,7 @@ static inline s32 siSendRecv(s16 type, s8 flag, s32 data, s16 flag16)
     s32 queue[6];
     s32 buf;
 
-    if (D_80046D74 == 0) {
+    if (eepromCallbackQueued == 0) {
         return -1;
     }
     osCreateMesgQueue(queue, &buf, 1);

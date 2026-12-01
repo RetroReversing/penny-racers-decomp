@@ -94,7 +94,7 @@ extern Sel stageState;
 extern Start *D_802CBF80[];
 extern void *D_802CBEE0[];
 typedef struct { u8 unk0[2]; s16 course; } Cup;
-extern Cup D_8021E1A4;
+extern Cup randomState;
 extern u8 D_80232C50[];
 extern Rec btnPlayPressed[];
 extern Pal D_80237D18[];
@@ -186,8 +186,8 @@ void func_8022FE50(u8 arg0, u8 arg1, u8 arg2, u8 arg3)
         }
         break;
     case 1:
-        setPlayerSetType(arg2, (u16) (D_8021E1A4.course * 4 + car->unk5B0));
-        debugPrintf(D_80232C50, arg2, D_8021E1A4.course * 4 + car->unk5B0);
+        setPlayerSetType(arg2, (u16) (randomState.course * 4 + car->unk5B0));
+        debugPrintf(D_80232C50, arg2, randomState.course * 4 + car->unk5B0);
         switch (car->type) {
         case 3:
         case 4:
