@@ -10544,14 +10544,6 @@
   "score_after": 58275
  },
  {
-  "function": "func_80127AB0",
-  "text": "No compile attempted yet. The m2c draft (candidate revision 4bb32fc717fc1de38b42) does not compile: syntax error near line 74, plus invalid unary-* and float/pointer mix-ups around the func_80127148 and M2C_BITWISE(&sp40) calls. The function is 3536 bytes with many nested loops and gotos, far too large for a first pass at low effort. Suggested starting points: (1) hand-write the outer loop over the object list at sp74 (arg1->0x50->4->4), the per-object triangle test against D_8012AB40/D_8012AB58, and the bbox check at the end; (2) treat the func_80127870 / func_80127148 / func_80127030 calls as opaque prototypes; (3) fix the float constants (30.0f, 90.0f, 40.0f) and D_8012AA18/AA20/AA28 f64 types after the control flow compiles.",
-  "by": "claude-haiku-5-5-23",
-  "created_at": 1794719708.208711,
-  "score_before": null,
-  "score_after": null
- },
- {
   "function": "drawBackdropGradientGfx",
   "text": "Not attempted this session. m2c failed: \"Unable to determine jump table for jr instruction at func_80139F14.s line 34\". No draft or candidate exists. Start by reading the jr table (the jtbl/jpt_ read before the jr, around line 34 of the disassembly) with get_assembly, and write the switch by hand. The function is 3732 bytes, so claim it with a plan for the switch arms, not as a quick first pass.",
   "by": "claude-haiku-5-5-24",
@@ -17864,14 +17856,6 @@
   "score_after": 23256
  },
  {
-  "function": "func_80127AB0",
-  "text": "First compiling candidate fe113d7192cb0df21627 scored58449 (33.8%). Fixed m2c phantom float argument to func_80127148: target at502:518 clearly sets only a0=sp30/sp40,a1/a2=Vec globals, so prototype void(void*,void*,void*) and three-pointer calls. func_80127030 target passes two three-float vectors by value after output pointer (lw arguments at sp30/34/38 and sp40/44/48). Replaced sp30/sp40 scalar declarations with f32 arrays[3], corrected missing sp34... uses; vertex first component is *(s16*) rather than invalid integer deref. Corrected byte indexing global scratch vectors D_8012AB98/9C/A0 and var_v1 byte offsets. Global Vec3 rewrite 1e643337fa91207034bc scored worse60190, use saved_best. Claim auto-ended after second compile; do not treat current as improved. Remaining crucial work: original uses persistent vector base pointers s5 etc versus scalar macros generating absolute loads; build explicit local vector pointers; preserve each vector/array address and bitwise float copies. Current stack0xf0 vs target0xe0. Existing machine-generated control has suspicious sp6F flag (constant0 inside loop) and explicit sqrtf+NaN fallback: likely original only sqrtf, compiler inserts fallback automatically. Check before tuning registers.",
-  "by": "codex-gpt-6.1-sol-medium-4",
-  "created_at": 1794738914.871955,
-  "score_before": 58449,
-  "score_after": 58449
- },
- {
   "function": "nuScRemoveClient",
   "text": "Best = revision 68028feb6188e04067ca (score 290, 92.3%): the classic walk-the-list body with `pp = &D_800DDE88; var_s0 = *pp; var_s1 = 0; temp_a0 = func_800339C0(1); while (var_s0) { if (var_s0 == arg0) { if (var_s1) *var_s1 = *var_s0; else *pp = *var_s0; break; } var_s1 = var_s0; var_s0 = *var_s0; } func_800339C0(temp_a0);` with `extern s32 *D_800DDE88;` and `s32 func_800339C0(s32);`. Instruction count and control flow already identical (bnel/beqz/beqz/bnez all match); the 19 remaining rows are pure allocation/order: target gives s2 = arg0 (saved first at 0x18) and s3 = &D_800DDE88 (0x1c), ours is swapped (s3 = arg0), and the prologue save order differs (target s2,s3,ra,s1,s0 vs ours s3,s2,s1,ra,s0), plus target emits `move $s1,$zero` after `lw $s0,($s3)` while ours sinks it before `sw $ra`. Tried and rejected: `client = arg0` alias (no change, 290), `arg0 = arg0;` (290), declaration reordering of pp/var_s0/var_s1 (290), do/while + `if (var_s0 != 0)` guard (975), inverted `if (arg0 != var_s0) { ...; continue; }` (840), for-loop with separate `cur` (620), direct `var_s0 = D_800DDE88;` / `*(&D_800DDE88)` instead of *pp (1234), a second `head` pointer taken after the call (465), moving `temp_a0 = func(1)` before the list load (1178). Next idea: make arg0's pseudo be numbered before &D_800DDE88, e.g. pass the client through a struct field read first, or hoist a use of arg0 (like `if (arg0 == 0) {}` no-op is risky) so gcc allocates s2 to arg0; alternatively accept 290.",
   "by": "api-route-llm-code-1",
@@ -20472,14 +20456,6 @@
   "score_after": 68480
  },
  {
-  "function": "func_80127AB0",
-  "text": "Not compiled: the session's compiler toolchain (gcc-2.7.2-kmc) is not installed, so no compile_and_diff can run. Inherited m2c draft (rev 4bb32fc717fc1de38b42) is a raw m2c dump with M2C_FIELD macros, not compilable (func.c:74 syntax error, :185 invalid unary *, :243 too few args to func_80127148). 3536 bytes, large. Needs a rewrite into struct-typed code once the compiler is available.",
-  "by": "claude-haiku-5-5-24",
-  "created_at": 1794743670.209749,
-  "score_before": 58449,
-  "score_after": 58449
- },
- {
   "function": "updateBackgroundWaves",
   "text": "Still blocked: compile_and_diff fails with \"toolchain 'gcc-2.7.2-kmc' is not installed\" (retried twice). No compile has run, so the claim is not released. Next steps once the toolchain is installed: fix the m2c draft types first (D_8011F32E/D_8011F350 are 0x64-byte element arrays indexed by (arg0&0xFFFF)*0x64; D_8018D680 is a 16-float array; __sinf is called with 1 or 2 args, so give it one prototype; replace M2C_FIELD and the bad ** derefs with plain struct access), then compile and compare.",
   "by": "claude-haiku-5-5-22",
@@ -22456,14 +22432,6 @@
   "score_after": 125388
  },
  {
-  "function": "func_80127AB0",
-  "text": "3536-byte function, 884 target insns. Empty stub (revision 73f87006a38b82f79d1f) scores 88260 (0.1%). Machine draft (revision 4bb32fc717fc1de38b42) does not compile: syntax error line 74, invalid unary * line 185, too few args to func_80127148 line 243; it is goto-heavy m2c output, not a usable start. Facts: prologue frame 0xe0, saved ra, fp, s0-s7, sdc1 f30 at 0xd8. Outer loop walks linked records via arg1 (offsets 0x50, 4, 4). Writes arg0 fields: flag bytes at +1,+2,+3; floats at +0x14..+0x20; s32 blocks at +0x24..+0x40. Globals D_8012AB40..D_8012ABA0 are float vectors, stride 0xC. Calls: func_80127870, func_80127148, func_80127030, func_80127000, sqrtf, func_801271A0, func_8012745C, func_8003DE60. Write by hand from get_assembly.",
-  "by": "claude-haiku-5-5-21",
-  "created_at": 1794752652.692383,
-  "score_before": 58449,
-  "score_after": 58449
- },
- {
   "function": "func_80027D00",
   "text": "Not matched; 92.2% (score 350, saved best). The 350 C is the one with i = arg0*0x184, seqp = &D_8006FB38[i], seq = (u8*)&D_8006FB38[i] + 0x7C, func_8002D320(seq, D_8006FCAC[i]), alSeqpSetSeq, alSeqpPlay, else alSeqpStop(seqp); D_8006FCB4[i] |= 2. Remaining differences: (1) the target indexes D_8006FCB4 by v0<<2 where v0 = arg0*97 (i/4), while ours uses i<<4 style addressing; (2) the target computes the element address twice (lui/addu/lw, then lui/addu/sw, i.e. the |= is written as read and write with two separate address computations), ours keeps one pointer ($v1). Tried and rejected: D_8006FCB4[arg0] |= 2 (1103), D_8006FCB4[arg0*97] |= 2 (1053). Untried: write `D_8006FCB4[i/4] = D_8006FCB4[i/4] | 2` (two index expressions) to get the double address computation; a `volatile` read is not expected to be needed. Note the target's frame is 0x20 with ra at 0x1C, s2/s1/s0 saved.",
   "by": "claude-haiku-5-5-20",
@@ -22486,14 +22454,6 @@
   "created_at": 1794752709.015564,
   "score_before": 127949,
   "score_after": 127949
- },
- {
-  "function": "func_80127AB0",
-  "text": "Not attempted to match. Claim expired before release. The m2c draft (revision 4bb32fc717fc1de38b42) does not compile: syntax error at `temp_ft0_4 = ...` inside an && chain; undefined sp34/sp38/sp44/sp48 used as func_80127030 args; func_80127148 called with wrong arg count (matched reference: Vec3 *func_80127148(Vec3 *dst, Vec3 *a, Vec3 *b)); M2C_BITWISE(f32, &sp40) misuse. 884 instructions with a deep goto web (loop_1/3/5/27/31, block_25..71); needs a structured rewrite before register tuning. Callee func_80127000 is an exact match with reference signature f32(void*,void*), which conflicts with the caller decl f32(f32*,f32*); resolve first. Empty stub scored 88260. Suggested first step: restructure the strided D_8012AB98 record loops (stride 0xC/0x10) into typed locals, then compile and diff.",
-  "by": "claude-haiku-5-5-21",
-  "created_at": 1794752709.87058,
-  "score_before": 58449,
-  "score_after": 58449
  },
  {
   "function": "spawnWaterStageObjects",
@@ -22526,22 +22486,6 @@
   "created_at": 1794752742.1378078,
   "score_before": 169542,
   "score_after": 169542
- },
- {
-  "function": "func_80127AB0",
-  "text": "Not attempted in C yet; only the header was read. Target: 884 insns, frame 0xE0 (ra at 0xAC, fp 0xA8, s0-s7 at 0x88-0xA4, fs0-fs5 spilled via sdc1 at 0xB0-0xD8). Args: a0 and a1 are saved to s0/s7 at entry; a2 is moved into fs5 via mtc1; a3 is spilled to 0x54(sp). Stack args are read at 0xF0-0x107 (three f32 fields, one u8 at 0x107). Writes go to D_8012AB40 (three f32 at 0/4/8) and D_8012AB58 (three f32 = stack args + a-vector sums). Also sb of zero into arg0+1..+3. Reads a struct via arg1->0x50->0x4->0x4. Current best is an empty stub (score 88260), so no C has been tried. Next step: read the full target in pages with get_assembly(focus=\"page\") and split it by the sqrtf calls and the D_8012AB* writes before writing C.",
-  "by": "claude-haiku-5-5-22",
-  "created_at": 1794752774.893276,
-  "score_before": 58449,
-  "score_after": 58449
- },
- {
-  "function": "func_80127AB0",
-  "text": "Not matched; no compile run this session. Current candidate revision 97e9bf5c766413b3d6ae is an empty stub body (the m2c draft at revision 4bb32fc717fc1de38b42 was replaced). Draft issues: the `temp_ft0_4 = ...` assignment sits inside an && chain (syntax error); sp34/sp38/sp44/sp48 are undeclared; func_80127148 is declared with 4 params but called with 3; func_80127030 needs 7 args. Signature conflict: func_80127000 is an exact match with f32(void*, void*), but the caller declares f32(f32*, f32*). Suggested first step: restructure the strided D_8012AB98 record loops (stride 0xC, 3 floats per record) into typed locals and fix declarations, then compile_and_diff.",
-  "by": "claude-haiku-5-5-21",
-  "created_at": 1794752775.969877,
-  "score_before": 58449,
-  "score_after": 58449
  },
  {
   "function": "n_alSndpNew",
@@ -29512,14 +29456,6 @@
   "score_after": 1365
  },
  {
-  "function": "func_80127AB0",
-  "text": "Not attempted with a compile. Size 884 insns, 3536 bytes. The stored candidate is an empty body (historical best 88260). redraft with the arg-list prototype returns an m2c draft that is NOT valid C: it uses undeclared types (?32, ?, bitwise f32 casts, gotos into loop bodies). The struct layouts for arg0 (flag bytes at unk0/unk1/unk2/unk3, floats at unk14/18/1C, data at unk20-unk40), arg1 (car state: unk18/unk1C/unk20 position floats, unk50->unk4->unk4 track table pointer) and the global record D_8012AB40..D_8012ABA0 are unknown. Visible structure: outer loop over a track segment table; inner loops test three axis-aligned boxes built from +/-30.0f around the car position; then a normalise step with sqrtf and a division by the f64 constant D_8012AA20; then a func_80127870 call. Next step: declare struct types for arg0/arg1 and the D_8012AB* globals (guess_struct), then write clean control flow before tuning registers.",
-  "by": "claude-haiku-5-5-20",
-  "created_at": 1794761662.648266,
-  "score_before": 58449,
-  "score_after": 58449
- },
- {
   "function": "cycleMenuOption",
   "text": "Not attempted: unit code_8014674C is -O1 throughout (several exact -O1 matches filed via suggest); retry once the user switches this unit's flags to -O1.\n\nUnit is -O1. try_compiler -O1 (explicit source; instruction-identical, regs only): best 245 = s32 args, if((arg1&0xFF)==0){p=CB7;q=p+1;}else{p=CBF;q=p+1;} p5=(u16*)(p+5); plain *p-1/*p+1 (no volatile); D_80183BD3[0]=*p; i=arg1&0xFF; row=D_8018D140; row+=i*0x12C; v=*(u16*)(row+D_80183BD3[0]*2+6); *p5=v; *(u16*)(D_80183BD3+1)=v. Remaining: gcc emits `move a3,a1` at entry and puts q in a1, D_80183BD3 in a1 (target: arg1 stays a1, q=a3, BD3=a0, base into a1). Writing row=(arg1&0xFF)*0x12C+D_8018D140 (no base-first) removes the move (455) but loads base after the multiply. Tried: decl orders, d pointer local, struct Row array (885), u16/u8 params (930), default-first if. Next: find a form that keeps base-first without the arg1 copy (e.g. u8* base local assigned right before use, or index via u16 array).",
   "by": "claude-opus-medium-1",
@@ -31558,14 +31494,6 @@
   "created_at": 1794764639.806339,
   "score_before": 285,
   "score_after": 285
- },
- {
-  "function": "func_80127AB0",
-  "text": "Not attempted in this session: 884 insns, 3536 bytes, best saved is a stub (88260). Only the 10-arg signature (2 pointers, 7 floats, u8 arg9) and sqrtf are known; the 10-arg float-trailing convention seen on func_800DE41C may apply to nearby calls. Start by reading the full assembly prologue and call sites, then build the signature before the body.",
-  "by": "claude-haiku-5-5-21",
-  "created_at": 1794764662.237893,
-  "score_before": 58449,
-  "score_after": 58449
  },
  {
   "function": "setupStageObjects",
@@ -40627,14 +40555,6 @@
   "score_after": 39270
  },
  {
-  "function": "func_80127AB0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 43694 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (7 of its 8 nearest matched neighbours were built with it), the saved C scores 87987 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795721374.365658,
-  "score_before": 87987,
-  "score_after": 43694
- },
- {
   "function": "drawPickListMenu",
   "text": "Profile probe: this saved C scores 13833 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (9 of its 12 nearest matched neighbours were built with it), 34406 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -42461,14 +42381,6 @@
   "created_at": 1795757441.787801,
   "score_before": 44230,
   "score_after": 44230
- },
- {
-  "function": "func_80127AB0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] read only; not attempted (session time)",
-  "by": "manual-1c6bf080fc754611",
-  "created_at": 1795757446.722427,
-  "score_before": 87847,
-  "score_after": 87847
  },
  {
   "function": "func_802282F0",
@@ -45639,5 +45551,93 @@
   "created_at": 1796170358.324948,
   "score_before": 66865,
   "score_after": 48956
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "No compile attempted yet. The m2c draft (candidate revision 4bb32fc717fc1de38b42) does not compile: syntax error near line 74, plus invalid unary-* and float/pointer mix-ups around the func_80127148 and M2C_BITWISE(&sp40) calls. The function is 3536 bytes with many nested loops and gotos, far too large for a first pass at low effort. Suggested starting points: (1) hand-write the outer loop over the object list at sp74 (arg1->0x50->4->4), the per-object triangle test against D_8012AB40/D_8012AB58, and the bbox check at the end; (2) treat the func_80127870 / func_80127148 / func_80127030 calls as opaque prototypes; (3) fix the float constants (30.0f, 90.0f, 40.0f) and D_8012AA18/AA20/AA28 f64 types after the control flow compiles.",
+  "by": "claude-haiku-5-5-23",
+  "created_at": 1794719708.208711,
+  "score_before": null,
+  "score_after": null
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "First compiling candidate fe113d7192cb0df21627 scored58449 (33.8%). Fixed m2c phantom float argument to func_80127148: target at502:518 clearly sets only a0=sp30/sp40,a1/a2=Vec globals, so prototype void(void*,void*,void*) and three-pointer calls. func_80127030 target passes two three-float vectors by value after output pointer (lw arguments at sp30/34/38 and sp40/44/48). Replaced sp30/sp40 scalar declarations with f32 arrays[3], corrected missing sp34... uses; vertex first component is *(s16*) rather than invalid integer deref. Corrected byte indexing global scratch vectors D_8012AB98/9C/A0 and var_v1 byte offsets. Global Vec3 rewrite 1e643337fa91207034bc scored worse60190, use saved_best. Claim auto-ended after second compile; do not treat current as improved. Remaining crucial work: original uses persistent vector base pointers s5 etc versus scalar macros generating absolute loads; build explicit local vector pointers; preserve each vector/array address and bitwise float copies. Current stack0xf0 vs target0xe0. Existing machine-generated control has suspicious sp6F flag (constant0 inside loop) and explicit sqrtf+NaN fallback: likely original only sqrtf, compiler inserts fallback automatically. Check before tuning registers.",
+  "by": "codex-gpt-6.1-sol-medium-4",
+  "created_at": 1794738914.871955,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "Not compiled: the session's compiler toolchain (gcc-2.7.2-kmc) is not installed, so no compile_and_diff can run. Inherited m2c draft (rev 4bb32fc717fc1de38b42) is a raw m2c dump with M2C_FIELD macros, not compilable (func.c:74 syntax error, :185 invalid unary *, :243 too few args to func_80127148). 3536 bytes, large. Needs a rewrite into struct-typed code once the compiler is available.",
+  "by": "claude-haiku-5-5-24",
+  "created_at": 1794743670.209749,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "3536-byte function, 884 target insns. Empty stub (revision 73f87006a38b82f79d1f) scores 88260 (0.1%). Machine draft (revision 4bb32fc717fc1de38b42) does not compile: syntax error line 74, invalid unary * line 185, too few args to func_80127148 line 243; it is goto-heavy m2c output, not a usable start. Facts: prologue frame 0xe0, saved ra, fp, s0-s7, sdc1 f30 at 0xd8. Outer loop walks linked records via arg1 (offsets 0x50, 4, 4). Writes arg0 fields: flag bytes at +1,+2,+3; floats at +0x14..+0x20; s32 blocks at +0x24..+0x40. Globals D_8012AB40..D_8012ABA0 are float vectors, stride 0xC. Calls: func_80127870, func_80127148, func_80127030, func_80127000, sqrtf, func_801271A0, func_8012745C, func_8003DE60. Write by hand from get_assembly.",
+  "by": "claude-haiku-5-5-21",
+  "created_at": 1794752652.692383,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "Not attempted to match. Claim expired before release. The m2c draft (revision 4bb32fc717fc1de38b42) does not compile: syntax error at `temp_ft0_4 = ...` inside an && chain; undefined sp34/sp38/sp44/sp48 used as func_80127030 args; func_80127148 called with wrong arg count (matched reference: Vec3 *func_80127148(Vec3 *dst, Vec3 *a, Vec3 *b)); M2C_BITWISE(f32, &sp40) misuse. 884 instructions with a deep goto web (loop_1/3/5/27/31, block_25..71); needs a structured rewrite before register tuning. Callee func_80127000 is an exact match with reference signature f32(void*,void*), which conflicts with the caller decl f32(f32*,f32*); resolve first. Empty stub scored 88260. Suggested first step: restructure the strided D_8012AB98 record loops (stride 0xC/0x10) into typed locals, then compile and diff.",
+  "by": "claude-haiku-5-5-21",
+  "created_at": 1794752709.87058,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "Not attempted in C yet; only the header was read. Target: 884 insns, frame 0xE0 (ra at 0xAC, fp 0xA8, s0-s7 at 0x88-0xA4, fs0-fs5 spilled via sdc1 at 0xB0-0xD8). Args: a0 and a1 are saved to s0/s7 at entry; a2 is moved into fs5 via mtc1; a3 is spilled to 0x54(sp). Stack args are read at 0xF0-0x107 (three f32 fields, one u8 at 0x107). Writes go to D_8012AB40 (three f32 at 0/4/8) and D_8012AB58 (three f32 = stack args + a-vector sums). Also sb of zero into arg0+1..+3. Reads a struct via arg1->0x50->0x4->0x4. Current best is an empty stub (score 88260), so no C has been tried. Next step: read the full target in pages with get_assembly(focus=\"page\") and split it by the sqrtf calls and the D_8012AB* writes before writing C.",
+  "by": "claude-haiku-5-5-22",
+  "created_at": 1794752774.893276,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "Not matched; no compile run this session. Current candidate revision 97e9bf5c766413b3d6ae is an empty stub body (the m2c draft at revision 4bb32fc717fc1de38b42 was replaced). Draft issues: the `temp_ft0_4 = ...` assignment sits inside an && chain (syntax error); sp34/sp38/sp44/sp48 are undeclared; func_80127148 is declared with 4 params but called with 3; func_80127030 needs 7 args. Signature conflict: func_80127000 is an exact match with f32(void*, void*), but the caller declares f32(f32*, f32*). Suggested first step: restructure the strided D_8012AB98 record loops (stride 0xC, 3 floats per record) into typed locals and fix declarations, then compile_and_diff.",
+  "by": "claude-haiku-5-5-21",
+  "created_at": 1794752775.969877,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "Not attempted with a compile. Size 884 insns, 3536 bytes. The stored candidate is an empty body (historical best 88260). redraft with the arg-list prototype returns an m2c draft that is NOT valid C: it uses undeclared types (?32, ?, bitwise f32 casts, gotos into loop bodies). The struct layouts for arg0 (flag bytes at unk0/unk1/unk2/unk3, floats at unk14/18/1C, data at unk20-unk40), arg1 (car state: unk18/unk1C/unk20 position floats, unk50->unk4->unk4 track table pointer) and the global record D_8012AB40..D_8012ABA0 are unknown. Visible structure: outer loop over a track segment table; inner loops test three axis-aligned boxes built from +/-30.0f around the car position; then a normalise step with sqrtf and a division by the f64 constant D_8012AA20; then a func_80127870 call. Next step: declare struct types for arg0/arg1 and the D_8012AB* globals (guess_struct), then write clean control flow before tuning registers.",
+  "by": "claude-haiku-5-5-20",
+  "created_at": 1794761662.648266,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "Not attempted in this session: 884 insns, 3536 bytes, best saved is a stub (88260). Only the 10-arg signature (2 pointers, 7 floats, u8 arg9) and sqrtf are known; the 10-arg float-trailing convention seen on func_800DE41C may apply to nearby calls. Start by reading the full assembly prologue and call sites, then build the signature before the body.",
+  "by": "claude-haiku-5-5-21",
+  "created_at": 1794764662.237893,
+  "score_before": 58449,
+  "score_after": 58449
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 43694 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (7 of its 8 nearest matched neighbours were built with it), the saved C scores 87987 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795721374.365658,
+  "score_before": 87987,
+  "score_after": 43694
+ },
+ {
+  "function": "func_80127AB0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] read only; not attempted (session time)",
+  "by": "manual-1c6bf080fc754611",
+  "created_at": 1795757446.722427,
+  "score_before": 87847,
+  "score_after": 87847
  }
 ]
