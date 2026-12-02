@@ -78,7 +78,7 @@ void setDefaultRdpState(Gfx **, u16);
     gDPSetTile(pkt, fmt, 0, ((((width) >> 1) + 7) >> 3), 0, 0, pal, cmt, maskt, shiftt, cms, masks, shifts); \
     gDPSetTileSize(pkt, 0, 0, 0, ((width) - 1) << 2, ((height) - 1) << 2); }
 
-void func_801CEC2C(Gfx **gfxp, u16 id) {
+/* Draws the notice image for the viewed notice: it sets the background display list, then fills the image rectangle in 80x24 texture tiles, with partial tiles at the right and bottom edges. Image alpha picks the render mode. */ void func_801CEC2C(Gfx **gfxp, u16 id) {
     s16 cols;
     s16 rows;
     s16 remw;

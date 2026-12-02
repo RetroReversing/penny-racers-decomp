@@ -85,25 +85,25 @@ void drawSpriteCell(Gfx **, u16, u16, u16, u8 *, u8 *, u8, s32, s32, s32, s32);
 void gfxDrawClippedTex4b(Gfx **, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8 *, u8 *);
 void drawNumberDigits(Gfx **, u16, u16, u16, u8 *, u8 *, u8, s32, s32, s32, s32, s32, s32, u16);
 
-void func_80136A28(Gfx **gfxp, u16 id) {
-    s32 car;
+/* Draws one result row for a car: its placing, lap or total times, and record markers. */ void func_80136A28(Gfx **gfxp, u16 id) {
+    s32 carIndex;
     u8 k;
     u16 w;
     s32 x;
     s32 y;
     s32 i;
     s32 next;
-    s32 show;
-    s32 limit;
+    s32 showMark;
+    s32 lapLimit;
     s32 n;
     s32 row;
 
     k = D_8011F2F0[id].kind;
-    car = k;
+    carIndex = k;
     if (D_80189CC8 == 3 && sRowBoard.views >= 3) {
-        w = D_80167FA0[car];
+        w = D_80167FA0[carIndex];
         x = w;
-        w = D_80167FA8[car];
+        w = D_80167FA8[carIndex];
         y = w;
     } else {
         x = 0;
@@ -116,14 +116,14 @@ void func_80136A28(Gfx **gfxp, u16 id) {
     }
     if (viewIndex == sRowBoard.views - 1 && D_8011F2F0[id].f3E != 0) {
 
-        if (D_8022AFE9[car].v == (limit = 5)) {
-            k = D_80183BA4[car];
-            limit = k;
+        if (D_8022AFE9[carIndex].v == (lapLimit = 5)) {
+            k = D_80183BA4[carIndex];
+            lapLimit = k;
         }
         gDma((*gfxp)++, 0x06000000, noticeBackgroundDl);
         gfxSetup2DState(gfxp);
         if (D_8011F2F0[id].count) {
-            k = D_8018A254[car][0];
+            k = D_8018A254[carIndex][0];
             gfxSetPrimAlpha(gfxp, k);
             switch (D_80189CC8) {
             case 0:
@@ -137,32 +137,32 @@ void func_80136A28(Gfx **gfxp, u16 id) {
                     break;
                 }
             case 2:
-                n = (s8)D_8022AD06[car].v;
+                n = (s8)D_8022AD06[carIndex].v;
                 drawNumberDigits(gfxp, x + 0x3E, y + 0x10, 0x1B, D_8016F680, D_80170678, 0, 1, 0, 0x1A, 0x1E, 0x110, 0x1E, n);
                 gfxDrawClippedTex4b(gfxp, x + 0x5C, y + 0x1B, 0, 0, 0x20, 0x13, 0x20, 0x13, 0x20, 0x13, 0, 0, 319, 239, D_80167F68[n], D_80167F84[n]);
                 break;
             }
         }
         for (i = 0; i < D_8011F2F0[id].count; i++) {
-            show = 1;
+            showMark = 1;
             if (D_80189CC8 == 0 || (D_80189CC8 == 2 && sRowBoard.views == 1)) {
-                if (D_8022AFE9[car].v != 5 && D_8018A452[car] >= 0x11) {
+                if (D_8022AFE9[carIndex].v != 5 && D_8018A452[carIndex] >= 0x11) {
                     if (newTotalRecord == 1 && i == 3) {
-                        show = 0;
+                        showMark = 0;
                     }
                     if (newLapRecord == i + 1) {
-                        show = 0;
+                        showMark = 0;
                     }
                 }
             }
-            gfxSetPrimAlpha(gfxp, D_8018A250[car][i]);
+            gfxSetPrimAlpha(gfxp, D_8018A250[carIndex][i]);
             next = i + 1;
             if (i == 3) {
                 next = 0;
             }
             drawSpriteCell(gfxp, x + 0x30, i * 14 + 0x38 + y, 0xA, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
             drawSpriteCell(gfxp, x + 0x48, i * 14 + 0x38 + y, 0xB, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
-            if (i + 1 >= limit || D_8022ACD2[car].t[next].v != 0) {
+            if (i + 1 >= lapLimit || D_8022ACD2[carIndex].t[next].v != 0) {
                 drawSpriteCell(gfxp, x + 0x20, i * 14 + 0x38 + y, 0xC, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
                 drawSpriteCell(gfxp, x + 0x28, i * 14 + 0x38 + y, 0xC, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
                 drawSpriteCell(gfxp, x + 0x38, i * 14 + 0x38 + y, 0xC, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
@@ -170,11 +170,11 @@ void func_80136A28(Gfx **gfxp, u16 id) {
                 drawSpriteCell(gfxp, x + 0x50, i * 14 + 0x38 + y, 0xC, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
                 drawSpriteCell(gfxp, x + 0x58, i * 14 + 0x38 + y, 0xC, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
             } else {
-                drawNumberDigits(gfxp, x + 0x20, i * 14 + 0x38 + y, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[car].t[next].v);
-                drawNumberDigits(gfxp, x + 0x38, i * 14 + 0x38 + y, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD4[car].t[next].v);
-                drawNumberDigits(gfxp, x + 0x50, i * 14 + 0x38 + y, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD6[car].t[next].v);
+                drawNumberDigits(gfxp, x + 0x20, i * 14 + 0x38 + y, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[carIndex].t[next].v);
+                drawNumberDigits(gfxp, x + 0x38, i * 14 + 0x38 + y, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD4[carIndex].t[next].v);
+                drawNumberDigits(gfxp, x + 0x50, i * 14 + 0x38 + y, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD6[carIndex].t[next].v);
             }
-            if (show) {
+            if (showMark) {
                 if (i == 3) {
                     gfxDrawClippedTex4b(gfxp, x + 0x64, y + 0x63, 0, 0, 0x30, 0xA, 0x30, 0xA, 0x30, 0xA, 0, 0, 319, 239, D_80170F20, D_80171018);
                 } else {

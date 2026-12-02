@@ -40,7 +40,7 @@ u16 raceAllocSlot(void);
 void copyPathNodeData(u16, u16 *);
 void liftPushCars(s32, Race *);
 void queueObjEvent(s32, s16);
-void func_8022FE50(s32, s32, s32, s32);
+void spawnRaceCar(s32, s32, s32, s32);
 extern volatile u16 gameState;
 extern s16 D_800DAB30;
 extern s16 D_800DAB32;
@@ -99,7 +99,7 @@ extern u8 D_80322A4C[];
         D_800DAB4C = 0;
         D_800DAB50 = 0;
         D_800DAB54 = 0;
-        func_8022FE50(6, 6, 6, 1);
+        spawnRaceCar(6, 6, 6, 1);
         switch (carClassIndex)
         {
         case 0:

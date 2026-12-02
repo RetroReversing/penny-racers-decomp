@@ -4,14 +4,14 @@ extern u8 D_80239714[];
 extern u8 D_802399B8[];
 void captureViewThumbnail(void);
 void saveRacerPose(void);
-void func_801D5A90(void);
+void updateStageSounds(void);
 void addThumbnailLoadCommands(void);
 void updateEndSequence(void);
 void updatePathSpinAngle(void);
 void advanceRacerWobble(void);
 void setObjPrimColor(void);
 void drawCarClassPanel(void);
-void func_80219CCC(void);
+void appendYellowPrimColourCommand(void);
 void updateMenuArrowSpawner(void);
 void gfxSetViewViewport(void);
 void appendCameraDisplayList(void);
@@ -39,17 +39,19 @@ extern s8 D_80046832;
 extern f32 D_80220E40;
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void initRowBoard(void); void setCarPartSprites(void *); void setScreenTransition(s32, s32, s32, s32, s32); void loadColorPalette(s32, void *, u8, u8);
+
+/* Sets up the racer preview scene: clears the scene counters, spawns the background, camera, racer model and thumbnail objects, and loads the selected car's palette. */
 void func_80218840(void) {
     s32 i;
     s32 j;
-    S800DA260 *g = &sCarSlots;
-    s16 *q = sCars;
+    S800DA260 *carSlot = &sCarSlots;
+    s16 *carList = sCars;
     D_80190C98.f18 = 0;
     D_8018A44A[carClassIndex] = 0;
     D_80189C94 = 0;
     D_8018A43C = 0;
     D_80046832 = 1;
-    objCreate(0, 255, 3, 0, 127, 0, 0, func_801D5A90, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    objCreate(0, 255, 3, 0, 127, 0, 0, updateStageSounds, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     initRowBoard();
     objCreate(0, 0, 3, 0, 114, 255, 0, 0, gfxSetViewViewport, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80220E40 = 10.0f;
@@ -63,15 +65,14 @@ void func_80218840(void) {
         }
     }
     D_80190C98.b[0] = objCreate(0, 0, 1, 0x8000, 128, 255, D_8018F5D0, updatePathSpinAngle, addThumbnailLoadCommands, 0.0f, -4.0f, -2.0f, 0.0f, 360.0f, 0.0f, 0.0700000003f, 0.0700000003f, 0.0700000003f);
-    sPathNodes[D_8011F304[D_80190C98.b[0]].id].p->f4 = &D_80237DC0[g->sel];
-    loadColorPalette(D_8011F304[D_80190C98.b[0]].id, D_8021F0A0, g->sel, g->f16A[g->sel]);
-    q[1] = D_80190C98.b[0];
-    setCarPartSprites(q);
+    sPathNodes[D_8011F304[D_80190C98.b[0]].id].p->f4 = &D_80237DC0[carSlot->sel];
+    loadColorPalette(D_8011F304[D_80190C98.b[0]].id, D_8021F0A0, carSlot->sel, carSlot->f16A[carSlot->sel]);
+    carList[1] = D_80190C98.b[0];
+    setCarPartSprites(carList);
     objCreate(0, 0, 3, 0, 161, 255, 0, 0, captureViewThumbnail, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80190C98.b[1] = objCreate(0, 0, 3, 0, 132, 255, 0, 0, drawCarClassPanel, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80190C98.b[2] = objCreate(0, 0, 3, 0, 129, 255, 0, updateMenuArrowSpawner, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    D_80190C98.b[3] = objCreate(0, 0, 1, 0, 123, 255, D_802399B8, 0, func_80219CCC, 0.0f, 1.10000002f, 5.0f, 0.0f, 0.0f, 0.0f, 0.100000001f, 0.100000001f, 0.100000001f);
+    D_80190C98.b[3] = objCreate(0, 0, 1, 0, 123, 255, D_802399B8, 0, appendYellowPrimColourCommand, 0.0f, 1.10000002f, 5.0f, 0.0f, 0.0f, 0.0f, 0.100000001f, 0.100000001f, 0.100000001f);
     objCreate(0, 0, 3, 0, 122, 0, 0, updateEndSequence, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     setScreenTransition(1, 0x3C, 0, 0, 0);
 }
-

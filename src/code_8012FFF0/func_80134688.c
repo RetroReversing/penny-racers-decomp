@@ -10,13 +10,13 @@ extern u16 playerFadeObj;
 extern short sTrackEditorRects;
 extern u16 objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 updatePlayerFade[];
-extern u8 func_801CEC2C[];
+extern u8 drawNoticeImageTiles[];
 extern u8 playerFadeData;
 
 /* Creates the player fade object and fills its data block: a 70-unit fade from the default colour, with a position picked by sTrackEditorRects. */
 /* Creates the player fade object and fills its data block (colour, timing and a position chosen by sTrackEditorRects). */ void func_80134688(void)
 {
-    playerFadeObj = objCreate(0, 0, 3, 0, 0x80, 0xFF, 0, updatePlayerFade, func_801CEC2C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    playerFadeObj = objCreate(0, 0, 3, 0, 0x80, 0xFF, 0, updatePlayerFade, drawNoticeImageTiles, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8011F350[playerFadeObj].data = &playerFadeData;
     D_8011F350[playerFadeObj].data[0] = 0;
     *(s16 *)(D_8011F350[playerFadeObj].data + 2) = 0x46;

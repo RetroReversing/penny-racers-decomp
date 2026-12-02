@@ -13,9 +13,9 @@ void setEntryColor(u16, s32, s32, s32);
 void seedRandom(s32);
 void initSceneBackdrop(void);
 void createStageObjects(void);
-void func_8022F780(u16);
+void loadStageSelect(u16);
 void interpolateObjPositions(void);
-void func_802312F8(s32);
+void initStageTrackData(s32);
 void placeCarsFromSteps(s32);
 void initRowTable(s32);
 void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -24,7 +24,7 @@ void setPlayerSetType(s32, s32);
 void initCarSlotRecord(void *);
 extern void updateChaseCamera(void);
 extern void drawTrackOverlay(void);
-extern void func_802178B4(void);
+extern void updateStageTransition(void);
 
 /* Builds one race scene (backdrop, stage objects, cars, row table, camera), then advances the track index, wrapping after 6 tracks. */
 void func_80217660(void) {
@@ -34,9 +34,9 @@ void func_80217660(void) {
     *(u16 *)(stageState + 0x20) = ((u8 *)D_8021C0F8[D_8021C112])[0x1E];
     createStageObjects();
     D_8021E144 = 1;
-    func_8022F780(*(u16 *)(stageState + 0x20));
+    loadStageSelect(*(u16 *)(stageState + 0x20));
     interpolateObjPositions();
-    func_802312F8(0);
+    initStageTrackData(0);
     placeCarsFromSteps((s32)D_8021C0F8[D_8021C112]);
     initRowTable(1);
     *(s8 *)(stageState + 0x28) = 1;
@@ -48,7 +48,7 @@ void func_80217660(void) {
     setPlayerSetType(3, 2);
     setPlayerSetType(4, 1);
     setPlayerSetType(5, 2);
-    objCreate(0, 0, 3, 0, 0x5E, 0, 0, func_802178B4, drawTrackOverlay, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    objCreate(0, 0, 3, 0, 0x5E, 0, 0, updateStageTransition, drawTrackOverlay, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (D_8021C112 >= 5) {
         D_8021C112 = 0;
     } else {

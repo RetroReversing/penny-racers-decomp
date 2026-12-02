@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80232818(void) {
+/* Game state step placeholder run once the race stage is set up: does nothing. */ void func_80232818(void) {
 
 }
 

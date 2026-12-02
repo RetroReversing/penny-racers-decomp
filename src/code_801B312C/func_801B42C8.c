@@ -61,11 +61,11 @@ typedef struct { s32 m[16]; } Mtx;
 typedef struct { u8 kind; u8 pad1[0xB]; u8 alpha; u8 padD[0x31]; u16 model; u8 pad40[0x24]; } Ob12;
 typedef struct { u8 v; u8 pad[4]; } R5;
 extern Ob12 D_8011F2F0[];
-extern u16 hudSlotIndex, D_801C7078;
+extern u16 hudSlotIndex, cursorCellIndex;
 extern u8 D_801C6B50;
-extern u16 D_801C6BE0[];
+extern u16 trackCellObjIds[];
 extern u8 *trackInfo;
-extern u8 D_801CA130;
+extern u8 selectedPointIdx;
 extern R5 glyphCode[];
 extern R5 glyphLine[];
 extern u8 trackPointEntryCount;
@@ -79,19 +79,20 @@ void gfxDrawText(Gfx **, s32, s32, s32, u8 *, u16 *, s32, u8 *, s32, s32, s32, s
 #define D(x, y, id) gfxDrawSprite(gfxp, x, y, 0xD, id)
 #define S(x, y, str) gfxDrawText(gfxp, x, y, 0xA, D_801D4390, str, 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC)
 
-void func_801B42C8(Gfx **gfxp, u16 id) {
-    u8 i;
-    u8 j;
-    s8 k;
-    s32 t;
-    u8 h;
-    u8 m;
-    u8 o;
+/* Draws the player HUD: the background tile grid, the vehicle icon for this slot's model, the glyph readout, and the three-digit countdown from the track point count. */
+void func_801B42C8(Gfx **gfxp, u16 objIdx) {
+    u8 row;
+    u8 col;
+    s8 glyphIdx;
+    s32 remaining;
+    u8 hundreds;
+    u8 tens;
+    u8 ones;
 
     gfxSetup2DState(gfxp);
-    for (i = 0; i < 16; i++) {
-        for (j = 0; j < 2; j++) {
-            D(j * 32 + 0xF0, (s16)(i * 16), 2);
+    for (row = 0; row < 16; row++) {
+        for (col = 0; col < 2; col++) {
+            D(col * 32 + 0xF0, (s16)(row * 16), 2);
         }
     }
     if (D_8011F2F0[hudSlotIndex].model == 0xD || D_8011F2F0[hudSlotIndex].model == 0x14) {
@@ -100,15 +101,15 @@ void func_801B42C8(Gfx **gfxp, u16 id) {
         D_801C6B50 = D_8011F2F0[hudSlotIndex].model;
     }
     if ((D_801C6B50 >= 4 && D_801C6B50 <= 5) || (D_801C6B50 >= 6 && D_801C6B50 <= 7) || (D_801C6B50 >= 8 && D_801C6B50 <= 9) || (D_801C6B50 >= 10 && D_801C6B50 <= 11) || D_801C6B50 == 12) {
-        gfxSetPrimAlpha(gfxp, D_8011F2F0[id].alpha);
+        gfxSetPrimAlpha(gfxp, D_8011F2F0[objIdx].alpha);
         D(0xF1, 0xC, 3);
         gfxSetPrimAlpha(gfxp, 0xFF);
     } else if (D_801C6B50 >= 0x11 && D_801C6B50 <= 0x12) {
-        gfxSetPrimAlpha(gfxp, D_8011F2F0[id].alpha);
+        gfxSetPrimAlpha(gfxp, D_8011F2F0[objIdx].alpha);
         D(0xF1, 0x17, 5);
         gfxSetPrimAlpha(gfxp, 0xFF);
     } else if ((D_801C6B50 >= 0xE && D_801C6B50 <= 0xF) || D_801C6B50 == 0x10 || D_801C6B50 == 0x13) {
-        gfxSetPrimAlpha(gfxp, D_8011F2F0[id].alpha);
+        gfxSetPrimAlpha(gfxp, D_8011F2F0[objIdx].alpha);
         D(0xF1, 0xC, 4);
         gfxSetPrimAlpha(gfxp, 0xFF);
         if (D_801C6B50 >= 0xF) {
@@ -116,37 +117,37 @@ void func_801B42C8(Gfx **gfxp, u16 id) {
             D(0xF1, 0x45, 0x13);
             D(0xF2, 0x57, 6);
             D(0x10E, 0x59, 0x14);
-            if (D_801C6BE0[D_801C7078] != 0xFFFF) {
+            if (trackCellObjIds[cursorCellIndex] != 0xFFFF) {
                 if (trackInfo[0] == 3) {
-                    k = glyphCode[D_801CA130].v;
+                    glyphIdx = glyphCode[selectedPointIdx].v;
                 } else {
-                    k = glyphCode[D_801CA130].v - 0x2E;
+                    glyphIdx = glyphCode[selectedPointIdx].v - 0x2E;
                 }
-                if ((u8)k < 10) {
-                    S(0xF8, 0x46, D_801C5B3C[k]);
-                } else if ((u8)(k - 10) < 0x20) {
-                    S(0xF3, 0x46, D_801C5B3C[k]);
-                } else if ((u8)(k - 0x2A) < 4) {
-                    S(0xFD, 0x46, D_801C5B3C[k]);
+                if ((u8)glyphIdx < 10) {
+                    S(0xF8, 0x46, D_801C5B3C[glyphIdx]);
+                } else if ((u8)(glyphIdx - 10) < 0x20) {
+                    S(0xF3, 0x46, D_801C5B3C[glyphIdx]);
+                } else if ((u8)(glyphIdx - 0x2A) < 4) {
+                    S(0xFD, 0x46, D_801C5B3C[glyphIdx]);
                 }
-                S(0x11A, 0x5A, D_801C586C[glyphLine[D_801CA130].v / 60]);
+                S(0x11A, 0x5A, D_801C586C[glyphLine[selectedPointIdx].v / 60]);
             }
         }
     }
     D(0xF2, 0x73, 0x24);
     D(0xF2, 0x6B, 7);
     D(0x10E, 0x6D, 0x14);
-    t = 200 - trackPointEntryCount;
-    h = t / 100;
-    m = t % 100 / 10;
-    o = t % 10;
-    if (h != 0) {
-        S(0x110, 0x6E, D_801C586C[h]);
+    remaining = 200 - trackPointEntryCount;
+    hundreds = remaining / 100;
+    tens = remaining % 100 / 10;
+    ones = remaining % 10;
+    if (hundreds != 0) {
+        S(0x110, 0x6E, D_801C586C[hundreds]);
     }
-    if (h != 0 || m != 0) {
-        S(0x11A, 0x6E, D_801C586C[m]);
+    if (hundreds != 0 || tens != 0) {
+        S(0x11A, 0x6E, D_801C586C[tens]);
     }
-    S(0x124, 0x6E, D_801C586C[o]);
+    S(0x124, 0x6E, D_801C586C[ones]);
     if (trackInfo[1] == 5) {
         D(0xF7, 0x7F, 0);
     } else {
@@ -158,4 +159,3 @@ void func_801B42C8(Gfx **gfxp, u16 id) {
     D(0xFC, 0xAD, 0x23);
     D(0xF3, 0xB6, 0x16);
 }
-

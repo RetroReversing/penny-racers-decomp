@@ -12,11 +12,11 @@ extern Slot btnPlayPressed[];
 extern u8 blockDirection, trackStepX, trackStepY, trackPointEntryCount, D_801C7AB8;
 extern Cur blockPos;
 extern s8 cursorY, cursorX;
-extern u16 D_801C6BE0[];
-extern s16 D_801C7078, D_801C5EA4;
+extern u16 trackCellObjIds[];
+extern s16 cursorCellIndex, D_801C5EA4;
 extern u8 trackPointIndexByCell[];
 extern Hist trackPointTable[];
-extern Msg D_801C7D30[];
+extern Msg trackCellData[];
 extern Eight D_8031445C[];
 extern u8 *trackInfo;
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, s32, s32, f32, s32, f32, s32, s32, s32, f32, f32, f32);
@@ -26,7 +26,7 @@ void playMenuSound(s32);
 u8 getPieceFacing(u16);
 void updateBoardCamera(u16);
 void applyTrackDirection(u8);
-void func_801BFA1C(s32, s32);
+void spawnTrackPointObjects(s32, s32);
 
 /* Places a piece on the grid at the selected spot for playerId: creates its object, records it, and advances the cursor in the footprint direction; a removal request clears the last placement instead. */ u8 func_80193A50(u16 playerId) {
     u8 pad[0x40];
@@ -38,19 +38,19 @@ void func_801BFA1C(s32, s32);
     applyTrackDirection(getPieceFacing(playerId));
     if (btnPlayPressed[playerId].a == 1 && btnPlayPressed[playerId].b == 0) {
         if (blockDirection != 4) {
-            D_801C7D30[blockPos.idx].a = 0;
-            D_801C7D30[blockPos.idx].b = result = 1;
-            D_801C7D30[blockPos.idx].p = &D_8031445C[blockPos.z];
-            newObj = objCreate(0, 0, 2, 0, 0x5A, 0xFF, &D_801C7D30[blockPos.idx], 0, 0, blockPos.x * 400.0f * 0.5f, 0, blockPos.y * 400.0f * 0.5f, 0, 0, 0, 0.5f, 0.5f, 0.5f);
+            trackCellData[blockPos.idx].a = 0;
+            trackCellData[blockPos.idx].b = result = 1;
+            trackCellData[blockPos.idx].p = &D_8031445C[blockPos.z];
+            newObj = objCreate(0, 0, 2, 0, 0x5A, 0xFF, &trackCellData[blockPos.idx], 0, 0, blockPos.x * 400.0f * 0.5f, 0, blockPos.y * 400.0f * 0.5f, 0, 0, 0, 0.5f, 0.5f, 0.5f);
             D_8011F2F4[newObj].v |= 8;
-            D_801C6BE0[blockPos.idx] = newObj;
+            trackCellObjIds[blockPos.idx] = newObj;
             trackPointIndexByCell[blockPos.idx] = trackInfo[2];
             trackPointTable[trackInfo[2]].a = blockDirection;
             trackPointTable[trackInfo[2]].b = 0;
             trackPointTable[trackInfo[2]].c = blockPos.x;
             trackPointTable[trackInfo[2]].d = blockPos.y;
             trackPointTable[trackInfo[2]].e = blockPos.z;
-            func_801BFA1C(0, 0);
+            spawnTrackPointObjects(0, 0);
             trackInfo[2] = result;
             trackPointEntryCount++;
             cursorX = blockPos.x + trackStepX;
@@ -81,7 +81,7 @@ void func_801BFA1C(s32, s32);
                 }
             }
             D_801C7AB8 = 4;
-            D_801C7078 = cursorX + cursorY * 24;
+            cursorCellIndex = cursorX + cursorY * 24;
             result = 9;
             D_801C5EA4 = 0;
             playMenuSound(0x40);

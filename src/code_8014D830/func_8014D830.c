@@ -17,10 +17,10 @@ void updateLiftPlatformHeightInverted();
 void updateBlinkLights();
 s32 objCreate(u8, u8, u8, u16, u8, u8, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-void func_8014D830(void) {
-    s32 i;
-    for (i = 0; i < 6; i++) {
-        objCreate(0, 0, 2, 0, 0x53, 0x96, (void *)(D_8016B880 + i * 16), (s32)advanceRacerCounter, (s32)appendPlayerTileDl, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+/* Spawns the stage 2 racer and pickup objects, the lift platforms and their sub-parts, and the moving platform and blinking light objects. */ void func_8014D830(void) {
+    s32 idx;
+    for (idx = 0; idx < 6; idx++) {
+        objCreate(0, 0, 2, 0, 0x53, 0x96, (void *)(D_8016B880 + idx * 16), (s32)advanceRacerCounter, (s32)appendPlayerTileDl, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     }
     objCreate(0, 0, 2, 0, 0x51, 0xff, (void *)D_8016B8E0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0, 2, 0, 0x51, 0xff, (void *)(D_8016B8E0 + 0x10), 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);

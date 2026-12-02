@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s16 gameState;
 
-void func_80025DAC(void) {
+/* Puts the game into the pre-race countdown state (gameState = 0x384). */ void func_80025DAC(void) {
     gameState = 0x384;
 }
 

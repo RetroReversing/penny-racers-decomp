@@ -16,7 +16,7 @@ void appendRacerSlotOffsetGfx();
 void advancePlayerSlotPhaseSlowDup2();
 void drawRacerHud();
 
-void func_801545E0(void)
+/* Creates the fixed set of lift, racer and timer objects placed for the water stage. */ void func_801545E0(void)
 {
     objCreate(0, 20, 2, 0, 0x51, 0xff, D_8016D2C8[0], updateRacerBob, 0, 0.0f, -4.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 21, 2, 0, 0x51, 0xff, D_8016D2C8[1], updateRacerBob, 0, 0.0f, -4.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);

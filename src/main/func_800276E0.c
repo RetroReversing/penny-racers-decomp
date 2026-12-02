@@ -44,7 +44,7 @@ void alLink(ALLink *, ALLink *);
 void alUnlink(ALLink *);
 void updateSeqChannels(void);
 u32 osAiGetLength(void);
-u32 func_80039640(void);
+u32 osAiGetStatus(void);
 
 /* Audio thread: builds the audio command list each frame, hands it to the RSP task queue, and recycles DMA buffers. */
 void func_800276E0(void *arg)
@@ -88,7 +88,7 @@ void func_800276E0(void *arg)
         osRecvMesg(&auMsgQ, (OSMesg *)&msgType, 1);
         switch (*msgType) {
         case 1:
-            if ((s32)func_80039640() < 0) {
+            if ((s32)osAiGetStatus() < 0) {
                 restart = 0;
                 continue;
             }

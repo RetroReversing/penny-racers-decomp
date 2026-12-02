@@ -79,20 +79,21 @@ void gfxDrawText(Gfx **, s32, u16, s32, u8 *, u16 *, s32, u8 *, s32, s32, s32, s
 void drawHexNumber(Gfx **, s32, s32, s32, s32, s32);
 #define D(x, y, s, id) gfxDrawSprite(gfxp, x, y, s, id)
 
-void func_8020F354(Gfx **gfxp, u16 id) {
-    Ob11 *obj;
-    s32 i;
-    s32 j;
-    s32 v;
-    s16 y;
-    u16 *src;
+/* Draws the selection menu: the static labels, the eight selectable rows with their names and highlight colours, the car side highlights, and the hex counters. */
+void func_8020F354(Gfx **gfxp, u16 objIndex) {
+    Ob11 *menuObj;
+    s32 row;
+    s32 col;
+    s32 nameIdx;
+    s16 rowY;
+    u16 *glyphSrc;
     u8 r1, g1, b1;
     u8 r2, g2, b2;
 
-    obj = &D_8011F2F0[id];
-    switch (obj->state) {
+    menuObj = &D_8011F2F0[objIndex];
+    switch (menuObj->state) {
     case 0:
-        obj->state = 16;
+        menuObj->state = 16;
         break;
     case 16:
         gfxSetup2DState(gfxp);
@@ -112,42 +113,42 @@ void func_8020F354(Gfx **gfxp, u16 id) {
         D(0x6F, 0xB0, 6, 0x20);
         D(0x55, 0xB4, 6, 0x21);
         D(0x20, 0xB5, 6, 0x1A);
-        for (i = 0; i < 13; i++) {
-            D((s16)(i * 8 + 4), 0x7C, 6, 0x19);
+        for (row = 0; row < 13; row++) {
+            D((s16)(row * 8 + 4), 0x7C, 6, 0x19);
         }
         D(0x16, 0x71, 0xB, carClassIndex + 0x43);
-        for (i = 0; i < 8; i++) {
-            y = i * 23 + 0x12;
-            D(0x78, y, 6, 4);
-            D(0xCE, y, 6, 5);
-            D(0x120, y, 6, 6);
-            j = 0x80;
-            if (selectionMenu.cur == i) {
-                j = obj->model == 0x10 ? 0xFF : 0x80;
+        for (row = 0; row < 8; row++) {
+            rowY = row * 23 + 0x12;
+            D(0x78, rowY, 6, 4);
+            D(0xCE, rowY, 6, 5);
+            D(0x120, rowY, 6, 6);
+            col = 0x80;
+            if (selectionMenu.cur == row) {
+                col = menuObj->model == 0x10 ? 0xFF : 0x80;
             }
-            gfxSetPrimColor(gfxp, (u16)j, (u16)j, (u16)j, 0xFF);
-            y = i * 23 + 0x13;
-            D(0x8F, y, 6, D_8021B3E0[i]);
+            gfxSetPrimColor(gfxp, (u16)col, (u16)col, (u16)col, 0xFF);
+            rowY = row * 23 + 0x13;
+            D(0x8F, rowY, 6, D_8021B3E0[row]);
             gfxSetPrimAlpha(gfxp, 0xFF);
-            D(0x7B, y, 6, D_8021B3E8[i]);
-            v = (randomSequenceTable + selectionMenu.slot)->t[i][selectionMenu.col[i] + 2];
-            if (i == 0) {
-                for (j = 0; j < 8; j++) {
-                    nameBuffer[j] = carSlotRowBuf[selectionMenu.slot][v][j];
+            D(0x7B, rowY, 6, D_8021B3E8[row]);
+            nameIdx = (randomSequenceTable + selectionMenu.slot)->t[row][selectionMenu.col[row] + 2];
+            if (row == 0) {
+                for (col = 0; col < 8; col++) {
+                    nameBuffer[col] = carSlotRowBuf[selectionMenu.slot][nameIdx][col];
                 }
             } else {
-                j = 0x87;
-                if (v != 0x5A) {
-                    j = D_8021B3F0[i] + v;
+                col = 0x87;
+                if (nameIdx != 0x5A) {
+                    col = D_8021B3F0[row] + nameIdx;
                 }
-                src = sHexGlyphs[j];
-                j = 0;
+                glyphSrc = sHexGlyphs[col];
+                col = 0;
                 do {
-                    nameBuffer[j] = src[j];
-                } while (src[j++] != 0xFFFF);
+                    nameBuffer[col] = glyphSrc[col];
+                } while (glyphSrc[col++] != 0xFFFF);
             }
             nameBuffer[8] = 0xFFFF;
-            gfxDrawText(gfxp, 0xD5, i * 23 + 0x16, 0xA, D_801D4390, nameBuffer, 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
+            gfxDrawText(gfxp, 0xD5, row * 23 + 0x16, 0xA, D_801D4390, nameBuffer, 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
         }
         r1 = 0x80;
         g1 = 0x80;
@@ -155,7 +156,7 @@ void func_8020F354(Gfx **gfxp, u16 id) {
         r2 = 0x80;
         g2 = 0x80;
         b2 = 0x80;
-        if (obj->model == 0x20) {
+        if (menuObj->model == 0x20) {
             if (selectionMenu.side == 0) {
                 r1 = D_8021F260[0];
                 g1 = D_8021F260[1];
@@ -171,7 +172,7 @@ void func_8020F354(Gfx **gfxp, u16 id) {
         gfxSetPrimColor(gfxp, r2, g2, b2, 0xFF);
         D(0xA3, 0xCD, 6, 0x18);
         gfxSetPrimAlpha(gfxp, 0xFF);
-        if (obj->model == 0x10) {
+        if (menuObj->model == 0x10) {
             gfxSetPrimColor(gfxp, D_8021F260[0], D_8021F260[1], D_8021F260[2], 0xFF);
             if ((selectionMenu.flags >> 6) & 1) {
                 D(0x124, selectionMenu.cur * 23 + 0x13, 6, 2);
@@ -191,4 +192,3 @@ void func_8020F354(Gfx **gfxp, u16 id) {
         break;
     }
 }
-

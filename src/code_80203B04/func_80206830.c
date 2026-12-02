@@ -2,11 +2,11 @@
 #line 1 "func.c"
 extern u8 menuArrowAlpha;
 
-void func_80206830(void) {
-    s32 temp_v0;
+/* Lowers the menu arrow's alpha by 8 for one fade step. */ void func_80206830(void) {
+    s32 alpha;
 
-    temp_v0 = menuArrowAlpha;
-    temp_v0 -= 8;
-    menuArrowAlpha = temp_v0;
+    alpha = menuArrowAlpha;
+    alpha -= 8;
+    menuArrowAlpha = alpha;
 }
 

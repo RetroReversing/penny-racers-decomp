@@ -17,12 +17,13 @@ extern u16 hudSlotIndex;
 extern f32 func_80033640(f32);
 extern f32 func_80032320(f32);
 
+/* Moves the board camera from the pad (yaw, pitch, zoom, pan) and stores its eye position in the saved pose. */
 void func_8019F7C0(u16 id) {
-    s32 n;
-    s32 k;
-    u32 a;
-    f32 t;
-    f32 u;
+    s32 poseIndex;
+    s32 poseOffset;
+    u32 held;
+    f32 horizontalDist;
+    f32 verticalDist;
 
     if (D_801C57C9 == 0) {
         if (D_8011F2F0[hudSlotIndex].state != 0x14) {
@@ -64,10 +65,10 @@ void func_8019F7C0(u16 id) {
             }
         }
     } else if (D_8011F2F0[hudSlotIndex].state != 0x14) {
-        a = D_801E9980[id].w20;
-        if (a != 0 && D_801E9980[id].w24 == 0 && D_801E9980[id].w18 == 0 && D_801E9980[id].w1C == 0) {
+        held = D_801E9980[id].w20;
+        if (held != 0 && D_801E9980[id].w24 == 0 && D_801E9980[id].w18 == 0 && D_801E9980[id].w1C == 0) {
             if (1000.0f < D_801C6BC0.dist) {
-                if (a > 0x14) {
+                if (held > 0x14) {
                     D_801C6BC0.dist -= 20.0f;
                 } else {
                     D_801C6BC0.dist -= 5.0f;
@@ -78,10 +79,10 @@ void func_8019F7C0(u16 id) {
                 }
             }
         }
-        a = D_801E9980[id].w24;
-        if (a != 0 && D_801E9980[id].w20 == 0 && D_801E9980[id].w18 == 0 && D_801E9980[id].w1C == 0) {
+        held = D_801E9980[id].w24;
+        if (held != 0 && D_801E9980[id].w20 == 0 && D_801E9980[id].w18 == 0 && D_801E9980[id].w1C == 0) {
             if (D_801C6BC0.dist < 5000.0f) {
-                if (a > 0x14) {
+                if (held > 0x14) {
                     D_801C6BC0.dist += 20.0f;
                 } else {
                     D_801C6BC0.dist += 5.0f;
@@ -98,7 +99,7 @@ void func_8019F7C0(u16 id) {
             }
         }
     }
-    n = sRowBoard.f210C;
+    poseIndex = sRowBoard.f210C;
     if (D_801C6BC0.dist == 5000.0f) {
         if (D_801C6BC0.x != 11.5f) {
             if (D_801C57C0 == 0.0f) {
@@ -129,9 +130,9 @@ void func_8019F7C0(u16 id) {
         if (D_801C6B40 < 30) {
             D_801C6B40++;
         }
-        savedPoses[n].d = D_801C6BC0.x * 400.0f * 0.5f;
-        savedPoses[n].e = 0.0f;
-        savedPoses[n].f = D_801C6BC0.y * 400.0f * 0.5f;
+        savedPoses[poseIndex].d = D_801C6BC0.x * 400.0f * 0.5f;
+        savedPoses[poseIndex].e = 0.0f;
+        savedPoses[poseIndex].f = D_801C6BC0.y * 400.0f * 0.5f;
     } else {
         if (D_801C57C8 != 1) {
             D_801C6BC0.x = cursorX;
@@ -167,20 +168,20 @@ void func_8019F7C0(u16 id) {
             D_801C6B40++;
         }
         if (D_801C57C8 == 1) {
-            savedPoses[n].d = D_801C6BC0.x * 400.0f * 0.5f;
-            savedPoses[n].e = 0.0f;
-            savedPoses[n].f = D_801C6BC0.y * 400.0f * 0.5f;
+            savedPoses[poseIndex].d = D_801C6BC0.x * 400.0f * 0.5f;
+            savedPoses[poseIndex].e = 0.0f;
+            savedPoses[poseIndex].f = D_801C6BC0.y * 400.0f * 0.5f;
         } else {
-            savedPoses[n].d = cursorX * 400.0f * 0.5f;
-            savedPoses[n].e = 0.0f;
-            savedPoses[n].f = cursorY * 400.0f * 0.5f;
+            savedPoses[poseIndex].d = cursorX * 400.0f * 0.5f;
+            savedPoses[poseIndex].e = 0.0f;
+            savedPoses[poseIndex].f = cursorY * 400.0f * 0.5f;
         }
     }
-    k = n * 36;
-    t = func_80033640(D_801C6BC0.yaw * 3.14159265f / 180.0f) * D_801C6BC0.dist;
-    *(f32 *)((u8 *)savedPoses + k + 0) = t - func_80033640(D_801C6BC0.yaw * 3.14159265f / 180.0f) * func_80033640(D_801C6BC0.pitch * 3.14159265f / 180.0f) * D_801C6BC0.dist + *(f32 *)((u8 *)savedPoses + k + 12);
-    *(f32 *)((u8 *)savedPoses + k + 4) = func_80033640(D_801C6BC0.pitch * 3.14159265f / 180.0f) * D_801C6BC0.dist + *(f32 *)((u8 *)savedPoses + k + 16);
-    u = func_80032320(D_801C6BC0.yaw * 3.14159265f / 180.0f) * D_801C6BC0.dist;
-    *(f32 *)((u8 *)savedPoses + k + 8) = u - func_80032320(D_801C6BC0.yaw * 3.14159265f / 180.0f) * func_80033640(D_801C6BC0.pitch * 3.14159265f / 180.0f) * D_801C6BC0.dist + *(f32 *)((u8 *)savedPoses + k + 20);
+    poseOffset = poseIndex * 36;
+    horizontalDist = func_80033640(D_801C6BC0.yaw * 3.14159265f / 180.0f) * D_801C6BC0.dist;
+    *(f32 *)((u8 *)savedPoses + poseOffset + 0) = horizontalDist - func_80033640(D_801C6BC0.yaw * 3.14159265f / 180.0f) * func_80033640(D_801C6BC0.pitch * 3.14159265f / 180.0f) * D_801C6BC0.dist + *(f32 *)((u8 *)savedPoses + poseOffset + 12);
+    *(f32 *)((u8 *)savedPoses + poseOffset + 4) = func_80033640(D_801C6BC0.pitch * 3.14159265f / 180.0f) * D_801C6BC0.dist + *(f32 *)((u8 *)savedPoses + poseOffset + 16);
+    verticalDist = func_80032320(D_801C6BC0.yaw * 3.14159265f / 180.0f) * D_801C6BC0.dist;
+    *(f32 *)((u8 *)savedPoses + poseOffset + 8) = verticalDist - func_80032320(D_801C6BC0.yaw * 3.14159265f / 180.0f) * func_80033640(D_801C6BC0.pitch * 3.14159265f / 180.0f) * D_801C6BC0.dist + *(f32 *)((u8 *)savedPoses + poseOffset + 20);
 }
 

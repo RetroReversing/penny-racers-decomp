@@ -29,7 +29,7 @@ u8 remapRowFlag(u8);
 u8 getNoticeKind(u16);
 void loadNameBuffer(u16, s32);
 
-void func_80145A6C(Gfx_ **gfxp, u16 id) {
+/* Draws the menu frame and rows for the current menu state: score rows, pick lists of names, and the selection arrows. */ void func_80145A6C(Gfx_ **gfxp, u16 id) {
     Rec *rec = &D_8011F2F0[id];
     s32 i;
     s32 j;

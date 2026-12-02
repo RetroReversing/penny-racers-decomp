@@ -14,7 +14,7 @@ s32 __osDisableInt();
 s32 osRestoreIntMask();
 s32 __osDequeueThread();
 extern OSThread *allThreads;
-extern OSThread *runningThread;
+extern OSThread *__osRunningThread;
 
 void osDestroyThread(OSThread *thread)
 {
@@ -27,7 +27,7 @@ void osDestroyThread(OSThread *thread)
   savedMask = __osDisableInt();
   if (thread == NULL)
   {
-    target = runningThread;
+    target = __osRunningThread;
   }
   else if (thread->state != 1)
   {
@@ -59,7 +59,7 @@ walk:
     } while (node != NULL);
   }
 done:
-  if (target == runningThread)
+  if (target == __osRunningThread)
   {
     func_8003E894();
   }

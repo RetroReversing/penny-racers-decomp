@@ -28,8 +28,8 @@ extern u16 D_8018A26E[];
 extern u16 D_80190C90;
 extern void updateSlideOutBanner();
 extern void drawRacerIcon();
-extern void func_80135C64();
-extern void func_80136A28();
+extern void updateResultRowState();
+extern void drawResultRow();
 extern void stopStageSound();
 extern void func_801D65BC();
 extern s16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *,
@@ -38,9 +38,9 @@ extern s16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *,
 #define SPAWN(z) objCreate(0, D_8011F2F0[arg0].player, 3, 0, 0x82, 0, 0, updateSlideOutBanner, drawRacerIcon, \
                                0.0f, 0.0f, z, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f)
 
-void func_80135544(u16 arg0)
+/* Runs one racer's result row: spawns the banner, waits for its timer, slides the row out, then spawns the next result object. */ void func_80135544(u16 arg0)
 {
-    s32 i;
+    s32 slot;
     u16 id;
 
     switch (D_8011F2F0[arg0].state) {
@@ -65,11 +65,11 @@ void func_80135544(u16 arg0)
         D_8011F2F0[arg0].timer = (u16) ((u32) D_8011F2F0[arg0].timer + 1);
         if ((u16) (u32) D_8011F2F0[arg0].timer > D_80183B4C[D_8011F2F0[arg0].player]) {
             D_8011F2F0[arg0].state = 2;
-            for (i = 0; i < 4; i++) {
-                if (sCars[D_8011F2F0[arg0].player].slots[i].snd != -1) {
-                    stopStageSound(sCars[D_8011F2F0[arg0].player].slots[i].snd);
+            for (slot = 0; slot < 4; slot++) {
+                if (sCars[D_8011F2F0[arg0].player].slots[slot].snd != -1) {
+                    stopStageSound(sCars[D_8011F2F0[arg0].player].slots[slot].snd);
                 }
-                sCars[D_8011F2F0[arg0].player].slots[i].snd = -1;
+                sCars[D_8011F2F0[arg0].player].slots[slot].snd = -1;
             }
             if (sRowBoard.laps == D_80167E60 && D_80183B50 == 0) {
                 func_801D65BC(5);
@@ -92,7 +92,7 @@ void func_80135544(u16 arg0)
             D_8011F2F0[D_80190C90].unkD = 2;
         }
         D_8018A26E[D_8011F2F0[arg0].player] =
-            objCreate(0, D_8011F2F0[arg0].player, 3, 0, 0x80, 0, 0, func_80135C64, func_80136A28,
+            objCreate(0, D_8011F2F0[arg0].player, 3, 0, 0x80, 0, 0, updateResultRowState, drawResultRow,
                           0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
         break;
     }

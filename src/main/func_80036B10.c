@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80036B10(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/* Initialises a new audio filter block: sets its link fields to zero, stores the two arguments at offsets 4, 8 and 0x10, and clears the 16-bit fields at 0xC and 0xE. */ void func_80036B10(void *filter, s32 arg1, s32 arg2, s32 arg3) {
+    M2C_FIELD(filter, s32 *, 0) = 0;
+    M2C_FIELD(filter, s32 *, 4) = arg1;
+    M2C_FIELD(filter, s32 *, 8) = arg2;
+    M2C_FIELD(filter, s16 *, 0xC) = 0;
+    M2C_FIELD(filter, s16 *, 0xE) = 0;
+    M2C_FIELD(filter, s32 *, 0x10) = arg3;
 }
 

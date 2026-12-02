@@ -12,7 +12,7 @@ extern u8 D_801F18EB;
 extern u8 D_801F18EC;
 extern u8 D_801F18ED;
 
-extern u8 D_801E87E5;
+extern u8 recordPlayer;
 extern u8 sCarSlots[];
 extern u8 D_800DA26A[];
 extern u8 padInputBase[];
@@ -44,7 +44,7 @@ void debugPrintf();
     D_801F18EA = ((u16 *) (D_800DA26A + 0xA3E))[5];
     D_801F18EB = ((u16 *) (D_800DA26A + 0xA3E))[6];
     D_801F18EC = ((u16 *) (D_800DA26A + 0xA3E))[7];
-    D_801F18ED = D_800DA26A[0xBA8 + *(u16 *) &sCarSlots[D_801E87E5 * 0x178]];
+    D_801F18ED = D_800DA26A[0xBA8 + *(u16 *) &sCarSlots[recordPlayer * 0x178]];
     firstByte = padInputBase[srcPos];
     secondByte = D_801E9D81[srcPos];
     dstPos = 0xE;

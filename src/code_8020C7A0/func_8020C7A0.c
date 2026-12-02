@@ -5,10 +5,10 @@ extern char D_400E00[];
 extern char D_8030BD90[];
 extern char carouselSelected[];
 extern s32 D_8021AFDC;
-extern s8 D_8021B068;
+extern s8 menuLocked;
 extern s8 menuArrowStarted;
-extern s32 D_8021B300;
-extern s32 D_8021B304;
+extern s32 menuScrollDir;
+extern s32 menuScrollPos;
 extern s16 D_8021E110;
 extern s8 D_8021F260[];
 void dmaRomToRam();
@@ -16,9 +16,9 @@ s16 objCreate();
 void createSceneObjects();
 void setScreenTransition();
 void updateMenuLabelPtr();
-void func_8020E7AC();
-void func_8020CAF4();
-void func_8020D1AC();
+void initMenuLabelState();
+void updateTrackSelectMenu();
+void drawMenuScene();
 void updateMenuArrowOffset();
 void drawCenteredLabel();
 
@@ -28,9 +28,9 @@ void drawCenteredLabel();
 
     dmaRomToRam(D_3ED8F0, D_8030BD90, D_400E00 - D_3ED8F0);
     createSceneObjects();
-    D_8021B304 = 0;
-    D_8021B300 = 0;
-    func_8020E7AC();
+    menuScrollPos = 0;
+    menuScrollDir = 0;
+    initMenuLabelState();
     updateMenuLabelPtr();
     slot = 0;
     do {
@@ -38,10 +38,10 @@ void drawCenteredLabel();
         slot++;
     } while (((u32)(slot & 0xFF)) < 4U);
     if (D_8021AFDC == 0x18) {
-        D_8021B068 = 0;
+        menuLocked = 0;
     }
     setScreenTransition(1, 6, 0, 0, 0);
-    objCreate(0, 0, 3, 0, 0x40, 0, 0, func_8020CAF4, func_8020D1AC, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    objCreate(0, 0, 3, 0, 0x40, 0, 0, updateTrackSelectMenu, drawMenuScene, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8021E110 = objCreate(0, 0, 3, 0, 0x41, 0, 0, updateMenuArrowOffset, drawCenteredLabel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8021F260[0] = 0;
     D_8021F260[1] = 0;

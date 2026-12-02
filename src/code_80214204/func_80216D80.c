@@ -73,16 +73,17 @@ void drawPanelFrame(Gfx **, s32, s32, s32, s32, u8 *, u8 *);
 void gfxDrawText(Gfx **, s32, s32, s32, u8 *, u8 *, s32, u8 *, s32, s32, s32, s32);
 #define D(x, y, id) gfxDrawSprite(gfxp, x, y, 0xA, id)
 
-void func_80216D80(Gfx **gfxp, u16 id) {
+/* Draws the board-slide menu panels for the object's state bits: 1 = record panel, 2 = top menu list, 4 = lower menu list, and 0x41 = the text panel. */
+void func_80216D80(Gfx **gfxp, u16 objIndex) {
     Ob9 *obj;
-    s32 i;
-    s32 k;
-    s16 y;
-    u8 r;
-    u8 g;
-    u8 b;
+    s32 row;
+    s32 slotId;
+    s16 rowY;
+    u8 red;
+    u8 green;
+    u8 blue;
 
-    obj = &D_8011F2F0[id];
+    obj = &D_8011F2F0[objIndex];
     gfxSetup2DState(gfxp);
     if (obj->state & 1) {
         gfxSetPrimAlpha(gfxp, 0xC0);
@@ -92,24 +93,24 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         D(0xD8, 0x8B, 0x1A);
         gfxSetPrimAlpha(gfxp, 0xFF);
         D(0x4B, 0x42, 0xC);
-        r = boardSlideRecord;
-        g = 0x7F;
-        b = 0x7F;
+        red = boardSlideRecord;
+        green = 0x7F;
+        blue = 0x7F;
         switch (D_80190CA8) {
         case 1:
-            g = boardSlideRecord;
-            r = 0x7F;
+            green = boardSlideRecord;
+            red = 0x7F;
             break;
         case 2:
-            b = boardSlideRecord;
-            r = 0x7F;
+            blue = boardSlideRecord;
+            red = 0x7F;
             break;
         }
-        gfxSetPrimColor(gfxp, r, r, r, 0xFF);
+        gfxSetPrimColor(gfxp, red, red, red, 0xFF);
         D(0x4B, 0x54, 9);
-        gfxSetPrimColor(gfxp, g, g, g, 0xFF);
+        gfxSetPrimColor(gfxp, green, green, green, 0xFF);
         D(0x4B, 0x66, 0xA);
-        gfxSetPrimColor(gfxp, b, b, b, 0xFF);
+        gfxSetPrimColor(gfxp, blue, blue, blue, 0xFF);
         D(0x4B, 0x78, 0xB);
         gfxSetPrimAlpha(gfxp, 0xFF);
     }
@@ -122,19 +123,19 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         gfxSetPrimColor(gfxp, boardSlideRecord, boardSlideRecord, boardSlideRecord, 0xFF);
         D(0x7D, 0x54, 0x2B);
         gfxSetPrimAlpha(gfxp, 0xFF);
-        for (i = 0; i < 5; i++) {
-            k = menuSlotMap[boardSlideMode + i];
-            if (k != 0xFF) {
-                if (k < 8) {
-                    D(0xAD, (s16)(i * 18 + 0x63), 7);
+        for (row = 0; row < 5; row++) {
+            slotId = menuSlotMap[boardSlideMode + row];
+            if (slotId != 0xFF) {
+                if (slotId < 8) {
+                    D(0xAD, (s16)(row * 18 + 0x63), 7);
                 } else {
-                    k -= 8;
-                    if (D_80190CB2 & D_8021B690[k]) {
-                        D(0xDE, (s16)(i * 18 + 0x68), 0x2D);
+                    slotId -= 8;
+                    if (D_80190CB2 & D_8021B690[slotId]) {
+                        D(0xDE, (s16)(row * 18 + 0x68), 0x2D);
                     }
-                    D(0xAD, (s16)(i * 18 + 0x63), 8);
+                    D(0xAD, (s16)(row * 18 + 0x63), 8);
                 }
-                D(0xD3, (s16)(i * 18 + 0x63), k + 0x21);
+                D(0xD3, (s16)(row * 18 + 0x63), slotId + 0x21);
             }
         }
         if (D_80190CAE & 0xF0) {
@@ -156,14 +157,14 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         gfxSetPrimColor(gfxp, boardSlideRecord, boardSlideRecord, boardSlideRecord, 0xFF);
         D(0x7D, 0x66, 0x2B);
         gfxSetPrimAlpha(gfxp, 0xFF);
-        for (i = 0; i < 5; i++) {
-            k = menuSlotMap[boardSlideMode + i];
-            if (k != 0xFF) {
-                y = i * 18 + 0x75;
-                D(0xAD, y, 8);
-                D(0xD3, y, k + 0x21);
-                if (D_80190CB2 & D_8021B690[k]) {
-                    D(0xDE, (s16)(i * 18 + 0x7A), 0x2D);
+        for (row = 0; row < 5; row++) {
+            slotId = menuSlotMap[boardSlideMode + row];
+            if (slotId != 0xFF) {
+                rowY = row * 18 + 0x75;
+                D(0xAD, rowY, 8);
+                D(0xD3, rowY, slotId + 0x21);
+                if (D_80190CB2 & D_8021B690[slotId]) {
+                    D(0xDE, (s16)(row * 18 + 0x7A), 0x2D);
                 }
             }
         }
@@ -176,4 +177,3 @@ void func_80216D80(Gfx **gfxp, u16 id) {
         gfxDrawText(gfxp, 0x28, 0x64, 0xA, D_801D4390, D_802036BC, 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
     }
 }
-

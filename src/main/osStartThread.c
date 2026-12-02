@@ -4049,7 +4049,7 @@ extern void __osTimerInterrupt(void);
 extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
-extern OSThread *runningThread;
+extern OSThread *__osRunningThread;
 extern OSThread *__osActiveQueue;
 extern OSThread *__osFaultedThread;
 extern OSThread *__osRunQueue;
@@ -4101,10 +4101,10 @@ extern int __osDpDeviceBusy(void);
 
     }
 
-    if (runningThread == 0 ) {
+    if (__osRunningThread == 0 ) {
         func_8003E894();
-    } else if (runningThread->priority < __osRunQueue->priority) {
-        runningThread->state = (1 << 1) ;
+    } else if (__osRunningThread->priority < __osRunQueue->priority) {
+        __osRunningThread->state = (1 << 1) ;
         func_8003E734(&__osRunQueue);
     }
 

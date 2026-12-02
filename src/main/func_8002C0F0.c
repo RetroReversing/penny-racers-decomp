@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_8002C0F0(void *arg0, s32 arg1) {
-    return M2C_FIELD((((arg1 & 0xFF) * 0x10) + M2C_FIELD(arg0, s32 *, 0x60)), u8 *, 8);
+/* Returns the priority byte of one sequence channel, read from its 16-byte record in the table at offset 0x60. */ u8 func_8002C0F0(void *seqp, s32 channel) {
+    return M2C_FIELD((((channel & 0xFF) * 0x10) + M2C_FIELD(seqp, s32 *, 0x60)), u8 *, 8);
 }
 

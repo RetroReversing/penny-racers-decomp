@@ -22,7 +22,7 @@ typedef struct {
 } Obj;
 extern Obj D_8011F2F0[];
 extern f64 D_800E1E70;
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 extern u16 objListHead;
 
 /* Walks the object list. For each object in state 2 with an animation track, sets its
@@ -49,5 +49,5 @@ void func_800E067C(void)
             }
         }
         objIdx = D_8011F2F0[objIdx].next;
-    } while (objIdx != 0xFFFF && objIdx >= D_80233EC0);
+    } while (objIdx != 0xFFFF && objIdx >= menuFirstObjId);
 }

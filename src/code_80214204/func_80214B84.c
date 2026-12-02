@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80214B84(void) {
+/* Scene step placeholder for the sound options screen: does nothing. */ void func_80214B84(void) {
 
 }
 

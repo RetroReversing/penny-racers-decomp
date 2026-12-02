@@ -84,12 +84,13 @@ void gfxDrawText(Gfx **, s32, s32, s32, u8 *, u16 *, s32, u8 *, s32, s32, s32, s
     if (menuArrowAlpha.row == k) { gfxSetPrimColor(gfxp, D_8021F260[0], D_8021F260[1], D_8021F260[2], D_8021F260[3]); } else { gfxSetPrimColor(gfxp, 0x64, 0x64, 0x64, 0xFF); }
 #define ROW(y) \
     D(0x48, y, 5); \
-    for (i = 0; i < 5; i++) { D(i * 32 + 0x50, y, 6); } \
+    for (col = 0; col < 5; col++) { D(col * 32 + 0x50, y, 6); } \
     D(0xF0, y, 7)
 
+/* Draws the main menu for object `id`: the background, the three option rows with their highlighted choices, and the slot arrows. */
 void func_80207440(Gfx **gfxp, u16 id) {
-    u8 i;
-    s32 n;
+    u8 col;
+    s32 textW;
 
     switch (D_8011F2F0[id].state) {
     case 0:
@@ -120,26 +121,26 @@ void func_80207440(Gfx **gfxp, u16 id) {
         switch (menuArrowAlpha.row) {
         case 3:
             HI(3);
-            n = textWidth(D_8021B0D0[menuArrowAlpha.c], 0xF);
-            T(n, 0xB4, D_8021B0D0[menuArrowAlpha.c]);
+            textW = textWidth(D_8021B0D0[menuArrowAlpha.c], 0xF);
+            T(textW, 0xB4, D_8021B0D0[menuArrowAlpha.c]);
         case 2:
             HI(2);
-            n = textWidth(D_8021B0F0[menuArrowAlpha.b], 0xF);
+            textW = textWidth(D_8021B0F0[menuArrowAlpha.b], 0xF);
             if (menuArrowAlpha.a == 0) {
-                T(n, 0x84, D_8021B0F0[menuArrowAlpha.b]);
+                T(textW, 0x84, D_8021B0F0[menuArrowAlpha.b]);
             }
-            n = textWidth(D_8021B0F8[menuArrowAlpha.b], 0xF);
+            textW = textWidth(D_8021B0F8[menuArrowAlpha.b], 0xF);
             if (menuArrowAlpha.a == 1) {
-                T(n, 0x84, D_8021B0F8[menuArrowAlpha.b]);
+                T(textW, 0x84, D_8021B0F8[menuArrowAlpha.b]);
             }
-            n = textWidth(D_8021B100[menuArrowAlpha.b], 0xF);
+            textW = textWidth(D_8021B100[menuArrowAlpha.b], 0xF);
             if (menuArrowAlpha.a >= 2 && menuArrowAlpha.a <= 3) {
-                T(n, 0x84, D_8021B100[menuArrowAlpha.b]);
+                T(textW, 0x84, D_8021B100[menuArrowAlpha.b]);
             }
         case 1:
             HI(1);
-            n = textWidth(D_8021B0E0[menuArrowAlpha.a], 0xF);
-            T(n, 0x54, D_8021B0E0[menuArrowAlpha.a]);
+            textW = textWidth(D_8021B0E0[menuArrowAlpha.a], 0xF);
+            T(textW, 0x54, D_8021B0E0[menuArrowAlpha.a]);
             break;
         }
         gfxSetPrimColor(gfxp, 0xFF, 0xFF, 0xFF, menuArrowAlpha.alpha);
@@ -150,4 +151,3 @@ void func_80207440(Gfx **gfxp, u16 id) {
         break;
     }
 }
-

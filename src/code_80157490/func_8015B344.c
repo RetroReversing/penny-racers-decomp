@@ -59,7 +59,7 @@ typedef struct { u8 b[16]; } Vtx;
 typedef struct { u8 a[8]; u8 l[16]; } Lights1;
 extern Slot playerSlots[];
 extern Gfx *D_800DE0E4;
-extern s32 D_80046834;
+extern s32 trailMtxIndex;
 extern Vtx D_80187D00[][14][16];
 extern Lights1 D_80189928;
 extern Gfx D_800E18A0[];
@@ -91,7 +91,7 @@ extern u8 menuPanelTex[];
         gSPSetLights1(D_800DE0E4++, D_80189928);
         gDPLoadTLUT_pal256((*gfxp)++, menuPanelTlut);
         for (i = 0; i < 13; i++) {
-            gSPVertex((*gfxp)++, &D_80187D00[D_80046834][i][0], 32, 0);
+            gSPVertex((*gfxp)++, &D_80187D00[trailMtxIndex][i][0], 32, 0);
             for (j = 0; j < 15; j++) {
                 if (j == 0 || j == 14 || i == 0 || i == 12) {
                     gDPLoadTextureTile_8b((*gfxp)++, menuPanelTex, 2, 272, 143, 0, 0, 19, 10, 0, 2, 2, 0, 0, 0, 0);

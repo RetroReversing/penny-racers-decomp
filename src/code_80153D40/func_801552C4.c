@@ -4,12 +4,12 @@ extern u8 D_8016D428[][16];
 extern u8 D_8023991C[];
 s32 objCreate(u8 arg0, u8 arg1, u8 arg2, u16 arg3, u8 arg4, u8 arg5, void *arg6, void *arg7, void *arg8, f32 arg9, f32 arg10, f32 arg11, f32 arg12, f32 arg13, f32 arg14, f32 arg15, f32 arg16, f32 arg17);
 void liftCopyFlags();
-void func_801552A4();
+void appendClearGeometryModeCommand();
 void bumpPlayerSlotCounterA();
 void appendPlayerSlotAltGfx();
 void pulseRacerTimerFlag();
 
-void func_801552C4(void)
+/* Creates the second fixed set of stage objects for the water stage, after spawnWaterStageObjects. */ void func_801552C4(void)
 {
     objCreate(0, 0, 2, 128, 0x51, 0xff, D_8016D428[0], liftCopyFlags, 0, 4.0f, 58.0f, 396.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0, 2, 128, 0x51, 0xff, D_8016D428[0], liftCopyFlags, 0, 4.0f, 58.0f, 204.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
@@ -22,10 +22,10 @@ void func_801552C4(void)
     objCreate(0, 18, 2, 128, 0x51, 0xff, D_8016D428[0x4], liftCopyFlags, 0, 1863.260009765625f, 325.0f, 664.3800048828125f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 2, 2, 128, 0x51, 0xff, D_8016D428[0x4], liftCopyFlags, 0, -1211.0f, 363.0f, 542.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 6, 2, 128, 0x51, 0xff, D_8016D428[0x5], liftCopyFlags, 0, -2476.7099609375f, 88.0f, 19.729999542236328f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 6, 2, 0, 0x51, 0x9b, D_8016D428[0x6], liftCopyFlags, func_801552A4, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 8, 2, 0, 0x51, 0x9b, D_8016D428[0x7], liftCopyFlags, func_801552A4, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 11, 2, 0, 0x51, 0x9b, D_8016D428[0x8], liftCopyFlags, func_801552A4, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 13, 2, 0, 0x51, 0x9b, D_8016D428[0x9], liftCopyFlags, func_801552A4, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 6, 2, 0, 0x51, 0x9b, D_8016D428[0x6], liftCopyFlags, appendClearGeometryModeCommand, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 8, 2, 0, 0x51, 0x9b, D_8016D428[0x7], liftCopyFlags, appendClearGeometryModeCommand, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 11, 2, 0, 0x51, 0x9b, D_8016D428[0x8], liftCopyFlags, appendClearGeometryModeCommand, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 13, 2, 0, 0x51, 0x9b, D_8016D428[0x9], liftCopyFlags, appendClearGeometryModeCommand, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 19, 2, 0, 0x51, 0xff, D_8016D428[0xA], bumpPlayerSlotCounterA, appendPlayerSlotAltGfx, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 6, 2, 0, 0x51, 0xff, D_8016D428[0xB], liftCopyFlags, 0, -2464.0f, 139.0f, 194.0f, 0.0f, 153.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 13, 2, 0, 0x51, 0xff, D_8016D428[0xB], liftCopyFlags, 0, 678.0f, 1.0f, -1267.0f, 0.0f, 90.0f, 0.0f, 1.0f, 1.0f, 1.0f);

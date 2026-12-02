@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80219CCC(void **arg0) {
-    void *temp_v1;
+/* Appends an RDP set-primitive-colour command with a yellow colour (R FF, G FF, B 00, A FF) at *gfxPtr and advances it. */ void func_80219CCC(void **gfxPtr) {
+    void *cmd;
 
-    temp_v1 = *arg0;
-    *arg0 = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xFA000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0xFFFF00FF;
+    cmd = *gfxPtr;
+    *gfxPtr = cmd + 8;
+    M2C_FIELD(cmd, s32 *, 0) = 0xFA000000;
+    M2C_FIELD(cmd, s32 *, 4) = 0xFFFF00FF;
 }
 

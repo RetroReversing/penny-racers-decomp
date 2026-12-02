@@ -85,70 +85,70 @@ void drawSpriteCell(Gfx **, u16, u16, u16, u8 *, u8 *, u8, s32, s32, s32, s32);
 void gfxDrawClippedTex4b(Gfx **, s16, s16, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, u8 *, u8 *);
 void drawNumberDigits(Gfx **, u16, u16, u16, u8 *, u8 *, u8, s32, s32, s32, s32, s32, s32, u16);
 
-void func_801337B0(Gfx **gfxp, u16 id) {
-    s32 i;
-    s32 n;
-    s32 x;
-    s32 y;
-    s32 kind;
+/* Draws one row of the results notice panel for objects of a given kind: a background, the animated counter, and the stat digits. Only runs on the last view. */
+void func_801337B0(Gfx **gfxp, u16 objIndex) {
+    s32 slot;
+    s32 phase;
+    s32 originX;
+    s32 originY;
+    s32 noticeKind;
 
     if (viewIndex == sRowBoard.views - 1) {
-        kind = D_8011F2F0[id].kind;
-        switch (kind) {
+        noticeKind = D_8011F2F0[objIndex].kind;
+        switch (noticeKind) {
         case 0:
-            x = 0;
-            y = 0;
+            originX = 0;
+            originY = 0;
             break;
         case 1:
-            x = 0x90;
-            y = 0;
+            originX = 0x90;
+            originY = 0;
             break;
         case 2:
-            x = 0;
-            y = 0x6C;
+            originX = 0;
+            originY = 0x6C;
             break;
         case 3:
-            x = 0x90;
-            y = 0x6C;
+            originX = 0x90;
+            originY = 0x6C;
             break;
         }
-        if (D_8011F2F0[id].state == 0) {
-            for (i = 0; i < 4; i++) {
-                D_80183BA4[i] = 1;
+        if (D_8011F2F0[objIndex].state == 0) {
+            for (slot = 0; slot < 4; slot++) {
+                D_80183BA4[slot] = 1;
             }
-            D_8011F2F0[id].state = 1;
+            D_8011F2F0[objIndex].state = 1;
         }
         gDma((*gfxp)++, 0x06000000, noticeBackgroundDl);
         gfxSetup2DState(gfxp);
-        gfxSetPrimAlpha(gfxp, D_8011F2F0[id].alpha);
-        if (D_80183BA4[kind] < D_8022AD04[kind].v && D_80183BA4[kind] < 4U && D_8022AFE9[kind].v != 5) {
-            D_80183BA4[kind] = D_8022AD05[kind].v;
+        gfxSetPrimAlpha(gfxp, D_8011F2F0[objIndex].alpha);
+        if (D_80183BA4[noticeKind] < D_8022AD04[noticeKind].v && D_80183BA4[noticeKind] < 4U && D_8022AFE9[noticeKind].v != 5) {
+            D_80183BA4[noticeKind] = D_8022AD05[noticeKind].v;
         }
-        n = D_80183BA4[kind];
-        if (n == 4) {
-            n = 0;
+        phase = D_80183BA4[noticeKind];
+        if (phase == 4) {
+            phase = 0;
         }
-        drawSpriteCell(gfxp, x + 0x28, y + 0x10, 0xA, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
-        drawSpriteCell(gfxp, x + 0x40, y + 0x10, 0xB, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
-        if (D_80183BA4[kind] == 4) {
-            gfxDrawClippedTex4b(gfxp, x + 0x5C, y + 0x11, 0, 0, 0x30, 0xA, 0x30, 0xA, 0x30, 0xA, 0, 0, 319, 239, D_80170F20, D_80171018);
+        drawSpriteCell(gfxp, originX + 0x28, originY + 0x10, 0xA, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
+        drawSpriteCell(gfxp, originX + 0x40, originY + 0x10, 0xB, D_801D51C8, D_801D5470, 0, 8, 0xC, 0x70, 0xC);
+        if (D_80183BA4[noticeKind] == 4) {
+            gfxDrawClippedTex4b(gfxp, originX + 0x5C, originY + 0x11, 0, 0, 0x30, 0xA, 0x30, 0xA, 0x30, 0xA, 0, 0, 319, 239, D_80170F20, D_80171018);
         } else {
-            gfxDrawClippedTex4b(gfxp, x + 0x5C, y + 0x12, 0, 0, 0x20, 8, 0x20, 8, 0x20, 8, 0, 0, 319, 239, D_8016ED50, D_8016EDD8);
-            drawNumberDigits(gfxp, x + 0x77, y + 0x12, 8, D_8016EE00, D_8016EF48, 0, 1, 0, 8, 8, 0x50, 8, n);
+            gfxDrawClippedTex4b(gfxp, originX + 0x5C, originY + 0x12, 0, 0, 0x20, 8, 0x20, 8, 0x20, 8, 0, 0, 319, 239, D_8016ED50, D_8016EDD8);
+            drawNumberDigits(gfxp, originX + 0x77, originY + 0x12, 8, D_8016EE00, D_8016EF48, 0, 1, 0, 8, 8, 0x50, 8, phase);
         }
-        drawNumberDigits(gfxp, x + 0x18, y + 0x10, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[kind].t[n].a);
-        drawNumberDigits(gfxp, x + 0x30, y + 0x10, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[kind].t[n].b);
-        drawNumberDigits(gfxp, x + 0x48, y + 0x10, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[kind].t[n].d);
-        if (D_8011F2F0[id].alpha < 0xAA) {
-            gfxSetPrimAlpha(gfxp, D_8011F2F0[id].alpha);
+        drawNumberDigits(gfxp, originX + 0x18, originY + 0x10, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[noticeKind].t[phase].a);
+        drawNumberDigits(gfxp, originX + 0x30, originY + 0x10, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[noticeKind].t[phase].b);
+        drawNumberDigits(gfxp, originX + 0x48, originY + 0x10, 9, D_801D51C8, D_801D5470, 0, 2, 0, 8, 0xC, 0x70, 0xC, D_8022ACD3[noticeKind].t[phase].d);
+        if (D_8011F2F0[objIndex].alpha < 0xAA) {
+            gfxSetPrimAlpha(gfxp, D_8011F2F0[objIndex].alpha);
         } else {
             gfxSetPrimAlpha(gfxp, 0x64);
         }
-        drawNumberDigits(gfxp, x + 0x7B, y + 0x50, 0x1B, D_8016F680, D_80170678, 0, 1, 0, 0x1A, 0x1E, 0x110, 0x1E, (s8)D_8022AD06[kind].v);
-        if (D_80183BA4[kind] != 4 && D_8017D2B8[D_8022ACAA[kind].v] != 0 && D_8022ACCE[kind].v != 0) {
-            gfxDrawClippedTex4b(gfxp, x + 0x16, y + 0x6A, 0, 0, 0x30, 0xA, 0x30, 0xA, 0x30, 0xA, 0, 0, 319, 239, D_80173050, D_80173148);
-            drawNumberDigits(gfxp, x + 0x34, y + 0x6B, 8, D_8016EE00, D_8016EF48, 0, 2, 1, 8, 8, 0x50, 8, D_8022ACCE[kind].v);
+        drawNumberDigits(gfxp, originX + 0x7B, originY + 0x50, 0x1B, D_8016F680, D_80170678, 0, 1, 0, 0x1A, 0x1E, 0x110, 0x1E, (s8)D_8022AD06[noticeKind].v);
+        if (D_80183BA4[noticeKind] != 4 && D_8017D2B8[D_8022ACAA[noticeKind].v] != 0 && D_8022ACCE[noticeKind].v != 0) {
+            gfxDrawClippedTex4b(gfxp, originX + 0x16, originY + 0x6A, 0, 0, 0x30, 0xA, 0x30, 0xA, 0x30, 0xA, 0, 0, 319, 239, D_80173050, D_80173148);
+            drawNumberDigits(gfxp, originX + 0x34, originY + 0x6B, 8, D_8016EE00, D_8016EF48, 0, 2, 1, 8, 8, 0x50, 8, D_8022ACCE[noticeKind].v);
         }
     }
 }
-

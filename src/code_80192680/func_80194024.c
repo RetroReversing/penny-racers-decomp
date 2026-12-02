@@ -10,14 +10,14 @@ typedef struct { u8 unk0; u8 pad1; u8 unk2; } H931;
 extern R931 D_8011F2F0[];
 extern Q931 btnPlayPressed[];
 extern E931 trackPointTable[];
-extern M931 D_801C7D30[];
+extern M931 trackCellData[];
 extern u8 D_8031445C[][8];
 extern H931 *trackInfo;
 extern u16 hudSlotIndex;
 typedef struct { s8 x; s8 z; s8 w; s8 pad3; u16 sel; } S931;
 extern S931 blockPos;
-extern u16 D_801C6BB6;
-extern u16 D_801C6BE0[];
+extern u16 finishMarkerObjId;
+extern u16 trackCellObjIds[];
 extern u8 trackPointIndexByCell[];
 extern u8 blockDirection;
 extern u16 placedBlockObj;
@@ -31,7 +31,7 @@ extern u8 trackStepX;
 extern u8 trackStepY;
 extern u8 D_801C6B27;
 extern u8 D_801C6B29;
-extern u16 D_801C7078;
+extern u16 cursorCellIndex;
 extern u16 boardCursorObj;
 extern u16 D_801C5EA4;
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, s32, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -45,33 +45,34 @@ extern u8 D_801C6B20;
 extern u16 trackPointLinks[];
 void moveCursorByStick();
 
-u8 func_80194024(u16 arg0)
+/* Track editor cursor step for one player: moves the cursor, places a track piece on a press, or removes the piece under the cursor. Returns the next editor state. */
+u8 func_80194024(u16 playerIdx)
 {
   u8 state;
-  u16 id;
-  u8 i;
+  u16 pieceObj;
+  u8 linkIdx;
   u8 unused[0x40];
 
   state = D_8011F2F0[hudSlotIndex].unk3F;
-  moveCursorByStick(arg0);
-  updateBoardCamera(arg0);
+  moveCursorByStick(playerIdx);
+  updateBoardCamera(playerIdx);
   D_8011F2F0[boardCursorObj].unk18 = (s8) cursorX * 400.0f * 0.5f;
   D_8011F2F0[boardCursorObj].unk1C = 0;
   D_8011F2F0[boardCursorObj].unk20 = (s8) cursorY * 400.0f * 0.5f;
-  if (btnPlayPressed[arg0].unk0 == 1 && btnPlayPressed[arg0].unk4 == 0)
+  if (btnPlayPressed[playerIdx].unk0 == 1 && btnPlayPressed[playerIdx].unk4 == 0)
   {
     finishPos.x = cursorX;
     finishPos.z = cursorY;
     finishPos.sel = (s8) cursorX + (s8) cursorY * 0x18;
-    D_801C6BB6 = objCreate(0, 0, 3, 0, 0x53, 0xFF, 0, 0, appendTrackMarkerGfx,
+    finishMarkerObjId = objCreate(0, 0, 3, 0, 0x53, 0xFF, 0, 0, appendTrackMarkerGfx,
                                (s8) finishPos.x * 400.0f * 0.5f, 0, finishPos.z * 400.0f * 0.5f,
                                0, 0, 0, 0.5f, 0.5f, 0.5f);
-    D_8011F2F0[D_801C6BB6].unk4 |= 0x20;
-    D_8011F2F0[D_801C6BB6].unkB = 0xC;
+    D_8011F2F0[finishMarkerObjId].unk4 |= 0x20;
+    D_8011F2F0[finishMarkerObjId].unkB = 0xC;
     trackPointEntryCount += 4;
     cursorX = blockPos.x + trackStepX;
     cursorY = blockPos.z + trackStepY;
-    D_801C7078 = (s8) cursorX + (s8) cursorY * 0x18;
+    cursorCellIndex = (s8) cursorX + (s8) cursorY * 0x18;
     if (blockDirection == 0 || blockDirection == 2)
     {
       D_801C6B20 = 5;
@@ -88,15 +89,15 @@ u8 func_80194024(u16 arg0)
         D_801C6B20 = 0x2E;
       }
     }
-    D_801C7D30[D_801C7078].unk0 = 0;
-    D_801C7D30[D_801C7078].unk1 = 1;
-    D_801C7D30[D_801C7078].unk4 = D_8031445C[(s8) D_801C6B20];
-    id = objCreate(0, 0, 2, 0, 0x5A, 0xFF, &D_801C7D30[D_801C7078], 0, 0,
+    trackCellData[cursorCellIndex].unk0 = 0;
+    trackCellData[cursorCellIndex].unk1 = 1;
+    trackCellData[cursorCellIndex].unk4 = D_8031445C[(s8) D_801C6B20];
+    pieceObj = objCreate(0, 0, 2, 0, 0x5A, 0xFF, &trackCellData[cursorCellIndex], 0, 0,
                        (s8) cursorX * 400.0f * 0.5f, 0, (s8) cursorY * 400.0f * 0.5f,
                        0, 0, 0, 0.5f, 0.5f, 0.5f);
-    D_8011F2F0[id].unk4 |= 8;
-    D_801C6BE0[D_801C7078] = id;
-    trackPointIndexByCell[D_801C7078] = trackInfo->unk2;
+    D_8011F2F0[pieceObj].unk4 |= 8;
+    trackCellObjIds[cursorCellIndex] = pieceObj;
+    trackPointIndexByCell[cursorCellIndex] = trackInfo->unk2;
     trackPointTable[trackInfo->unk2].a = blockDirection;
     trackPointTable[trackInfo->unk2].b = 0;
     trackPointTable[trackInfo->unk2].c = cursorX;
@@ -105,9 +106,9 @@ u8 func_80194024(u16 arg0)
     D_801C6B27 = trackInfo->unk2;
     trackInfo->unk2 = 2;
     trackPointEntryCount += 1;
-    D_8011F2F0[id].unk18 = (s8) cursorX * 400.0f * 0.5f;
-    D_8011F2F0[id].unk1C = 0;
-    D_8011F2F0[id].unk20 = (s8) cursorY * 400.0f * 0.5f;
+    D_8011F2F0[pieceObj].unk18 = (s8) cursorX * 400.0f * 0.5f;
+    D_8011F2F0[pieceObj].unk1C = 0;
+    D_8011F2F0[pieceObj].unk20 = (s8) cursorY * 400.0f * 0.5f;
     D_8011F2F0[boardCursorObj].unk18 = -10000.0f;
     D_8011F2F0[boardCursorObj].unk1C = -10000.0f;
     D_8011F2F0[boardCursorObj].unk20 = -10000.0f;
@@ -116,20 +117,20 @@ u8 func_80194024(u16 arg0)
     D_801C5EA4 = 0;
     playMenuSound(0x40);
   }
-  else if (btnPlayPressed[arg0].unk0 == 0 && btnPlayPressed[arg0].unk4 == 1)
+  else if (btnPlayPressed[playerIdx].unk0 == 0 && btnPlayPressed[playerIdx].unk4 == 1)
   {
     D_8011F2F0[placedBlockObj].unkD = 1;
-    for (i = 0; i < 4; i++)
+    for (linkIdx = 0; linkIdx < 4; linkIdx++)
     {
-      if (trackPointLinks[i] != 0xFFFF)
+      if (trackPointLinks[linkIdx] != 0xFFFF)
       {
-        D_8011F2F0[trackPointLinks[i]].unkD = 2;
-        trackPointLinks[i] = 0xFFFF;
+        D_8011F2F0[trackPointLinks[linkIdx]].unkD = 2;
+        trackPointLinks[linkIdx] = 0xFFFF;
       }
     }
-    D_8011F2F0[D_801C6BE0[blockPos.sel]].unkD = 1;
-    D_801C6BE0[blockPos.sel] = 0xFFFF;
-    trackPointIndexByCell[D_801C7078] = 0xFF;
+    D_8011F2F0[trackCellObjIds[blockPos.sel]].unkD = 1;
+    trackCellObjIds[blockPos.sel] = 0xFFFF;
+    trackPointIndexByCell[cursorCellIndex] = 0xFF;
     trackInfo->unk2 = 0;
     trackPointEntryCount = 0;
     trackPointTable[trackInfo->unk2].a = 4;
@@ -145,4 +146,3 @@ u8 func_80194024(u16 arg0)
   }
   return state;
 }
-

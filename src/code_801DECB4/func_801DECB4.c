@@ -88,23 +88,24 @@ void drawNameAndNumber(Gfx **, u16, u16, u16, u32, Row *);
 
 #define BACKDROP() \
     gfxSetup2DStateAlt(gfxp); \
-    for (i = 0; i < 4; i++) { \
-        for (j = 0; j < 5; j++) { \
-            gfxDrawClippedTex4b(gfxp, j * 64, i * 60, 0, 0, 64, 60, 64, 60, 64, 30, 0, 0, 319, 239, D_801E4438, D_801E4BC0); \
+    for (idx = 0; idx < 4; idx++) { \
+        for (tileCol = 0; tileCol < 5; tileCol++) { \
+            gfxDrawClippedTex4b(gfxp, tileCol * 64, idx * 60, 0, 0, 64, 60, 64, 60, 64, 30, 0, 0, 319, 239, D_801E4438, D_801E4BC0); \
         } \
     }
 #define TITLE() \
     gfxSetup2DState(gfxp); \
     gfxDrawClippedTex4b(gfxp, 0x40, 0x16, 0, 0, 0xC0, 0x20, 0xC0, 0x20, 0xC0, 0x10, 0, 0, 319, 239, D_801E4DC8, D_801E59D0)
 
+/* Draws the score table screen for object `id`: the scrolling list of sixteen entries with their names and numbers, the total, and the highlighted row's panel. */
 void func_801DECB4(Gfx **gfxp, u16 id) {
-    s32 i;
-    s32 j;
-    s32 flag;
-    s32 y;
-    s32 up;
-    s32 down;
-    u32 sum;
+    s32 idx;
+    s32 tileCol;
+    s32 isSelected;
+    s32 rowY;
+    s32 scrollUp;
+    s32 scrollDown;
+    u32 total;
 
     switch (D_8011F2F0[id].state) {
     case 0:
@@ -112,27 +113,27 @@ void func_801DECB4(Gfx **gfxp, u16 id) {
     case 1:
         BACKDROP();
         TITLE();
-        up = D_801E9D5C > 0;
-        down = D_801E9D5C < 0;
+        scrollUp = D_801E9D5C > 0;
+        scrollDown = D_801E9D5C < 0;
         gDma((*gfxp)++, 0xED000100, 0x004FC288);
-        for (i = -up; i < down + 7; i++) {
-            flag = D_801F188A + i == D_801E9730;
-            y = i * 14 + 0x40;
-            drawDecimalNumber(gfxp, 0x20, y + D_801E9D5C, 0xA, D_801E8790[flag], 2, i + 1 + D_801F188A);
-            drawGlyphCell(gfxp, 0x34, y + D_801E9D5C, 0x1A, glyphSheetImage, D_801E8790[flag]);
-            drawNameAndNumber(gfxp, 0x48, y + D_801E9D5C, 0xA, D_801E8790[flag], &D_801E9B38[D_801F188A + i]);
-            drawDecimalNumber(gfxp, 0x106, y + D_801E9D5C, 0xA, D_801E8790[flag], 3, D_801E9B38[D_801F188A + i].w[0] >> 8);
+        for (idx = -scrollUp; idx < scrollDown + 7; idx++) {
+            isSelected = D_801F188A + idx == D_801E9730;
+            rowY = idx * 14 + 0x40;
+            drawDecimalNumber(gfxp, 0x20, rowY + D_801E9D5C, 0xA, D_801E8790[isSelected], 2, idx + 1 + D_801F188A);
+            drawGlyphCell(gfxp, 0x34, rowY + D_801E9D5C, 0x1A, glyphSheetImage, D_801E8790[isSelected]);
+            drawNameAndNumber(gfxp, 0x48, rowY + D_801E9D5C, 0xA, D_801E8790[isSelected], &D_801E9B38[D_801F188A + idx]);
+            drawDecimalNumber(gfxp, 0x106, rowY + D_801E9D5C, 0xA, D_801E8790[isSelected], 3, D_801E9B38[D_801F188A + idx].w[0] >> 8);
         }
         gDma((*gfxp)++, _S(0xED, 24, 8) | _S((s32)((f32)sRowBoard.view[viewIndex].ulx * 4.0F), 12, 12) | _S((s32)((f32)sRowBoard.view[viewIndex].uly * 4.0F), 0, 12),
              _S((s32)((f32)sRowBoard.view[viewIndex].lrx * 4.0F), 12, 12) | _S((s32)((f32)sRowBoard.view[viewIndex].lry * 4.0F), 0, 12));
-        sum = 0;
-        for (i = 0; i < 16; i++) {
-            sum += D_801E9B38[i].w[0];
+        total = 0;
+        for (idx = 0; idx < 16; idx++) {
+            total += D_801E9B38[idx].w[0];
         }
         gfxDrawClippedTex4b(gfxp, 0x48, 0xAC, 0, 0, 0xB0, 0x14, 0xB0, 0x14, 0xB0, 0x14, 0, 0, 319, 239, D_801E59F8, D_801E60E0);
         drawDecimalNumber(gfxp, 0xB0, 0xB0, 0xA, D_801E8798[0], 3, D_801E9768[D_801E87C0] >> 8);
         drawGlyphCell(gfxp, 0xCE, 0xB0, 0xF, glyphSheetImage, D_801E8798[0]);
-        drawDecimalNumber(gfxp, 0xD8, 0xB0, 0xA, D_801E8798[0], 3, (s32)(sum + D_801E9768[D_801E87C0]) >> 8);
+        drawDecimalNumber(gfxp, 0xD8, 0xB0, 0xA, D_801E8798[0], 3, (s32)(total + D_801E9768[D_801E87C0]) >> 8);
         if (D_801E9799 != 0) {
             D_8011F2F0[D_801E9764].panel->alpha = 0x96;
             gfxDrawClippedTex4b(gfxp, 0x48, 0xC5, 0, 0, 0x50, 0x14, 0x50, 0x14, 0x50, 0x14, 0, 0, 319, 239, D_801E6108, D_801E6430);
@@ -156,4 +157,3 @@ void func_801DECB4(Gfx **gfxp, u16 id) {
         break;
     }
 }
-

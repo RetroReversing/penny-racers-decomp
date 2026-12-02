@@ -10,12 +10,12 @@ extern void stepSlotMotion();
 extern void appendRacerPrimColor();
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-void func_8015EC58(u16 arg0)
+/* Per-frame boost update for one racer: boost speed ramp, sequence timer, and spawning of exhaust effect objects. */ void func_8015EC58(u16 racerId)
 {
-    Ctl *ctl = *(Ctl **)((u8 *)&D_8011F2F0[arg0] + 0x60);
+    Ctl *ctl = *(Ctl **)((u8 *)&D_8011F2F0[racerId] + 0x60);
     Obj *obj = &carPartObjs[*(u16 *)(ctl->car + 2)];
-    s32 *p = obj->unk50;
-    u16 o;
+    s32 *partFlags = obj->unk50;
+    u16 partSlot;
     f32 pad[2];
 
     ctl->car[0x8D1] = 0x78;
@@ -32,24 +32,24 @@ void func_8015EC58(u16 arg0)
     ctl->timer--;
     if ((s16)ctl->timer == 0) {
         if (*(s16 *)(ctl->car + 0x55E) == 0) {
-            D_8011F2F0[arg0].unk3E = 1;
+            D_8011F2F0[racerId].unk3E = 1;
         } else {
-            D_8011F2F0[arg0].unk3E = 3;
+            D_8011F2F0[racerId].unk3E = 3;
         }
     }
-    switch (D_8011F2F0[arg0].unk3E) {
+    switch (D_8011F2F0[racerId].unk3E) {
     case 1:
         obj->unk34 += (0.7f - obj->unk34) * 0.5f;
         obj->unk30 = obj->unk34;
         if (obj->unk34 < 0.73f) {
-            D_8011F2F0[arg0].unk3E = 2;
+            D_8011F2F0[racerId].unk3E = 2;
         }
         break;
     case 2:
         obj->unk34 += (3.0f - obj->unk34) * 0.4f;
         obj->unk30 = obj->unk34;
         if (obj->unk30 > 2.8f) {
-            D_8011F2F0[arg0].unk3E = 3;
+            D_8011F2F0[racerId].unk3E = 3;
         }
         break;
     case 3:
@@ -57,9 +57,9 @@ void func_8015EC58(u16 arg0)
         obj->unk30 = 1.0f;
         *(u16 *)(ctl->car + 0x560) &= 0xEF;
         func_8013E49C(ctl->unk76);
-        D_8011F2F0[arg0].unkD = 2;
+        D_8011F2F0[racerId].unkD = 2;
         if (*(s16 *)(ctl->car + 0x55E) == 0) {
-            p[1] = 0;
+            partFlags[1] = 0;
         }
         break;
     }
@@ -70,25 +70,25 @@ void func_8015EC58(u16 arg0)
         *(f32 *)(ctl->car + 0x7C8) = *(f32 *)(ctl->car + 0x7BC);
     }
     if (!(ctl->timer & 7) && ctl->car[0x8A1] < 2) {
-        o = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, appendRacerPrimColor,
+        partSlot = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, appendRacerPrimColor,
                           *(f32 *)(ctl->car + 0x714), *(f32 *)(ctl->car + 0x714+4), *(f32 *)(ctl->car + 0x714+8), 0, 0, 0, 0.08f, 0.08f, 0.08f);
-        if (o != 0xFFFE && o != 0xFFFF) {
-            D_8011F2F0[o].unk2 = D_8011F2F0[o].unk4 = D_8011F2F0[o].unk6 = D_8011F2F0[o].unk8 = 0x40;
-            D_8011F2F0[o].unk44 = *(f32 *)(ctl->car + 0x7C0);
-            D_8011F2F0[o].unk48 = *(f32 *)(ctl->car + 0x7C4) * 0.8f + 1.0f;
-            D_8011F2F0[o].unk4C = *(f32 *)(ctl->car + 0x7C8);
-            D_8011F2F0[o].unk3E = ctl->car[0x7CC];
-            D_8011F2F0[o].unkE = *(u16 *)(ctl->car + 2);
+        if (partSlot != 0xFFFE && partSlot != 0xFFFF) {
+            D_8011F2F0[partSlot].unk2 = D_8011F2F0[partSlot].unk4 = D_8011F2F0[partSlot].unk6 = D_8011F2F0[partSlot].unk8 = 0x40;
+            D_8011F2F0[partSlot].unk44 = *(f32 *)(ctl->car + 0x7C0);
+            D_8011F2F0[partSlot].unk48 = *(f32 *)(ctl->car + 0x7C4) * 0.8f + 1.0f;
+            D_8011F2F0[partSlot].unk4C = *(f32 *)(ctl->car + 0x7C8);
+            D_8011F2F0[partSlot].unk3E = ctl->car[0x7CC];
+            D_8011F2F0[partSlot].unkE = *(u16 *)(ctl->car + 2);
         }
-        o = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, appendRacerPrimColor,
+        partSlot = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, appendRacerPrimColor,
                           *(f32 *)(ctl->car + 0x720), *(f32 *)(ctl->car + 0x720+4), *(f32 *)(ctl->car + 0x720+8), 0, 0, 0, 0.08f, 0.08f, 0.08f);
-        if (o != 0xFFFE && o != 0xFFFF) {
-            D_8011F2F0[o].unk2 = D_8011F2F0[o].unk4 = D_8011F2F0[o].unk6 = D_8011F2F0[o].unk8 = 0x40;
-            D_8011F2F0[o].unk44 = *(f32 *)(ctl->car + 0x7C0);
-            D_8011F2F0[o].unk48 = *(f32 *)(ctl->car + 0x7C4) * 0.8f + 1.0f;
-            D_8011F2F0[o].unk4C = *(f32 *)(ctl->car + 0x7C8);
-            D_8011F2F0[o].unk3E = ctl->car[0x7CC];
-            D_8011F2F0[o].unkE = *(u16 *)(ctl->car + 2);
+        if (partSlot != 0xFFFE && partSlot != 0xFFFF) {
+            D_8011F2F0[partSlot].unk2 = D_8011F2F0[partSlot].unk4 = D_8011F2F0[partSlot].unk6 = D_8011F2F0[partSlot].unk8 = 0x40;
+            D_8011F2F0[partSlot].unk44 = *(f32 *)(ctl->car + 0x7C0);
+            D_8011F2F0[partSlot].unk48 = *(f32 *)(ctl->car + 0x7C4) * 0.8f + 1.0f;
+            D_8011F2F0[partSlot].unk4C = *(f32 *)(ctl->car + 0x7C8);
+            D_8011F2F0[partSlot].unk3E = ctl->car[0x7CC];
+            D_8011F2F0[partSlot].unkE = *(u16 *)(ctl->car + 2);
         }
     }
 }

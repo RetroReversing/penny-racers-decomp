@@ -50,124 +50,124 @@ void func_8013EC80();
 s32 randomTableByte();
 void addCarEffectObjects(Car *);
 
-void func_80222A84(Car *c)
+/* Records steering history for the car and updates its skid, spin-out and slide timers. */ void func_80222A84(Car *car)
 {
-    u8 idx;
-    u8 prev;
-    u16 i;
-    s16 sum;
+    u8 histIdx;
+    u8 prevIdx;
+    u16 step;
+    s16 steerSwing;
 
     if (D_8006FB14[4] != 0) {
-        if (c->f898 != 0 && c->f870 == 0) {
+        if (car->f898 != 0 && car->f870 == 0) {
             func_8013EC80();
         }
-        c->hist[c->f88D] = c->f87B;
+        car->hist[car->f88D] = car->f87B;
     } else {
-        c->hist[c->f88D] = 0;
+        car->hist[car->f88D] = 0;
     }
-    idx = c->f88D;
-    prev = (idx + 0xF) & 0xF;
-    c->f88D = (idx + 1) & 0xF;
-    if (c->f770 == 0.0f) {
-        if (c->f89C != 0 && c->f890 != 0) {
-            c->f8D0 = 0x78;
-            c->f74C = 5;
+    histIdx = car->f88D;
+    prevIdx = (histIdx + 0xF) & 0xF;
+    car->f88D = (histIdx + 1) & 0xF;
+    if (car->f770 == 0.0f) {
+        if (car->f89C != 0 && car->f890 != 0) {
+            car->f8D0 = 0x78;
+            car->f74C = 5;
         }
     }
-    if (c->f89C == 0 && c->f74C == 5) {
+    if (car->f89C == 0 && car->f74C == 5) {
         if (D_8006FB14[4] != 0) {
-            c->f74C = 0;
-            c->f8D0 = 0x78;
+            car->f74C = 0;
+            car->f8D0 = 0x78;
             if ((randomTableByte() & 0xFF) != 2) {
-                if (c->f59C < 100) {
-                    if (c->f748 > 2800.0f && c->f748 < 3200.0f) {
-                        c->f74C = 4;
-                        if (c->f748 > 2900.0f && c->f748 < 3100.0f) {
-                            addCarEffectObjects(c);
+                if (car->f59C < 100) {
+                    if (car->f748 > 2800.0f && car->f748 < 3200.0f) {
+                        car->f74C = 4;
+                        if (car->f748 > 2900.0f && car->f748 < 3100.0f) {
+                            addCarEffectObjects(car);
                         }
-                        c->f748 = 5000.0f;
+                        car->f748 = 5000.0f;
                     } else {
-                        c->f748 = 1000.0f;
+                        car->f748 = 1000.0f;
                     }
                 } else {
-                    if (c->f748 > 2800.0f && c->f748 < 3200.0f) {
-                        c->f74C = 4;
-                        if (c->f748 > 2900.0f && c->f748 < 3100.0f) {
-                            addCarEffectObjects(c);
+                    if (car->f748 > 2800.0f && car->f748 < 3200.0f) {
+                        car->f74C = 4;
+                        if (car->f748 > 2900.0f && car->f748 < 3100.0f) {
+                            addCarEffectObjects(car);
                         }
-                        c->f748 = 7000.0f;
+                        car->f748 = 7000.0f;
                     } else {
-                        c->f748 = 1000.0f;
+                        car->f748 = 1000.0f;
                     }
                 }
             } else {
-                if (c->f59C < 100) {
-                    if (c->f748 > 2800.0f && c->f748 < 3200.0f) {
-                        c->f74C = 1;
-                        c->f748 = 4000.0f;
+                if (car->f59C < 100) {
+                    if (car->f748 > 2800.0f && car->f748 < 3200.0f) {
+                        car->f74C = 1;
+                        car->f748 = 4000.0f;
                     } else {
-                        c->f748 = 1000.0f;
+                        car->f748 = 1000.0f;
                     }
                 } else {
-                    if (c->f748 > 2800.0f && c->f748 < 3200.0f) {
-                        c->f74C = 4;
-                        if (c->f748 > 2900.0f && c->f748 < 3100.0f) {
-                            addCarEffectObjects(c);
+                    if (car->f748 > 2800.0f && car->f748 < 3200.0f) {
+                        car->f74C = 4;
+                        if (car->f748 > 2900.0f && car->f748 < 3100.0f) {
+                            addCarEffectObjects(car);
                         }
-                        c->f748 = 7000.0f;
+                        car->f748 = 7000.0f;
                     } else {
-                        c->f748 = 1000.0f;
+                        car->f748 = 1000.0f;
                     }
                 }
             }
         } else {
-            c->f748 = 1000.0f;
+            car->f748 = 1000.0f;
         }
     }
-    sum = 0;
-    for (i = 0; i < 15; i++) {
-        sum += (s8) c->hist[idx] - (s8) c->hist[prev];
-        idx = (idx + 0xF) & 0xF;
-        prev = (prev + 0xF) & 0xF;
-        if (abs(sum) > 60 && c->f8A1 == 0 && c->f86C > 102.0f) {
-            if (c->f890 < 10 && c->f890 != 0) {
-                c->f8A4 = 0.1f;
-                c->f8A1 = 1;
-                c->f8D0 = 0x78;
+    steerSwing = 0;
+    for (step = 0; step < 15; step++) {
+        steerSwing += (s8) car->hist[histIdx] - (s8) car->hist[prevIdx];
+        histIdx = (histIdx + 0xF) & 0xF;
+        prevIdx = (prevIdx + 0xF) & 0xF;
+        if (abs(steerSwing) > 60 && car->f8A1 == 0 && car->f86C > 102.0f) {
+            if (car->f890 < 10 && car->f890 != 0) {
+                car->f8A4 = 0.1f;
+                car->f8A1 = 1;
+                car->f8D0 = 0x78;
             }
         }
-        if (abs(c->f87B) > 50 && c->f8A1 == 0 && c->f89C != 0 && c->f74C != 5) {
-            c->f8A1 = 4;
-            c->f8C0 = 0;
-            c->f8C1 = c->f87B > 0 ? 1 : -1;
-            c->f8C4 = 360.0f;
-            c->f8AC = D_8011F2F0[c->id].f28 + (c->f87B > 0 ? -90.0f : 90.0f);
-            c->f8D0 = 0x78;
+        if (abs(car->f87B) > 50 && car->f8A1 == 0 && car->f89C != 0 && car->f74C != 5) {
+            car->f8A1 = 4;
+            car->f8C0 = 0;
+            car->f8C1 = car->f87B > 0 ? 1 : -1;
+            car->f8C4 = 360.0f;
+            car->f8AC = D_8011F2F0[car->id].f28 + (car->f87B > 0 ? -90.0f : 90.0f);
+            car->f8D0 = 0x78;
         }
     }
-    if (c->f8A4 < 1.0f) {
-        c->f8A4 += 0.01f;
-        if (c->f8A4 > 1.0f) {
-            c->f8A4 = 1.0f;
-            c->f8A1 = 0;
+    if (car->f8A4 < 1.0f) {
+        car->f8A4 += 0.01f;
+        if (car->f8A4 > 1.0f) {
+            car->f8A4 = 1.0f;
+            car->f8A1 = 0;
         }
     }
-    if (c->f87C < -32 && c->f890 != 0 && c->f74C == 0 && (c->f8A1 == 0 || c->f8A1 == 2)) {
-        c->f8A1 = 2;
-        c->f8D4 = c->f770 * 0.0005f + c->f8D4;
-        if (c->f8D4 > 1.0f) {
-            c->f8D4 = 1.0f;
-            c->f8D8 = 0.0f;
+    if (car->f87C < -32 && car->f890 != 0 && car->f74C == 0 && (car->f8A1 == 0 || car->f8A1 == 2)) {
+        car->f8A1 = 2;
+        car->f8D4 = car->f770 * 0.0005f + car->f8D4;
+        if (car->f8D4 > 1.0f) {
+            car->f8D4 = 1.0f;
+            car->f8D8 = 0.0f;
         }
-        c->f8D0 = 0x78;
-    } else if (c->f8A1 == 2 || c->f8A1 == 6 || c->f8A1 == 7) {
-        c->f8D8 += 0.0025f;
-        c->f8D4 -= c->f8D8;
-        if (c->f8D4 < 0.1f) {
-            c->f8D4 = 0.0f;
-            c->f8A1 = 0;
+        car->f8D0 = 0x78;
+    } else if (car->f8A1 == 2 || car->f8A1 == 6 || car->f8A1 == 7) {
+        car->f8D8 += 0.0025f;
+        car->f8D4 -= car->f8D8;
+        if (car->f8D4 < 0.1f) {
+            car->f8D4 = 0.0f;
+            car->f8A1 = 0;
         }
     }
-    c->f8B4 = c->f8D4 * -60.0f;
+    car->f8B4 = car->f8D4 * -60.0f;
 }
 

@@ -18,39 +18,39 @@ extern u8 D_8021E144;
 extern u8 D_8006FB38[];
 extern u8 segmentRamStart[];
 extern u8 D_80232C10[];
-extern Item D_802330B0[];
-extern u16 D_80233EC0;
-extern u16 D_80233D30[];
+extern Item menuItems[];
+extern u16 menuFirstObjId;
+extern u16 menuObjIds[];
 extern u8 D_1F9030[], D_2243D0[], D_2632D0[], D_2AFC80[], D_2D58C0[], D_2FDC40[], D_32F100[], D_355850[], D_3836A0[], segmentRomStart[];
 extern void alSeqpStop(void *);
 extern void dmaRomToRam(void *, void *, s32);
 extern void debugPrintf(void *);
-extern void func_8013D1A4(u16);
+extern void spawnStageWater(u16);
 extern u16 objCreate(s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, f32, f32, f32);
 #define CALL(p) objCreate(0, 0, 2, 0, 0x51, 0xFF, p, 0, 0, 0, 0, 0, 0, 0, 0, 1.0f, 1.0f, 1.0f)
 
-u16 func_8022F780(u16 sel)
+/* Selects the stage at or after sel (wrapping over 1..19), DMAs its segment into RAM, and builds the stage menu's item objects. */ u16 func_8022F780(u16 stage)
 {
-    Entry8 *tbl;
-    u16 h;
-    s32 i;
+    Entry8 *stageTable;
+    u16 firstObjId;
+    s32 item;
 
-    if (sel < 1 || sel >= 0x14) {
-        sel = 1;
+    if (stage < 1 || stage >= 0x14) {
+        stage = 1;
     }
-    if (D_80232840[sel] == 0) {
-        while (D_80232840[++sel] == 0) {
-            if (sel >= 0x14) {
-                sel = 1;
+    if (D_80232840[stage] == 0) {
+        while (D_80232840[++stage] == 0) {
+            if (stage >= 0x14) {
+                stage = 1;
             }
         }
     }
-    *(u16 *)(stageState + 0x20) = sel;
-    tbl = D_802CBF30[sel];
+    *(u16 *)(stageState + 0x20) = stage;
+    stageTable = D_802CBF30[stage];
     if (D_8021E144 != 1) {
         alSeqpStop(D_8006FB38);
     }
-    switch (sel) {
+    switch (stage) {
     case 1:
         dmaRomToRam(D_1F9030, segmentRamStart, D_2243D0 - D_1F9030);
         break;
@@ -82,51 +82,51 @@ u16 func_8022F780(u16 sel)
         debugPrintf(D_80232C10);
         break;
     }
-    func_8013D1A4(sel);
-    i = 0;
-    D_802330B0[i].flag = 0;
-    if (sel == 2 || sel == 6 || sel == 7) {
-        D_802330B0[i].color = 6;
+    spawnStageWater(stage);
+    item = 0;
+    menuItems[item].flag = 0;
+    if (stage == 2 || stage == 6 || stage == 7) {
+        menuItems[item].color = 6;
     } else {
-        D_802330B0[i].color = 2;
+        menuItems[item].color = 2;
     }
-    D_802330B0[i].ptr = tbl + i;
-    D_80233D30[i] = D_80233EC0 = h = CALL(&D_802330B0[i]);
-    D_802330B0[i].x = D_80232840[sel] + (u16)(h - 1);
-    D_802330B0[i].y = h + (i + 1);
-    D_802330B0[i].z = 0xFFFF;
-    D_802330B0[i].w = 0xFFFF;
-    for (i = 1; i < D_80232840[sel] - 1; i++) {
-        D_802330B0[i].flag = 0;
-        if (sel == 2 || sel == 6 || sel == 7) {
-            D_802330B0[i].color = 6;
+    menuItems[item].ptr = stageTable + item;
+    menuObjIds[item] = menuFirstObjId = firstObjId = CALL(&menuItems[item]);
+    menuItems[item].x = D_80232840[stage] + (u16)(firstObjId - 1);
+    menuItems[item].y = firstObjId + (item + 1);
+    menuItems[item].z = 0xFFFF;
+    menuItems[item].w = 0xFFFF;
+    for (item = 1; item < D_80232840[stage] - 1; item++) {
+        menuItems[item].flag = 0;
+        if (stage == 2 || stage == 6 || stage == 7) {
+            menuItems[item].color = 6;
         } else {
-            D_802330B0[i].color = 2;
+            menuItems[item].color = 2;
         }
-        if (sel == 7) {
-            D_802330B0[9].color = 2;
-            D_802330B0[10].color = 2;
-            D_802330B0[11].color = 2;
+        if (stage == 7) {
+            menuItems[9].color = 2;
+            menuItems[10].color = 2;
+            menuItems[11].color = 2;
         }
-        D_802330B0[i].ptr = tbl + i;
-        D_80233D30[i] = CALL(&D_802330B0[i]);
-        D_802330B0[i].x = h + (i - 1);
-        D_802330B0[i].y = h + (i + 1);
-        D_802330B0[i].z = 0xFFFF;
-        D_802330B0[i].w = 0xFFFF;
+        menuItems[item].ptr = stageTable + item;
+        menuObjIds[item] = CALL(&menuItems[item]);
+        menuItems[item].x = firstObjId + (item - 1);
+        menuItems[item].y = firstObjId + (item + 1);
+        menuItems[item].z = 0xFFFF;
+        menuItems[item].w = 0xFFFF;
     }
-    D_802330B0[i].flag = 0;
-    if (sel == 2 || sel == 6 || sel == 7) {
-        D_802330B0[i].color = 6;
+    menuItems[item].flag = 0;
+    if (stage == 2 || stage == 6 || stage == 7) {
+        menuItems[item].color = 6;
     } else {
-        D_802330B0[i].color = 2;
+        menuItems[item].color = 2;
     }
-    D_802330B0[i].ptr = tbl + i;
-    D_80233D30[i] = CALL(&D_802330B0[i]);
-    D_802330B0[i].x = D_80232840[sel] + (u16)(h - 2);
-    D_802330B0[i].y = h;
-    D_802330B0[i].z = 0xFFFF;
-    D_802330B0[i].w = 0xFFFF;
-    return sel;
+    menuItems[item].ptr = stageTable + item;
+    menuObjIds[item] = CALL(&menuItems[item]);
+    menuItems[item].x = D_80232840[stage] + (u16)(firstObjId - 2);
+    menuItems[item].y = firstObjId;
+    menuItems[item].z = 0xFFFF;
+    menuItems[item].w = 0xFFFF;
+    return stage;
 }
 

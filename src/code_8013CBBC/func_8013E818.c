@@ -6,7 +6,7 @@ extern u8 D_8011F350[];
 extern u8 hitSlotPool[];
 extern u8 slotObjIds[];
 extern u8 D_8022AD5C[];
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 
 /* Sets up hit slot slotIdx for object objIdx: copies the object's path node, zeroes the
    hit state, and marks each of the seven lanes with its lane index or -1 when the lane has no object. */
@@ -29,7 +29,7 @@ void func_8013E818(u16 slotIdx, s32 objIdx, s16 initValue, s32 hitParam, f32 hit
     *(f32 *)(slot + 0x10) = hitHeight;
     *(u16 *)(slot + 0x14) = hitMask;
     *(u8 *)(slot + 0x16) = 0;
-    *(s16 *)(slot + 0x20) = findPathNodeContaining(D_80233EC0, *(s32 *)(obj + 0x18), *(s32 *)(obj + 0x1C), *(s32 *)(obj + 0x20));
+    *(s16 *)(slot + 0x20) = findPathNodeContaining(menuFirstObjId, *(s32 *)(obj + 0x18), *(s32 *)(obj + 0x1C), *(s32 *)(obj + 0x20));
     *(u16 *)(slot + 0x22) = 0;
     *(u8 *)(slot + 0x1D) = 0;
     *(u8 *)(slot + 0x1E) = 0;

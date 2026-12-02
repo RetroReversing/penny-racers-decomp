@@ -57,9 +57,9 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
 void gfxSetViewViewport();
 void appendCameraDisplayList();
 void saveRacerPose();
-void func_801D5A90();
+void updateStageSounds();
 void updateSelectionMenu();
-void func_8020F354();
+void drawSelectionMenu();
 void updateCarPreview();
 void addThumbnailLoadCommands();
 void updateSelectionFade();
@@ -105,9 +105,9 @@ void captureViewThumbnail();
     D_80220E40 = 10.0f;
     objCreate(0, 0, 3, 0, 0x44, 0xFF, 0, 0, appendCameraDisplayList, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     objCreate(0, 0, 3, 0, 0x4A, 1, 0, saveRacerPose, 0, 0.0f, 0.0f, 0.0f, 0.0f, 15.0f, 50.0f, 0.0f, 0.0f, 0.0f);
-    objCreate(0, 0, 3, 0, 0x7F, 0, 0, func_801D5A90, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    objCreate(0, 0, 3, 0, 0x7F, 0, 0, updateStageSounds, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     spawnRecordSprite(0x40, 0, -0.5f, 0x95, 0xD1, 0x75);
-    objCreate(0, 0, 3, 0, 0x4A, 0, 0, updateSelectionMenu, func_8020F354, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    objCreate(0, 0, 3, 0, 0x4A, 0, 0, updateSelectionMenu, drawSelectionMenu, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     for (tileRow = 0; tileRow < 14; tileRow++) {
         for (index = 0; index < 8; index++) {
             D_8018F5D0[tileRow][index] = D_80238EC0[index];

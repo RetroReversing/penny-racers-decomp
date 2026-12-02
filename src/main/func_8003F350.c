@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_16e118f9d541e37fa1c8.h"
 #line 1 "func.c"
 /* identical to func_8029C638 in South Park (local match library) (matched), with its names changed by decompdecomp */
-s32 func_8003F330(void) ;
+s32 siIsBusy(void) ;
                                                   
  
 
@@ -23,7 +23,7 @@ s32 osWritebackDCache(s32, s32);
     if (dramAddr & 3) {
         func_800346B0(&D_8004AA70, &D_8004AA74, 0x37);
     }
-    if (func_8003F330() != 0) {
+    if (siIsBusy() != 0) {
         return -1;
     }
     if (direction == 1) {

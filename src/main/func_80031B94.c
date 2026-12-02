@@ -1,12 +1,12 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-s32 func_80031B94(void *arg0, s32 arg1)
+/* Returns the time left until the target stored at offset 0x24 of the timer, or 1000 if it has already passed. */ s32 func_80031B94(void *timer, s32 now)
 {
-    s32 t;
+    s32 remaining;
 
-    t = *(s32 *)((s8 *)arg0 + 0x24) - arg1;
-    if (t >= 0) {
-        return t;
+    remaining = *(s32 *)((s8 *)timer + 0x24) - now;
+    if (remaining >= 0) {
+        return remaining;
     }
     return 0x3E8;
 }

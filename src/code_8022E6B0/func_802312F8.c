@@ -16,28 +16,28 @@ extern Cfg D_8006FB14;
 extern u8 D_80236F58[];
 extern f32 D_80237070[];
 extern Ev *D_80236EA0[];
-extern Trail D_8018A460[7][3];
+extern Trail homingTrails[7][3];
 extern char D_80232EC0[], D_80232EDC[], D_80232F08[], D_80232F2C[];
 extern Node *D_802CBEE0[];
 extern u8 D_802352F4[];
 extern u8 *D_802352CC[];
-extern f32 D_80235C60[];
-extern f32 D_80235300[];
-extern f32 D_80235620[];
-extern f32 D_80235940[];
+extern f32 trackSegAngle[];
+extern f32 trackSegSpeed[];
+extern f32 trackSegStart[];
+extern f32 trackSegLength[];
 void resetCar(Car *);
 void initHitSlotPool(void);
 s32 angleFromDelta(s32, s32);
 void debugPrintf();
 f32 sqrtf(f32);
 
-void func_802312F8(void) {
-    s32 count;
+/* Resets car, pickup and trail state for the current stage, then builds the per-segment track data from its node loop. */ void func_802312F8(void) {
+    s32 markerCount;
     s32 i;
     s32 j;
     s32 k;
     s32 idx;
-    Ev *ev;
+    Ev *stageEvent;
     Trail *t;
     Node *nodes;
     Node *p;
@@ -49,31 +49,31 @@ void func_802312F8(void) {
 
     switch (stageState.id) {
     case 1:
-        count = 0x6E;
+        markerCount = 0x6E;
         break;
     case 2:
-        count = 0xB3;
+        markerCount = 0xB3;
         break;
     case 3:
-        count = 0xA9;
+        markerCount = 0xA9;
         break;
     case 4:
-        count = 0x45;
+        markerCount = 0x45;
         break;
     case 5:
-        count = 0x69;
+        markerCount = 0x69;
         break;
     case 6:
-        count = 0xE1;
+        markerCount = 0xE1;
         break;
     case 7:
-        count = 0x4C;
+        markerCount = 0x4C;
         break;
     case 8:
-        count = 0x6B;
+        markerCount = 0x6B;
         break;
     case 9:
-        count = 0xB4;
+        markerCount = 0xB4;
         break;
     }
     for (j = 0; j < 7; j++) {
@@ -92,25 +92,25 @@ void func_802312F8(void) {
     }
     D_8006FB14.x4 = 0;
     initHitSlotPool();
-    for (i = 0; i < count; i++) {
+    for (i = 0; i < markerCount; i++) {
         D_80236F58[i] = 0;
         D_80237070[i] = -10000.0f;
     }
-    ev = D_80236EA0[stageState.id];
-    while (ev->type != 0) {
-        switch (ev->type) {
+    stageEvent = D_80236EA0[stageState.id];
+    while (stageEvent->type != 0) {
+        switch (stageEvent->type) {
         case 1:
-            D_80237070[ev->idx] = ev->val;
+            D_80237070[stageEvent->idx] = stageEvent->val;
             break;
         case 2:
-            D_80236F58[ev->idx] = 1;
+            D_80236F58[stageEvent->idx] = 1;
             break;
         }
-        ev++;
+        stageEvent++;
     }
     for (i = 0; i < 7; i++) {
         for (j = 0; j < 3; j++) {
-            t = &D_8018A460[i][j];
+            t = &homingTrails[i][j];
             t->a = 0;
             t->b = -1;
             for (k = 0; k < 8; k++) {
@@ -136,11 +136,11 @@ void func_802312F8(void) {
         if ((dx == 0.0f) & (dy == 0.0f)) {
             dx = dy = 1.0f;
         }
-        D_80235C60[i] = (u16) angleFromDelta(dy, dx);
-        D_80235300[i] = 100.0f / sqrtf(dx * dx + dy * dy) / (D_802352F4[stageState.id] + 1);
-        D_80235620[i] = 100.0f / (D_802352F4[stageState.id] + 1) * i;
-        D_80235940[i] = sqrtf(dx * dx + dy * dy);
-        debugPrintf(D_80232F08, i, D_80235300[i], D_80235620[i], D_80235940[i], D_80235C60[i]);
+        trackSegAngle[i] = (u16) angleFromDelta(dy, dx);
+        trackSegSpeed[i] = 100.0f / sqrtf(dx * dx + dy * dy) / (D_802352F4[stageState.id] + 1);
+        trackSegStart[i] = 100.0f / (D_802352F4[stageState.id] + 1) * i;
+        trackSegLength[i] = sqrtf(dx * dx + dy * dy);
+        debugPrintf(D_80232F08, i, trackSegSpeed[i], trackSegStart[i], trackSegLength[i], trackSegAngle[i]);
     }
     debugPrintf(D_80232F2C);
 }

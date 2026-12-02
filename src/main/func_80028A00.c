@@ -11,7 +11,7 @@ extern s32 D_80046C60;
 extern s32 D_80046C70;
 extern s32 boardColourImage;
 extern void *D_8006FF68;
-extern s32 func_80028B30;
+extern s32 swapDisplayBuffer;
 
 /* Starts the graphics thread, sets up the frame buffer and task manager, and submits the first display list. */ void func_80028A00(void)
 {
@@ -21,7 +21,7 @@ extern s32 func_80028B30;
     nuGfxThreadStart();
     nuGfxSetCfb(&D_80046C70, 2);
     boardColourImage = 0x80000400;
-    setGfxFrameDoneCallback(&func_80028B30);
+    setGfxFrameDoneCallback(&swapDisplayBuffer);
     D_8006FF68 = &D_80046C60;
     nuGfxTaskMgrInit();
     dlist[0] = 0x06000000;

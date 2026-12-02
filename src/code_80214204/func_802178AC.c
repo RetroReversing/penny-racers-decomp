@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_802178AC(void) {
+/* Scene step placeholder for the track setup screen: does nothing. */ void func_802178AC(void) {
 
 }
 

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initRowTable(M2C_UNK);                     /* extern */
 
-void func_801F93E0(void) {
+/* Sets up the row table for the default (single-variant) layout. */ void func_801F93E0(void) {
     initRowTable(1);
 }
 

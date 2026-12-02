@@ -21,11 +21,11 @@ void func_8002CF10(f32);
 void func_8002CEB0(u8);
 void func_8002CE50(u8);
 s32 func_8002C690(void);
-#define C stageSoundSlots[i]
+#define C stageSoundSlots[ch]
 #define T D_801D75E4[C.id]
 #define START \
     C.state = 0; \
-    C.handle = h; \
+    C.handle = handle; \
     C.last = C.id; \
     C.pitch2 = C.pitch = 1.0f; \
     C.c24 = C.b18 = 0x40; \
@@ -34,28 +34,29 @@ s32 func_8002C690(void);
     C.timer = T.time; \
     if (C.vol == 0) { \
         C.vol2 = C.vol = T.vol; \
-        v = (f32) C.vol * sfxEnabled * 0.047619f; \
-        sndSetActiveVoice(h); \
+        volume = (f32) C.vol * sfxEnabled * 0.047619f; \
+        sndSetActiveVoice(handle); \
     } else { \
         C.vol2 = C.vol; \
-        v = (f32) C.vol * sfxEnabled * 0.047619f; \
-        sndSetActiveVoice(h); \
+        volume = (f32) C.vol * sfxEnabled * 0.047619f; \
+        sndSetActiveVoice(handle); \
     } \
-    func_8002CF70((s16) v);
+    func_8002CF70((s16) volume);
 
-void func_801D5A90(u16 arg0)
+/* Runs the stage sound channel state machine for scene control `ctrl`: starts and stops queued sounds, then pushes pitch, volume and FX changes to the active voices. */
+void func_801D5A90(u16 ctrl)
 {
-    u16 i;
-    s16 h;
-    f32 v;
+    u16 ch;
+    s16 handle;
+    f32 volume;
 
-    switch (D_8011F2F0[arg0].st) {
+    switch (D_8011F2F0[ctrl].st) {
     case 0:
         resetSoundVoiceSlots();
-        D_8011F2F0[arg0].st = 1;
+        D_8011F2F0[ctrl].st = 1;
         break;
     case 1:
-        for (i = 0; i < 8; i++) {
+        for (ch = 0; ch < 8; ch++) {
             if (C.state == 0) {
                 C.state = C.req;
                 C.req = 0;
@@ -66,8 +67,8 @@ void func_801D5A90(u16 arg0)
             switch (C.state) {
             case 1:
                 if (C.handle == -1) {
-                    h = sndStartSound(C.id);
-                    if (h != -1) {
+                    handle = sndStartSound(C.id);
+                    if (handle != -1) {
                         START
                     }
                 } else {
@@ -83,8 +84,8 @@ void func_801D5A90(u16 arg0)
                 break;
             case 2:
                 if (C.playing == 0) {
-                    h = sndStartSound(C.id);
-                    if (h != -1) {
+                    handle = sndStartSound(C.id);
+                    if (handle != -1) {
                         START
                     }
                 }
@@ -102,13 +103,13 @@ void func_801D5A90(u16 arg0)
                 break;
             }
         }
-        for (i = 0; i < 8; i++) {
+        for (ch = 0; ch < 8; ch++) {
             if (C.handle == -1) {
                 continue;
             }
             if (C.timer > 0) {
                 if (--C.timer <= 0) {
-                    stopStageSound(i);
+                    stopStageSound(ch);
                 }
             }
             sndSetActiveVoice(C.handle);
@@ -117,8 +118,8 @@ void func_801D5A90(u16 arg0)
                     func_8002CF10(C.pitch * D_801D7B10);
                 }
                 if (C.vol != C.vol2) {
-                    v = (f32) C.vol * sfxEnabled * 0.047619f;
-                    func_8002CF70((s16) v);
+                    volume = (f32) C.vol * sfxEnabled * 0.047619f;
+                    func_8002CF70((s16) volume);
                 }
                 if (C.b18 != C.c24) {
                     func_8002CEB0(C.b18);
@@ -135,4 +136,3 @@ void func_801D5A90(u16 arg0)
         break;
     }
 }
-

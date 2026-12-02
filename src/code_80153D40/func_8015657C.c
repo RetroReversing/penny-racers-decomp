@@ -13,7 +13,7 @@ void appendSlotRdpSetup();
 void animateWaveHeights();
 s32 objCreate(u8, u8, u8, u16, u8, u8, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-void func_8015657C(void) {
+/* Spawns the water-stage decoration objects (lifts, signs, wave animation and timer objects) that spawnStageWater adds on top of the base stage set. */ void func_8015657C(void) {
     objCreate(0, 0, 2, 0x80, 0x51, 0xff, (void *)D_8016D588, (s32)liftCopyFlags, 0, 1396.0f, 58.0f, -1196.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0, 2, 0x80, 0x51, 0xff, (void *)D_8016D588, (s32)liftCopyFlags, 0, 1604.0f, 58.0f, -1196.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 1, 2, 0x80, 0x51, 0xff, (void *)(D_8016D588 + 0x20), (s32)liftCopyFlags, 0, 1867.0f, 100.0f, -1264.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);

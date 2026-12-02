@@ -50,7 +50,7 @@ void vec3Dot(void);
 void loadColorPalette(void);
 void gfxSetup2DState(void);
 void initAudioMemory(void);
-void func_801D7F60(void);
+void updatePadStates(void);
 void resetMenuState(void);
 void resetPhysicsEntries(void);
 void prepareStage(void);
@@ -60,7 +60,7 @@ extern S8006FB14 D_8006FB14;
 extern volatile u16 D_8006FE58;
 extern u8 D_801E4420;
 extern s8 D_801E87C0;
-void debugPrintf(); void dmaRomToRam(); void setPreNmiCallback(); void initGraphics(); void func_80028BD0(); void resetRaceState();
+void debugPrintf(); void dmaRomToRam(); void setPreNmiCallback(); void initGraphics(); void setGfxBlankAfterTask(); void resetRaceState();
 void loadRomAssetTable(); void loadSoundBank(); void loadSequenceFromRom(); void initRowTable(); void nuGfxFuncSet(void *arg0); u8 nuContInit(void);
 void blankDisplayForReset(); void updateGameState();
 #define LOAD(name, s, e, v) size = (s32) e; size -= (s32) s; debugPrintf(name, s, v, size); dmaRomToRam(s, v, size);
@@ -78,7 +78,7 @@ void func_80026250(void)
     LOAD(D_800498E8, D_86290, D_BC070, D_80190D40)
     LOAD(D_80049910, D_BC070, D_C78D0, gfxSetup2DState)
     LOAD(D_80049938, D_C78D0, D_C9C40, initAudioMemory)
-    LOAD(D_80049960, D_C9C40, D_DB3B0, func_801D7F60)
+    LOAD(D_80049960, D_C9C40, D_DB3B0, updatePadStates)
     LOAD(D_80049988, D_DB3B0, D_DB950, D_801F93E0)
     LOAD(D_800499B0, D_DB950, D_DD2B0, D_801F9990)
     LOAD(D_800499D8, D_DD2B0, D_E5840, D_801FB300)
@@ -110,7 +110,7 @@ void func_80026250(void)
     loadSequenceFromRom(D_5758D0);
     resetRaceState();
     nuGfxFuncSet(updateGameState);
-    func_80028BD0();
+    setGfxBlankAfterTask();
     D_8006FE58 = 0;
     frameBefore = D_8006FE58;
     while ((s16) D_8006FE58 == (s16) frameBefore) {

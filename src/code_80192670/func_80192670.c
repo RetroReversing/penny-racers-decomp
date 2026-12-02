@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80192670(void) {
+/* Empty placeholder for the step at gameState 0x17 (after HUD reset and audio stop); does nothing. */ void func_80192670(void) {
 
 }
 

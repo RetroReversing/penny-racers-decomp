@@ -9,11 +9,11 @@ extern u8 D_8006FB38[];
 s32 alCSPGetTempo(u8 *);
 s16 seqpGetVolume(u8 *);
 s32 seqpGetState(u8 *);
-u8 func_8002C0D0(u8 *, s32);
-u8 func_8002C090(u8 *, s32);
+u8 getChannelPan(u8 *, s32);
+u8 getChannelVolume(u8 *, s32);
 s32 alCSPGetChlProgram(u8 *, s32);
-u8 func_8002C0B0(u8 *, s32);
-u8 func_8002C0F0(u8 *, s32);
+u8 getChannelFxMix(u8 *, s32);
+u8 getChannelPriority(u8 *, s32);
 void setSoundChannelPan(u8 *, s32, u8);
 void setSoundChannelVolume(u8 *, s32, u8);
 void postSeqProgramChange(u8 *, s32, u8);
@@ -35,11 +35,11 @@ s32 sndpGetState(void);
     D_802038D8.vol = seqpGetVolume(D_8006FB38);
     D_802038D8.ticks = seqpGetState(D_8006FB38);
     for (i = 0; i < 16; i++) {
-        D_802038D8.chan[i].pan = func_8002C0D0(D_8006FB38, (u8) i);
-        D_802038D8.chan[i].vol = func_8002C090(D_8006FB38, (u8) i);
+        D_802038D8.chan[i].pan = getChannelPan(D_8006FB38, (u8) i);
+        D_802038D8.chan[i].vol = getChannelVolume(D_8006FB38, (u8) i);
         D_802038D8.chan[i].program = alCSPGetChlProgram(D_8006FB38, (u8) i);
-        D_802038D8.chan[i].fx = func_8002C0B0(D_8006FB38, (u8) i);
-        D_802038D8.chan[i].prio = func_8002C0F0(D_8006FB38, (u8) i);
+        D_802038D8.chan[i].fx = getChannelFxMix(D_8006FB38, (u8) i);
+        D_802038D8.chan[i].prio = getChannelPriority(D_8006FB38, (u8) i);
     }
     for (i = 0; i < 16; i++) {
         if (D_802038D8.chan[i].useA) {

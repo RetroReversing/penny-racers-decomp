@@ -65,11 +65,11 @@ typedef struct { u32 pad0; f32 x[8]; f32 y[8]; f32 z[8]; f32 a[8]; f32 b[8]; f32
 typedef struct { u8 pad0[4]; u16 type; u8 pad6[0x22A]; u16 colour; } Info;
 typedef struct { u8 pad0[4]; Info *info; u8 pad8[0xC]; s16 frame; } Eff;
 typedef struct { u8 pad0[0xC]; u8 slot; u8 padD[0x53]; Eff *eff; } Ob3;
-extern Anim D_8018A460[][3];
+extern Anim homingTrails[][3];
 extern Vtx D_8018BC40[][3][16];
 extern f32 D_80182E40[];
 extern Mtx D_80190CB8[];
-extern s32 D_80046834;
+extern s32 trailMtxIndex;
 extern u8 lastMaterial;
 s32 nextRandom(void);
 void func_80033280(f32 *, f32, f32, f32, f32);
@@ -77,7 +77,7 @@ void func_8003DE90(f32 *, f32 *, f32 *);
 void func_8003DF6C(f32 *, f32, f32, f32, f32 *, f32 *, f32 *);
 void func_80033834(Mtx *, f32, f32, f32);
 
-void func_80162BB0(Gfx **gfxp, u16 id) {
+/* Animates an effect trail's vertices, colours them by effect type, and emits the trail's display list. */ void func_80162BB0(Gfx **gfxp, u16 effectId) {
     Ob3 *obj;
     Eff *eff;
     Anim *anim;
@@ -93,10 +93,10 @@ void func_80162BB0(Gfx **gfxp, u16 id) {
     f32 y;
     f32 z;
 
-    obj = (Ob3 *)&D_8011F2F0[id];
+    obj = (Ob3 *)&D_8011F2F0[effectId];
     eff = obj->eff;
     if (eff->frame != 300) {
-        anim = &D_8018A460[eff->info->type][obj->slot];
+        anim = &homingTrails[eff->info->type][obj->slot];
         v = (vtx = D_8018BC40[eff->info->type][obj->slot]);
         for (i = 0; i < 8; i++) {
             func_80033280(&mfX[0][0], anim->a[i], 1.0f, 0.0f, 0.0f);
@@ -186,8 +186,8 @@ void func_80162BB0(Gfx **gfxp, u16 id) {
                 vtx++;
             }
         }
-        func_80033834(&D_80190CB8[D_80046834], 0.0f, 0.0f, 0.0f);
-        gSPMatrix((*gfxp)++, &((Mtx *)((u32)D_80190CB8 + 0x80000000))[D_80046834], 2);
+        func_80033834(&D_80190CB8[trailMtxIndex], 0.0f, 0.0f, 0.0f);
+        gSPMatrix((*gfxp)++, &((Mtx *)((u32)D_80190CB8 + 0x80000000))[trailMtxIndex], 2);
         gDPPipeSync((*gfxp)++);
         gDma((*gfxp)++, 0xBA001402, 0);
         gDma((*gfxp)++, 0xB6000000, 0x000F3205);

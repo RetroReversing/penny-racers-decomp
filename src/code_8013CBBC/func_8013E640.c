@@ -7,7 +7,7 @@ extern u8 slotOffsetZ[];
 extern u8 hitSlotPool[];
 extern u8 slotObjIds[];
 extern u8 D_8022AD5C[];
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 s32 findPathNodeContaining();
 
 /* Initializes a launched ball: its record in sSlotRecs, its hit slot, the start position offset from the car, velocity and lifetime, and which cars it can hit. */ void func_8013E640(u16 hitSlot, u16 ballSlot, u8 *car, s16 timeout, f32 offX, f32 offY, f32 offZ, f32 velX, f32 velY, f32 velZ, s16 lifetime)
@@ -39,7 +39,7 @@ s32 findPathNodeContaining();
     *(u8 *)(hit + 0x16) = 0;
     *(u16 *)(hit + 0x74) = *(u16 *)(car + 0x8E4);
     *(u8 **)(hit + 0x4) = car;
-    *(s16 *)(hit + 0x20) = findPathNodeContaining(D_80233EC0, *(s32 *)(rec + 0x18), *(s32 *)(rec + 0x1C), *(s32 *)(rec + 0x20));
+    *(s16 *)(hit + 0x20) = findPathNodeContaining(menuFirstObjId, *(s32 *)(rec + 0x18), *(s32 *)(rec + 0x1C), *(s32 *)(rec + 0x20));
     *(u16 *)(hit + 0x22) = 0;
     *(u8 *)(hit + 0x1D) = 0;
     *(u8 *)(hit + 0x1E) = 0;

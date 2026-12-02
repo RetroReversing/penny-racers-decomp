@@ -15,7 +15,7 @@ s32 __osDisableInt();
 s32 osRestoreIntMask();
 s32 __osDequeueThread();
 extern OSThread *__osRunQueue;
-extern OSThread *runningThread;
+extern OSThread *__osRunningThread;
 
 void osSetThreadPri(OSThread *thread, s32 newPri)
 {
@@ -25,20 +25,20 @@ void osSetThreadPri(OSThread *thread, s32 newPri)
   savedMask = __osDisableInt();
   if (thread == NULL)
   {
-    thread = runningThread;
+    thread = __osRunningThread;
   }
   if (thread->priority != newPri)
   {
-    notRunning = thread != runningThread;
+    notRunning = thread != __osRunningThread;
     thread->priority = newPri;
     if (notRunning && (thread->state != 1))
     {
       __osDequeueThread(thread->queue, thread);
       __osEnqueueThread(thread->queue, thread);
     }
-    if (runningThread->priority < __osRunQueue->priority)
+    if (__osRunningThread->priority < __osRunQueue->priority)
     {
-      runningThread->state = 2;
+      __osRunningThread->state = 2;
       func_8003E734(&__osRunQueue);
     }
   }

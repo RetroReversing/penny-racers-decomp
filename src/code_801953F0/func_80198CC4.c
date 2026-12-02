@@ -7,22 +7,22 @@ extern s8 cursorY;
 extern u8 glyphLine[];
 extern u8 glyphCode[];
 extern CC4Mode *trackInfo;
-extern u8 D_801CA130;
+extern u8 selectedPointIdx;
 /* Sets the colour of one object's glyph row below the cursor; returns 1 when cursorY is nonzero. */ u8 func_80198CC4(u16 objIdx)
 {
   s32 result = 0;
   u8 glyph;
   if (trackInfo->b0 == 3) {
-    glyph = glyphCode[D_801CA130 * 5];
+    glyph = glyphCode[selectedPointIdx * 5];
   } else {
-    glyph = glyphCode[D_801CA130 * 5] - 0x2E;
+    glyph = glyphCode[selectedPointIdx * 5] - 0x2E;
   }
   if (cursorY != 0) {
-    if (D_801CA130 != trackInfo->b2) {
+    if (selectedPointIdx != trackInfo->b2) {
       if ((u8)(glyph - 0x16) < 0x14) {
-        sPrimColorG[objIdx].x = (glyphLine[D_801CA130 * 5] + 0x3C) * 0.5f;
+        sPrimColorG[objIdx].x = (glyphLine[selectedPointIdx * 5] + 0x3C) * 0.5f;
       } else {
-        sPrimColorG[objIdx].x = glyphLine[D_801CA130 * 5] * 0.5f;
+        sPrimColorG[objIdx].x = glyphLine[selectedPointIdx * 5] * 0.5f;
       }
     }
     result = 1;

@@ -71,7 +71,7 @@ extern u16 drawOrderList[];
 extern Obj D_8011F2F0[];
 extern Gfx *D_800DE0E4;
 extern Lights1 D_801F9950;
-void func_800DF428(Gfx **, u16, u8, f32, f32, f32, f32, f32, f32);
+void drawObjectNode(Gfx **, u16, u8, f32, f32, f32, f32, f32, f32);
 void drawModelObject(Gfx **, u16, u8, f32, f32, f32, f32, f32, f32);
 void drawObject(Gfx **, u16, u8);
 void sortViewObjects(f32, f32, f32);
@@ -116,11 +116,11 @@ void func_800E1098(Gfx **gfxPtr, u8 transformSlot, s32 arg2, u8 viewIdx, u8 play
                 switch (D_8011F2F0[drawOrderList[listIdx]].type) {
                 case 1:
                     if (D_8011F2F0[drawOrderList[listIdx]].flags[viewIndex] & 0x100) {
-                        func_800DF428(gfxPtr, drawOrderList[listIdx], transformSlot, prevCam->view.x, prevCam->view.y, prevCam->view.z, prevCam->view.a, prevCam->view.b, prevCam->view.c);
+                        drawObjectNode(gfxPtr, drawOrderList[listIdx], transformSlot, prevCam->view.x, prevCam->view.y, prevCam->view.z, prevCam->view.a, prevCam->view.b, prevCam->view.c);
                     } else if (D_8011F2F0[drawOrderList[listIdx]].flags[viewIndex] & 0x200) {
-                        func_800DF428(gfxPtr, drawOrderList[listIdx], transformSlot, nextCam->view.x, nextCam->view.y, nextCam->view.z, nextCam->view.a, nextCam->view.b, nextCam->view.c);
+                        drawObjectNode(gfxPtr, drawOrderList[listIdx], transformSlot, nextCam->view.x, nextCam->view.y, nextCam->view.z, nextCam->view.a, nextCam->view.b, nextCam->view.c);
                     } else {
-                        func_800DF428(gfxPtr, drawOrderList[listIdx], transformSlot, cam->view.x, cam->view.y, cam->view.z, cam->view.a, cam->view.b, cam->view.c);
+                        drawObjectNode(gfxPtr, drawOrderList[listIdx], transformSlot, cam->view.x, cam->view.y, cam->view.z, cam->view.a, cam->view.b, cam->view.c);
                     }
                     break;
                 case 2:

@@ -28,7 +28,7 @@ extern u8 D_801B5F90[];
 void appendCursorGfx();
 void updateMenuObjBob();
 void updateMenuObjBobSlow();
-void func_801B42C8();
+void drawPlayerHud();
 void stepHudSlotAnim();
 void drawRaceStatusPanel();
 void initCursorObjects();
@@ -54,7 +54,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
         D_801C6B29 = 1;
     }
     if (D_801C6B2A == 0) {
-        D_8011F2F0[objCreate(0, 0, 3, 0, 0x41, 0xFF, 0, updateMenuObjBobSlow, func_801B42C8,
+        D_8011F2F0[objCreate(0, 0, 3, 0, 0x41, 0xFF, 0, updateMenuObjBobSlow, drawPlayerHud,
                                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f)].flags |= 0x20;
         D_801C6B2A = 1;
     }

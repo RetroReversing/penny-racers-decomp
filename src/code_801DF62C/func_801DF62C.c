@@ -41,14 +41,14 @@ void initObjList(void);
 void createNoticeScreenObj(void);
 void setEntryColor(u16, s32, s32, s32);
 
-void func_801DF62C(u16 id) {
-    s32 i;
-    s32 pak;
-    s32 j;
-    s32 bad;
-    s32 count;
-    s32 status;
-    s32 pak_error;
+/* Runs the controller-pak check screen for the object's state: counts the connected paks, reads each one's file list and free space, shows the error screen on a bad pak, and otherwise moves on to the save-file step. */ void func_801DF62C(u16 id) {
+    s32 n;
+    s32 pakIdx;
+    s32 slot;
+    s32 badPaks;
+    s32 pakCount;
+    s32 pakStatus;
+    s32 pakError;
 
     switch (D_8011F2F0[id].state) {
     case 0:
@@ -66,92 +66,92 @@ void func_801DF62C(u16 id) {
             }
             break;
         }
-        bad = 0;
+        badPaks = 0;
         D_801E9B19 = 0;
         D_801E9B18 = 0;
         D_801E977C = 0;
-        count = 0;
-        for (i = 0; i < 4; i++) {
-            count += (D_801E4420 >> i) & 1;
+        pakCount = 0;
+        for (n = 0; n < 4; n++) {
+            pakCount += (D_801E4420 >> n) & 1;
         }
-        if (count == 0 || !(D_801E4420 & 1)) {
+        if (pakCount == 0 || !(D_801E4420 & 1)) {
             D_801E9B19 = 1;
             D_8011F2F0[id].state = 3;
             break;
         }
-        count = 1;
-        for (i = 0; i < count; i++) {
-pak = 0;
-            j = 0;
-            if (j < 4) {
+        pakCount = 1;
+        for (n = 0; n < pakCount; n++) {
+pakIdx = 0;
+            slot = 0;
+            if (slot < 4) {
                 
-                for (; j < 4; j++) {
-                    if ((D_801E4420 >> j) & 1) {
-                        if (i == pak) {
-                            pak = j;
+                for (; slot < 4; slot++) {
+                    if ((D_801E4420 >> slot) & 1) {
+                        if (n == pakIdx) {
+                            pakIdx = slot;
                             break;
                         }
-                        pak++;
+                        pakIdx++;
                     }
                 }
             }
-            nuContPakOpen(&nuContPakInfo[pak], pak);
-            status = nuContPakUpdateStatus(pak, 1);
-            if (nuContPakInfo[pak].type != 1) {
-                if (status == 2) { func_801DD938(0x10, 0x1C, 0xA, 6, 0xC8, 0xB4, 0x12, 0x17 | (i & ~i), D_801E87C0, 0xD); return; }
+            nuContPakOpen(&nuContPakInfo[pakIdx], pakIdx);
+            pakStatus = nuContPakUpdateStatus(pakIdx, 1);
+            if (nuContPakInfo[pakIdx].type != 1) {
+                if (pakStatus == 2) { func_801DD938(0x10, 0x1C, 0xA, 6, 0xC8, 0xB4, 0x12, 0x17 | (n & ~n), D_801E87C0, 0xD); return; }
                 goto two;
             } else {
-                switch (status) {
+                switch (pakStatus) {
                 case 0:
                 case 1:
                     nuContPakCodeSet(D_801E87A0.a, D_801E87A0.b);
-                    nuContPakFileOpenJis(&nuContPakInfo[pak], D_801E87A8, D_801E87BC, 0, 0x4400);
-                    pak_error = nuContPakInfo[pak].error;
-                    if (pak_error == 5) {
-                        D_801E9D70[i] = 1;
-                    } else if (pak_error != 0) {
-                        D_801E9D70[i] = 3;
-                        bad++;
+                    nuContPakFileOpenJis(&nuContPakInfo[pakIdx], D_801E87A8, D_801E87BC, 0, 0x4400);
+                    pakError = nuContPakInfo[pakIdx].error;
+                    if (pakError == 5) {
+                        D_801E9D70[n] = 1;
+                    } else if (pakError != 0) {
+                        D_801E9D70[n] = 3;
+                        badPaks++;
                         break;
                     } else {
-                        D_801E9D70[i] = 0;
+                        D_801E9D70[n] = 0;
                         break;
                     }
-                    nuContPakFileNum(&nuContPakInfo[pak], &D_801E9788[i], &D_801E9D60[i]);
-                    if (nuContPakUpdateStatus(pak, 1) != 0) {
-                        D_801E9D70[i] = 3;
-                        bad++;
+                    nuContPakFileNum(&nuContPakInfo[pakIdx], &D_801E9788[n], &D_801E9D60[n]);
+                    if (nuContPakUpdateStatus(pakIdx, 1) != 0) {
+                        D_801E9D70[n] = 3;
+                        badPaks++;
                         break;
                     }
-                    if (D_801E9788[i] == (*(s32 *)((i << 2) + (u8 *)D_801E9D60))) {
-                        D_801E9D70[i] = 4;
-                        bad++;
+                    if (D_801E9788[n] == (*(s32 *)((n << 2) + (u8 *)D_801E9D60))) {
+                        D_801E9D70[n] = 4;
+                        badPaks++;
                         break;
                     }
-                    D_801E9768[i] = nuContPakGetFree(&nuContPakInfo[pak]);
-                    if (nuContPakUpdateStatus(pak, 1) != 0) {
-                        D_801E9D70[i] = 3;
-                        bad++;
+                    D_801E9768[n] = nuContPakGetFree(&nuContPakInfo[pakIdx]);
+                    if (nuContPakUpdateStatus(pakIdx, 1) != 0) {
+                        D_801E9D70[n] = 3;
+                        badPaks++;
                         break;
                     }
-                    if ((D_801E9768[i] >> 8) < 0x44) {
-                        D_801E9D70[i] = 5;
-                        bad++;
+                    if ((D_801E9768[n] >> 8) < 0x44) {
+                        D_801E9D70[n] = 5;
+                        badPaks++;
                     }
                     break;
                 case 3:
                 two:
-                    do { do { D_801E9D70[i] = 2; } while (0); } while (0);
-                    bad++;
+                    do { do { D_801E9D70[n] = 2; } while (0); } while (0);
+                    badPaks++;
                     break;
                 case 2:
                 screen:
-                    func_801DD938(0x10, 0x1C, 0xA, 6, 0xC8, 0xB4, 0x12, 0x17 | (i & ~i), D_801E87C0, 0xD);
+                    func_801DD938(0x10, 0x1C, 0xA, 6, 0xC8, 0xB4, 0x12, 0x17 | (n & ~n), D_801E87C0, 0xD);
                     return;
                 }
             }
         }
-        if (bad != 0) {
+        if (badPaks != 0) {
             D_8011F2F0[id].state = 2;
             break;
         }

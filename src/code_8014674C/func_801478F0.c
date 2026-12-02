@@ -82,47 +82,48 @@ u16 nameCodeToGlyph(u16);
 #define D(x, y, s, id) gfxDrawSprite(gfxp, x, y, s, id)
 #define T(x, y, str) gfxDrawText(gfxp, x, y, 0xF, D_802D92A0, str, 0, D_802D6898, 14, 16, 224, 96)
 
+/* Draws the records screen for object `id`: the car-name table with scores, the title, and the confirm or menu prompt for the object's current state. */
 void func_801478F0(Gfx **gfxp, u16 id) {
-    Ob13 *obj;
-    s32 i;
-    s32 j;
-    s32 n;
-    u16 *str;
-    u8 c[3];
+    Ob13 *screenObj;
+    s32 idx;
+    s32 col;
+    s32 value;
+    u16 *text;
+    u8 shades[3];
 
-    obj = &D_8011F2F0[id];
+    screenObj = &D_8011F2F0[id];
     gfxSetup2DState(gfxp);
-    switch (obj->state) {
+    switch (screenObj->state) {
     case 0:
         break;
     case 0x10:
     case 0x20:
         gfxSetPrimColor(gfxp, 0, 0, 0, sFadeLevel.timer);
-        for (i = 0; i < 6; i++) {
-            D(0x34, (s16)(i * 22 + 0x39), 0xB, 0x5D);
+        for (idx = 0; idx < 6; idx++) {
+            D(0x34, (s16)(idx * 22 + 0x39), 0xB, 0x5D);
         }
         gfxSetPrimAlpha(gfxp, sFadeLevel.timer);
         gfxSetPrimColor(gfxp, D_80190CA4, D_80190CA4, D_80190CA4, sFadeLevel.timer);
         T(0x5F, 0x26, D_80203408[0]);
         T(0xBA, 0x26, D_80203408[1]);
-        for (i = 0; i < 6; i++) {
-            n = remapRowFlag(rowSkipTable[i]);
-            if (n != 0xFF) {
-                D(0x2E, (s16)(i * 22 + 0x35), 7, n);
+        for (idx = 0; idx < 6; idx++) {
+            value = remapRowFlag(rowSkipTable[idx]);
+            if (value != 0xFF) {
+                D(0x2E, (s16)(idx * 22 + 0x35), 7, value);
             }
         }
-        for (i = 0; i < 6; i++) {
-            if (rowSkipTable[i] != 0xFF) {
-                for (j = 0; j < 2; j++) {
-                    if (D_80189C9E[j][rowSkipTable[i]] & 0xF00) {
-                        n = nameCodeToGlyph(D_80189C9E[j][rowSkipTable[i]]);
-                        if (n == 10 || n == 10) { n = 10; }
-                        str = sHexGlyphs[n];
+        for (idx = 0; idx < 6; idx++) {
+            if (rowSkipTable[idx] != 0xFF) {
+                for (col = 0; col < 2; col++) {
+                    if (D_80189C9E[col][rowSkipTable[idx]] & 0xF00) {
+                        value = nameCodeToGlyph(D_80189C9E[col][rowSkipTable[idx]]);
+                        if (value == 10 || value == 10) { value = 10; }
+                        text = sHexGlyphs[value];
                     } else {
-                        n = D_80189C9E[j][rowSkipTable[i]] & 0x1F;
-                        str = sCarSlots[rowSkipTable[i]].name[n];
+                        value = D_80189C9E[col][rowSkipTable[idx]] & 0x1F;
+                        text = sCarSlots[rowSkipTable[idx]].name[value];
                     }
-                    gfxDrawText(gfxp, (u16)(j * 91 + 0x5F), i * 22 + 0x3B, 0xA, D_801D4390, str, 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
+                    gfxDrawText(gfxp, (u16)(col * 91 + 0x5F), idx * 22 + 0x3B, 0xA, D_801D4390, text, 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
                 }
             }
         }
@@ -130,50 +131,50 @@ void func_801478F0(Gfx **gfxp, u16 id) {
         T(0x3D, (u32)D_8011F2F0[id].y, D_80203408[2]);
         gfxSetPrimAlpha(gfxp, 0xFF);
         if (D_8011F2F0[id].state == 0x20) {
-            i = D_8011F2F0[id].fade;
-            if (i > 0xC0) {
-                i = 0xC0;
+            idx = D_8011F2F0[id].fade;
+            if (idx > 0xC0) {
+                idx = 0xC0;
             }
-            gfxSetPrimAlpha(gfxp, (u16)i);
+            gfxSetPrimAlpha(gfxp, (u16)idx);
             D(0x58, 0x5C, 0xB, 0x4B);
             D(0x58, 0x94, 0xB, 0x4C);
             D(0xE0, 0x5C, 0xB, 0x4D);
             D(0xE0, 0x94, 0xB, 0x4E);
-            if (i == 0xC0) {
+            if (idx == 0xC0) {
                 gfxSetPrimAlpha(gfxp, sFadeLevel.alpha);
                 D(0x5B, D_80189C9D[0] * 20 + 0x66, 0xB, 0x23);
                 D(0xD2, D_80189C9D[0] * 20 + 0x66, 0xB, 0x24);
             }
-            i = 0xFF;
-            n = 0x80;
+            idx = 0xFF;
+            value = 0x80;
             if (D_80189C9D[0] != 0) {
-                i = 0x80;
-                n = 0xFF;
+                idx = 0x80;
+                value = 0xFF;
             }
-            gfxSetPrimColor(gfxp, (u16)i, (u16)i, (u16)i, (u16)(u32)D_8011F2F0[id].fade);
+            gfxSetPrimColor(gfxp, (u16)idx, (u16)idx, (u16)idx, (u16)(u32)D_8011F2F0[id].fade);
             D(0x71, 0x68, 0xB, 0x27);
-            gfxSetPrimColor(gfxp, (u16)n, (u16)n, (u16)n, (u16)(u32)D_8011F2F0[id].fade);
+            gfxSetPrimColor(gfxp, (u16)value, (u16)value, (u16)value, (u16)(u32)D_8011F2F0[id].fade);
             D(0x71, 0x7B, 0xB, 0x26);
             gfxSetPrimAlpha(gfxp, 0xFF);
         }
         break;
     case 0x30:
-        i = sFadeLevel.timer;
-        if (i > 0xC0) {
-            i = 0xC0;
+        idx = sFadeLevel.timer;
+        if (idx > 0xC0) {
+            idx = 0xC0;
         }
-        gfxSetPrimAlpha(gfxp, (u16)i);
+        gfxSetPrimAlpha(gfxp, (u16)idx);
         D(0x58, 0x5C, 0xB, 0x59);
         D(0x58, 0x9F, 0xB, 0x5A);
         D(0xE0, 0x5C, 0xB, 0x5B);
         D(0xE0, 0x9F, 0xB, 0x5C);
-        c[0] = 0x80;
-        c[1] = 0x80;
-        c[2] = 0x80;
-        c[D_80189C9D[0]] = 0xFF;
-        for (i = 0; i < 3; i++) {
-            gfxSetPrimColor(gfxp, c[i], c[i], c[i], sFadeLevel.timer);
-            D(D_80168CEC[i][0], D_80168CEC[i][1], 0xB, D_80168CEC[i][2]);
+        shades[0] = 0x80;
+        shades[1] = 0x80;
+        shades[2] = 0x80;
+        shades[D_80189C9D[0]] = 0xFF;
+        for (idx = 0; idx < 3; idx++) {
+            gfxSetPrimColor(gfxp, shades[idx], shades[idx], shades[idx], sFadeLevel.timer);
+            D(D_80168CEC[idx][0], D_80168CEC[idx][1], 0xB, D_80168CEC[idx][2]);
         }
         if (sFadeLevel.timer == 0xFF) {
             gfxSetPrimAlpha(gfxp, sFadeLevel.alpha);
@@ -184,4 +185,3 @@ void func_801478F0(Gfx **gfxp, u16 id) {
         break;
     }
 }
-

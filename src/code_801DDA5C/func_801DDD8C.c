@@ -42,7 +42,7 @@ extern Entry D_801E9D38;
 extern u16 D_80072BDC;
 extern u16 gameState;
 extern void updatePlayerFade();
-extern void func_801CEC2C();
+extern void drawNoticeImageTiles();
 extern void func_80028EB0();
 extern void func_80029340();
 extern void func_800293D0();
@@ -72,13 +72,13 @@ extern s16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *,
 #define MSG_A func_801DD938(0x10, 0x1C, 0xA, 6, 0xC8, 0xB4, 0x12, 0x17, D_801E87C0, 0xD)
 #define MSG_B func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xB4, 0x12, 0x14, D_801E87C0, 0xA)
 
-void func_801DDD8C(u16 arg0)
+/* Runs the controller pak (memory card) menu state machine: reads the pak's note list, handles cursor movement and selection, and deletes or saves the chosen file. */ void func_801DDD8C(u16 objIndex)
 {
-    u32 i;
-    u32 j;
+    u32 slot;
+    u32 byteIndex;
     s32 r;
 
-    switch (D_8011F2F0[arg0].state) {
+    switch (D_8011F2F0[objIndex].state) {
     case 0:
         D_801E879C = 0;
         D_801E9720 = 0;
@@ -91,8 +91,8 @@ void func_801DDD8C(u16 arg0)
         D_801E8790[1] = D_801E8710;
         D_801E8790[2] = D_801E8730;
         D_80046832 = 1;
-        D_8011F2F0[arg0].state = 1;
-        D_801E9764 = objCreate(0, 0, 3, 0, 0x81, 0xFF, 0, updatePlayerFade, func_801CEC2C,
+        D_8011F2F0[objIndex].state = 1;
+        D_801E9764 = objCreate(0, 0, 3, 0, 0x81, 0xFF, 0, updatePlayerFade, drawNoticeImageTiles,
                                    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
         D_8011F2F0[D_801E9764].unk60 = (u8 *) &playerFadeData;
         MENU->unk0 = 0;
@@ -106,20 +106,20 @@ void func_801DDD8C(u16 arg0)
         MENU->unkC = 0xC5;
         MENU->unkE = 0x50;
         MENU->unk10 = 0x14;
-        for (i = 0; i < 17; i++) {
-            D_801E9B38[i].a = 0;
-            D_801E9B38[i].b = 0;
-            D_801E9B38[i].c = 0;
-            for (j = 0; j < 4; j++) {
-                D_801E9B38[i].name[j] = 0;
+        for (slot = 0; slot < 17; slot++) {
+            D_801E9B38[slot].a = 0;
+            D_801E9B38[slot].b = 0;
+            D_801E9B38[slot].c = 0;
+            for (byteIndex = 0; byteIndex < 4; byteIndex++) {
+                D_801E9B38[slot].name[byteIndex] = 0;
             }
-            for (j = 0; j < 16; j++) {
-                D_801E9B38[i].name[j] = 0;
+            for (byteIndex = 0; byteIndex < 16; byteIndex++) {
+                D_801E9B38[slot].name[byteIndex] = 0;
             }
         }
     case 1:
         if (D_801E879C) {
-            D_8011F2F0[arg0].state = 0x385;
+            D_8011F2F0[objIndex].state = 0x385;
             break;
         }
         D_801E9D5C = 0;
@@ -128,10 +128,10 @@ void func_801DDD8C(u16 arg0)
         if (nuContPakInfo[D_801E87C0].free != 1) {
             goto errB;
         }
-        for (i = 0; i < 16; i++) {
-            D_801E9B20[i] = 1;
-            nuContPakInfo[D_801E87C0].file = i;
-            func_80029340(&nuContPakInfo[D_801E87C0], &D_801E9B38[i]);
+        for (slot = 0; slot < 16; slot++) {
+            D_801E9B20[slot] = 1;
+            nuContPakInfo[D_801E87C0].file = slot;
+            func_80029340(&nuContPakInfo[D_801E87C0], &D_801E9B38[slot]);
             r = nuContPakUpdateStatus(D_801E87C0, 1);
             if (r == 2) {
                 goto errA;
@@ -140,7 +140,7 @@ void func_801DDD8C(u16 arg0)
                 goto errB;
             }
             if (r == 4) {
-                D_801E9B20[i] = 0;
+                D_801E9B20[slot] = 0;
             }
         }
         func_800293D0(&nuContPakInfo[D_801E87C0], &D_801E9788[D_801E87C0], &D_801E9D60[D_801E87C0]);
@@ -151,7 +151,7 @@ void func_801DDD8C(u16 arg0)
             *D_8011F2F0[D_8018BC3C].unk60 = 1;
             D_801E9720 = 1;
         }
-        D_8011F2F0[arg0].state = 2;
+        D_8011F2F0[objIndex].state = 2;
         break;
     case 2:
         if (D_801E9988 == 1 || (D_801E9988 >= 0x10 && (D_801E9988 & 2))) {
@@ -159,7 +159,7 @@ void func_801DDD8C(u16 arg0)
                 D_801E9D5C += 2;
                 D_801E8790[0] = D_801E86F0;
                 D_801E8790[1] = D_801E8710;
-                D_8011F2F0[arg0].state = 0xA;
+                D_8011F2F0[objIndex].state = 0xA;
                 playMenuSound(0x3B);
             } else if (D_801E977E != 0) {
                 D_801E977E--;
@@ -171,7 +171,7 @@ void func_801DDD8C(u16 arg0)
                 D_801E9D5C -= 2;
                 D_801E8790[0] = D_801E86F0;
                 D_801E8790[1] = D_801E8710;
-                D_8011F2F0[arg0].state = 0xB;
+                D_8011F2F0[objIndex].state = 0xB;
                 playMenuSound(0x3B);
             } else if (D_801E977E < 6) {
                 D_801E977E++;
@@ -181,11 +181,11 @@ void func_801DDD8C(u16 arg0)
         } else if (btnPlayPressed == 1 && D_801E9B20[D_801E9730] == 1) {
             D_801E9799 = 1;
             D_801E9B1C = 0;
-            D_8011F2F0[arg0].state = 0x14;
+            D_8011F2F0[objIndex].state = 0x14;
             playStageSound(7, 0x3D);
         } else if (btnStopPressed.a == 1 || btnStopPressed.b == 1) {
             playStageSound(7, 0x3A);
-            D_8011F2F0[arg0].state = 0x384;
+            D_8011F2F0[objIndex].state = 0x384;
             *D_8011F2F0[D_8018BC3C].unk60 = 2;
         }
         break;
@@ -195,7 +195,7 @@ void func_801DDD8C(u16 arg0)
             D_801F188A--;
             D_801E9D5C = 0;
             D_801E9730 = D_801F188A + D_801E977E;
-            D_8011F2F0[arg0].state = 2;
+            D_8011F2F0[objIndex].state = 2;
         }
         break;
     case 0xB:
@@ -204,7 +204,7 @@ void func_801DDD8C(u16 arg0)
             D_801F188A++;
             D_801E9D5C = 0;
             D_801E9730 = D_801F188A + D_801E977E;
-            D_8011F2F0[arg0].state = 2;
+            D_8011F2F0[objIndex].state = 2;
         }
         break;
     case 0x14:
@@ -228,7 +228,7 @@ void func_801DDD8C(u16 arg0)
         } else if (btnStopPressed.a == 1) {
         cancel:
             D_801E9799 = 0;
-            D_8011F2F0[arg0].state = 2;
+            D_8011F2F0[objIndex].state = 2;
             playStageSound(7, 0x3A);
         }
         break;
@@ -238,23 +238,23 @@ void func_801DDD8C(u16 arg0)
         r = nuContPakUpdateStatus(D_801E87C0, 1);
         if (r == 2) {
             MSG_A;
-            D_8011F2F0[arg0].state = 1;
+            D_8011F2F0[objIndex].state = 1;
             D_801E9799 = 0;
             return;
         }
         if (r == 3) {
             MSG_B;
-            D_8011F2F0[arg0].state = 0x385;
+            D_8011F2F0[objIndex].state = 0x385;
             D_801E9799 = 0;
             return;
         }
         D_801E9B38[D_801E9730] = D_801E9D38;
         D_801E9799 = 0;
-        D_8011F2F0[arg0].state = 1;
+        D_8011F2F0[objIndex].state = 1;
         break;
     case 0x1F:
         D_801E9799 = 0;
-        D_8011F2F0[arg0].state = 2;
+        D_8011F2F0[objIndex].state = 2;
         break;
     case 0x64:
     case 0xC8:
@@ -276,17 +276,17 @@ void func_801DDD8C(u16 arg0)
     } else {
         D_801E9798 = 0;
     }
-    if (D_801E9798 < 0x14 || D_8011F2F0[arg0].state == 0x14) {
+    if (D_801E9798 < 0x14 || D_8011F2F0[objIndex].state == 0x14) {
         D_801E8790[1] = D_801E8710;
         return;
 
 errA:
     MSG_A;
-    D_8011F2F0[arg0].state = 1;
+    D_8011F2F0[objIndex].state = 1;
     return;
 errB:
     MSG_B;
-    D_8011F2F0[arg0].state = 0x385;
+    D_8011F2F0[objIndex].state = 0x385;
         return;
     }
     D_801E8790[1] = D_801E86F0;

@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playMenuSound(M2C_UNK);                     /* extern */
 
-void func_80214A2C(void) {
+/* Plays the menu select sound effect (sound 0x3B). */ void func_80214A2C(void) {
     playMenuSound(0x3B);
 }
 

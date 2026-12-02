@@ -7,7 +7,7 @@ typedef struct { N88 *p; u8 pad[96]; } P88;
 extern F88 sNodeFlags[];
 extern P88 sPathNodes[];
 typedef struct { u8 pad0[2]; u8 unk2; } G88;
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 extern G88 *trackInfo;
 
 /* Marks the whole track loop with flag 0x8 for one slot, then clears it on the racer's window of nodes ahead and behind. */ void func_80129FD4(A88 *racer, u16 steps, u8 slot)
@@ -54,7 +54,7 @@ extern G88 *trackInfo;
   do
   {
     sNodeFlags[node].f[slot] &= 0xFFF7;
-    if (node == D_80233EC0 + trackInfo->unk2 - 1)
+    if (node == menuFirstObjId + trackInfo->unk2 - 1)
     {
       break;
     }
@@ -92,7 +92,7 @@ extern G88 *trackInfo;
   do
   {
     sNodeFlags[node].f[slot] &= 0xFFF7;
-    if (node == D_80233EC0)
+    if (node == menuFirstObjId)
     {
       break;
     }

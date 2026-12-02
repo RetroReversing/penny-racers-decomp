@@ -46,41 +46,41 @@ extern Part D_80238EC0[];
 extern u8 D_8031EA70[];
 extern u8 D_80236F58[];
 extern f32 D_80237070[];
-extern Trail D_8018A460[][3];
+extern Trail homingTrails[][3];
 extern Node *D_802CBEE0[];
 extern u8 D_802352F4[];
 extern u8 *D_802352CC[];
-extern f32 D_80235C60[];
-extern f32 D_80235300[];
-extern f32 D_80235620[];
-extern f32 D_80235940[];
+extern f32 trackSegAngle[];
+extern f32 trackSegSpeed[];
+extern f32 trackSegStart[];
+extern f32 trackSegLength[];
 extern u8 D_80323ED0[];
 extern void initSceneBackdrop();
 extern void createStageObjects();
 extern void buildTrackLinks();
-extern void func_801B0B60(s32);
+extern void buildTrackQuads(s32);
 extern void placeEdgeObjects(s32, void *, s32, f32, f32);
-extern void func_801B7970(void *, s32);
+extern void spawnTrackPieceObjects(void *, s32);
 extern void linkTrackPieces(s32);
 extern void resetCar(void *);
 extern void initHitSlotPool(void);
 extern u16 angleFromDelta(s32, s32);
 extern u32 nextRandom(void);
 extern void debugPrintf();
-extern void func_8022FE50(u8, u8, u8, s32);
+extern void spawnRaceCar(u8, u8, u8, s32);
 extern void initRowTable(s32);
 extern void maybeSpawnTimerObject(void);
 extern f32 sqrtf(f32);
 extern s16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *,
                          f32, f32, f32, f32, f32, f32, f32, f32, f32);
 extern void func_8012AD9C();
-extern void func_80159230();
+extern void updateRaceStageState();
 extern void drawPlayerStatusBars();
 extern void captureViewThumbnail();
 
 #define SPAWN(a, b) objCreate(0, 0, 3, 0, a, b, 0, func_8012AD9C, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f)
 
-void func_801AFB94(s32 arg0, u8 arg1)
+/* Sets up the stage for a race: builds the track segments, places and spawns the racers, and creates the race's HUD and timer objects. */ void func_801AFB94(s32 stageIndex, u8 racerCount)
 {
     Used used = D_801C6A38;
     u16 i;
@@ -100,12 +100,12 @@ void func_801AFB94(s32 arg0, u8 arg1)
     initSceneBackdrop();
     createStageObjects();
     buildTrackLinks();
-    func_801B0B60(arg0);
-    placeEdgeObjects(arg0, D_80323ED0, arg1, 400.0f, 400.0f);
-    func_801B7970(trackInfo, arg0);
-    linkTrackPieces(arg0);
+    buildTrackQuads(stageIndex);
+    placeEdgeObjects(stageIndex, D_80323ED0, racerCount, 400.0f, 400.0f);
+    spawnTrackPieceObjects(trackInfo, stageIndex);
+    linkTrackPieces(stageIndex);
 
-    for (j = 0; j < arg1; j++) {
+    for (j = 0; j < racerCount; j++) {
         for (i = 0; i < 8; i++) {
             sCars[j].parts[i] = D_80238EC0[i];
         }
@@ -120,9 +120,9 @@ void func_801AFB94(s32 arg0, u8 arg1)
         D_80236F58[i] = 0;
         D_80237070[i] = -10000.0f;
     }
-    for (i = 0; i < arg1; i++) {
+    for (i = 0; i < racerCount; i++) {
         for (j = 0; j < 3; j++) {
-            t = &D_8018A460[i][j];
+            t = &homingTrails[i][j];
             t->unk0 = 0;
             t->unk1 = -1;
             for (k = 0; k < 8; k++) {
@@ -148,10 +148,10 @@ void func_801AFB94(s32 arg0, u8 arg1)
             if ((dx == 0.0f) & (dz == 0.0f)) {
                 dx = dz = 1.0f;
             }
-            D_80235C60[i] = angleFromDelta(dz, dx);
-            D_80235300[i] = 100.0f / sqrtf(dx * dx + dz * dz) / (D_802352F4[stageState.unk20] + 1);
-            D_80235620[i] = 100.0f / (D_802352F4[stageState.unk20] + 1) * i;
-            D_80235940[i] = sqrtf(dx * dx + dz * dz);
+            trackSegAngle[i] = angleFromDelta(dz, dx);
+            trackSegSpeed[i] = 100.0f / sqrtf(dx * dx + dz * dz) / (D_802352F4[stageState.unk20] + 1);
+            trackSegStart[i] = 100.0f / (D_802352F4[stageState.unk20] + 1) * i;
+            trackSegLength[i] = sqrtf(dx * dx + dz * dz);
         }
     } else {
         nodes = D_802CBEE0[stageState.unk20];
@@ -170,40 +170,40 @@ void func_801AFB94(s32 arg0, u8 arg1)
             if ((dx == 0.0f) & (dz == 0.0f)) {
                 dx = dz = 1.0f;
             }
-            D_80235C60[i] = angleFromDelta(dz, dx);
+            trackSegAngle[i] = angleFromDelta(dz, dx);
             if (i == 0) {
-                D_80235300[i] = 0.0f;
-                D_80235620[i] = 200.0f;
+                trackSegSpeed[i] = 0.0f;
+                trackSegStart[i] = 200.0f;
             } else if (i == 1) {
-                D_80235300[i] = 0.0f;
-                D_80235620[i] = 90.0f;
+                trackSegSpeed[i] = 0.0f;
+                trackSegStart[i] = 90.0f;
             } else {
-                D_80235300[i] = 100.0f / sqrtf(dx * dx + dz * dz) / (D_802352F4[stageState.unk20] - 1);
-                D_80235620[i] = 100.0f / (D_802352F4[stageState.unk20] - 1) * (i - 2) + 100.0f;
+                trackSegSpeed[i] = 100.0f / sqrtf(dx * dx + dz * dz) / (D_802352F4[stageState.unk20] - 1);
+                trackSegStart[i] = 100.0f / (D_802352F4[stageState.unk20] - 1) * (i - 2) + 100.0f;
             }
-            D_80235940[i] = sqrtf(dx * dx + dz * dz);
+            trackSegLength[i] = sqrtf(dx * dx + dz * dz);
         }
     }
 
-    if (arg1 == 1) {
+    if (racerCount == 1) {
         pick = 0;
     } else {
-        pick = nextRandom() % arg1;
+        pick = nextRandom() % racerCount;
     }
-    for (i = 0; i < arg1; i++) {
+    for (i = 0; i < racerCount; i++) {
         while (used.b[pick]) {
-            pick = nextRandom() % arg1;
+            pick = nextRandom() % racerCount;
         }
         used.b[pick] = 1;
         debugPrintf(D_801C6A3C, pick);
-        func_8022FE50(pick, i, i, 0);
+        spawnRaceCar(pick, i, i, 0);
         if (trackInfo->unk1 == 6) {
             sCars[i].unk597 = 1;
         }
     }
 
-    initRowTable(arg1);
-    switch (arg1) {
+    initRowTable(racerCount);
+    switch (racerCount) {
     case 1:
         SPAWN(0x20, 1);
         break;
@@ -224,7 +224,7 @@ void func_801AFB94(s32 arg0, u8 arg1)
         break;
     }
     maybeSpawnTimerObject();
-    D_8018A438 = objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, func_80159230, drawPlayerStatusBars,
+    D_8018A438 = objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, updateRaceStageState, drawPlayerStatusBars,
                                0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, 0, captureViewThumbnail,
                   0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);

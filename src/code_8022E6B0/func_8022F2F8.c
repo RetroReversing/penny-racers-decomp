@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8022F2F8(void) {
+/* Game state step placeholder for the credits screen: does nothing. */ void func_8022F2F8(void) {
 
 }
 

@@ -38,7 +38,7 @@ typedef struct Voice {
     s32 i84;             /* 0x84 */
 } Voice;
 
-void func_8002ABC8(s32 *arg0);
+void freeNote(s32 *arg0);
 void _n_freePVoice(s32 arg0);
 void voiceParamEvent(void *arg0, s16 arg1, s32 arg2);
 s32 func_8002E784(void *arg0, s16 *arg1, u16 *arg2, s32 arg3, s32 arg4);
@@ -186,7 +186,7 @@ s32 func_8002E120(Voice *voice, s32 startPos, s32 resIn) {
         if (next == NULL) {
             curVoice->i80 = 0;
         }
-        func_8002ABC8((s32 *) cur);
+        freeNote((s32 *) cur);
     }
     result = func_8002E784(curVoice, &envStep, &envOffset, remaining, result);
     if (curVoice->i70 > curVoice->i74) {

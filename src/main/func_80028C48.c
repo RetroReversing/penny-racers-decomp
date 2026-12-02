@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK nuSiCallBackRemove(M2C_UNK *);                   /* extern */
 extern M2C_UNK pfsSiCallbackNode;
 
-void func_80028C48(void) {
+/* Unregisters the pfs (controller pak) serial-interface callback node from nuSi. */ void func_80028C48(void) {
     nuSiCallBackRemove(&pfsSiCallbackNode);
 }
 

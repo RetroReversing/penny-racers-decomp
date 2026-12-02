@@ -8,6 +8,7 @@ extern Input slotStates[];
 extern u8 D_801E4420;
 extern void bcopy();
 
+/* Copies the raw controller reads and updates the per-slot input state for each connected pad: new presses, stick values, and hold counters. */
 void func_801D7F60(void)
 {
     u16 i;
@@ -128,4 +129,3 @@ void func_801D7F60(void)
         j++;
     }
 }
-

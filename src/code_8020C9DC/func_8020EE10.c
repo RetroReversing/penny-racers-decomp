@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8020EE10(void) {
+/* Empty placeholder called by runSceneStep for a scene step that has no work; does nothing. */ void func_8020EE10(void) {
 
 }
 

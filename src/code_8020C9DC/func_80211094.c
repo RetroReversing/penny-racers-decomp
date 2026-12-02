@@ -3,7 +3,7 @@
 typedef struct { u8 pad0[0x3E]; u16 f3E; u8 pad40[0x20]; u8 *f60; } Rec;
 typedef struct { u8 sel; u8 cur; u8 digit; u8 count; u8 pad4[0x30]; u16 chars[0x56]; s32 flags; } Menu;
 extern Rec D_8011F2F0[];
-extern Menu D_8021EEC0;
+extern Menu courseSelectMenu;
 extern u16 D_8018BC3C;
 typedef struct { s8 v; } Pad;
 extern Pad menuInputLock;
@@ -39,29 +39,29 @@ void func_80211094(u16 id) {
         u8 next = D_8021B420[keys & 0xF];
 
         if (next != 0xFF) {
-            next = D_8021B430[D_8021EEC0.cur * 4 + next];
+            next = D_8021B430[courseSelectMenu.cur * 4 + next];
             if (next != 0xFF) {
-                D_8021EEC0.cur = next;
+                courseSelectMenu.cur = next;
                 playMenuSound(0x3B);
             }
         }
         updateSelectionCursor();
         if (keys & 0x80) {
-            if (D_8021EEC0.digit != 0) {
-                D_8021EEC0.digit--;
+            if (courseSelectMenu.digit != 0) {
+                courseSelectMenu.digit--;
                 playMenuSound(0x3B);
             }
         }
         if (keys & 0x40) {
-            if (D_8021EEC0.digit != 7) {
-                D_8021EEC0.digit++;
+            if (courseSelectMenu.digit != 7) {
+                courseSelectMenu.digit++;
                 playMenuSound(0x3B);
             }
         }
         if (keys & 0x10) {
             keys = 0;
             playMenuSound(0x3D);
-            switch (D_8021EEC0.cur) {
+            switch (courseSelectMenu.cur) {
             case 0x5A:
                 setScreenTransition(2, 6, 0, 0, 0);
                 D_8011F2F0[id].f3E = 0x20;
@@ -69,29 +69,29 @@ void func_80211094(u16 id) {
             case 0x55: {
                 s32 row = menuInputLock.v * 0x110;
 
-                j = D_8021E231[row + D_8021EEC0.sel];
+                j = D_8021E231[row + courseSelectMenu.sel];
 
-                nameBuffer[j][D_8021EEC0.digit] = D_8021EEC0.chars[D_8021EEC0.cur];
-                if (D_8021EEC0.digit != 0) {
-                    D_8021EEC0.digit--;
+                nameBuffer[j][courseSelectMenu.digit] = courseSelectMenu.chars[courseSelectMenu.cur];
+                if (courseSelectMenu.digit != 0) {
+                    courseSelectMenu.digit--;
                 }
                 break;
             }
             default: {
                 s32 row = menuInputLock.v * 0x110;
 
-                j = D_8021E231[row + D_8021EEC0.sel];
+                j = D_8021E231[row + courseSelectMenu.sel];
 
-                nameBuffer[j][D_8021EEC0.digit] = D_8021EEC0.chars[D_8021EEC0.cur];
-                if (D_8021EEC0.digit != 7) {
-                    D_8021EEC0.digit++;
+                nameBuffer[j][courseSelectMenu.digit] = courseSelectMenu.chars[courseSelectMenu.cur];
+                if (courseSelectMenu.digit != 7) {
+                    courseSelectMenu.digit++;
                 }
                 break;
             }
             }
         }
         if (keys & 0x20) {
-            D_8021EEC0.flags &= ~0x8000;
+            courseSelectMenu.flags &= ~0x8000;
             playMenuSound(0x3B);
         }
         break;

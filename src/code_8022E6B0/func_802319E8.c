@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK initObjList();                            /* extern */
 M2C_UNK initModelTransforms();                            /* extern */
 
-void func_802319E8(void) {
+/* Resets both the model transform pool and the object pool to their empty free-list state. */ void func_802319E8(void) {
     initModelTransforms();
     initObjList();
 }

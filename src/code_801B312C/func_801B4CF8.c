@@ -16,11 +16,11 @@ extern u16 D_801C6BB4;
 extern u16 D_801C7066;
 extern u8 D_801C7070;
 extern u16 hudSlotIndex;
-extern u16 D_801C7078;
+extern u16 cursorCellIndex;
 extern u8 hudVisible;
 extern u8 *trackInfo;
-extern u8 hudGlyph;
-extern s8 D_801C7AB5;
+extern u8 cursorGlyph;
+extern s8 moveCooldown;
 extern u8 D_801C7ABC;
 extern char glyphSheetImage[];
 extern char D_801D4390[];
@@ -37,9 +37,9 @@ extern char D_801D4390[];
         gfxDrawSprite(gfxArg, 0xB2, 0xA3, 0xD, 0xB);
         gfxSetPrimAlpha(gfxArg, 0xFF);
         if (*trackInfo == 4) {
-            glyphIndex = hudGlyph - 0x2E;
+            glyphIndex = cursorGlyph - 0x2E;
         } else {
-            glyphIndex = hudGlyph;
+            glyphIndex = cursorGlyph;
         }
         if ((u32)(glyphIndex & 0xFF) < 0xA) {
             gfxDrawText(gfxArg, 0x43, 0x93, 0xA, D_801D4390, D_801C5B3C[(s8)glyphIndex], 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
@@ -49,8 +49,8 @@ extern char D_801D4390[];
             gfxDrawText(gfxArg, 0x48, 0x93, 0xA, D_801D4390, D_801C5B3C[(s8)glyphIndex], 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
         }
         gfxDrawText(gfxArg, 0x93, 0x93, 0xA, D_801D4390, D_801C586C[D_801C7070 / 60], 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
-        if (D_801C7AB5 == 0) {
-            if (D_801C7078 != D_801C6BB4 && D_801C7078 != D_801C7066) {
+        if (moveCooldown == 0) {
+            if (cursorCellIndex != D_801C6BB4 && cursorCellIndex != D_801C7066) {
                 gfxDrawSprite(gfxArg, 0x36, 0x6F, 0xD, 0xC);
                 gfxDrawSprite(gfxArg, 0xB3, 0x6F, 0xD, 0xD);
             }

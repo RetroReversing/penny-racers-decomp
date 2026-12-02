@@ -19,7 +19,7 @@ void updateWobblePhases();
 void updateSlotHoverZ();
 void func_80157E30();
 void spawnPeriodicObjects();
-void func_80158424(void)
+/* Spawns the fixed set of stage objects (tile and texture slots, lift and hover objects, and the periodic timers) for the stage. */ void func_80158424(void)
 {
     objCreate(0, 2, 2, 0, 0x54, 0x96, D_8016D748[0], bumpSlotTileCounter, appendSlotTileLoadGfx, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 5, 2, 0, 0x54, 0x96, D_8016D748[0x1], bumpSlotTileCounter, appendSlotTileLoadGfx, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);

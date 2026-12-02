@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_801E0F08(void) {
+/* Empty placeholder for the step at gameState 0x19 (after scene objects spawn); does nothing. */ void func_801E0F08(void) {
 
 }
 

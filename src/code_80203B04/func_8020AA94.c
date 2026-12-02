@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 updateCarouselEntry();
 
-void func_8020AA94(s32 arg0, s32 arg1) {
-    updateCarouselEntry(arg1 & 0xFFFF);
+/* Callback that updates one carousel entry; the first argument is unused and the index is truncated to 16 bits. */ void func_8020AA94(s32 unused, s32 entryIndex) {
+    updateCarouselEntry(entryIndex & 0xFFFF);
 }
 

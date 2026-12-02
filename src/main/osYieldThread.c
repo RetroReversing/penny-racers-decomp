@@ -8,10 +8,10 @@ s32 func_8003E734();
 s32 __osDisableInt();
 s32 osRestoreIntMask();
 extern char __osRunQueue[];
-extern void *runningThread;
+extern void *__osRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) runningThread) + 0x10;
+  return ((char *) __osRunningThread) + 0x10;
 }
 
 /* Yields the running thread: marks its state as runnable (2) and saves its context into the run queue, with interrupts masked. */ void osYieldThread(void)

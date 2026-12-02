@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003812C(void *arg0, void *arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = (s32) M2C_FIELD(arg1, s32 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x1A) = (u16) M2C_FIELD(arg1, u16 *, 0xC);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) M2C_FIELD(arg1, s32 *, 4);
+/* Copies a track's saved loop-start state back into the track so playback can jump to the loop point. */ void func_8003812C(void *track, void *loopState) {
+    M2C_FIELD(track, s32 *, 8) = (s32) M2C_FIELD(loopState, s32 *, 0);
+    M2C_FIELD(track, u16 *, 0x1A) = (u16) M2C_FIELD(loopState, u16 *, 0xC);
+    M2C_FIELD(track, s32 *, 0xC) = (s32) M2C_FIELD(loopState, s32 *, 4);
 }
 

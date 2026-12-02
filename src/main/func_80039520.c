@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80039520(s32 *arg0) {
-    *arg0 = 0;
+/* Clears the 32-bit word at word to zero; alClose calls it during library teardown. */ void func_80039520(s32 *word) {
+    *word = 0;
 }
 

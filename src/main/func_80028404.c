@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK auTaskQueue;
 
-M2C_UNK *func_80028404(void) {
+/* Returns the address of the audio task queue (56-byte .bss buffer). */ M2C_UNK *func_80028404(void) {
     return &auTaskQueue;
 }
 

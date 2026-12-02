@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80144800(void) {
+/* Empty placeholder for the race-scene step at gameState 0xB; does nothing. */ void func_80144800(void) {
 
 }
 

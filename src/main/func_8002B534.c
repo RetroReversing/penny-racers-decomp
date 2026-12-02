@@ -22,7 +22,7 @@ s32 acquireVoice(void *, Config *);
 void queueVoiceParam(void *, s32);
 void queueSoundPlay(void *, void *, f32, s16, s32, s32, s32);
 Sound *func_800319F4(void *, u8, u8, u8);
-s32 func_80031B94(void *, s32);
+s32 getRemainingTime(void *, s32);
 void func_800346B0(const char *, const char *, s32);
 void n_alSynSetPan(void *, s32);
 void n_alSynSetPitch(void *, f32);
@@ -117,11 +117,11 @@ void func_8002B534(Player *seqp, Event *event) {
         vstate = lookupVoice(seqp,key,chan);
         if (!vstate) break;
         vstate->velocity = byte2;
-        nAlSynSetVolume(&vstate->voice,computeVoiceVolume(vstate,seqp),func_80031B94(vstate,seqp->curTime));
+        nAlSynSetVolume(&vstate->voice,computeVoiceVolume(vstate,seqp),getRemainingTime(vstate,seqp->curTime));
         break;
     case 0xd0:
         for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel == chan) {
-            vs->velocity = byte1; nAlSynSetVolume(&vs->voice,computeVoiceVolume(vs,seqp),func_80031B94(vs,seqp->curTime));
+            vs->velocity = byte1; nAlSynSetVolume(&vs->voice,computeVoiceVolume(vs,seqp),getRemainingTime(vs,seqp->curTime));
         }
         break;
     case 0xb0:
@@ -132,7 +132,7 @@ void func_8002B534(Player *seqp, Event *event) {
             break;
         case 7:
             seqp->chanState[chan].vol=byte2;
-            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan && vs->envPhase!=3) { vol=computeVoiceVolume(vs,seqp); nAlSynSetVolume(&vs->voice,vol,func_80031B94(vs,seqp->curTime)); }
+            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan && vs->envPhase!=3) { vol=computeVoiceVolume(vs,seqp); nAlSynSetVolume(&vs->voice,vol,getRemainingTime(vs,seqp->curTime)); }
             break;
         case 16: seqp->chanState[chan].priority=byte2; break;
         case 64:

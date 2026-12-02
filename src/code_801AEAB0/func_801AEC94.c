@@ -9,7 +9,7 @@ extern u8 D_801C5E9E[];
 extern u8 cursorExtendFlag;
 extern u8 D_801C5EA1;
 extern u8 cursorY;
-extern u16 D_801C6BE0[];
+extern u16 trackCellObjIds[];
 extern u8 cursorX;
 extern Rec5 trackPointTable[];
 extern Pair D_801C7082[];
@@ -46,7 +46,7 @@ void func_801AEC94(void)
     trackInfo = trackPointHeader;
     trackPointEntryCount = 0;
     for (index = 0; index < 0x240; index++) {
-        D_801C6BE0[index] = 0xFFFF;
+        trackCellObjIds[index] = 0xFFFF;
         trackPointIndexByCell[index] = 0xFF;
     }
     for (index = 0; index < 0xC8; index++) {

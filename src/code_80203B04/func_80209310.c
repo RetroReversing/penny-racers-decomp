@@ -78,7 +78,7 @@ void gfxSetPrimColor(Gfx **, s32, s32, s32, s32);
 void gfxDrawSprite(Gfx **, s32, s32, s32, s32);
 u8 randomTableByte(void);
 
-void func_80209310(Gfx **gfxp, u16 id) {
+/* In state 2, draws the results-screen panel for the object's kind: the row sprites, the cursor arrows, and an extra sprite block when slotWords is 1 and the kind matches. Any other state advances to the next state. */ /* Draws the results-screen menu for the object's state: its title sprite, the row labels and cursor arrows, and the extra prize sprites on the last view; any other state just advances to the next one. */ void func_80209310(Gfx **gfxp, u16 id) {
     s32 i;
     s32 xo;
     s32 yo;

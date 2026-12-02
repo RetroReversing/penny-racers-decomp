@@ -25,8 +25,8 @@ extern struct { u8 pad[0x20]; u16 v; } stageState;
 extern Node *D_80236EA0[];
 extern u8 D_80236F58[];
 extern f32 D_80237070[];
-extern f32 D_80168574[];
-extern u16 D_80233EC0;
+extern f32 trackKillY[];
+extern u16 menuFirstObjId;
 s16 findPathNodeContaining(u16, f32, f32, f32);
 
 /* Steers an AI racer along the track path: when it reaches its target node it advances to the next path node, then snaps its target point and speed to it. */ void func_80222498(Obj *obj) {
@@ -106,16 +106,16 @@ s16 findPathNodeContaining(u16, f32, f32, f32);
         obj->f74C = 0;
         obj->f7B4 = obj->f7B8 = obj->f7BC = 0.0f;
         obj->f7C0 = obj->f7C8 = obj->f7C4 = 0.0f;
-        obj->f7D0 = findPathNodeContaining(D_80233EC0, rec->x, rec->y, rec->z);
+        obj->f7D0 = findPathNodeContaining(menuFirstObjId, rec->x, rec->y, rec->z);
         obj->f7D2 = 0;
-        obj->f814 = findPathNodeContaining(D_80233EC0, rec->x, rec->y, rec->z);
+        obj->f814 = findPathNodeContaining(menuFirstObjId, rec->x, rec->y, rec->z);
         obj->f816 = 0;
     }
 done:
     if (D_80236F58[obj->f8E4] == 0 && !(rec->y < D_80237070[obj->f8E4])) {
         do { } while (0);
-        if (rec->y <= D_80168574[stageState.v]) {
-            rec->y = D_80168574[stageState.v];
+        if (rec->y <= trackKillY[stageState.v]) {
+            rec->y = trackKillY[stageState.v];
             obj->f7B4 = obj->f7B8 = obj->f7BC = 0.0f;
             obj->f7C0 = obj->f7C8 = obj->f7C4 = 0.0f;
             obj->f870++;

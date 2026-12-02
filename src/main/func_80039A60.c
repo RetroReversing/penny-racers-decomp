@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK spWriteStatus(M2C_UNK);                     /* extern */
 
-void func_80039A60(void) {
+/* Writes the SP status bit that clears RSP signal 0, which asks the running audio task to yield. */ /* Clears RSP signal 0 (SP status bit 0x400) so a yielded audio task can be resumed. */ void func_80039A60(void) {
     spWriteStatus(0x400);
 }
 

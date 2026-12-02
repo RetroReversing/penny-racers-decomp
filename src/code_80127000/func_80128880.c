@@ -26,23 +26,24 @@ s32 segmentCrossesQuad(void);
 void vec3MinMax(Vec3 *, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 f32 sqrtf(f32);
 
+/* Sweeps the segment from (x,y,z) along (dx,dy,dz) against the object's collision model and records the highest triangle hit below the start in res. Counts every triangle crossed. Only entries whose boxes overlap the segment are tested. */
 void func_80128880(Result *res, Obj *obj, f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz) {
-    Vec3 n;
-    Vec3 a;
-    Vec3 b;
-    f32 best;
-    s32 i;
+    Vec3 normal;
+    Vec3 edgeA;
+    Vec3 edgeB;
+    f32 bestHeight;
+    s32 entryIdx;
     Entry **list;
     Entry *e;
     Group *g;
     Tri *tri;
-    s32 j;
-    s32 k;
-    s32 t;
-    u8 inside;
-    f32 s;
-    f32 r;
-    f32 h;
+    s32 groupIdx;
+    s32 vertIdx;
+    s32 triIdx;
+    u8 inBox;
+    f32 scale;
+    f32 rayT;
+    f32 hitY;
 
     res->hit = 0;
     res->count = 0;
@@ -52,33 +53,33 @@ void func_80128880(Result *res, Obj *obj, f32 x, f32 y, f32 z, f32 dx, f32 dy, f
     D_8012AB58.x = x + dx;
     D_8012AB58.y = y + dy;
     D_8012AB58.z = z + dz;
-    best = -32000.0f;
+    bestHeight = -32000.0f;
     list = obj->model->b->list;
-    for (i = 0; (*list)[i].groups != 0; i++) {
-        e = &(*list)[i];
+    for (entryIdx = 0; (*list)[entryIdx].groups != 0; entryIdx++) {
+        e = &(*list)[entryIdx];
         D_8012AB88.x = e->box->minx + obj->x - 30.0f;
         D_8012AB70.x = e->box->maxx + obj->x + 30.0f;
         D_8012AB88.z = e->box->minz + obj->z - 30.0f;
         D_8012AB70.z = e->box->maxz + obj->z + 30.0f;
-        inside = 0;
+        inBox = 0;
         if (D_8012AB88.x <= D_8012AB40.x && D_8012AB40.x <= D_8012AB70.x && D_8012AB88.z <= D_8012AB40.z && D_8012AB40.z <= D_8012AB70.z) {
-            inside = 1;
+            inBox = 1;
         }
-        if (!inside) {
+        if (!inBox) {
             if (D_8012AB88.x <= D_8012AB58.x && D_8012AB58.x <= D_8012AB70.x && D_8012AB88.z <= D_8012AB58.z && D_8012AB58.z <= D_8012AB70.z) {
-                inside++;
+                inBox++;
             }
         }
-        if (inside) {
-            for (j = 0; e->groups[j].count != 0; j++) {
-                g = &e->groups[j];
-                for (k = 0; k < g->nverts; k++) {
-                    D_8012AB98[g->base + k].x = g->verts[k].x + obj->x;
-                    D_8012AB98[g->base + k].y = g->verts[k].y + obj->y;
-                    D_8012AB98[g->base + k].z = g->verts[k].z + obj->z;
+        if (inBox) {
+            for (groupIdx = 0; e->groups[groupIdx].count != 0; groupIdx++) {
+                g = &e->groups[groupIdx];
+                for (vertIdx = 0; vertIdx < g->nverts; vertIdx++) {
+                    D_8012AB98[g->base + vertIdx].x = g->verts[vertIdx].x + obj->x;
+                    D_8012AB98[g->base + vertIdx].y = g->verts[vertIdx].y + obj->y;
+                    D_8012AB98[g->base + vertIdx].z = g->verts[vertIdx].z + obj->z;
                 }
-                for (t = 0; t < g->count; t++) {
-                    tri = &g->tris[t];
+                for (triIdx = 0; triIdx < g->count; triIdx++) {
+                    tri = &g->tris[triIdx];
                     D_8012AB64.x = D_8012AB98[tri->a].x;
                     D_8012AB64.y = D_8012AB98[tri->a].y;
                     D_8012AB64.z = D_8012AB98[tri->a].z;
@@ -93,40 +94,40 @@ void func_80128880(Result *res, Obj *obj, f32 x, f32 y, f32 z, f32 dx, f32 dy, f
                     D_8012AB88.z -= 30.0f;
                     D_8012AB70.x += 30.0f;
                     D_8012AB70.z += 30.0f;
-                    inside = 0;
+                    inBox = 0;
                     if (D_8012AB88.x <= D_8012AB40.x && D_8012AB40.x <= D_8012AB70.x && D_8012AB88.z <= D_8012AB40.z && D_8012AB40.z <= D_8012AB70.z) {
-                        inside = 1;
+                        inBox = 1;
                     }
-                    if (!inside) {
+                    if (!inBox) {
                         if (D_8012AB88.x <= D_8012AB58.x && D_8012AB58.x <= D_8012AB70.x && D_8012AB88.z <= D_8012AB58.z && D_8012AB58.z <= D_8012AB70.z) {
-                            inside++;
+                            inBox++;
                         }
                     }
-                    if (inside) {
+                    if (inBox) {
                         if ((u8) segmentCrossesQuad() == 1) {
-                            a = vec3Sub(&D_8012AB4C, &D_8012AB64);
-                            b = vec3Sub(&D_8012AB7C, &D_8012AB64);
-                            n = vec3Cross(a, b);
-                            s = D_8012AA30 / sqrtf(vec3Dot(&n, &n));
-                            n.x = s * n.x;
-                            n.y = s * n.y;
-                            n.z = s * n.z;
-                            s = -(n.x * D_8012AB64.x + n.y * D_8012AB64.y + n.z * D_8012AB64.z);
-                            r = -(x * n.x + y * n.y + z * n.z + s) / (dx * n.x + dy * n.y + dz * n.z);
-                            h = y + dy * r;
-                            if (best < h) {
+                            edgeA = vec3Sub(&D_8012AB4C, &D_8012AB64);
+                            edgeB = vec3Sub(&D_8012AB7C, &D_8012AB64);
+                            normal = vec3Cross(edgeA, edgeB);
+                            scale = D_8012AA30 / sqrtf(vec3Dot(&normal, &normal));
+                            normal.x = scale * normal.x;
+                            normal.y = scale * normal.y;
+                            normal.z = scale * normal.z;
+                            scale = -(normal.x * D_8012AB64.x + normal.y * D_8012AB64.y + normal.z * D_8012AB64.z);
+                            rayT = -(x * normal.x + y * normal.y + z * normal.z + scale) / (dx * normal.x + dy * normal.y + dz * normal.z);
+                            hitY = y + dy * rayT;
+                            if (bestHeight < hitY) {
                                 res->id = e->id;
                                 res->hit = 1;
-                                res->n.x = n.x;
-                                res->n.y = n.y;
-                                res->n.z = n.z;
+                                res->n.x = normal.x;
+                                res->n.y = normal.y;
+                                res->n.z = normal.z;
                                 res->p0 = D_8012AB64;
                                 res->p1 = D_8012AB4C;
                                 res->p2 = D_8012AB7C;
-                                best = h;
-                                res->y = best;
-                                res->x = x + dx * r;
-                                res->z = z + dz * r;
+                                bestHeight = hitY;
+                                res->y = bestHeight;
+                                res->x = x + dx * rayT;
+                                res->z = z + dz * rayT;
                             }
                             res->count++;
                         }
@@ -136,4 +137,3 @@ void func_80128880(Result *res, Obj *obj, f32 x, f32 y, f32 z, f32 dx, f32 dy, f
         }
     }
 }
-

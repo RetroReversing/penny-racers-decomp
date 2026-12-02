@@ -3,7 +3,7 @@
 extern void gfxSetup2DState(void **, s32);
 extern u8 D_8011F2F0[];
 extern u8 sNodeFlags[];
-extern u8 D_801E87E5;
+extern u8 recordPlayer;
 extern u8 noticeBackgroundDl[];
 
 /* Sets up 2D state and branches to the notice background display list for a slot unless the slot's hidden flag (0x10) is set. */ void func_801E180C(u32 **dlCursor, s32 slotIndex) {
@@ -19,7 +19,7 @@ extern u8 noticeBackgroundDl[];
         *dlCursor = dl + 2;
         dl[0] = 0x06000000;
         dl[1] = (u32)noticeBackgroundDl;
-        D_801E87E5 = D_8011F2F0[slotOffset];
+        recordPlayer = D_8011F2F0[slotOffset];
     }
 }
 

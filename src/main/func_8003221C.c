@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_8003221C(void *arg0) {
-    u8 *temp_v1;
+/* Reads the next byte from a MIDI stream and advances its read pointer at offset 8. */ u8 func_8003221C(void *stream) {
+    u8 *cursor;
 
-    temp_v1 = M2C_FIELD(arg0, u8 **, 8);
-    M2C_FIELD(arg0, u8 **, 8) = (u8 *) (temp_v1 + 1);
-    return *temp_v1;
+    cursor = M2C_FIELD(stream, u8 **, 8);
+    M2C_FIELD(stream, u8 **, 8) = (u8 *) (cursor + 1);
+    return *cursor;
 }
 

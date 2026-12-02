@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800470E4;
+extern s32 pendingFaultContext;
 
-s32 func_800346A0(void) {
-    return D_800470E4;
+/* Returns the fault context pending for the fault handler, or 0 if none. */ s32 func_800346A0(void) {
+    return pendingFaultContext;
 }
 

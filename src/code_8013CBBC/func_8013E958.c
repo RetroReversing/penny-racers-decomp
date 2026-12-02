@@ -4,7 +4,7 @@ s16 findPathNodeContaining(u16, s32, s32, s32);
 extern u8 D_8011F2F0[];
 extern u8 D_8011F350[];
 extern s32 hitSlotPool;
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 
 /* Attaches hit slot slotIndex to the object objIndex. The object (0x64-byte entries in D_8011F2F0)
  * stores the slot pointer at +0x60 and four frame counters at +2..+8. The slot (0x7C bytes) gets the
@@ -30,7 +30,7 @@ void func_8013E958(s32 slotIndex, s32 objIndex, s16 frames, s32 velX, f32 velY, 
   *(f32 *)((char *)slot + 0x10) = velZ;
   *(u16 *)((char *)slot + 0x14) = kind;
   *(s8 *)((char *)slot + 0x16) = 0;
-  *(s16 *)((char *)slot + 0x20) = findPathNodeContaining(D_80233EC0, *(s32 *)((char *)obj + 0x18), *(s32 *)((char *)obj + 0x1C), *(s32 *)((char *)obj + 0x20));
+  *(s16 *)((char *)slot + 0x20) = findPathNodeContaining(menuFirstObjId, *(s32 *)((char *)obj + 0x18), *(s32 *)((char *)obj + 0x1C), *(s32 *)((char *)obj + 0x20));
   *(s16 *)((char *)slot + 0x22) = 0;
   *(s8 *)((char *)slot + 0x1D) = 0;
   *(s8 *)((char *)slot + 0x1E) = 0;

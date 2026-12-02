@@ -5,7 +5,7 @@ typedef struct { u8 pad0[4]; Car *car; f32 vx; f32 vy; f32 vz; s16 timer; u8 pad
 typedef struct { u8 pad0[2]; s16 s2; s16 s4; s16 s6; s16 s8; u8 padA[3]; u8 unkD; u8 padE[0xA]; f32 x; f32 y; f32 z; u8 pad24[0x20]; f32 ax; f32 ay; f32 az; u8 pad50[0x10]; Ctl *ctl; } Obj;
 extern Obj D_8011F2F0[];
 extern u16 stageState[];
-extern f32 D_80168574[];
+extern f32 trackKillY[];
 extern u8 D_802390C8[];
 void ballMoveCollide(void *, f32, f32, f32, f32, f32, f32);
 void spawnCameraFly(u16, f32, Car *, f32);
@@ -28,7 +28,7 @@ void func_80163E5C(u16 objIndex)
     obj->x = flight->px;
     obj->y = flight->py;
     obj->z = flight->pz;
-    if ((flight->hit & 0xFFFF00) || --flight->timer == 0 || obj->y < D_80168574[stageState[0x10]]) {
+    if ((flight->hit & 0xFFFF00) || --flight->timer == 0 || obj->y < trackKillY[stageState[0x10]]) {
         ballsLeft = flight->car->flags & 7;
         flight->car->flags &= 0xF8;
         flight->car->flags |= ballsLeft - 1;

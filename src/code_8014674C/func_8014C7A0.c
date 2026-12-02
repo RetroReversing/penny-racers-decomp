@@ -10,9 +10,9 @@ void appendRacerViewGfx();
 void advanceRacerAnim();
 void appendObjTextureCmds();
 void appendPrimColourCommand();
-void func_80167510();
+void updateBallObject();
 
-void func_8014C7A0(void)
+/* Spawns the stage's static prop objects at fixed positions from the D_80168DD0 and D_80168E50 template tables, plus two extra props chosen by a random roll. */ /* Spawns the static stage props (the lift, pole and sign objects, and two random extra props) from their template tables at fixed track positions. */ void func_8014C7A0(void)
 {
     objCreate(0, 10, 2, 0, 0x53, 0x96, D_80168DD0[0], liftCopyFlags, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 10, 2, 0, 0x54, 0x96, D_80168DD0[2], advancePlayerSlotPhase, appendRacerViewGfx, -1500.0f, 75.70999908447266f, 1450.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
@@ -25,8 +25,8 @@ void func_8014C7A0(void)
     objCreate(0, 0, 2, 128, 0x51, 0xff, D_80168DD0[6], liftCopyFlags, 0, 604.0f, 58.0f, -1696.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0, 2, 128, 0x51, 0xff, D_80168DD0[6], liftCopyFlags, 0, 604.0f, 58.0f, -1904.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     if (randomTableByte() != 0) {
-        objCreate(0, 16, 2, 0, 0x51, 0xff, D_80168DD0[7], func_80167510, 0, 1920.1600341796875f, 0.0f, 1026.239990234375f, 0.0f, 0.0f, 0.0f, 0.4000000059604645f, 0.5f, 0.5f);
-        objCreate(0, 16, 2, 0, 0x51, 0xff, D_80168DD0[7], func_80167510, 0, 1829.3699951171875f, 0.0f, 1135.52001953125f, 0.0f, 90.0f, 0.0f, 0.4000000059604645f, 0.5f, 0.5f);
+        objCreate(0, 16, 2, 0, 0x51, 0xff, D_80168DD0[7], updateBallObject, 0, 1920.1600341796875f, 0.0f, 1026.239990234375f, 0.0f, 0.0f, 0.0f, 0.4000000059604645f, 0.5f, 0.5f);
+        objCreate(0, 16, 2, 0, 0x51, 0xff, D_80168DD0[7], updateBallObject, 0, 1829.3699951171875f, 0.0f, 1135.52001953125f, 0.0f, 90.0f, 0.0f, 0.4000000059604645f, 0.5f, 0.5f);
     }
     objCreate(0, 0, 2, 0, 0x51, 0x96, D_80168E50[0], liftCopyFlags, appendPrimColourCommand, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 10, 2, 0, 0x51, 0xff, D_80168E50[1], liftCopyFlags, 0, -1660.0f, 1.0f, 1661.0f, 0.0f, -90.0f, 0.0f, 1.0f, 1.0f, 1.0f);

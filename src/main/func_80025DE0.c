@@ -3,7 +3,7 @@
 extern s8 D_80046830;
 extern u8 D_80046831;
 extern u8 D_80046832;
-extern s32 D_80046834;
+extern s32 trailMtxIndex;
 extern s16 D_80046838;
 extern u64 D_8006E790;
 extern volatile u16 gameState;
@@ -15,15 +15,15 @@ extern u8 D_801E4420;
 extern s32 btnModePressed;
 extern u8 sCars[][0x8F0];
 extern u64 osGetTime(void);
-extern void func_800341C0(u64);
+extern void setFrameTimestamp(u64);
 /* Per-frame game state machine: runs the step for the current gameState, resets the sCars when a race starts, and flips the split-screen buffer. */ void func_80025DE0(s32 arg0)
 {
   s32 carIndex;
 
-  func_800341C0((u64) 0);
+  setFrameTimestamp((u64) 0);
   if ((*(s32 *)&D_80046838) == 0)
   {
-    func_801D7F60();
+    updatePadStates();
   }
   updateVisibleObjects();
   switch (gameState)
@@ -57,7 +57,7 @@ extern void func_800341C0(u64);
       break;
 
     case 3:
-      func_801FD528();
+      idleSceneSetupStep();
       D_8006FE58 = 1;
       break;
 
@@ -77,7 +77,7 @@ extern void func_800341C0(u64);
       break;
 
     case 0xB:
-      func_80144800();
+      idleRaceStep();
       D_8006FE58 = 1;
       break;
 
@@ -88,7 +88,7 @@ extern void func_800341C0(u64);
 
     case 0x13:
       D_8006FE58 = 1;
-      func_8022F2F8();
+      idleCreditsStep();
       break;
 
     case 0x14:
@@ -97,7 +97,7 @@ extern void func_800341C0(u64);
       break;
 
     case 0x15:
-      func_8022F0D8();
+      idleStageReadyStep();
       D_8006FE58 = 1;
       break;
 
@@ -107,7 +107,7 @@ extern void func_800341C0(u64);
       break;
 
     case 0x1B:
-      func_80232818();
+      idleRaceStageStep();
       D_8006FE58 = 1;
       break;
 
@@ -118,7 +118,7 @@ extern void func_800341C0(u64);
       break;
 
     case 0x17:
-      func_80192670();
+      idleHudResetStep();
       D_8006FE58 = 1;
       break;
 
@@ -135,7 +135,7 @@ extern void func_800341C0(u64);
       break;
 
     case 0x19:
-      func_801E0F08();
+      idleSpawnedSceneStep();
       D_8006FE58 = 1;
       break;
 
@@ -143,10 +143,10 @@ extern void func_800341C0(u64);
 
   if (((arg0 < 2) && (D_8006FE58 == 1)) && ((D_80046831 != 0) || (D_80046832 != 0)))
   {
-    buildFrameDisplayList(D_80092C30[D_80046834]);
+    buildFrameDisplayList(D_80092C30[trailMtxIndex]);
     do
     {
-      D_80046834 ^= 1;
+      trailMtxIndex ^= 1;
     }
     while (0);
     D_80046831 = 0;

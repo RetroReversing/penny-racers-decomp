@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern f32 sSineTable[];
 
-f32 func_801F99D4(s32 arg0) {
-    return sSineTable[(s32)(u8)(arg0 + 0x5A)];
+/* Returns the cosine of a 256-step angle, read from the sine table a quarter turn ahead. */ f32 func_801F99D4(s32 angle) {
+    return sSineTable[(s32)(u8)(angle + 0x5A)];
 }
 

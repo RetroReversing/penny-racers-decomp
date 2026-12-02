@@ -22,7 +22,7 @@ extern M2C_UNK bumpSlotCounter;
 extern M2C_UNK appendRacerSlotGfx;
 extern M2C_UNK gfxSetRacerPrimColorDim;
 
-void func_8014F5A8(void) {
+/* Spawns the stage 3 objects: the racer and pickup set, lift platforms and their sub-parts, and the static props from the shared object definition table. */ void func_8014F5A8(void) {
     M2C_UNK *temp_s3;
     M2C_UNK *temp_s3_2;
     M2C_UNK *temp_s3_3;

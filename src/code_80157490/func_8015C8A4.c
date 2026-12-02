@@ -61,7 +61,7 @@ extern SlotF racerBaseHeights[];
 extern SlotF slotBaseZ[];
 extern SlotB racerTimerFlags[];
 extern u8 D_80182E20[];
-extern Vtx D_8018B530[][4][4];
+extern Vtx skidTrailVerts[][4][4];
 #define gDPSetPrimColor(pkt, m, l, r, g, b, a) gDma(pkt, _S(0xfa, 24, 8) | _S(m, 8, 8) | _S(l, 0, 8), (_S(r, 24, 8) | _S(g, 16, 8) | _S(b, 8, 8) | _S(a, 0, 8)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define TXL2WORDS_4b(w) ((w)/16 > 1 ? (w)/16 : 1)
@@ -89,7 +89,7 @@ extern Vtx D_8018B530[][4][4];
     grip = slotBaseZ[id].v;
     gDPSetPrimColor((*gfxp)++, 0, 0, 0, 0, 0, racerTimerFlags[id].v);
     gDPLoadTextureBlock_4b((*gfxp)++, D_80182E20, 4, 32, 1, 0, 2, 2, 0, 0, 0, 0);
-    gSPVertex((*gfxp)++, &D_8018B530[player][slot][0], 4, 0);
+    gSPVertex((*gfxp)++, &skidTrailVerts[player][slot][0], 4, 0);
     if (grip >= 0.0f) {
         gSP2Triangles((*gfxp)++, 0, 1, 2, 0, 1, 3, 2, 0);
     } else {

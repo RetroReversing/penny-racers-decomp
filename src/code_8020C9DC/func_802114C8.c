@@ -66,7 +66,7 @@ extern u16 nameBuffer[][9];
 extern u8 D_802D92A0[];
 extern u32 D_8021EFA0;
 extern u8 D_802D6898[];
-extern Sel D_8021EEC0;
+extern Sel courseSelectMenu;
 extern u8 D_8021F260[];
 extern u16 *sHexGlyphs[];
 extern u8 D_8021B633[][6];
@@ -82,10 +82,10 @@ void gfxDrawSprite(Gfx **, s16, s16, s32, s32);
     gfxSetup2DState(gfxp);
     gDma(D_800DE0E4++, 0xED000000, 0x005003C0);
     textIdx = menuInputLock * 272;
-    textIdx = D_8021E231[textIdx + D_8021EEC0.a];
+    textIdx = D_8021E231[textIdx + courseSelectMenu.a];
     gfxDrawText(gfxp, 0x9E, 0x44, 0xE, D_802D92A0, nameBuffer[textIdx], 0, D_802D6898, 14, 16, 224, 96);
-    if (!(D_8021EEC0.flags & 0x4000)) {
-        if ((D_8021EEC0.flags >> 11) & 1) {
+    if (!(courseSelectMenu.flags & 0x4000)) {
+        if ((courseSelectMenu.flags >> 11) & 1) {
             gfxDrawSprite(gfxp, 0xFF, 0x21, 0xB, 0x29);
         }
         if ((D_8021EFA0 >> 11) & 2) {
@@ -93,14 +93,14 @@ void gfxDrawSprite(Gfx **, s16, s16, s32, s32);
         }
     } else {
         gfxSetPrimColor(gfxp, D_8021F260[0], D_8021F260[1], D_8021F260[2], D_8021F260[3]);
-        if (D_8021EEC0.sel < 0x55) {
-            gfxDrawText(gfxp, D_8021EEC0.x + 0xB, D_8021EEC0.y + 0xA, 0xE, D_802D92A0, sHexGlyphs[D_8021EEC0.sel + D_8021EEC0.base], 0, D_802D6898, 14, 16, 224, 96);
-        } else if (D_8021EEC0.sel != 0x5A) {
-            gfxDrawSprite(gfxp, D_8021B633[D_8021EEC0.sel - 0x55][0] + D_8021EEC0.x, D_8021B633[D_8021EEC0.sel - 0x55][1] + D_8021EEC0.y, 9, D_8021B633[D_8021EEC0.sel - 0x55][2]);
+        if (courseSelectMenu.sel < 0x55) {
+            gfxDrawText(gfxp, courseSelectMenu.x + 0xB, courseSelectMenu.y + 0xA, 0xE, D_802D92A0, sHexGlyphs[courseSelectMenu.sel + courseSelectMenu.base], 0, D_802D6898, 14, 16, 224, 96);
+        } else if (courseSelectMenu.sel != 0x5A) {
+            gfxDrawSprite(gfxp, D_8021B633[courseSelectMenu.sel - 0x55][0] + courseSelectMenu.x, D_8021B633[courseSelectMenu.sel - 0x55][1] + courseSelectMenu.y, 9, D_8021B633[courseSelectMenu.sel - 0x55][2]);
         }
         gfxSetPrimAlpha(gfxp, 0xFF);
-        gfxDrawSprite(gfxp, D_8021EEC0.x, D_8021EEC0.y, 0xB, 0x22);
-        gfxDrawSprite(gfxp, D_8021EEC0.f2 * 14 + 0x9E, 0x3C, 0xB, 0x2B);
+        gfxDrawSprite(gfxp, courseSelectMenu.x, courseSelectMenu.y, 0xB, 0x22);
+        gfxDrawSprite(gfxp, courseSelectMenu.f2 * 14 + 0x9E, 0x3C, 0xB, 0x2B);
     }
 }
 

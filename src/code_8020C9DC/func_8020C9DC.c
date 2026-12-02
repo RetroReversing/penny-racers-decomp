@@ -6,7 +6,7 @@ s32 gfxSetPrimColor();
 s32 gfxDrawText();
 extern s32 *D_800DE0E4;
 extern s32 sMenuLabelState;
-extern u8 D_8021B068;
+extern u8 menuLocked;
 extern u8 D_8021F260[];
 extern u8 D_802D92A0[];
 extern u8 D_802D6898[];
@@ -22,7 +22,7 @@ extern u8 D_802D6898[];
     dl[0] = 0xED0002B4;
     dl[1] = 0x500380;
     x = textWidth(sMenuLabelState, 0xF) & 0xFFFF;
-    if (D_8021B068 == 0)
+    if (menuLocked == 0)
     {
         gfxSetPrimColor(gfx, D_8021F260[0], D_8021F260[1], D_8021F260[2], D_8021F260[3]);
     }

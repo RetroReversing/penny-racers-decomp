@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800389DC(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+/* Callback form of seqTrackGetTime: returns the track's time at offset 0xC. */ s32 func_800389DC(void *track) {
+    return M2C_FIELD(track, s32 *, 0xC);
 }
 

@@ -7,7 +7,7 @@ typedef struct { u8 v; u8 pad[99]; } PrU8Slot;
 extern PrU16Slot playerSlots[];
 extern PrU8Slot D_8011F2FD[];
 extern PrObjSlot D_8011F350[];
-extern u16 D_801E87E6;
+extern u16 menuObjId;
 extern u16 D_801E975E;
 extern u16 slotStateTimer;
 extern u16 D_801E977A;
@@ -24,11 +24,11 @@ void func_801E28BC(u16 slot)
         D_801E975E = 0;
         slotStateTimer = 0;
         D_801E977A = 0xA;
-        D_8011F350[D_801E87E6].obj->fA = 0x15;
-        D_8011F350[D_801E87E6].obj->fC = 0x34;
-        D_8011F350[D_801E87E6].obj->fE = 0x116;
-        D_8011F350[D_801E87E6].obj->f10 = 0x16;
-        *((u8 *) D_8011F350[D_801E87E6].obj + 9) = 0x78;
+        D_8011F350[menuObjId].obj->fA = 0x15;
+        D_8011F350[menuObjId].obj->fC = 0x34;
+        D_8011F350[menuObjId].obj->fE = 0x116;
+        D_8011F350[menuObjId].obj->f10 = 0x16;
+        *((u8 *) D_8011F350[menuObjId].obj + 9) = 0x78;
         playerSlots[slot].v = 0xA;
         break;
     case 0xA:
@@ -39,7 +39,7 @@ void func_801E28BC(u16 slot)
         break;
     case 0x14:
         D_8011F2FD[slot].v = 4;
-        D_8011F2FD[D_801E87E6].v = 4;
+        D_8011F2FD[menuObjId].v = 4;
         break;
     }
     if (D_801E975E < 0x20) {

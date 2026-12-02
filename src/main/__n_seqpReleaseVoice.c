@@ -3,7 +3,7 @@
 s32 alLink(void *, void *);
 s32 alUnlink(void *);
 s32 alEvtqPostEvent(void *, s16 *, s32);
-s32 func_80032300(void *, s32);
+s32 seqpSetVoiceIndex(void *, s32);
 s32 nAlSynSetVolume(void *, s32, s32);
 /* Releases a voice owned by a sequence player: cancels its pending events, marks the voice state as released, and posts a release event. */ void __n_seqpReleaseVoice(void *seqPlayer, void *voiceRef, s32 releaseTime)
 {
@@ -39,7 +39,7 @@ s32 nAlSynSetVolume(void *, s32, s32);
   *((u8 *) (((char *) voiceState) + 0x34)) = 3U;
   *((s8 *) (((char *) voiceState) + 0x30)) = 0;
   *((s32 *) (((char *) voiceState) + 0x24)) = (s32) ((*((s32 *) (((char *) seqPlayer) + 0x1C))) + releaseTime);
-  func_80032300(voiceRef, 0);
+  seqpSetVoiceIndex(voiceRef, 0);
   nAlSynSetVolume(voiceRef, 0, releaseTime);
   event.type = 5;
   event.voice = voiceRef;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80038124(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC);
+/* Returns the sequence track's current time, stored at offset 0xC. */ s32 func_80038124(void *track) {
+    return M2C_FIELD(track, s32 *, 0xC);
 }
 

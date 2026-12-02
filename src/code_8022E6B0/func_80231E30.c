@@ -4,12 +4,12 @@ extern void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, s32, f32, f32, 
 extern u8 randomTableByte(void);
 extern void debugPrintf(char *);
 extern void updateLapTimers(void);
-extern void func_80234484(void);
+extern void updateRacePlacings(void);
 extern void func_802282F0(void);
 extern void updateCarZoneEffects(void);
-extern void func_801D5A90(void);
+extern void updateStageSounds(void);
 extern void updateCarSounds(void);
-extern void func_801D69D0(void);
+extern void updateEventSounds(void);
 extern void updateAmbientSound(void);
 extern void setObjectEntryState2(void);
 extern void setStageObjectState2(void);
@@ -17,7 +17,7 @@ extern void updateRaceStart(void);
 extern void updateNearCarSpawner(void);
 extern void spawnLiftPlatforms(void);
 extern void updateRoadSpawner(void);
-extern void func_80141C28(void);
+extern void updateHazardSpawner(void);
 extern void spawnGridCars(void);
 extern void updateDragZone(void);
 extern char D_80232F54[];
@@ -35,12 +35,12 @@ extern u8 stageState[];
 /* Creates the always-on stage objects, then the one for the current stage number. */ void func_80231E30(void)
 {
     objCreate(0, 0, 3, 0, 0x7F, 0, 0, updateLapTimers, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
-    objCreate(0, 0, 3, 0, 0x80, 0, 0, func_80234484, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
+    objCreate(0, 0, 3, 0, 0x80, 0, 0, updateRacePlacings, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x40, 0, 0, func_802282F0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x40, 0, 0, updateCarZoneEffects, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
-    objCreate(0, 255, 3, 0, 0x7F, 0, 0, func_801D5A90, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
+    objCreate(0, 255, 3, 0, 0x7F, 0, 0, updateStageSounds, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 255, 3, 0, 0x7F, 0, 0, updateCarSounds, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
-    objCreate(0, 255, 3, 0, 0x7F, 0, 0, func_801D69D0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
+    objCreate(0, 255, 3, 0, 0x7F, 0, 0, updateEventSounds, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x7F, 0, 0, updateAmbientSound, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     debugPrintf(D_80232F54);
     if (randomTableByte()) {
@@ -71,7 +71,7 @@ extern u8 stageState[];
             break;
         case 7:
             debugPrintf(D_80233000);
-            objCreate(0, 0, 3, 0, 0x7F, 0, 0, func_80141C28, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
+            objCreate(0, 0, 3, 0, 0x7F, 0, 0, updateHazardSpawner, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
             break;
         case 8:
             debugPrintf(D_80233018);

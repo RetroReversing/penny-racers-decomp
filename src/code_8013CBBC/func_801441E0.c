@@ -53,7 +53,7 @@ void resetRowSkipTable();
 u16 computeUnlockFlags();
 u16 getObjTypeFlags(s32);
 void debugPrintf();
-void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCameraDisplayList(), saveRacerPose(), func_80144808(), func_80145A6C(), captureViewThumbnail();
+void updateStageSounds(), emitSceneRenderState(), gfxSetViewViewport(), appendCameraDisplayList(), saveRacerPose(), updateCarSelectState(), drawPickListMenu(), captureViewThumbnail();
 
 /* Sets up the race scene: spawns the base objects, clears race state and the per-slot tables, and loads the race data. */ void func_801441E0(void)
 {
@@ -62,7 +62,7 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
     u16 slot;
 
     spawnSceneFadeObjects();
-    objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, func_801D5A90, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, updateStageSounds, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     dmaRomToRam(segmentRomStart, segmentRamStart, segmentRomEnd - segmentRomStart);
     dmaRomToRam(D_40A890, D_8030BD90, D_412160 - D_40A890);
     slot = objCreate(0, 0, 3, 0, 0x40, 0xFF, 0, 0, emitSceneRenderState, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
@@ -118,7 +118,7 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
             D_8018F5D0[j][i] = D_80238EC0[i];
         }
     }
-    boardSlideRecord = objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, func_80144808, func_80145A6C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    boardSlideRecord = objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, updateCarSelectState, drawPickListMenu, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, 0, captureViewThumbnail, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 }
 

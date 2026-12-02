@@ -62,13 +62,13 @@ extern Game stageState;
 extern Info *trackInfo;
 extern u8 (*D_802352CC[])[2];
 extern u8 D_802352F4[];
-extern f32 D_80235C60[];
+extern f32 trackSegAngle[];
 f32 shortestAngleDelta(f32, f32);
 f32 intersectEdgeParam(f32, f32, f32, f32, f32, f32, f32, f32);
 f32 sqrtf(f32);
 static inline f32 ABSF(f32 x) { return x > 0.0f ? x : -x; }
 
-void func_8022312C(Car *car) {
+/* Checks the car against the four edges of its track segment: crossing an edge moves to the next segment (lap count and checkpoint order), and a closed edge bounces the car back. */ void func_8022312C(Car *car) {
     Obj *obj;
     u8 (*order)[2];
     u8 count;
@@ -86,14 +86,14 @@ void func_8022312C(Car *car) {
     f32 d;
     f32 px;
     f32 pz;
-    u8 last;
+    u8 prevOrderIdx;
 
     obj = &D_8011F2F0[car->obj];
     order = D_802352CC[stageState.unk20];
     count = D_802352F4[stageState.unk20];
     seg = &car->segs[car->cur];
     mark = &car->marks[car->cur];
-    d = shortestAngleDelta(obj->ang, D_80235C60[car->idx]);
+    d = shortestAngleDelta(obj->ang, trackSegAngle[car->idx]);
     len = (d > 0.0f) ? d : -d;
     if (len > 120.0f && car->b8A1 == 0 && car->b870 == 0 && car->b879 == 0) {
         car->flags |= 2;
@@ -125,12 +125,12 @@ void func_8022312C(Car *car) {
                 }
             } else {
                 if (car->idx == 0) {
-                    last = count;
+                    prevOrderIdx = count;
                 } else {
-                    last = car->idx - 1;
+                    prevOrderIdx = car->idx - 1;
                 }
-                if (car->prev == order[last][1] && car->cur == order[last][0]) {
-                    car->idx = last;
+                if (car->prev == order[prevOrderIdx][1] && car->cur == order[prevOrderIdx][0]) {
+                    car->idx = prevOrderIdx;
                 }
             }
             return;
@@ -179,12 +179,12 @@ void func_8022312C(Car *car) {
                 }
             } else {
                 if (car->idx == 0) {
-                    last = count;
+                    prevOrderIdx = count;
                 } else {
-                    last = car->idx - 1;
+                    prevOrderIdx = car->idx - 1;
                 }
-                if (car->prev == order[last][1] && car->cur == order[last][0]) {
-                    car->idx = last;
+                if (car->prev == order[prevOrderIdx][1] && car->cur == order[prevOrderIdx][0]) {
+                    car->idx = prevOrderIdx;
                 }
             }
             return;
@@ -233,12 +233,12 @@ void func_8022312C(Car *car) {
                 }
             } else {
                 if (car->idx == 0) {
-                    last = count;
+                    prevOrderIdx = count;
                 } else {
-                    last = car->idx - 1;
+                    prevOrderIdx = car->idx - 1;
                 }
-                if (car->prev == order[last][1] && car->cur == order[last][0]) {
-                    car->idx = last;
+                if (car->prev == order[prevOrderIdx][1] && car->cur == order[prevOrderIdx][0]) {
+                    car->idx = prevOrderIdx;
                 }
             }
             return;
@@ -287,12 +287,12 @@ void func_8022312C(Car *car) {
                 }
             } else {
                 if (car->idx == 0) {
-                    last = count;
+                    prevOrderIdx = count;
                 } else {
-                    last = car->idx - 1;
+                    prevOrderIdx = car->idx - 1;
                 }
-                if (car->prev == order[last][1] && car->cur == order[last][0]) {
-                    car->idx = last;
+                if (car->prev == order[prevOrderIdx][1] && car->cur == order[prevOrderIdx][0]) {
+                    car->idx = prevOrderIdx;
                 }
             }
             return;

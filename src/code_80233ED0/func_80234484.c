@@ -46,12 +46,12 @@ void func_800297C8(void);
     } \
     D_80237630[D_80236F51] = r->f8
 
-void func_80234484(u16 arg0)
+/* Sorts the racers by lap, distance and finish time, assigns their places, and records the results. */ void func_80234484(u16 carIndex)
 {
-    u8 player;
-    u8 course;
-    u32 limit;
-    s16 count;
+    u8 playerIndex;
+    u8 courseId;
+    u32 savedPlace;
+    s16 rankCount;
     s16 i;
     s16 j;
     s16 a;
@@ -61,36 +61,36 @@ void func_80234484(u16 arg0)
     s16 m;
     Rank *r;
 
-    player = stageState[0x21];
-    player--;
-    course = D_8021E1A7;
-    if (D_8011F2F0[arg0].st == 0) {
+    playerIndex = stageState[0x21];
+    playerIndex--;
+    courseId = D_8021E1A7;
+    if (D_8011F2F0[carIndex].st == 0) {
         for (i = 0; i < 7; i++) {
             D_8023761E[i] = 0;
         }
-        D_8011F2F0[arg0].st = 1;
+        D_8011F2F0[carIndex].st = 1;
     }
-    count = 0;
+    rankCount = 0;
     for (i = 0; i < 7; i++) {
         if (sCars[i].f2 != 0xFFFF & i < 6) {
-            r = &rankEntries[count];
+            r = &rankEntries[rankCount];
             r->f0 = sCars[i].f594;
             r->f2 = sCars[i].f597;
             r->f4 = sCars[i].f598;
             r->f8 = i;
             r->fA = D_80237694[i];
-            count++;
+            rankCount++;
         }
     }
-    for (i = 0; i < count - 1; i++) {
-        for (j = i + 1; j < count; j++) {
+    for (i = 0; i < rankCount - 1; i++) {
+        for (j = i + 1; j < rankCount; j++) {
             if (rankEntries[i].f0 < rankEntries[j].f0) {
                 swapRankEntries(i, j);
             }
         }
     }
-    for (a = 0, b = 0; a < count; a = b) {
-        while (rankEntries[a].f0 == rankEntries[b].f0 & b < count) {
+    for (a = 0, b = 0; a < rankCount; a = b) {
+        while (rankEntries[a].f0 == rankEntries[b].f0 & b < rankCount) {
             b++;
         }
         for (i = a; i < b - 1; i++) {
@@ -113,22 +113,22 @@ void func_80234484(u16 arg0)
             }
         }
     }
-    for (i = 0; i < count - 1; i++) {
-        for (j = i + 1; j < count; j++) {
+    for (i = 0; i < rankCount - 1; i++) {
+        for (j = i + 1; j < rankCount; j++) {
             if (rankEntries[i].fA < rankEntries[j].fA) {
                 swapRankEntries(i, j);
             }
         }
     }
-    for (i = 0; i < count - 1; i++) {
-        for (j = i + 1; j < count; j++) {
+    for (i = 0; i < rankCount - 1; i++) {
+        for (j = i + 1; j < rankCount; j++) {
             if (sCars[rankEntries[i].f8].f879 == 5) {
                 swapRankEntries(i, j);
             }
         }
     }
     j = 0;
-    for (i = 0; i < count; i++, j++) {
+    for (i = 0; i < rankCount; i++, j++) {
         r = &rankEntries[i];
         if (r->fA == 0) {
             sCars[r->f8].f596 = j + 1;
@@ -137,11 +137,11 @@ void func_80234484(u16 arg0)
     for (i = 0; i < 7; i++) {
         D_8023761E[i] = lapSegment[i];
     }
-    for (i = count - 1; i >= 0; i--) {
+    for (i = rankCount - 1; i >= 0; i--) {
         r = &rankEntries[i];
         if (PANE(r).f594 >= 4 || (D_80189CC8 == 3 && trackInfo->unk1 == 6 && PANE(r).f594 >= 2)) {
             if (r->fA == 0) {
-                PLACE(r, count);
+                PLACE(r, rankCount);
                 if ((PANE(r).f879 == 0) | (PANE(r).f879 == 5)) {
                     D_80236F50++;
                 }
@@ -152,24 +152,24 @@ void func_80234484(u16 arg0)
                         }
                     }
                     if (MODE == 1 && D_80189CC8 == 2 && PANE(r).f879 == 0) {
-                        limit = getEntryPlace(player, course);
-                        if (D_80236F51 < limit) {
-                            debugPrintf(D_80236F30, limit, D_80236F51);
-                            setSavedCoursePlace(player, course, D_80236F51);
+                        savedPlace = getEntryPlace(playerIndex, courseId);
+                        if (D_80236F51 < savedPlace) {
+                            debugPrintf(D_80236F30, savedPlace, D_80236F51);
+                            setSavedCoursePlace(playerIndex, courseId, D_80236F51);
                             func_80029790();
-                            if (writeSaveSlot(player)) {
+                            if (writeSaveSlot(playerIndex)) {
                                 func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xB4, 0x12, 0x16, 0, 0x66);
                             }
                             func_800297C8();
                         }
                     }
-                    if (count >= 7) {
-                        count = 6;
+                    if (rankCount >= 7) {
+                        rankCount = 6;
                     }
-                    for (j = count - 1; j >= 0; j--) {
+                    for (j = rankCount - 1; j >= 0; j--) {
                         r = &rankEntries[j];
                         if (r->fA == 0) {
-                            PLACE(r, count);
+                            PLACE(r, rankCount);
                         }
                     }
                 }

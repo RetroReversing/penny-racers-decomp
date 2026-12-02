@@ -4049,7 +4049,7 @@ extern void __osTimerInterrupt(void);
 extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
-extern OSThread *runningThread;
+extern OSThread *__osRunningThread;
 extern OSThread *__osActiveQueue;
 extern OSThread *__osFaultedThread;
 extern OSThread *__osRunQueue;
@@ -4092,7 +4092,7 @@ extern int __osDpDeviceBusy(void);
             osRestoreIntMask(saveMask);
             return -1;
         } else {
-            runningThread->state = (1 << 3) ;
+            __osRunningThread->state = (1 << 3) ;
             func_8003E734(&mq->mtqueue);
         }
     }

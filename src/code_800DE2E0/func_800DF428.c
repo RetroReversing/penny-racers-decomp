@@ -81,6 +81,9 @@ typedef struct { u8 pad0; u8 type; u16 flags[4]; u8 padA; u8 mat; u8 alpha; u8 p
 extern Mtx D_800E1E88;
 void buildEulerRotationMatrix(Mtx *, f32, f32, f32);
 
+/* Draws one node of the object tree: applies the object's scale, position
+   and rotation matrices, sets its material and texture, draws it, then
+   recurses into its child objects. */
 void func_800DF428(Gfx **gfxp, u16 id, u8 n, f32 px, f32 py, f32 pz, f32 a, f32 b, f32 c) {
     Ob2 *obj;
     Model *model;
@@ -200,4 +203,3 @@ void func_800DF428(Gfx **gfxp, u16 id, u8 n, f32 px, f32 py, f32 pz, f32 a, f32 
         }
     }
 }
-

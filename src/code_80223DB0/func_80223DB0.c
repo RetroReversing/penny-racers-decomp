@@ -3,9 +3,9 @@
 extern u16 D_8006FB10;
 extern u8 *trackInfo;
 extern u8 *D_802352CC[];
-extern f32 D_80235300[];
-extern f32 D_80235620[];
-extern f32 D_80235940[];
+extern f32 trackSegSpeed[];
+extern f32 trackSegStart[];
+extern f32 trackSegLength[];
 f32 sqrtf(f32);
 typedef struct { f32 x; f32 y; f32 z; u8 pad[0x58]; } Rec64;
 extern Rec64 D_8011F308[];
@@ -41,13 +41,13 @@ void func_80223DB0(Obj *obj) {
     if (D_8006FB10 == 0 && trackInfo[1] == 6) {
         switch (obj->unk879) {
         case 0:
-            obj->unk59C = (s32) D_80235620[obj->unk597] + (s32) ((D_80235940[obj->unk597] - obj->unk598) * D_80235300[obj->unk597]);
+            obj->unk59C = (s32) trackSegStart[obj->unk597] + (s32) ((trackSegLength[obj->unk597] - obj->unk598) * trackSegSpeed[obj->unk597]);
             break;
         case 4:
             obj->unk59C = 0x12C;
             break;
         }
     } else {
-        obj->unk59C = obj->unk594 * 0x64 + (s32) D_80235620[obj->unk597] + (s32) ((D_80235940[obj->unk597] - obj->unk598) * D_80235300[obj->unk597]);
+        obj->unk59C = obj->unk594 * 0x64 + (s32) trackSegStart[obj->unk597] + (s32) ((trackSegLength[obj->unk597] - obj->unk598) * trackSegSpeed[obj->unk597]);
     }
 }

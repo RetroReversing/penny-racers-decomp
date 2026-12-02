@@ -68,90 +68,90 @@ extern Sheet D_80200300[];
 #define G_TX_NOMASK 0
 #define G_TX_NOLOD 0
 #define G_TX_RENDERTILE 0
-void func_801CC150(Gfx **gfxp, s16 x, s16 y, s16 s, s16 t, s16 width, s16 h, s16 texW, s16 texH, s16 tileW, s16 tileH, s16 left, s16 cy0, s16 cx1, s16 cy1, u8 *tex, u8 *tlut)
+/* Draws a 4-bit colour-indexed texture clipped to a rectangle, as tiled texture-rectangle commands. */ void func_801CC150(Gfx **gfxp, s16 x, s16 y, s16 s, s16 t, s16 width, s16 h, s16 texW, s16 texH, s16 tileW, s16 tileH, s16 clipLeft, s16 clipTop, s16 clipRight, s16 clipBottom, u8 *tex, u8 *tlut)
 {
     Gfx *g;
     s16 i;
     s16 j;
-    s16 nx;
-    s16 ny;
-    s16 rx;
-    s16 ry;
+    s16 fullCols;
+    s16 fullRows;
+    s16 remX;
+    s16 remY;
     s16 uls;
     s16 ult;
-    s32 flag;
-    u8 r1;
-    u8 r2;
+    s32 isEmpty;
+    u8 emptyTopLeft;
+    u8 emptyBottomRight;
 
     g = *gfxp;
-    flag = 0;
-    if (x < left) {
-        s += left - x;
-        width -= left - x;
+    isEmpty = 0;
+    if (x < clipLeft) {
+        s += clipLeft - x;
+        width -= clipLeft - x;
         if (width < 0) {
-            flag = 1;
+            isEmpty = 1;
         }
-        x = left;
+        x = clipLeft;
     }
-    if (y < cy0) {
-        t += cy0 - y;
-        h -= cy0 - y;
+    if (y < clipTop) {
+        t += clipTop - y;
+        h -= clipTop - y;
         if (h < 0) {
-            flag = 1;
+            isEmpty = 1;
         }
-        y = cy0;
+        y = clipTop;
     }
-    r1 = flag;
-    if (r1) {
+    emptyTopLeft = isEmpty;
+    if (emptyTopLeft) {
         return;
     }
-    if (x + width > cx1) {
-        width = cx1 - x;
+    if (x + width > clipRight) {
+        width = clipRight - x;
         if (width < 0) {
-            flag = 1;
+            isEmpty = 1;
         }
     }
-    if (y + h > cy1) {
-        h -= y + h - cy1;
+    if (y + h > clipBottom) {
+        h -= y + h - clipBottom;
         if (h < 0) {
-            flag = 1;
+            isEmpty = 1;
         }
     }
-    r2 = flag;
-    if (r2) {
+    emptyBottomRight = isEmpty;
+    if (emptyBottomRight) {
         return;
     }
-    nx = width / tileW;
-    rx = width % tileW;
-    ny = h / tileH;
-    ry = h % tileH;
+    fullCols = width / tileW;
+    remX = width % tileW;
+    fullRows = h / tileH;
+    remY = h % tileH;
     gDPLoadTLUT_pal16(g++, 0, tlut);
-    for (i = 0; i < ny; i++) {
-        for (j = 0; j < nx; j++) {
+    for (i = 0; i < fullRows; i++) {
+        for (j = 0; j < fullCols; j++) {
             uls = s + j * tileW;
             ult = t + i * tileH;
             gDPLoadTextureTile_4b(g++, tex, G_IM_FMT_CI, texW, texH, uls, ult, uls + tileW - 1, ult + tileH - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
             gSPTextureRectangle(g++, (x + j * tileW) << 2, (y + i * tileH) << 2, (tileW + x + j * tileW) << 2, (tileH + y + i * tileH) << 2, G_TX_RENDERTILE, uls << 5, ult << 5, 1 << 10, 1 << 10);
         }
-        if (rx != 0) {
+        if (remX != 0) {
             uls = s + j * tileW;
             ult = t + i * tileH;
-            gDPLoadTextureTile_4b(g++, tex, G_IM_FMT_CI, texW, texH, uls, ult, uls + rx - 1, ult + tileH - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-            gSPTextureRectangle(g++, (x + j * tileW) << 2, (y + i * tileH) << 2, (rx + x + j * tileW) << 2, (tileH + y + i * tileH) << 2, G_TX_RENDERTILE, uls << 5, ult << 5, 1 << 10, 1 << 10);
+            gDPLoadTextureTile_4b(g++, tex, G_IM_FMT_CI, texW, texH, uls, ult, uls + remX - 1, ult + tileH - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            gSPTextureRectangle(g++, (x + j * tileW) << 2, (y + i * tileH) << 2, (remX + x + j * tileW) << 2, (tileH + y + i * tileH) << 2, G_TX_RENDERTILE, uls << 5, ult << 5, 1 << 10, 1 << 10);
         }
     }
-    if (ry != 0) {
-        for (j = 0; j < nx; j++) {
+    if (remY != 0) {
+        for (j = 0; j < fullCols; j++) {
             uls = s + j * tileW;
             ult = t + i * tileH;
-            gDPLoadTextureTile_4b(g++, tex, G_IM_FMT_CI, texW, texH, uls, ult, uls + tileW - 1, ult + ry - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-            gSPTextureRectangle(g++, (x + j * tileW) << 2, (y + i * tileH) << 2, (tileW + x + j * tileW) << 2, (ry + y + i * tileH) << 2, G_TX_RENDERTILE, uls << 5, ult << 5, 1 << 10, 1 << 10);
+            gDPLoadTextureTile_4b(g++, tex, G_IM_FMT_CI, texW, texH, uls, ult, uls + tileW - 1, ult + remY - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            gSPTextureRectangle(g++, (x + j * tileW) << 2, (y + i * tileH) << 2, (tileW + x + j * tileW) << 2, (remY + y + i * tileH) << 2, G_TX_RENDERTILE, uls << 5, ult << 5, 1 << 10, 1 << 10);
         }
-        if (rx != 0) {
+        if (remX != 0) {
             uls = s + j * tileW;
             ult = t + i * tileH;
-            gDPLoadTextureTile_4b(g++, tex, G_IM_FMT_CI, texW, texH, uls, ult, uls + rx - 1, ult + ry - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
-            gSPTextureRectangle(g++, (x + j * tileW) << 2, (y + i * tileH) << 2, (rx + x + j * tileW) << 2, (ry + y + i * tileH) << 2, G_TX_RENDERTILE, uls << 5, ult << 5, 1 << 10, 1 << 10);
+            gDPLoadTextureTile_4b(g++, tex, G_IM_FMT_CI, texW, texH, uls, ult, uls + remX - 1, ult + remY - 1, 0, G_TX_CLAMP, G_TX_CLAMP, G_TX_NOMASK, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOLOD);
+            gSPTextureRectangle(g++, (x + j * tileW) << 2, (y + i * tileH) << 2, (remX + x + j * tileW) << 2, (remY + y + i * tileH) << 2, G_TX_RENDERTILE, uls << 5, ult << 5, 1 << 10, 1 << 10);
         }
     }
     gDPPipeSync(g++);

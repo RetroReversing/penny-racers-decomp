@@ -11,14 +11,14 @@ extern u8 fadeBlock[];
 extern u16 objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void setNodeFlag20(u16);
 extern u8 updatePlayerFade[];
-extern u8 func_801CEC2C[];
-extern u8 func_801D8EF0[];
-extern u8 func_801DAD68[];
+extern u8 drawNoticeImageTiles[];
+extern u8 updateSaveLoadState[];
+extern u8 drawMenuPanelForState[];
 
 /* Spawns the player fade object (its Fade block starts at alpha 0 and fades in over 20 frames) and a second scene object. */
 void func_801DDA5C(void)
 {
-    D_801E9B32 = objCreate(0, 0, 3, 0, 0xE1, 0xFF, 0, updatePlayerFade, func_801CEC2C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    D_801E9B32 = objCreate(0, 0, 3, 0, 0xE1, 0xFF, 0, updatePlayerFade, drawNoticeImageTiles, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8011F350[D_801E9B32].p = fadeBlock;
     setNodeFlag20(D_801E9B32);
     D_8011F350[D_801E9B32].p[0] = 0;
@@ -32,5 +32,5 @@ void func_801DDA5C(void)
     *(s16 *)(D_8011F350[D_801E9B32].p + 0xC) = 0;
     *(s16 *)(D_8011F350[D_801E9B32].p + 0xE) = 0;
     *(s16 *)(D_8011F350[D_801E9B32].p + 0x10) = 0;
-    D_801E979C = objCreate(0, 0, 3, 0, 0xEA, 0xFF, 0, func_801D8EF0, func_801DAD68, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    D_801E979C = objCreate(0, 0, 3, 0, 0xEA, 0xFF, 0, updateSaveLoadState, drawMenuPanelForState, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }

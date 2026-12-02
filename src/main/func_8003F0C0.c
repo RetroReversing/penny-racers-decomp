@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003F0C0(void) {
+/* Returns the RSP status register (0xA4040010). */ s32 func_8003F0C0(void) {
     return *(volatile s32 *)0xA4040010;
 }
 

@@ -43,7 +43,7 @@ extern char slotRecords[];
 extern char D_8021E20C[];
 extern char randomSequenceTable[];
 
-void func_8020AAB0(s32 arg0) {
+/* Per-player carousel state machine: handles menu input flags, records selections and class checks. */ void func_8020AAB0(s32 player) {
     s32 *__repair_increment_ptr;
     char *__repair_increment_base;
     s32 *__repair_second_ptr;
@@ -87,11 +87,11 @@ void func_8020AAB0(s32 arg0) {
 
     do {
 
-    temp = (arg0 & 0xFFFF) * 0x64;
+    temp = (player & 0xFFFF) * 0x64;
     temp_v1 = *(u16 *)(D_8011F32E + temp);
     switch (temp_v1) {
     case 0:
-        *(u16 *)(D_8011F32E + ((arg0 & 0xFFFF) * 0x64)) = 1;
+        *(u16 *)(D_8011F32E + ((player & 0xFFFF) * 0x64)) = 1;
         return;
     case 1:
         break;
@@ -99,12 +99,12 @@ void func_8020AAB0(s32 arg0) {
     default:
         return;
     }
-    D_8021B069 = func_8014A870(0x14U, 7, (s32) *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64))); } while (0);
+    D_8021B069 = func_8014A870(0x14U, 7, (s32) *(D_8011F2F0 + ((player & 0xFFFF) * 0x64))); } while (0);
     if (*(u8 *)*(s32 *)(D_8011F350 + (D_8018BC3C * 0x64)) != 0)
     {
         D_8021B069 = 0;
     }
-    temp_v1_3 = (arg0 & 0xFFFF) * 0x64;
+    temp_v1_3 = (player & 0xFFFF) * 0x64;
     *(D_8021E180 + 1 + *(D_8011F2F0 + temp_v1_3)) = 0;
     if (D_8021B069 & 0x10)
     {
@@ -112,19 +112,19 @@ void func_8020AAB0(s32 arg0) {
         {
             func_8014B854(0x3D);
         }
-        temp_v1_4 = (arg0 & 0xFFFF) * 0x64;
+        temp_v1_4 = (player & 0xFFFF) * 0x64;
         *(D_8021E180 + 1 + *(D_8011F2F0 + temp_v1_4)) = 1;
         *(slotRecords + (*(D_8011F2F0 + temp_v1_4) * 9)) = 1;
         *(D_8021E20C + (*(D_8011F2F0 + temp_v1_4) * 9)) = 0;
-        (arg0 & 0xFFFF);
+        (player & 0xFFFF);
         goto block_49;
     }
     if (D_8021B069 & 0x20)
     {
-        if (((*(slotRecords + (*(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64)) * 9)) != 1) && ((arg0 & 0xFFFF), (D_8021E1A2 != 0))) || (func_8014B854(0x3A), (arg0 & 0xFFFF), (D_8021E1A2 != 0)))
+        if (((*(slotRecords + (*(D_8011F2F0 + ((player & 0xFFFF) * 0x64)) * 9)) != 1) && ((player & 0xFFFF), (D_8021E1A2 != 0))) || (func_8014B854(0x3A), (player & 0xFFFF), (D_8021E1A2 != 0)))
         {
-            *(slotRecords + (*(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64)) * 9)) = 0;
-            (arg0 & 0xFFFF);
+            *(slotRecords + (*(D_8011F2F0 + ((player & 0xFFFF) * 0x64)) * 9)) = 0;
+            (player & 0xFFFF);
         }
         else if (slotFlagBytes != 1)
         {
@@ -133,7 +133,7 @@ void func_8020AAB0(s32 arg0) {
                 (*(s8 *)((s8 *)slotRecords + (-0x8A))) = 2;
             }
             __repair_byte_address = &slotFlagBytes;
-            if (((*__repair_byte_address) == 1) || (*(slotRecords + (*(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64)) * 9)) = 0, (arg0 & 0xFFFF), ((*__repair_byte_address) == 1)))
+            if (((*__repair_byte_address) == 1) || (*(slotRecords + (*(D_8011F2F0 + ((player & 0xFFFF) * 0x64)) * 9)) = 0, (player & 0xFFFF), ((*__repair_byte_address) == 1)))
             {
                 goto block_26;
             }
@@ -142,13 +142,13 @@ void func_8020AAB0(s32 arg0) {
         {
 block_26:
             (*(s8 *)((s8 *)D_8021E180 + 1)) = 2;
-            (arg0 & 0xFFFF);
+            (player & 0xFFFF);
         }
         goto block_49;
     }
     if (D_8021B069 & 8)
     {
-        temp_a0 = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64));
+        temp_a0 = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64));
         if (*(slotRecords + (temp_a0 * 9)) == 0)
         {
             if ((&slotFlagBytes)[temp_a0] == 1)
@@ -175,7 +175,7 @@ block_26:
             else
             {
 block_35:
-                __repair_slot_index = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64));
+                __repair_slot_index = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64));
                 { __typeof__(D_8021AFFC + 0) __repair_site_base; do { do { __repair_site_base = D_8021AFFC; } while (0); } while (0); __repair_second_ptr = (s32 *)((__repair_slot_index * 4) + (u32)__repair_site_base); }
                 __repair_second_value = *__repair_second_ptr;
                 var_v1_3 = __repair_second_ptr;
@@ -186,11 +186,11 @@ block_35:
             goto block_48;
         }
     }
-    (arg0 & 0xFFFF);
+    (player & 0xFFFF);
     if (D_8021B069 & 4)
     {
 
-        temp_a0_2 = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64));
+        temp_a0_2 = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64));
         (void) 0;
         if (*(slotRecords + (temp_a0_2 * 9)) == 0)
         {
@@ -214,7 +214,7 @@ block_35:
             else
             {
 block_44:
-                __repair_slot_index_w1 = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64));
+                __repair_slot_index_w1 = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64));
                 { __typeof__(D_8021AFFC + 0) __repair_site_base; do { do { __repair_site_base = D_8021AFFC; } while (0); } while (0); var_v1_3 = (s32 *)((__repair_slot_index_w1 * 4) + (u32)__repair_site_base); }
 block_45:
                 var_v0_2 = *var_v1_3 - 1;
@@ -225,16 +225,16 @@ block_47:
             }
             goto block_48;
         }
-        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFFC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 100)); __repair_scoped_base = D_8021AFFC; temp_a0_3 = (__repair_scoped_index * 4) + __repair_scoped_base; }
+        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFFC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((player & 0xFFFF) * 100)); __repair_scoped_base = D_8021AFFC; temp_a0_3 = (__repair_scoped_index * 4) + __repair_scoped_base; }
     }
     else
     {
 
 block_48:
-        (arg0 & 0xFFFF);
+        (player & 0xFFFF);
 block_49:
         (void) 0;
-        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFFC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 100)); __repair_scoped_base = D_8021AFFC; temp_a0_3 = (__repair_scoped_index * 4) + __repair_scoped_base; }
+        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFFC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((player & 0xFFFF) * 100)); __repair_scoped_base = D_8021AFFC; temp_a0_3 = (__repair_scoped_index * 4) + __repair_scoped_base; }
     }
     if ((s32) D_8021B06A < *temp_a0_3)
     {
@@ -242,26 +242,26 @@ block_49:
     }
     else
     {
-        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFFC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64)); __repair_scoped_base = D_8021AFFC; temp_v1_6 = (__repair_scoped_index * 4) + __repair_scoped_base; }
+        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFFC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64)); __repair_scoped_base = D_8021AFFC; temp_v1_6 = (__repair_scoped_index * 4) + __repair_scoped_base; }
         if (*temp_v1_6 < 0)
         {
             *temp_v1_6 = (s32) D_8021B06A;
         }
     }
-    { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFEC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64)); __repair_scoped_base = D_8021AFEC; temp_v1_7 = (__repair_scoped_index * 4) + __repair_scoped_base; }
+    { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFEC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64)); __repair_scoped_base = D_8021AFEC; temp_v1_7 = (__repair_scoped_index * 4) + __repair_scoped_base; }
     if (*temp_v1_7 >= 2)
     {
         *temp_v1_7 = 0;
     }
     else
     {
-        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFEC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64)); __repair_scoped_base = D_8021AFEC; temp_v1_8 = (__repair_scoped_index * 4) + __repair_scoped_base; }
+        { __typeof__(*D_8011F2F0 + 0) __repair_scoped_index; __typeof__(D_8021AFEC + 0) __repair_scoped_base; __repair_scoped_index = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64)); __repair_scoped_base = D_8021AFEC; temp_v1_8 = (__repair_scoped_index * 4) + __repair_scoped_base; }
         if (*temp_v1_8 < 0)
         {
             *temp_v1_8 = 1;
         }
     }
-    temp_a0_4 = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64));
+    temp_a0_4 = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64));
     if ((unsigned char) *(D_8021E180 + 1 + temp_a0_4) == 2)
     {
         (void) 0;
@@ -270,11 +270,11 @@ block_49:
             *(D_8021E20C + (temp_a0_4 * 9)) = 1;
             (void) 0;
         }
-        *(u16 *)(D_8011F32E + (((u16) arg0) * 0x64)) = 2;
+        *(u16 *)(D_8011F32E + (((u16) player) * 0x64)) = 2;
     }
-    do { *(D_8021B010 + *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64))) = 0; } while (0);
+    do { *(D_8021B010 + *(D_8011F2F0 + ((player & 0xFFFF) * 0x64))) = 0; } while (0);
     var_s0 = 0;
-    __repair_stride_mask = arg0 & 0xFFFF;
+    __repair_stride_mask = player & 0xFFFF;
     temp_s1 = __repair_stride_mask * 0x64;
     __base_D_8021E22F = randomSequenceTable;
     do {
@@ -291,19 +291,19 @@ block_49:
         var_s0 += 1;
     }
 while ((s32) var_s0 < 8);
-    temp_a0_6 = *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64));
+    temp_a0_6 = *(D_8011F2F0 + ((player & 0xFFFF) * 0x64));
     __repair_compare_byte = (u8) *(D_8021B010 + temp_a0_6);
     if (__repair_compare_byte > (u8) *(D_80168C60 + carClassIndex))
     {
         *(D_8021B014 + temp_a0_6) = 1;
         return;
     }
-    *(D_8021B014 + *(D_8011F2F0 + ((arg0 & 0xFFFF) * 0x64))) = 0;
+    *(D_8021B014 + *(D_8011F2F0 + ((player & 0xFFFF) * 0x64))) = 0;
     return;
 late_state_two:
         if ((D_8021E1A2 != 0) && (D_8021B069 & 0x10))
             {
-                temp_v1_2 = (arg0 & 0xFFFF) * 0x64;
+                temp_v1_2 = (player & 0xFFFF) * 0x64;
                 *(u16 *)(D_8011F32E + temp_v1_2) = 1;
                 *(D_8021E20C + (*(D_8011F2F0 + temp_v1_2) * 9)) = 0;
                 *(D_8021E180 + 1 + *(D_8011F2F0 + temp_v1_2)) = 0;

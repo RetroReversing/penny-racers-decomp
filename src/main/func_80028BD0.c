@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 gfxBlankAfterTask;
 
-void func_80028BD0(void) {
+/* Flags that the screen should be blanked once the current graphics task finishes. */ void func_80028BD0(void) {
     gfxBlankAfterTask = 1;
 }
 

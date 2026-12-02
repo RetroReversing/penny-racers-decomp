@@ -10,7 +10,7 @@ u16 raceAllocSlot(void);
 s32 objCreate(s32, s32, s32, s32, s32, s32, u8 *, void (*)(void), void (*)(void), f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void initHitSlot(u16, s32, s32, s32, s32, s32, s32);
 void queueObjEvent(u16, s32);
-void func_8015EC58(void);
+void updateRacerBoostFx(void);
 void updateCarExhaust(void);
 void addRacerTimerDisplayList(void);
 
@@ -23,7 +23,7 @@ void func_8015E530(Car *car) {
     if (state == 1 && !(car->flags & 0x18)) {
         slot = raceAllocSlot();
         if (slot != 0xFFFF) {
-            n = objCreate(0, 0, 3, 0, 0x20, state, 0, func_8015EC58, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+            n = objCreate(0, 0, 3, 0, 0x20, state, 0, updateRacerBoostFx, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
             if ((u16)(n + 2) < 2) {
                 func_8013E49C(slot);
                 return;

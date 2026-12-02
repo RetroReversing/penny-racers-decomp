@@ -51,8 +51,8 @@ void dmaRomToRam(void *, void *, s32);
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void spawnSceneFadeObjects(void);
 void initSceneBackdrop(void);
-void func_801D5A90();
-void func_8015A9CC();
+void updateStageSounds();
+void updateBackgroundWaves();
 void drawBackgroundGrid();
 void updateSaveDataSync();
 
@@ -76,7 +76,7 @@ void updateSaveDataSync();
     D_802210C8[7] = 1.0f;
     D_802210C8[8] = 0.0f;
     stageState.unk20 = 1;
-    objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, func_801D5A90, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, updateStageSounds, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_8011F350[D_8018BC3C].fade->state = 1;
     D_8011F350[D_8018BC3C].fade->max = 0x50;
     D_8011F350[D_8018BC3C].fade->f6 = 0;
@@ -118,7 +118,7 @@ void updateSaveDataSync();
             }
         }
     }
-    objCreate(0, 0, 3, 0, 0x71, 0xFF, 0, func_8015A9CC, drawBackgroundGrid, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.1f, 0.1f, 0.1f);
+    objCreate(0, 0, 3, 0, 0x71, 0xFF, 0, updateBackgroundWaves, drawBackgroundGrid, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.1f, 0.1f, 0.1f);
     objCreate(0, 0, 3, 0, 0xC0, 0xFF, 0, updateSaveDataSync, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.1f, 0.1f, 0.1f);
     spawnSceneFadeObjects();
 }

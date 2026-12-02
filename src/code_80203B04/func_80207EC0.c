@@ -35,10 +35,10 @@ void dmaRomToRam(void *, void *, s32);
 void createSceneObjects(void);
 void initRowTable(s32);
 s32 objCreate(s32, u8, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80208444(u16);
+void updateResultsMenu(u16);
 void drawResultsPanel(void);
-void func_80209310(void);
-void func_8020A160(s32);
+void drawResultsMenuPanel(void);
+void initCarouselForPlayer(s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
 u8 func_80149F40(u16, s32, s32);
 u8 getTableEntry(s32, u8);
@@ -85,11 +85,11 @@ u8 getTableEntry(s32, u8);
         D_800DD2C8[i].ch = 0xF0;
     }
     for (i = 0; i <= skipFirstRowFlag.v; i++) {
-        D_8021E16C[i] = objCreate(0, i, 3, 0, 0x78, 0, 0, 0, func_80209310, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-        func_8020A160(i);
+        D_8021E16C[i] = objCreate(0, i, 3, 0, 0x78, 0, 0, 0, drawResultsMenuPanel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        initCarouselForPlayer(i);
         D_8021E20C[i][0] = 0;
     }
-    D_8021EFA4 = objCreate(0, 0, 3, 0, 0x40, 0, 0, func_80208444, drawResultsPanel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    D_8021EFA4 = objCreate(0, 0, 3, 0, 0x40, 0, 0, updateResultsMenu, drawResultsPanel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (skipFirstRowFlag.v == 1) {
         D_8021AFE4 = 0x28;
     } else {

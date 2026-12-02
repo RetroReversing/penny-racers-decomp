@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_8006FE98;
-extern s32 D_8006FE9C;
+extern s32 sFrameTimeHi;
+extern s32 sFrameTimeLo;
 
-void func_800341C0(s32 arg0, s32 arg1) {
-    D_8006FE98 = arg0;
-    D_8006FE9C = arg1;
+/* Stores a 64-bit frame timestamp as two words; updateGameState calls it with 0 each frame. */ void func_800341C0(s32 timeHi, s32 timeLo) {
+    sFrameTimeHi = timeHi;
+    sFrameTimeLo = timeLo;
 }
 

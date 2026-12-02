@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_801FDA44();
+s32 drawSequenceTestScreen();
 s32 drawHighScoreScreen();
 extern s32 soundTestMode;
 
 /* Draws the screen for soundTestMode: 0 draws the table screen, 1 the sound test screen. */ void func_801FD9F8(s32 gfxp, s32 param) {
     switch (soundTestMode) {                           /* irregular */
     case 0:
-        func_801FDA44(gfxp, param & 0xFFFF);
+        drawSequenceTestScreen(gfxp, param & 0xFFFF);
         return;
     case 1:
         drawHighScoreScreen(gfxp, param & 0xFFFF);

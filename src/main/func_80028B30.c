@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osViSwapBuffer(s32);                         /* extern */
 
-void func_80028B30(void *arg0) {
-    osViSwapBuffer(M2C_FIELD(arg0, s32 *, 0xC));
+/* Queues the framebuffer stored at offset 0xC of the display record for the next video frame. */ void func_80028B30(void *display) {
+    osViSwapBuffer(M2C_FIELD(display, s32 *, 0xC));
 }
 

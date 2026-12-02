@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 viCurr;
 
-s32 func_8003F320(void) {
+/* Returns the current VI manager context (viCurr), which viMgrMain sets. */ s32 func_8003F320(void) {
     return viCurr;
 }
 

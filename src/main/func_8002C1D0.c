@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8002C1D0(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x32);
+/* Returns the volume value stored at offset 0x32 of a sequence player. */ s16 func_8002C1D0(void *seqp) {
+    return M2C_FIELD(seqp, s16 *, 0x32);
 }
 

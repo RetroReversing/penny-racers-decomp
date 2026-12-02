@@ -27,7 +27,7 @@ void drawMenuOptions(void);
 void updateChoiceMenu(void);
 void drawSelectionPanel(void);
 void updateSelectMenu(void);
-void func_80216D80(void);
+void drawBoardSlideMenu(void);
 /* Scene transition state machine for one object: spawns the transition objects in order, waits for them to finish, then resets the scene and sets the next state. */ void func_80215850(s32 objIndex)
 {
   u8 *entry;
@@ -79,7 +79,7 @@ void func_80216D80(void);
 
     case 0x30:
       D_80190CA8 = 0;
-      *spawnedIdPtr = objCreate(0, 0, 3, 0, 0x4A, 0, 0, updateSelectMenu, func_80216D80, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+      *spawnedIdPtr = objCreate(0, 0, 3, 0, 0x4A, 0, 0, updateSelectMenu, drawBoardSlideMenu, 0, 0, 0, 0, 0, 0, 0, 0, 0);
       *spawnedActivePtr = 1;
       *((u16 *) (entry + 0x3E)) = 0x38;
       goto check;

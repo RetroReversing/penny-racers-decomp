@@ -28,7 +28,7 @@ typedef struct {
 } Obj;
 extern Rec D_8011F2F0[];
 extern u8 stageState[];
-extern f32 D_80168574[];
+extern f32 trackKillY[];
 extern u8 D_802390C8[];
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, s32, s32, s32, f32, f32, f32);
 void ballMoveCollide(void *, s32, s32, s32, f32, f32, f32);
@@ -86,7 +86,7 @@ void appendBallTimerPrimColorGfx(void);
       obj->vy = 0.0f;
       return;
     }
-    if (rec->y < D_80168574[*(u16 *) (stageState + 0x20)])
+    if (rec->y < trackKillY[*(u16 *) (stageState + 0x20)])
     {
       ownerBits = *(u16 *) (obj->owner + 0x560) & 7;
       *(u16 *) (obj->owner + 0x560) &= 0xF8;

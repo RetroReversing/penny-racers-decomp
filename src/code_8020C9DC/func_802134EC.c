@@ -32,11 +32,11 @@ void gfxDrawText(s32, u16, u16, s32, void *, void *, s32, void *, s32, s32, s32,
 void drawWrappedText(s32, u16, u16, s32, void *, void *, s32, void *, s32, s32, s32, s32, s32, s32);
 void drawGlyphCell(s32, u16, u16, s32, void *, void *);
 
-void func_802134EC(s32 gfx, u16 id)
+/* Draws the menu screen while its state is active; on the first frames it only counts the state up. */ void func_802134EC(s32 gfx, u16 screenIndex)
 {
     s32 i;
 
-    switch (noticeStates[id][0]) {
+    switch (noticeStates[screenIndex][0]) {
     case 0:
         D_801E9798 = 0;
         break;
@@ -137,6 +137,6 @@ void func_802134EC(s32 gfx, u16 id)
         }
         return;
     }
-    noticeStates[id][0]++;
+    noticeStates[screenIndex][0]++;
 }
 

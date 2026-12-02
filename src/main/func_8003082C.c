@@ -22,10 +22,10 @@ M2C_UNK alEvtqFlushType(s32, M2C_UNK);
 s32 alEvtqNextEvent(void *, void *);
 M2C_UNK alEvtqPostEvent(void *, void *, s32);
 M2C_UNK seqpDispatchEvent(void *);
-M2C_UNK handleChannelMessage(void *, void *);
+M2C_UNK handleMidiChannelMessage(void *, void *);
 M2C_UNK func_8003191C(void *, f32);
 M2C_UNK func_80031EC8(void *);
-s32 func_80031B94(M2C_UNK *, s32);
+s32 getRemainingTime(M2C_UNK *, s32);
 M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK n_alSynFreeVoice(M2C_UNK *);
 M2C_UNK n_alSynSetPitch(M2C_UNK *, f32);
@@ -112,7 +112,7 @@ s32 __repair_phase_temp_s3;
             osc = M2C_FIELD(seqp, s32 *, 0x40);
             delta = M2C_FIELD(seqp, s32 (**)(s32, f32 *), 0x74)(osc, &sp20);
             vs[0x36] = (u8) sp20;
-            nAlSynSetVolume(vs + 4, computeVoiceVolume(vs, seqp), func_80031B94(vs, M2C_FIELD(seqp, s32 *, 0x1C)));
+            nAlSynSetVolume(vs + 4, computeVoiceVolume(vs, seqp), getRemainingTime(vs, M2C_FIELD(seqp, s32 *, 0x1C)));
             msg.type = 0x16;
             msg.a = vs;
             msg.b = osc;
@@ -134,7 +134,7 @@ s32 __repair_phase_temp_s3;
             break;
         }
         case 2:
-            handleChannelMessage(seqp, seqp + 0x38);
+            handleMidiChannelMessage(seqp, seqp + 0x38);
             break;
         case 7:
             func_80031680(seqp, seqp + 0x38);
@@ -186,7 +186,7 @@ s32 __repair_phase_temp_s3;
                 var_a0_2 = var_s1;
                 do {
                     __repair_phase_temp_s3 = (s16)(computeVoiceVolume(var_a0_2, seqp));
-                    nAlSynSetVolume((s8 *) var_s1 + 4, __repair_phase_temp_s3, func_80031B94(var_s1, M2C_FIELD(seqp, s32 *, 0x1C)));
+                    nAlSynSetVolume((s8 *) var_s1 + 4, __repair_phase_temp_s3, getRemainingTime(var_s1, M2C_FIELD(seqp, s32 *, 0x1C)));
                     var_s1 = *var_s1;
                     var_a0_2 = var_s1;
                 } while (var_s1 != NULL);

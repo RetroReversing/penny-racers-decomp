@@ -11,7 +11,7 @@ extern Rec slotRadius[];
 extern Rec2 slotOwner[];
 extern Slot sCars[];
 extern u16 liftHitIndex;
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 extern u8 D_802390C8[];
 extern void updateSpriteEffectObject(), appendRacerTimerRdpStateIfActive();
 f32 sqrtf(f32);
@@ -24,87 +24,89 @@ u8 liftHitCars(u16, void *);
 void queueObjEvent(u16, s16);
 u16 findPathNodeContaining(u16, f32, f32, f32);
 void liftCopyFlags(u16);
-void func_80167510(u16 arg0)
+
+/* Per-frame update for a ball object: waits for a car to hit it, then bounces it off walls and cars with spark effects, and resets it to its start point when it falls off the course. */
+void func_80167510(u16 objIdx)
 {
-    Obj *o;
+    Obj *obj;
     Data *data;
-    s32 i;
-    u16 e;
-    Obj *p;
+    s32 hitIdx;
+    u16 fxId;
+    Obj *fx;
 
-    o = &D_8011F2F0[arg0];
-    switch (o->state) {
+    obj = &D_8011F2F0[objIdx];
+    switch (obj->state) {
     case 0: {
-        u16 id;
+        u16 slotId;
 
-        id = raceAllocSlot();
-        if (id == 0xFFFF) {
+        slotId = raceAllocSlot();
+        if (slotId == 0xFFFF) {
             return;
         }
-        initHitSlot(id, arg0, 0, 0.0f, 0.0f, 0.0f, 4);
-        o->state = 2;
-        slotRadius[id].f0 = 15.0f;
-        slotOwner[id].p = sCars;
-        o->f44 = o->x;
-        o->f48 = o->y;
-        o->f4C = o->z;
-        o->y += 100.0f;
+        initHitSlot(slotId, objIdx, 0, 0.0f, 0.0f, 0.0f, 4);
+        obj->state = 2;
+        slotRadius[slotId].f0 = 15.0f;
+        slotOwner[slotId].p = sCars;
+        obj->f44 = obj->x;
+        obj->f48 = obj->y;
+        obj->f4C = obj->z;
+        obj->y += 100.0f;
         break;
     }
     case 1:
-        data = o->data;
-        if (ballCheckZoneHit(arg0, data)) {
+        data = obj->data;
+        if (ballCheckZoneHit(objIdx, data)) {
             Slot *s;
             f32 t;
 
-            queueObjEvent(arg0, 0x29);
-            o->state = 2;
+            queueObjEvent(objIdx, 0x29);
+            obj->state = 2;
             s = &sCars[liftHitIndex];
             t = s->speed * 0.01f;
             data->vx = s->vx * 1.5f;
             data->vy = s->vy * 1.5f + 2.0f + t;
             data->vz = s->vz * 1.5f;
-            e = objCreate(0, 0, 1, 0, 0x5B, 0x8C, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, o->x, o->y + 5.0f, o->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
-            if ((u16) (e + 2) >= 2U) {
-                p = &D_8011F2F0[e];
-                p->h2 = p->h4 = p->h6 = p->h8 = 0x40;
-                p->f44 = s->vx;
-                p->f48 = s->vy;
-                p->f4C = s->vz;
+            fxId = objCreate(0, 0, 1, 0, 0x5B, 0x8C, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, obj->x, obj->y + 5.0f, obj->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+            if ((u16) (fxId + 2) >= 2U) {
+                fx = &D_8011F2F0[fxId];
+                fx->h2 = fx->h4 = fx->h6 = fx->h8 = 0x40;
+                fx->f44 = s->vx;
+                fx->f48 = s->vy;
+                fx->f4C = s->vz;
             }
         }
         break;
     case 2:
-        data = o->data;
+        data = obj->data;
         data->vy -= 0.15f;
-        ballMoveCollide(&data->ball, o->x, o->y, o->z, data->vx, data->vy, data->vz);
-        o->x = data->ball.x;
-        o->y = data->ball.y;
-        o->z = data->ball.z;
-        o->b0 = data->ball.s4 - D_80233EC0;
+        ballMoveCollide(&data->ball, obj->x, obj->y, obj->z, data->vx, data->vy, data->vz);
+        obj->x = data->ball.x;
+        obj->y = data->ball.y;
+        obj->z = data->ball.z;
+        obj->b0 = data->ball.s4 - menuFirstObjId;
         if (data->ball.f2 != 0) {
-            for (i = 0; i < 7; i++) {
-                data->hit[i] = 0;
+            for (hitIdx = 0; hitIdx < 7; hitIdx++) {
+                data->hit[hitIdx] = 0;
             }
-            e = objCreate(0, 0, 1, 0, 0x5B, 0x8C, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, o->x, o->y + 5.0f, o->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
-            if ((u16) (e + 2) >= 2U) {
-                p = &D_8011F2F0[e];
-                p->h2 = p->h4 = p->h6 = p->h8 = 0x40;
-                p->f44 = 0.0f;
-                p->f48 = 0.3f;
-                p->f4C = 0.0f;
+            fxId = objCreate(0, 0, 1, 0, 0x5B, 0x8C, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, obj->x, obj->y + 5.0f, obj->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+            if ((u16) (fxId + 2) >= 2U) {
+                fx = &D_8011F2F0[fxId];
+                fx->h2 = fx->h4 = fx->h6 = fx->h8 = 0x40;
+                fx->f44 = 0.0f;
+                fx->f48 = 0.3f;
+                fx->f4C = 0.0f;
             }
             if (--data->timer == 0) {
-                e = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, o->x, o->y, o->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
-                if ((u16) (e + 2) >= 2U) {
-                    p = &D_8011F2F0[e];
-                    p->h2 = p->h4 = p->h6 = p->h8 = 0x40;
-                    p->f44 = data->vx * 0.8f;
-                    p->f48 = data->vy * 0.8f;
-                    p->f4C = data->vz * 0.8f;
+                fxId = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, obj->x, obj->y, obj->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+                if ((u16) (fxId + 2) >= 2U) {
+                    fx = &D_8011F2F0[fxId];
+                    fx->h2 = fx->h4 = fx->h6 = fx->h8 = 0x40;
+                    fx->f44 = data->vx * 0.8f;
+                    fx->f48 = data->vy * 0.8f;
+                    fx->f4C = data->vz * 0.8f;
                 }
                 data->timer = 5;
-                o->state = 1;
+                obj->state = 1;
                 return;
             }
             {
@@ -130,22 +132,22 @@ void func_80167510(u16 arg0)
                 }
             }
         }
-        if (liftHitCars(arg0, data)) {
-            for (i = 0; i < 7; i++) {
-                data->hit[i] = 0;
+        if (liftHitCars(objIdx, data)) {
+            for (hitIdx = 0; hitIdx < 7; hitIdx++) {
+                data->hit[hitIdx] = 0;
             }
-            e = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, o->x, o->y, o->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
-            if ((u16) (e + 2) >= 2U) {
-                p = &D_8011F2F0[e];
-                p->h2 = p->h4 = p->h6 = p->h8 = 0x40;
-                p->f44 = data->vx * 0.8f;
-                p->f48 = data->vy * 0.8f;
-                p->f4C = data->vz * 0.8f;
+            fxId = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, updateSpriteEffectObject, appendRacerTimerRdpStateIfActive, obj->x, obj->y, obj->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+            if ((u16) (fxId + 2) >= 2U) {
+                fx = &D_8011F2F0[fxId];
+                fx->h2 = fx->h4 = fx->h6 = fx->h8 = 0x40;
+                fx->f44 = data->vx * 0.8f;
+                fx->f48 = data->vy * 0.8f;
+                fx->f4C = data->vz * 0.8f;
             }
-            o->x = o->f44;
-            o->y = o->f48 + 150.0f;
-            o->z = o->f4C;
-            data->ball.s4 = findPathNodeContaining(D_80233EC0, o->x, o->y, o->z);
+            obj->x = obj->f44;
+            obj->y = obj->f48 + 150.0f;
+            obj->z = obj->f4C;
+            data->ball.s4 = findPathNodeContaining(menuFirstObjId, obj->x, obj->y, obj->z);
             data->ball.s6 = 0;
             data->ball.f1 = 0;
             data->ball.f2 = 0;
@@ -153,21 +155,20 @@ void func_80167510(u16 arg0)
             data->vy = 0.0f;
             data->vz = 0.0f;
         }
-        if (o->y < -200.0f) {
-            o->x = o->f44;
-            o->y = o->f48;
-            o->z = o->f4C;
-            data->ball.s4 = findPathNodeContaining(D_80233EC0, o->x, o->y, o->z);
+        if (obj->y < -200.0f) {
+            obj->x = obj->f44;
+            obj->y = obj->f48;
+            obj->z = obj->f4C;
+            data->ball.s4 = findPathNodeContaining(menuFirstObjId, obj->x, obj->y, obj->z);
             data->ball.s6 = 0;
             data->ball.f1 = 0;
             data->ball.f2 = 0;
             data->vx = 0.0f;
             data->vy = 0.0f;
             data->vz = 0.0f;
-            o->state = 1;
+            obj->state = 1;
         }
         break;
     }
-    liftCopyFlags(arg0);
+    liftCopyFlags(objIdx);
 }
-

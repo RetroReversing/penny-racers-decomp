@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8021C4B4;
+extern M2C_UNK sMenuLabelTable;
 extern M2C_UNK *sMenuLabelState;
 
-void func_8020E7AC(void) {
-    sMenuLabelState = &D_8021C4B4;
+/* Points sMenuLabelState at the static menu label table; called from initMenuScene. */ void func_8020E7AC(void) {
+    sMenuLabelState = &sMenuLabelTable;
 }
 

@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK nuSiCallBackRemove(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_8006FEF4;
+extern M2C_UNK contMgrSiCallbackNode;
 
-void func_8002A0A0(void) {
-    nuSiCallBackRemove(&D_8006FEF4);
+/* Removes the controller manager's SI callback node so nuContMgr stops running on SI completions. */ void func_8002A0A0(void) {
+    nuSiCallBackRemove(&contMgrSiCallbackNode);
 }
 

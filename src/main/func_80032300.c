@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80032300(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x16) = arg1;
+/* Stores a voice index at offset 0x16 of a sequence player (used when a voice is released). */ void func_80032300(void *seqp, s16 voiceIndex) {
+    M2C_FIELD(seqp, s16 *, 0x16) = voiceIndex;
 }
 

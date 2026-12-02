@@ -10,6 +10,8 @@ void appendPrimColourCommandAlt(void);
 void stepRacerTimer(void);
 void appendRacerTextureCmds(void);
 void objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
+
+/* Spawns the lift objects and the racer timer objects for the stage: the lift shafts with their descent and flag copy, and the eight racer slots around the start. */
 void func_80151564(void) {
     objCreate(0, 2, 2, 0, 81, 255, D_8016BC18, stepLiftDescent, 0, 1580.0f, 169.0f, -1112.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 4, 2, 0, 81, 255, D_8016BC18, stepLiftDescent, 0, 72.0f, 149.0f, -1202.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
@@ -34,4 +36,3 @@ void func_80151564(void) {
     objCreate(0, 9, 2, 128, 81, 255, D_802398E8, stepRacerTimer, appendRacerTextureCmds, -1468.85999f, 65.0f, -331.140015f, 0.0f, 0.0f, 0.0f, 2.0f, 2.0f, 2.0f);
     objCreate(0, 9, 2, 128, 81, 255, D_802398E8, stepRacerTimer, appendRacerTextureCmds, -1355.14001f, 65.0f, -444.859985f, 0.0f, 0.0f, 0.0f, 2.0f, 2.0f, 2.0f);
 }
-

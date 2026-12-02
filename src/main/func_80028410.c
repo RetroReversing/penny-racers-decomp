@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gfxMsgQueues;
 
-M2C_UNK *func_80028410(void) {
+/* Returns the address of the graphics message queue buffer (56-byte .bss). */ M2C_UNK *func_80028410(void) {
     return &gfxMsgQueues;
 }
 

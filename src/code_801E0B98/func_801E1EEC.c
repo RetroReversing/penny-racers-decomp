@@ -5,7 +5,7 @@ s32 hideObjectList();
 s32 func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 spawnSceneFadeObjects();
 extern u8 pendingScreenId;
-extern s32 func_801E2020;
+extern s32 updatePakMenuState;
 extern s32 func_801E3640;
 extern s32 updateSaveCheckState;
 
@@ -25,7 +25,7 @@ void func_801E1EEC(u8 screenId, u8 param)
     } else if (screenId == 9) {
         objCreate(0, param, 3, 0, 0, 0xFF, 0, (s32) &updateSaveCheckState, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     } else {
-        objCreate(0, param, 3, 0, 0, 0xFF, 0, (s32) &func_801E2020, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        objCreate(0, param, 3, 0, 0, 0xFF, 0, (s32) &updatePakMenuState, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
 }
 

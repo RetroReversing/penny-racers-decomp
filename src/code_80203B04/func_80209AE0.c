@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 extern s8 D_8021E201;
 
-void func_80209AE0(void) {
+/* Clears the one-byte flag at 0x8021E201. Its meaning is not yet known; no callers found. */ void func_80209AE0(void) {
     D_8021E201 = 0;
 }
 

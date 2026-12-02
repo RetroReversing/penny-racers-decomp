@@ -14,9 +14,9 @@ void seedRandom(s32);
 void initSceneBackdrop(void);
 void createNoticeScreenObj(void);
 void createStageObjects(void);
-void func_8022F780(u16);
+void loadStageSelect(u16);
 void interpolateObjPositions(void);
-void func_8022FE50(u8, u8, u8, s32);
+void spawnRaceCar(u8, u8, u8, s32);
 void objCreate(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void func_8012AD9C(void);
 void maybeSpawnTimerObject(void);
@@ -36,7 +36,7 @@ void setPlayerSetType(s32, s32);
     initSceneBackdrop();
     createNoticeScreenObj();
     createStageObjects();
-    func_8022F780(D_8006FB10.course);
+    loadStageSelect(D_8006FB10.course);
     interpolateObjPositions();
     for (carIndex = 0; carIndex < 6; carIndex++) {
         for (index = 0; index < 8; index++) {
@@ -44,7 +44,7 @@ void setPlayerSetType(s32, s32);
         }
     }
     for (index = 0; index < 6; index++) {
-        func_8022FE50(index, index, index, 1);
+        spawnRaceCar(index, index, index, 1);
     }
     D_8022AFE9 = 0;
     objCreate(0, 0, 3, 0, 0x20, 1, 0, func_8012AD9C, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);

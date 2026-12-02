@@ -6,7 +6,7 @@ extern u8 D_8023991C[];
 void liftCopyFlags();
 void stepRacerTimer();
 void appendRacerTextureCmds();
-void func_80151F50();
+void appendTranslucentBlackPrimColourCommand();
 void bumpPlayerSlotCounterAlt();
 void appendRacerSlotAltGfx();
 void advancePlayerSlotPhaseSlow();
@@ -16,7 +16,7 @@ void appendPlayerSlotGfx();
 void pulseRacerTimerFlag();
 s32 objCreate(u8, u8, u8, u16, u8, u8, void *, s32, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-void func_801528B4(void) {
+/* Spawns the lift platforms, racer and pickup objects, and the timer flag for stage 5 (the water stage with the lift block). */ void func_801528B4(void) {
     objCreate(0, 7, 2, 0, 0x53, 0x96, (void *)D_8016D150, (s32)bumpPlayerSlotCounterAlt, (s32)appendRacerSlotAltGfx, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 7, 2, 0, 0x54, 0x96, (void *)(D_8016D150 + 0x10), (s32)advancePlayerSlotPhaseSlow, (s32)appendTimerDisplayListAlt, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 8, 2, 0, 0x54, 0x96, (void *)(D_8016D150 + 0x20), (s32)advancePlayerSlotPhaseSlow, (s32)appendTimerDisplayListAlt, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
@@ -40,10 +40,10 @@ void func_801528B4(void) {
     objCreate(0, 0x16, 2, 0x80, 0x51, 0xff, (void *)(D_8016D150 + 0xD0), (s32)liftCopyFlags, 0, 2500.0f, 90.0f, 811.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x16, 2, 0x80, 0x51, 0xff, (void *)(D_8016D150 + 0xD0), (s32)liftCopyFlags, 0, 2700.0f, 90.0f, 989.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x16, 2, 0x80, 0x51, 0xff, (void *)(D_8016D150 + 0xD0), (s32)liftCopyFlags, 0, 2500.0f, 90.0f, 989.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)func_80151F50, 1825.1f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)func_80151F50, 1925.1f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)func_80151F50, 2274.59f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)func_80151F50, 2374.89f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)appendTranslucentBlackPrimColourCommand, 1825.1f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)appendTranslucentBlackPrimColourCommand, 1925.1f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)appendTranslucentBlackPrimColourCommand, 2274.59f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+    objCreate(0, 0xf, 2, 0, 0x51, 0x96, (void *)(D_8016D150 + 0xE0), (s32)liftCopyFlags, (s32)appendTranslucentBlackPrimColourCommand, 2374.89f, 151.0f, -636.43f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0xd, 2, 0, 0x51, 0xff, (void *)(D_8016D150 + 0xF0), (s32)liftCopyFlags, 0, 2173.0f, 101.0f, -2368.6f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x14, 2, 0, 0x51, 0xff, (void *)(D_8016D150 + 0xF0), (s32)liftCopyFlags, 0, 3641.27f, 51.0f, 742.51f, 0.0f, -67.0f, 0.0f, 1.0f, 1.0f, 1.0f);
     objCreate(0, 0x21, 2, 0, 0x51, 0xff, (void *)(D_8016D150 + 0xF0), (s32)liftCopyFlags, 0, -1924.19f, 1.0f, 1191.89f, 0.0f, -113.13f, 0.0f, 1.0f, 1.0f, 1.0f);

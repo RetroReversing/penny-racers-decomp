@@ -16,8 +16,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK n_alLoadParam();                            /* extern */
 
-s32 n_alResampleParam(void) {
-    n_alLoadParam();
+/* Forwards a voice parameter update to n_alLoadParam and reports success. Called through the audio parameter table. */
+s32 n_alResampleParam(void *pvoice, s32 paramID, void *data) {
+    n_alLoadParam(pvoice, paramID, data);
     return 0;
 }
 

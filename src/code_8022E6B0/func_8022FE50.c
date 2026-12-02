@@ -98,7 +98,7 @@ extern Cup randomState;
 extern u8 D_80232C50[];
 extern Rec btnPlayPressed[];
 extern Pal D_80237D18[];
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 extern u8 D_80239060[];
 extern void resetCar();
 extern void setPlayerSetType();
@@ -110,38 +110,39 @@ extern void setCarPartSprites();
 extern u16 findPathNodeContaining(u16, f32, f32, f32);
 extern void updateCarRecord();
 extern void drawCarLighting();
-extern void func_8013835C();
+extern void followParentObjOnTrack();
 extern void appendRacerTimerSyncPrimColor();
-extern void func_8015BD20();
+extern void updateSkidMarkEmitter();
 extern void drawPlayerIcon();
 extern s16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *,
                          f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
-void func_8022FE50(u8 arg0, u8 arg1, u8 arg2, u8 arg3)
+/* Spawns racer car carIdx from car slot slotIdx at start position startIdx, in the given mode (0 = race setup, 1 = random player set). Ghost slots (bit 0x10) are drawn translucent with no ghost follower. */
+void func_8022FE50(u8 startIdx, u8 slotIdx, u8 carIdx, u8 mode)
 {
     Car *car;
     Info *info;
-    Start *pos;
-    Start *first;
-    u16 ghost;
+    Start *startPos;
+    Start *firstPos;
+    u16 isGhost;
     u8 alpha;
     f32 x;
     f32 y;
     f32 z;
-    u16 id;
-    u16 child;
+    u16 objId;
+    u16 childId;
 
-    if (arg1 & 0x10) {
-        ghost = 1;
+    if (slotIdx & 0x10) {
+        isGhost = 1;
         alpha = 0x9B;
-        arg1 -= 0x10;
+        slotIdx -= 0x10;
     } else {
         alpha = 0xFF;
-        ghost = 0;
+        isGhost = 0;
     }
-    car = &sCars[arg2];
-    info = &sCarSlots[arg1];
-    pos = D_802CBF80[stageState.unk20];
+    car = &sCars[carIdx];
+    info = &sCarSlots[slotIdx];
+    startPos = D_802CBF80[stageState.unk20];
     resetCar(car);
     car->unk230 = info->model;
     car->unk234 = info->unk2;
@@ -157,7 +158,7 @@ void func_8022FE50(u8 arg0, u8 arg1, u8 arg2, u8 arg3)
     car->unk5A8 = info->unk1C;
     car->unk5AC = info->unk20;
     car->unk5B0 = info->unk24;
-    switch (arg3) {
+    switch (mode) {
     case 0:
         switch (car->type) {
         case 3:
@@ -186,8 +187,8 @@ void func_8022FE50(u8 arg0, u8 arg1, u8 arg2, u8 arg3)
         }
         break;
     case 1:
-        setPlayerSetType(arg2, (u16) (randomState.course * 4 + car->unk5B0));
-        debugPrintf(D_80232C50, arg2, randomState.course * 4 + car->unk5B0);
+        setPlayerSetType(carIdx, (u16) (randomState.course * 4 + car->unk5B0));
+        debugPrintf(D_80232C50, carIdx, randomState.course * 4 + car->unk5B0);
         switch (car->type) {
         case 3:
         case 4:
@@ -217,71 +218,70 @@ void func_8022FE50(u8 arg0, u8 arg1, u8 arg2, u8 arg3)
         }
         break;
     }
-    if (arg3 == 0 && arg2 < 4) {
-        if (btnPlayPressed[arg2].a && btnPlayPressed[arg2].b && btnPlayPressed[arg2].c && btnPlayPressed[arg2].d) {
+    if (mode == 0 && carIdx < 4) {
+        if (btnPlayPressed[carIdx].a && btnPlayPressed[carIdx].b && btnPlayPressed[carIdx].c && btnPlayPressed[carIdx].d) {
             car->unk55E = -1;
         }
     }
     car->unk560 = 0;
     initRaceTimes(car);
     car->unk8DC = D_802CBEE0[stageState.unk20];
-    pos += arg0;
-    y = pos->y + 0.5;
-    if ((u8) randomTableByte() == 1 && arg0 == 1) {
-        first = D_802CBF80[stageState.unk20];
-        switch ((s16) pos->angle) {
+    startPos += startIdx;
+    y = startPos->y + 0.5;
+    if ((u8) randomTableByte() == 1 && startIdx == 1) {
+        firstPos = D_802CBF80[stageState.unk20];
+        switch ((s16) startPos->angle) {
         case 90:
-            x = first->x;
-            z = pos->z;
+            x = firstPos->x;
+            z = startPos->z;
             break;
         case -90:
         case 270:
-            x = first->x;
-            z = pos->z;
+            x = firstPos->x;
+            z = startPos->z;
             break;
         case -180:
         case 0:
         case 180:
-            x = pos->x;
-            z = first->z;
+            x = startPos->x;
+            z = firstPos->z;
             break;
         }
     } else {
-        x = pos->x;
-        z = pos->z;
+        x = startPos->x;
+        z = startPos->z;
     }
     car->id = objCreate(0, 0, 1, 0, 0x51, alpha, car->unk8, updateCarRecord, drawCarLighting,
-                                       x, y, z, 0.0f, pos->angle, 0.0f, 0.2f, 0.2f, 0.2f);
-    car->num = arg2;
-    car->unk0 = arg0;
-    car->unk879 = arg3;
+                                       x, y, z, 0.0f, startPos->angle, 0.0f, 0.2f, 0.2f, 0.2f);
+    car->num = carIdx;
+    car->unk0 = startIdx;
+    car->unk879 = mode;
     D_8011F2F0[car->id].car = car;
     if (car->id < 0xFFF0) {
         ((Part *) D_8011F2F0[D_8011F2F0[car->id].child].part)->unk4 = D_80237D18[info->model].b;
         loadColorPalette(D_8011F2F0[car->id].child, car->unk210, (u8) info->model, info->unk16A[info->model]);
     }
     setCarPartSprites(car);
-    car->unk7D0 = findPathNodeContaining(D_80233EC0, D_8011F2F0[car->id].x, D_8011F2F0[car->id].y, D_8011F2F0[car->id].z);
+    car->unk7D0 = findPathNodeContaining(menuFirstObjId, D_8011F2F0[car->id].x, D_8011F2F0[car->id].y, D_8011F2F0[car->id].z);
     car->unk7D2 = 0;
-    car->unk814 = findPathNodeContaining(D_80233EC0, D_8011F2F0[car->id].x, D_8011F2F0[car->id].y, D_8011F2F0[car->id].z);
+    car->unk814 = findPathNodeContaining(menuFirstObjId, D_8011F2F0[car->id].x, D_8011F2F0[car->id].y, D_8011F2F0[car->id].z);
     car->unk816 = 0;
-    if (ghost == 0) {
-        id = objCreate(0, 0, 1, 0, 0x52, 0x9B, D_80239060, func_8013835C, appendRacerTimerSyncPrimColor,
+    if (isGhost == 0) {
+        objId = objCreate(0, 0, 1, 0, 0x52, 0x9B, D_80239060, followParentObjOnTrack, appendRacerTimerSyncPrimColor,
                            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.05f, 0.05f, 0.05f);
-        D_8011F2F0[id].vx = car->id;
-        D_8011F2F0[id].vy = arg2;
-        D_8011F2F0[id].vz = 0.2f;
-        D_8011F2F0[car->id].vx = id;
+        D_8011F2F0[objId].vx = car->id;
+        D_8011F2F0[objId].vy = carIdx;
+        D_8011F2F0[objId].vz = 0.2f;
+        D_8011F2F0[car->id].vx = objId;
     }
-    child = D_8011F2F0[car->id].child;
-    while (((Part *) D_8011F2F0[child].part)->prev != 0xFFFF || ((Part *) D_8011F2F0[child].part)->next != 0xFFFF) {
-        if (*D_8011F2F0[child].part == 2 || *D_8011F2F0[child].part == 3) {
-            D_8011F2F0[child].size[0] |= 0x8000;
+    childId = D_8011F2F0[car->id].child;
+    while (((Part *) D_8011F2F0[childId].part)->prev != 0xFFFF || ((Part *) D_8011F2F0[childId].part)->next != 0xFFFF) {
+        if (*D_8011F2F0[childId].part == 2 || *D_8011F2F0[childId].part == 3) {
+            D_8011F2F0[childId].size[0] |= 0x8000;
         }
-        child = D_8011F2F0[child].child;
+        childId = D_8011F2F0[childId].child;
     }
-    id = objCreate(0, (u8) car->num, 3, 0, 0x52, 0x9B, 0, func_8015BD20, drawPlayerIcon,
+    objId = objCreate(0, (u8) car->num, 3, 0, 0x52, 0x9B, 0, updateSkidMarkEmitter, drawPlayerIcon,
                        0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
-    D_8011F2F0[id].unkB = 0xE;
+    D_8011F2F0[objId].unkB = 0xE;
 }
-

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_801306A0(s32 arg0) {
-    return (arg0 & 0xFFFF) * 0x18;
+/* Returns the byte offset of a 16-bit entry index in a table of 24-byte entries. */ s32 func_801306A0(s32 index) {
+    return (index & 0xFFFF) * 0x18;
 }
 

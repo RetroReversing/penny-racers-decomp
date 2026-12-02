@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80038148(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 8);
-    M2C_FIELD(arg1, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
-    M2C_FIELD(arg1, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0xC);
+/* Saves a track's loop-start state so seqTrackRestoreLoop can restore it later. */ void func_80038148(void *track, void *loopState) {
+    M2C_FIELD(loopState, s32 *, 0) = (s32) M2C_FIELD(track, s32 *, 8);
+    M2C_FIELD(loopState, u16 *, 0xC) = (u16) M2C_FIELD(track, u16 *, 0x1A);
+    M2C_FIELD(loopState, s32 *, 4) = (s32) M2C_FIELD(track, s32 *, 0xC);
 }
 

@@ -90,7 +90,7 @@ static inline XY *pos(s32 i)
     return &((XY *) D_8021B2B8)[i];
 }
 
-void func_8020B3CC(s32 arg0, s32 arg1)
+/* Draws one car carousel row for a menu slot: the picked car name or the carousel cars with their arrows, then the car part sprites once a car is picked. */ void func_8020B3CC(s32 arg0, s32 arg1)
 {
     u16 *__repair_guard_row;
     s32 x;

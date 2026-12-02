@@ -2,17 +2,17 @@
 #line 1 "func.c"
 /* identical to osPiGetCmdQueue in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern s32 piInitialized;
-extern s32 D_80048138;
+extern s32 piCmdQueue;
 
-s32 osPiGetCmdQueue(void)
+/* Returns the PI command queue once the PI manager is initialised, or 0 before that. */ s32 osPiGetCmdQueue(void)
 {
-  s32 temp_v1;
+  s32 initialized;
 
-  temp_v1 = piInitialized;
-  if (temp_v1 == 0)
+  initialized = piInitialized;
+  if (initialized == 0)
   {
     return 0;
   }
-  return D_80048138;
+  return piCmdQueue;
 }
 

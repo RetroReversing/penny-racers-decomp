@@ -2,9 +2,9 @@
 #line 1 "func.c"
 extern void *alOpenFlag;
 
-void func_80039338(void **arg0) {
-    char *p = alOpenFlag;
-    *arg0 = *(void **)(p + 0x2C);
-    *(void ***)(p + 0x2C) = arg0;
+/* Returns a control Param node to the free list whose head is stored at synth+0x2C. */ void func_80039338(void **param) {
+    char *synth = alOpenFlag;
+    *param = *(void **)(synth + 0x2C);
+    *(void ***)(synth + 0x2C) = param;
 }
 

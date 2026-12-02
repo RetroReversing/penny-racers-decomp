@@ -10,33 +10,33 @@ f32 approxAtan(f32);
 f32 approxAtan2(f32, f32);
 f32 sqrtf(f32);
 
-void func_8013835C(u16 id) {
-    Hit hit;
-    s32 i;
+/* Keeps this object attached to its parent object (vel[0]): sweeps the track under the parent, copies its size and rotation, and sets the height and slope from the hit; with no hit it copies the parent's height and marks the size flag. */ void func_8013835C(u16 objIndex) {
+    Hit trackHit;
+    s32 k;
     Obj *o;
-    f32 x;
+    f32 slopeX;
     f32 v;
 
-    hit.obj = sCars[(s32) D_8011F2F0[id].vel[1]].obj;
-    sweepObjectAgainstTrackWide(&hit, D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[0], D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[1], D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[2], 0.0f, -40.0f, 0.0f);
-    D_8011F2F0[id].pos[0] = D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[0] + 0.5f;
-    D_8011F2F0[id].pos[2] = D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[2] - 0.5f;
-    if (hit.flag != 0) {
-        for (i = 0; i < 4; i++) {
-            D_8011F2F0[id].size[i] = D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].size[i];
+    trackHit.obj = sCars[(s32) D_8011F2F0[objIndex].vel[1]].obj;
+    sweepObjectAgainstTrackWide(&trackHit, D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].pos[0], D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].pos[1], D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].pos[2], 0.0f, -40.0f, 0.0f);
+    D_8011F2F0[objIndex].pos[0] = D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].pos[0] + 0.5f;
+    D_8011F2F0[objIndex].pos[2] = D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].pos[2] - 0.5f;
+    if (trackHit.flag != 0) {
+        for (k = 0; k < 4; k++) {
+            D_8011F2F0[objIndex].size[k] = D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].size[k];
         }
-        D_8011F2F0[id].pos[1] = hit.y;
-        D_8011F2F0[id].rot[1] = D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].rot[1];
-        x = -hit.nx;
-        D_8011F2F0[id].rot[2] = approxAtan(x / sqrtf(1.0f - x * x)) * 360.0f / 6.28f;
-        D_8011F2F0[id].rot[0] = approxAtan2(hit.az, hit.ax) * 360.0f / 6.28f;
-        o = &D_8011F2F0[id]; D_8011F2F0[id].x30 = o->x38 = D_8011F2F0[id].vel[2] * ((40.0f - (D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[1] - D_8011F2F0[id].pos[1])) / 40.0f);
+        D_8011F2F0[objIndex].pos[1] = trackHit.y;
+        D_8011F2F0[objIndex].rot[1] = D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].rot[1];
+        slopeX = -trackHit.nx;
+        D_8011F2F0[objIndex].rot[2] = approxAtan(slopeX / sqrtf(1.0f - slopeX * slopeX)) * 360.0f / 6.28f;
+        D_8011F2F0[objIndex].rot[0] = approxAtan2(trackHit.az, trackHit.ax) * 360.0f / 6.28f;
+        o = &D_8011F2F0[objIndex]; D_8011F2F0[objIndex].x30 = o->x38 = D_8011F2F0[objIndex].vel[2] * ((40.0f - (D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].pos[1] - D_8011F2F0[objIndex].pos[1])) / 40.0f);
     } else {
-        for (i = 0; i < 4; i++) {
-            D_8011F2F0[id].size[i] |= 0x20;
+        for (k = 0; k < 4; k++) {
+            D_8011F2F0[objIndex].size[k] |= 0x20;
         }
-        D_8011F2F0[id].pos[1] = D_8011F2F0[(u16) D_8011F2F0[id].vel[0]].pos[1];
-        D_8011F2F0[id].x30 = D_8011F2F0[id].x38 = D_8011F2F0[id].vel[2];
+        D_8011F2F0[objIndex].pos[1] = D_8011F2F0[(u16) D_8011F2F0[objIndex].vel[0]].pos[1];
+        D_8011F2F0[objIndex].x30 = D_8011F2F0[objIndex].x38 = D_8011F2F0[objIndex].vel[2];
     }
 }
 
