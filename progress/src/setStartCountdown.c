@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s16 gameState;
 
-void setStartCountdown(void) {
+/* Puts the game into the pre-race countdown state (gameState = 0x384). */ void setStartCountdown(void) {
     gameState = 0x384;
 }

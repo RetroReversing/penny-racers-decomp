@@ -4,7 +4,7 @@ typedef struct { u16 state; u8 pad[0x62]; } R64;
 f32 __sinf(f32);
 extern void liftCopyFlags(u16);
 extern R64 playerSlots[];
-extern u8 D_801C6BAC;
+extern u8 trackPropCount;
 extern V16 waveVertices[];
 extern V8 waveAmplitudes;
 extern f32 waveAngles[8];
@@ -15,7 +15,7 @@ void animateWaveVertices(u16 arg0)
 {
   V8 amps = waveAmplitudes;
   s32 i;
-  if (D_801C6BAC == 0) {
+  if (trackPropCount == 0) {
     liftCopyFlags(arg0);
   }
   switch (playerSlots[arg0].state) {

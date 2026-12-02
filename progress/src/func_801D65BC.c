@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK alSeqpSetVol(M2C_UNK *, s16);               /* extern */
 M2C_UNK alSeqpStop(M2C_UNK *);                      /* extern */
-M2C_UNK func_80027C90(M2C_UNK, s32);                /* extern */
+M2C_UNK musicLoadSeq(M2C_UNK, s32);                /* extern */
 M2C_UNK func_80027D00(M2C_UNK);                     /* extern */
 extern M2C_UNK D_8006FB38;
-extern u8 D_8021F028;
+extern u8 musicVolumeLevel;
 
 void func_801D65BC(s32 arg0) {
     u8 *__base_D_8021F028;
     alSeqpStop(&D_8006FB38);
-    __base_D_8021F028 = &D_8021F028;
+    __base_D_8021F028 = &musicVolumeLevel;
     if ((*__base_D_8021F028) != 0) {
-        func_80027C90(0, arg0);
+        musicLoadSeq(0, arg0);
         func_80027D00(0);
         alSeqpSetVol(&D_8006FB38, (s16) ((*__base_D_8021F028) * 0x43E));
     }

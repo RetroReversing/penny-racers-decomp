@@ -3452,7 +3452,7 @@ extern void __osSetCount(u32);
 extern u32  __osGetSR(void);
 extern void __osSetSR(u32);
 extern u32  func_8003EAC0(void);
-extern void func_8003EAE0(u32);
+extern void osRestoreIntMask(u32);
 extern u32  __osGetWatchLo(void);
 extern void __osSetWatchLo(u32);
 
@@ -4037,17 +4037,17 @@ extern struct __osThreadTail
 extern void func_8003E734(OSThread **);
 extern void __osDequeueThread(OSThread **, OSThread *);
 extern void __osEnqueueThread(OSThread **, OSThread *);
-extern OSThread *func_8003E884(OSThread **);
+extern OSThread *__osPopThread(OSThread **);
 extern void __osDispatchThread(void);
 extern void __osCleanupThread(void);
 
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osTimerInterrupt(void);
-extern u32 __osProbeTLB(void *);
+extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
-extern OSThread *D_800470E0;
+extern OSThread *__osRunningThread;
 extern OSThread *__osActiveQueue;
 extern OSThread *__osFaultedThread;
 extern OSThread *__osRunQueue;
@@ -4085,10 +4085,10 @@ extern int __osDpDeviceBusy(void);
 
     while (mq->validCount >= mq->msgCount) {
         if (block == 1 ) {
-            D_800470E0->state = (1 << 3) ;
+            __osRunningThread->state = (1 << 3) ;
             func_8003E734(&mq->fullqueue);
         } else {
-            func_8003EAE0(saveMask);
+            osRestoreIntMask(saveMask);
             return -1;
         }
     }
@@ -4098,9 +4098,9 @@ extern int __osDpDeviceBusy(void);
     mq->validCount++;
 
     if (mq->mtqueue->next != 0 ) {
-        osStartThread(func_8003E884(&mq->mtqueue));
+        osStartThread(__osPopThread(&mq->mtqueue));
     }
 
-    func_8003EAE0(saveMask);
+    osRestoreIntMask(saveMask);
     return 0;
 }

@@ -1,30 +1,32 @@
 void _bnkfPatchInst(s32, s32, s32);
-void _bnkfPatchBank(void *arg0, s32 arg1, s32 arg2)
+
+/* Relocates a bank's instrument and percussion offsets by the given offset, once per bank (flag at +2). */
+void _bnkfPatchBank(void *bank, s32 offset, s32 base)
 {
-  s32 temp_a0;
-  s32 temp_a0_3;
-  s32 var_s1;
+  s32 percussion;
+  s32 instOffset;
+  s32 i;
   volatile long long pad;
-  s32 *var_s0;
-  if ((*(((u8 *) arg0) + 2)) == 0)
+  s32 *slot;
+  if ((*(((u8 *) bank) + 2)) == 0)
   {
- do { temp_a0 = *((s32 *) (((u8 *) arg0) + 8)); *(((u8 *) arg0) + 2) = 1; if (temp_a0 != 0) { temp_a0 += arg1; *((s32 *) (((u8 *) arg0) + 8)) = temp_a0; _bnkfPatchInst(temp_a0, arg1, arg2); } var_s1 = 0; } while (0);
-    if ((*((s16 *) arg0)) > 0)
+ do { percussion = *((s32 *) (((u8 *) bank) + 8)); *(((u8 *) bank) + 2) = 1; if (percussion != 0) { percussion += offset; *((s32 *) (((u8 *) bank) + 8)) = percussion; _bnkfPatchInst(percussion, offset, base); } i = 0; } while (0);
+    if ((*((s16 *) bank)) > 0)
     {
       do
       {
-        var_s0 = arg0;
+        slot = bank;
         __repair_rows:
         {
-          temp_a0_3 = var_s0[3] + arg1; var_s0[3] = temp_a0_3;
-          if (temp_a0_3 != 0)
+          instOffset = slot[3] + offset; slot[3] = instOffset;
+          if (instOffset != 0)
           {
-            _bnkfPatchInst(temp_a0_3, arg1, arg2);
+            _bnkfPatchInst(instOffset, offset, base);
           }
-          var_s1 += 1; var_s0 += 1;
+          i += 1; slot += 1;
         }
 
-        if (var_s1 < (*((s16 *) arg0)))
+        if (i < (*((s16 *) bank)))
         {
           goto __repair_rows;
         }

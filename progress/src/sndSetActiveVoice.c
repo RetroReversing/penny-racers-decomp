@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern void *D_80046DF4;
 
-void sndSetActiveVoice(s16 arg0) {
-    M2C_FIELD(M2C_FIELD(D_80046DF4, void **, 0xC), s32 *, 0x3C) = (s32) arg0;
+/* Stores the active sound voice number at offset 0x3C of the sound driver's state block. */ void sndSetActiveVoice(s16 voice) {
+    M2C_FIELD(M2C_FIELD(D_80046DF4, void **, 0xC), s32 *, 0x3C) = (s32) voice;
 }

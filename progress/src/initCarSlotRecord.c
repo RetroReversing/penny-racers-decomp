@@ -1,4 +1,4 @@
-s32 func_8012AD20(u16, void *, u8, u8);
+s32 loadColorPalette(u16, void *, u8, u8);
 extern u8 sCarSlots[];
 extern u8 D_8011F2F0[];
 extern u8 D_8011F304[];
@@ -10,7 +10,7 @@ extern u8 D_80238D3C[];
 extern u8 D_80238D40[];
 extern u8 D_80238D44[];
 
-/* Initialises one car slot (376-byte entries in sCarSlots) from a track setup record: sets its state, runs func_8012AD20 on its data, then fills the 7 per-racer rows (stride 0x64 in D_8011F2F0) from the D_80238D24 tables. */
+/* Initialises one car slot (376-byte entries in sCarSlots) from a track setup record: sets its state, runs loadColorPalette on its data, then fills the 7 per-racer rows (stride 0x64 in D_8011F2F0) from the D_80238D24 tables. */
 void initCarSlotRecord(void *record)
 {
     u8 *slot;
@@ -25,7 +25,7 @@ void initCarSlotRecord(void *record)
     *(u16 *)slot = 6;
     slot[0x170] = 0;
     temp_v1_16 = *(u16 *)slot;
-    func_8012AD20(*(u16 *)(D_8011F304 + *(u16 *)((u8 *)record + 2) * 0x64), (u8 *)record + 0x210, slot[1], (slot + temp_v1_16)[0x16A]);
+    loadColorPalette(*(u16 *)(D_8011F304 + *(u16 *)((u8 *)record + 2) * 0x64), (u8 *)record + 0x210, slot[1], (slot + temp_v1_16)[0x16A]);
 
     i = 1;
     do {

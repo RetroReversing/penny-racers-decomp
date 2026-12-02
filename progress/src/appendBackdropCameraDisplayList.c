@@ -6,7 +6,7 @@ typedef struct { f32 eyex, eyey, eyez, atx, aty, atz, upx, upy, upz; } Cam;
 extern Screen sRowBoard;
 extern Mat *D_8011F060;
 extern u8 viewIndex;
-extern Cam D_80221080[];
+extern Cam savedPoses[];
 void guLookAt(Mat *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void guPerspective(Mat *, u16 *, f32, f32, f32, f32, f32);
 
@@ -26,9 +26,9 @@ void appendBackdropCameraDisplayList(Cmd **cmdPtr)
   cmd = (*cmdPtr)++;
   cmd->w0 = 0x01030040;
   cmd->w1 = (u32) &D_8011F060[camIdx];
-  guLookAt(&D_8011F060[camIdx + 12], D_80221080[camIdx].eyex, D_80221080[camIdx].eyey, D_80221080[camIdx].eyez,
-           D_80221080[camIdx].atx, D_80221080[camIdx].aty, D_80221080[camIdx].atz,
-           D_80221080[camIdx].upx, D_80221080[camIdx].upy, D_80221080[camIdx].upz);
+  guLookAt(&D_8011F060[camIdx + 12], savedPoses[camIdx].eyex, savedPoses[camIdx].eyey, savedPoses[camIdx].eyez,
+           savedPoses[camIdx].atx, savedPoses[camIdx].aty, savedPoses[camIdx].atz,
+           savedPoses[camIdx].upx, savedPoses[camIdx].upy, savedPoses[camIdx].upz);
   cmd = (*cmdPtr)++;
   cmd->w0 = 0x01010040;
   cmd->w1 = (u32) &D_8011F060[camIdx + 12];

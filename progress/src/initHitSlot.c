@@ -1,10 +1,10 @@
 s16 findPathNodeContaining(u16, s32, s32, s32);
 extern u8 D_8011F2F0[];
 extern u8 D_8011F350[];
-extern u8 hitSlots[];
+extern u8 hitSlotPool[];
 extern u8 slotObjIds[];
 extern u8 D_8022AD5C[];
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 
 /* Sets up hit slot slotIdx for object objIdx: copies the object's path node, zeroes the
    hit state, and marks each of the seven lanes with its lane index or -1 when the lane has no object. */
@@ -16,7 +16,7 @@ void initHitSlot(u16 slotIdx, s32 objIdx, s16 initValue, s32 hitParam, f32 hitRa
     s32 slotObjOff;
 
     obj = D_8011F2F0 + (objIdx & 0xFFFF) * 100;
-    slot = hitSlots + (slotIdx & 0xFFFF) * 124;
+    slot = hitSlotPool + (slotIdx & 0xFFFF) * 124;
     *(u8 **)(D_8011F350 + (objIdx & 0xFFFF) * 100) = slot;
     *(s16 *)(obj + 0x8) = initValue;
     *(s16 *)(obj + 0x6) = initValue;
@@ -27,7 +27,7 @@ void initHitSlot(u16 slotIdx, s32 objIdx, s16 initValue, s32 hitParam, f32 hitRa
     *(f32 *)(slot + 0x10) = hitHeight;
     *(u16 *)(slot + 0x14) = hitMask;
     *(u8 *)(slot + 0x16) = 0;
-    *(s16 *)(slot + 0x20) = findPathNodeContaining(D_80233EC0, *(s32 *)(obj + 0x18), *(s32 *)(obj + 0x1C), *(s32 *)(obj + 0x20));
+    *(s16 *)(slot + 0x20) = findPathNodeContaining(menuFirstObjId, *(s32 *)(obj + 0x18), *(s32 *)(obj + 0x1C), *(s32 *)(obj + 0x20));
     *(u16 *)(slot + 0x22) = 0;
     *(u8 *)(slot + 0x1D) = 0;
     *(u8 *)(slot + 0x1E) = 0;

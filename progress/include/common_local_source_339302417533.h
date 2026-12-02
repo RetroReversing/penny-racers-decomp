@@ -22,6 +22,14 @@ typedef int s32_bool;
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
+/* Display list command: two 32-bit words (RDP/RSP graphics command). */
+typedef struct { u32 w0; u32 w1; } Gfx;
+
+extern u8 *sPathNodes[];
+extern u8 *D_8011F060;
+extern u8 viewIndex;
+extern u32 sPathNodeDl[];
+
 s32 func_8013E49C(u16 arg0);
 s32 func_8013EDFC(s32 arg0, void *arg1);
 void func_80157E30(s32 arg0);

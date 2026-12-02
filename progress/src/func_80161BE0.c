@@ -3,15 +3,15 @@ typedef struct { u8 pad0[0x18]; f32 x, y, z; u8 pad24[4]; f32 angle; u8 pad2C[0x
 typedef struct { u8 pad0[4]; void *owner; u8 pad8[0xE]; u8 unk16; u8 pad17[0x65]; } Row;
 typedef struct { u8 v[0x7C]; } Hit;
 typedef struct { f32 v; u8 pad[0x78]; } HitF;
-extern Trail D_8018A460[][3];
+extern Trail homingTrails[][3];
 extern Cam D_8011F2F0[];
-extern Row hitSlots[];
+extern Row hitSlotPool[];
 extern Hit slotHitFlags[];
 extern HitF slotRadius[];
 extern f32 sGroupSortKeys[][6];
 extern u8 sGroupSortValues[][6];
 extern u8 sCars[];
-extern void func_80162460(void), func_80162BB0(void), stepCarPartAnim(void);
+extern void updateHomingBall(void), drawEffectTrail(void), stepCarPartAnim(void);
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 void launchBall(s32, s32, void *, s32, f32, f32, f32, f32, f32, f32, s32);
 void queueObjEvent(s32, s32);
@@ -35,7 +35,7 @@ void func_80161BE0(u8 *car) {
         id = raceAllocSlot();
         if ((u16) id != 0xFFFF) {
             for (i = 0; i < 3; i++) {
-                t = &D_8018A460[*(u16 *) (car + 4)][i];
+                t = &homingTrails[*(u16 *) (car + 4)][i];
                 if (!t->used) {
                     break;
                 }
@@ -44,7 +44,7 @@ void func_80161BE0(u8 *car) {
                 goto fail;
             }
             t->used = 1;
-            o = objCreate(0, 0, 3, 0, 0x5B, (u8) i, 0, func_80162460, func_80162BB0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
+            o = objCreate(0, 0, 3, 0, 0x5B, (u8) i, 0, updateHomingBall, drawEffectTrail, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f);
             if ((u16) (o + 2) < 2) {
             fail:
                 func_8013E49C(id);
@@ -79,10 +79,10 @@ void func_80161BE0(u8 *car) {
                 func_8003DF6C(car + 0x6D4, (f32) (car[0x778] & 0x1F) - 20.0f, 15.0f, *(f32 *) (car + 0x774) * 0.3f + -20.0f, &v[0], &v[1], &v[2]);
             }
             launchBall(id & 0xFFFF, (u16) o, car, 0x40, 0.0f, 0.0f, 0.0f, v[0], v[1], v[2], 0x12C);
-            hitSlots[(u16) id].owner = car;
+            hitSlotPool[(u16) id].owner = car;
             slotHitFlags[(u16) id].v[*(u16 *) (car + 4)] = 1;
             slotRadius[(u16) id].v = 30.0f;
-            hitSlots[(u16) id].unk16 = 0;
+            hitSlotPool[(u16) id].unk16 = 0;
             for (i = 0; i < 8; i++) {
                 t->x[i] = rec->x;
                 t->y[i] = rec->y;

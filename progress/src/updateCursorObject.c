@@ -5,8 +5,8 @@ extern s8 cursorY;
 extern s8 cursorX;
 extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
-s32 func_801987E0(void);
-u8 func_80198A90(void);
+s32 getCursorCellRightHalf(void);
+u8 isCursorNotBelowBlock(void);
 s32 isCursorCellBlocked(void);
 s32 updateCursorCellColour(s32 arg0);
 
@@ -18,9 +18,9 @@ void updateCursorObject(u16 objIdx)
     D_8011F2F0[objIdx].y = 0.0f;
     D_8011F2F0[objIdx].z = (cursorY + 1) * 400.0f * 0.5f;
     if (D_8011F2F0[hudSlotIndex].state == 7 || D_8011F2F0[hudSlotIndex].state == 8 || D_8011F2F0[hudSlotIndex].state == 6) {
-        D_801C6B32 = func_801987E0();
+        D_801C6B32 = getCursorCellRightHalf();
     } else if (D_8011F2F0[hudSlotIndex].state == 9 || D_8011F2F0[hudSlotIndex].state == 10 || D_8011F2F0[hudSlotIndex].state == 13) {
-        D_801C6B32 = func_80198A90();
+        D_801C6B32 = isCursorNotBelowBlock();
     } else if (D_8011F2F0[hudSlotIndex].state == 11 || D_8011F2F0[hudSlotIndex].state == 12) {
         D_801C6B32 = isCursorCellBlocked();
     } else if (D_8011F2F0[hudSlotIndex].state == 15 || D_8011F2F0[hudSlotIndex].state == 16) {

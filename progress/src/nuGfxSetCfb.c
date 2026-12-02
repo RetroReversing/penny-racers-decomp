@@ -1,11 +1,11 @@
-extern s32 D_80046D90;
-extern s32 D_8006FB24;
+extern s32 nuGfxCfbNum;
+extern s32 nuGfxCfbIndex;
 extern s32 screenColourImage;
-extern s32 *D_800DD3D8;
+extern s32 *nuGfxCfbPtr;
 
-void nuGfxSetCfb(s32 *arg0, s32 arg1) {
-    D_800DD3D8 = arg0;
-    D_80046D90 = arg1;
-    D_8006FB24 = 0;
-    screenColourImage = *arg0;
+/* Stores the framebuffer array and count, resets the buffer index, and records the first framebuffer's colour image. */ void nuGfxSetCfb(s32 *cfbArray, s32 cfbCount) {
+    nuGfxCfbPtr = cfbArray;
+    nuGfxCfbNum = cfbCount;
+    nuGfxCfbIndex = 0;
+    screenColourImage = *cfbArray;
 }

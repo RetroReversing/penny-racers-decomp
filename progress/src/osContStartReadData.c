@@ -17,20 +17,20 @@ M2C_UNK __osPackReadData();                            /* extern */
 s32 __osSiRawStartDma(M2C_UNK, M2C_UNK *);              /* extern */
 M2C_UNK __osSiGetAccess();                            /* extern */
 M2C_UNK __osSiRelAccess();                            /* extern */
-extern M2C_UNK D_8006F990;
-extern u8 D_80092C04;
+extern M2C_UNK osContPifRam;
+extern u8 contNeedsRequest;
 
-s32 osContStartReadData(s32 arg0) {
-    s32 temp_v0;
+/* Starts a controller read: if no read is pending, packs the previous command and waits on mq for the PIF reply, then starts the read DMA and marks one as pending. */ s32 osContStartReadData(s32 mq) {
+    s32 result;
 
     __osSiGetAccess();
-    if (D_80092C04 != 1) {
+    if (contNeedsRequest != 1) {
         __osPackReadData();
-        __osSiRawStartDma(1, &D_8006F990);
-        osRecvMesg(arg0, 0, 1);
+        __osSiRawStartDma(1, &osContPifRam);
+        osRecvMesg(mq, 0, 1);
     }
-    temp_v0 = __osSiRawStartDma(0, &D_8006F990);
-    D_80092C04 = 1;
+    result = __osSiRawStartDma(0, &osContPifRam);
+    contNeedsRequest = 1;
     __osSiRelAccess();
-    return temp_v0;
+    return result;
 }

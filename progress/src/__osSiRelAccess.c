@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-extern M2C_UNK D_800DE2B0;
+extern M2C_UNK siAccessQueue;
 
-void __osSiRelAccess(void) {
-    osSendMesg(&D_800DE2B0, 0, 0);
+/* Releases the SI bus by posting a zero message to siAccessQueue. */ void __osSiRelAccess(void) {
+    osSendMesg(&siAccessQueue, 0, 0);
 }

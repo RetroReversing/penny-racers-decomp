@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void gfxSetPrimAlpha(void **arg0_in, s32 arg1) {
-  void ** arg0;
-    void *temp_v1;
-    void *temp;
+/* Appends an F3D set-prim-alpha command to a display list cursor (alpha in the low byte) and advances the cursor by 8 bytes. */ void gfxSetPrimAlpha(void **dlCursorIn, s32 alpha) {
+  void ** dlCursor;
+    void *cmd;
+    void *next;
 
-    arg0 = arg0_in;
-    temp_v1 = *arg0;
-    temp = (void *)(temp_v1); temp = (void *)((char *)temp + (s32)(8));
-    (*(s32 *)((s8 *)temp_v1 + 0)) = 0xFA000000;
+    dlCursor = dlCursorIn;
+    cmd = *dlCursor;
+    next = (void *)(cmd); next = (void *)((char *)next + (s32)(8));
+    (*(s32 *)((s8 *)cmd + 0)) = 0xFA000000;
     do { } while (0);
-    (*(s32 *)((s8 *)temp_v1 + 4)) = (s32) ((arg1 & 0xFF) | ~0xFF);
-    *arg0 = temp;
+    (*(s32 *)((s8 *)cmd + 4)) = (s32) ((alpha & 0xFF) | ~0xFF);
+    *dlCursor = next;
 }

@@ -14,8 +14,8 @@ Want to start your own decompilation? Follow [RetroReversing's AI-assisted N64 d
 - **Compiler:** gcc-2.7.2-kmc
 <!-- decompdecomp:details:end -->
 <!-- decompdecomp:progress:start -->
-- **Progress:** 1196 matching function(s), 45 best attempt(s)
-- **Completion:** 1,196 / 1,210 functions (98.8%). 82 set aside, excluded from completion.
+- **Progress:** 1200 matching function(s), 41 best attempt(s)
+- **Completion:** 1,200 / 1,210 functions (99.2%). 82 set aside, excluded from completion.
 <!-- decompdecomp:progress:end -->
 
 ## What's in this folder
@@ -51,8 +51,10 @@ functions. Keep git conflict markers out of these files; unresolved conflicts pa
 <!-- decompdecomp:visuals:start -->
 ## Progress map
 
-![Decompilation completion and function map](decompdecomp-progress.svg)
+![Decompilation completion treemap](decompdecomp-progress.svg)
+
+![Decompilation completion and function map](decompdecomp-function-map.svg)
 
 Green: matched. Gold: attempted. Grey: open. Red: set aside. Functions follow address, then source unit and name order.
-The image and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
+The images and tagged counts update on save. Keep project notes outside the hidden `decompdecomp` comment pairs to preserve them.
 <!-- decompdecomp:visuals:end -->

@@ -19,33 +19,33 @@ extern f32 m2c_fbits;
 M2C_UNK initBackgroundScene();                            /* extern */
 M2C_UNK setupSceneObjects();                            /* extern */
 M2C_UNK initTitleScreen();                            /* extern */
-M2C_UNK func_80206104();                            /* extern */
-M2C_UNK func_80206770();                            /* extern */
-M2C_UNK func_80206830();                            /* extern */
-M2C_UNK func_80206F20();                            /* extern */
-M2C_UNK func_80207014();                            /* extern */
+M2C_UNK updateMenuArrowAlpha();                            /* extern */
+M2C_UNK enterMenuSceneState();                            /* extern */
+M2C_UNK dimMenuArrow();                            /* extern */
+M2C_UNK loadMenuScene();                            /* extern */
+M2C_UNK fadeMenuArrow();                            /* extern */
 M2C_UNK initResultsScreen();                            /* extern */
-M2C_UNK func_80208374();                            /* extern */
+M2C_UNK updateMenuArrow();                            /* extern */
 M2C_UNK initMenuScene();                            /* extern */
-M2C_UNK func_8020C948();                            /* extern */
+M2C_UNK updateMenuArrowBounce();                            /* extern */
 M2C_UNK setupSelectionMenu();                            /* extern */
-M2C_UNK func_8020EE10();                            /* extern */
-M2C_UNK func_80210050();                            /* extern */
-M2C_UNK func_80210784();                            /* extern */
+M2C_UNK idleSceneStep();                            /* extern */
+M2C_UNK initCourseSelectScene();                            /* extern */
+M2C_UNK idleCourseSelectStep();                            /* extern */
 M2C_UNK commitRacerPicks();                            /* extern */
-M2C_UNK func_80212350();                            /* extern */
+M2C_UNK idleRacerPicksStep();                            /* extern */
 M2C_UNK initMenuScreen();                            /* extern */
-M2C_UNK func_802124B0();                            /* extern */
+M2C_UNK pulseMenuArrow();                            /* extern */
 M2C_UNK initNoticeScreen();                            /* extern */
-M2C_UNK func_802144DC();                            /* extern */
+M2C_UNK brightenMenuArrow();                            /* extern */
 M2C_UNK func_80214860();                            /* extern */
 M2C_UNK enterSoundOptionsScene();                            /* extern */
-M2C_UNK func_80214B84();                            /* extern */
-M2C_UNK func_80215700();                            /* extern */
-M2C_UNK func_80215800();                            /* extern */
+M2C_UNK idleSoundOptionsStep();                            /* extern */
+M2C_UNK initSoundOptionsScene();                            /* extern */
+M2C_UNK stepMenuArrowFade();                            /* extern */
 M2C_UNK setupTrackScene();                            /* extern */
-M2C_UNK func_802178AC();                            /* extern */
-M2C_UNK func_80218840();                            /* extern */
+M2C_UNK idleTrackSceneStep();                            /* extern */
+M2C_UNK initRacerPreviewScene();                            /* extern */
 M2C_UNK initStageSpawns();                            /* extern */
 extern s16 gameState;
 extern u32 D_80168BB0;
@@ -57,7 +57,7 @@ extern u32 D_80168BB0;
         initNoticeScreen();
         D_80168BB0 = 0x23;
     case 0x23:
-        func_802144DC();
+        brightenMenuArrow();
         break;
     case 0x32:
         setupSceneObjects();
@@ -71,31 +71,31 @@ extern u32 D_80168BB0;
         initTitleScreen();
         D_80168BB0 = 0x1;
     case 0x1:
-        func_80206104();
+        updateMenuArrowAlpha();
         break;
     case 0x2:
-        func_80206770();
+        enterMenuSceneState();
         D_80168BB0 = 0x3;
     case 0x3:
-        func_80206830();
+        dimMenuArrow();
         break;
     case 0x4:
-        func_80206F20();
+        loadMenuScene();
         D_80168BB0 = 0x5;
     case 0x5:
-        func_80207014();
+        fadeMenuArrow();
         break;
     case 0x6:
         initResultsScreen();
         D_80168BB0 = 0x7;
     case 0x7:
-        func_80208374();
+        updateMenuArrow();
         break;
     case 0xC:
         initMenuScene();
         D_80168BB0 = 0xD;
     case 0xD:
-        func_8020C948();
+        updateMenuArrowBounce();
         break;
     case 0xE:
         D_80168BB0 = 0xF;
@@ -104,20 +104,20 @@ extern u32 D_80168BB0;
         setupSelectionMenu();
         D_80168BB0 = 0x11;
     case 0x11:
-        func_8020EE10();
+        idleSceneStep();
         break;
     case 0x16:
         commitRacerPicks();
         gameState = 0x14;
         break;
     case 0x17:
-        func_80212350();
+        idleRacerPicksStep();
         break;
     case 0x12:
-        func_80210050();
+        initCourseSelectScene();
         D_80168BB0 = 0x13;
     case 0x13:
-        func_80210784();
+        idleCourseSelectStep();
         break;
     case 0x14:
         D_80168BB0 = 0x15;
@@ -129,28 +129,28 @@ extern u32 D_80168BB0;
         initMenuScreen();
         D_80168BB0 = 0x1D;
     case 0x1D:
-        func_802124B0();
+        pulseMenuArrow();
         break;
     case 0x26:
         enterSoundOptionsScene();
         D_80168BB0 = 0x27;
     case 0x27:
-        func_80214B84();
+        idleSoundOptionsStep();
         break;
     case 0x2A:
-        func_80215700();
+        initSoundOptionsScene();
         D_80168BB0 = 0x2B;
     case 0x2B:
-        func_80215800();
+        stepMenuArrowFade();
         break;
     case 0x2C:
         setupTrackScene();
         D_80168BB0 = 0x2B;
     case 0x2D:
-        func_802178AC();
+        idleTrackSceneStep();
         break;
     case 0x2E:
-        func_80218840();
+        initRacerPreviewScene();
         D_80168BB0 = 0x2F;
         break;
     case 0x30:

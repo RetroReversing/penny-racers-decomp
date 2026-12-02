@@ -2,7 +2,7 @@ typedef struct { u8 pad0[0x14]; u16 f14; u8 pad16[2]; f32 f18[9]; u8 pad3C[0x24]
 typedef struct { u8 pad0[4]; void *f4; u8 pad8[0xF]; u8 f17; u8 f18; u8 f19; u8 pad1A[0x4D]; u8 f67[0x15]; } Slot_80160930;
 typedef struct { u8 pad0[2]; u16 f2; u16 f4; u8 pad6[0x558]; s16 f55E; u16 f560; u8 pad562[0x336]; s32 f898; u8 pad89C[0x34]; s8 f8D0; } Obj_80160930;
 extern Ent_80160930 D_8011F2F0[];
-extern Slot_80160930 hitSlots[];
+extern Slot_80160930 hitSlotPool[];
 extern s32 D_802396AC;
 extern void updateCarCamera(void);
 extern void emitRacerPrimColor(void);
@@ -28,9 +28,9 @@ void func_80160930(Obj_80160930 *obj) {
                 s32 idx = ret & 0xFFFF;
                 id &= 0xFFFF;
                 initHitSlot(idx, id, 0, 0, 0.0f, 0.0f, 0x258);
-                hitSlots[idx].f4 = obj;
-                hitSlots[idx].f17 = hitSlots[idx].f18 = hitSlots[idx].f19 = 0xFF;
-                hitSlots[idx].f67[obj->f4] = 1;
+                hitSlotPool[idx].f4 = obj;
+                hitSlotPool[idx].f17 = hitSlotPool[idx].f18 = hitSlotPool[idx].f19 = 0xFF;
+                hitSlotPool[idx].f67[obj->f4] = 1;
                 obj->f8D0 = 0x78;
                 obj->f560 |= 0x20;
                 D_8011F2F0[D_8011F2F0[id].f14].f60 = D_8011F2F0[id].f60;

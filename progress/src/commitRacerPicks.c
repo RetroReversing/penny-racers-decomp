@@ -13,9 +13,9 @@ extern u8 D_80232820;
 extern Half D_8006FB10;
 extern s32 D_80168BB0;
 extern char D_8021DDE0[];
-extern u8 D_8021F048[][14];
+extern u8 noticeSlotBytes[][14];
 u8 func_80149F40(u16, s32, s32);
-void func_80211F14(u8);
+void loadRacerGridTemplate(u8);
 void debugPrintf(char *, ...);
 
 /* Commits the menu's racer picks: sets the next menu index, then rebuilds each racer's entries and per-slot rows. */ void commitRacerPicks(void) {
@@ -43,9 +43,9 @@ void debugPrintf(char *, ...);
         sCarSlots[racer].v[7] = func_80149F40(sCarSlots[racer].v[0], 7, (&D_8021E231[racer].t[randomSequenceTable[racer].p[7].sel])[238]);
         for (slotIndex = 0; slotIndex < 4; slotIndex++) {
             for (rowIndex = 0; rowIndex < 14; rowIndex++) {
-                sCarSlots[slotIndex].f16A[rowIndex] = D_8021F048[slotIndex][rowIndex];
+                sCarSlots[slotIndex].f16A[rowIndex] = noticeSlotBytes[slotIndex][rowIndex];
             }
-            func_80211F14(slotIndex);
+            loadRacerGridTemplate(slotIndex);
         }
     }
 }

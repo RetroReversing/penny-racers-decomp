@@ -11,7 +11,7 @@ extern u16 D_80203AC8;
 extern SlotH noticeStates[];
 extern s16 noticeAlpha;
 extern u16 noticeHoldTimer;
-extern Setup D_8006FAF0;
+extern Setup stageState;
 extern Gfx noticeBackgroundDl[];
 extern u8 D_801FFD30[];
 extern u8 *D_801FFD40[];
@@ -61,6 +61,6 @@ void updateNoticeFade(Gfx **gfxp, u16 noticeId) {
         gSPDisplayList((*gfxp)++, noticeBackgroundDl);
         gfxSetPrimAlpha(gfxp, noticeAlpha);
         drawText(gfxp, 0x64, 0xA0, 8, D_801FFD30, D_801FFD40[0]);
-        drawText(gfxp, 0x64, 0x6E, 8, D_801FFD30, D_801FFD40[D_8006FAF0.lang]);
+        drawText(gfxp, 0x64, 0x6E, 8, D_801FFD30, D_801FFD40[stageState.lang]);
     }
 }

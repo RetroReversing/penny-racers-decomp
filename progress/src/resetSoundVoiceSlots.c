@@ -1,6 +1,6 @@
 void sndSetActiveVoice(s16 arg0);
 void n_alSndpStop(void);
-extern u8 D_801D7DF0;
+extern u8 stageSoundSlots;
 extern u8 D_801D7DF1;
 extern u16 D_801D7DF2;
 extern s16 sndTestSlots;
@@ -22,7 +22,7 @@ void resetSoundVoiceSlots(void)
 
     for (slot = 0; slot < 8; slot++) {
         slotOff = slot * 0x2C;
-        *((u8 *)&D_801D7DF0 + slotOff) = 0;
+        *((u8 *)&stageSoundSlots + slotOff) = 0;
         *((u8 *)&D_801D7DF1 + slotOff) = 0;
         *((u16 *)((u8 *)&D_801D7DF2 + slotOff)) = 0;
         *((s16 *)((u8 *)&sndTestSlots + slotOff)) = -1;

@@ -62,7 +62,7 @@ typedef struct { u16 sel; u8 pad2[0x6C]; u16 name[14][9]; u8 pad[14]; } Car;
 extern Ob16 D_8011F2F0[];
 extern Big sRowBoard;
 extern u8 viewIndex, D_8018A248, D_80189DC0, D_8018BC32;
-extern u8 noticeBackgroundDl[], D_80173170[], D_80173970[], D_80173998[], D_80173C40[], D_801CF4C8[], D_801D4390[];
+extern u8 noticeBackgroundDl[], D_80173170[], D_80173970[], D_80173998[], D_80173C40[], glyphSheetImage[], D_801D4390[];
 extern u8 D_8018D661[], D_8018993F[];
 extern u16 D_80237630[];
 extern Car sCarSlots[];
@@ -85,10 +85,10 @@ void drawNameListPanel(Gfx **gfxp, u16 entryId) {
             gfxSetPrimAlpha(gfxp, D_8018BC32);
             gfxDrawClippedTex4b(gfxp, D_8018D661[row] + 0x28, (s16)(row * 24 + 0x3B), 0, 0, 96, 14, 96, 14, 96, 14, 0, 0, 0xA0, 239, D_80173998, D_80173C40);
             if (D_8018D661[row] == 0) {
-                drawSpriteCell(gfxp, 0x1E, row * 24 + 0x34, row + 0x10, D_801CF4C8, D_801D4390, 0, 0xA, 0xE, 0xA0, 0xFC);
+                drawSpriteCell(gfxp, 0x1E, row * 24 + 0x34, row + 0x10, glyphSheetImage, D_801D4390, 0, 0xA, 0xE, 0xA0, 0xFC);
             }
             gfxSetPrimAlpha(gfxp, D_8018993F[row]);
-            gfxDrawText(gfxp, 0x37, (row * 2 + row) * 8 + 0x37, 0xA, D_801D4390, sCarSlots[D_80237630[row]].name[sCarSlots[D_80237630[row]].sel], 0, D_801CF4C8, 0xA, 0xE, 0xA0, 0xFC);
+            gfxDrawText(gfxp, 0x37, (row * 2 + row) * 8 + 0x37, 0xA, D_801D4390, sCarSlots[D_80237630[row]].name[sCarSlots[D_80237630[row]].sel], 0, glyphSheetImage, 0xA, 0xE, 0xA0, 0xFC);
         }
     }
 }

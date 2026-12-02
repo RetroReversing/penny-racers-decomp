@@ -4,48 +4,48 @@ typedef struct WaitNode {
     s16 flag;
 } WaitNode;
 
-extern s32 func_800339C0(s32);
-extern s32 func_80039AD0(void);
-extern s32 func_80039B10(void);
+extern s32 swapInterruptEnable(s32);
+extern s32 getSchedStatusA(void);
+extern s32 getSchedStatusB(void);
 extern s32 osRecvMesg(void *, void *, s32);
-extern u8 D_800DD93C[];
-extern WaitNode *D_800DDE88;
+extern u8 nuScWaitMsgQueue[];
+extern WaitNode *nuScWaitList;
 
-void nuScWaitTaskReady(void *arg0) {
-    WaitNode node;
-    WaitNode *self;
-    WaitNode *prev;
-    WaitNode *cur;
-    s32 want;
-    s32 irq;
+/* Waits until the scheduler is no longer busy with the given task type: registers a waiter node, blocks on the message queue while busy, then unlinks itself. */ void nuScWaitTaskReady(void *task) {
+    WaitNode waiter;
+    WaitNode *me;
+    WaitNode *prevEntry;
+    WaitNode *entry;
+    s32 pendingType;
+    s32 savedInt;
 
-    want = *(s32 *)((u8 *)arg0 + 0xC);
-    irq = func_800339C0(1);
-    node.next = D_800DDE88;
-    node.mq = D_800DD93C;
-    node.flag = 1;
-    D_800DDE88 = &node;
-    func_800339C0(irq);
+    pendingType = *(s32 *)((u8 *)task + 0xC);
+    savedInt = swapInterruptEnable(1);
+    waiter.next = nuScWaitList;
+    waiter.mq = nuScWaitMsgQueue;
+    waiter.flag = 1;
+    nuScWaitList = &waiter;
+    swapInterruptEnable(savedInt);
 
-    while (func_80039AD0() == want || func_80039B10() == want) {
-        osRecvMesg(D_800DD93C, NULL, 1);
+    while (getSchedStatusA() == pendingType || getSchedStatusB() == pendingType) {
+        osRecvMesg(nuScWaitMsgQueue, NULL, 1);
     }
 
-    prev = NULL;
-    cur = D_800DDE88;
-    self = &node;
-    irq = func_800339C0(1);
-    while (cur != NULL) {
-        if (cur == self) {
-            if (prev != NULL) {
-                prev->next = cur->next;
+    prevEntry = NULL;
+    entry = nuScWaitList;
+    me = &waiter;
+    savedInt = swapInterruptEnable(1);
+    while (entry != NULL) {
+        if (entry == me) {
+            if (prevEntry != NULL) {
+                prevEntry->next = entry->next;
             } else {
-                D_800DDE88 = cur->next;
+                nuScWaitList = entry->next;
             }
             break;
         }
-        prev = cur;
-        cur = cur->next;
+        prevEntry = entry;
+        entry = entry->next;
     }
-    func_800339C0(irq);
+    swapInterruptEnable(savedInt);
 }

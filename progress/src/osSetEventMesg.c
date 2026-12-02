@@ -1,14 +1,14 @@
 /* identical to osSetEventMesg in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 s32 __osDisableInt();
-s32 func_8003EAE0();
+s32 osRestoreIntMask();
 extern char D_800D5D66[];
-void osSetEventMesg(s32 arg0, s32 arg1, s32 arg2)
+/* Stores the message queue and message for an event in its __osEventStateTab entry (8 bytes each), with interrupts masked. */ void osSetEventMesg(s32 event, s32 mq, s32 msg)
 {
-  s32 temp_a0;
-  void *temp_s0;
-  temp_a0 = __osDisableInt();
-  temp_s0 = (arg0 * 8) + (D_800D5D66 + 0x75FA);
-  *((s32 *) (((char *) temp_s0) + 0)) = arg1;
-  *((s32 *) (((char *) temp_s0) + 4)) = arg2;
-  func_8003EAE0(temp_a0);
+  s32 savedMask;
+  void *entry;
+  savedMask = __osDisableInt();
+  entry = (event * 8) + (D_800D5D66 + 0x75FA);
+  *((s32 *) (((char *) entry) + 0)) = mq;
+  *((s32 *) (((char *) entry) + 4)) = msg;
+  osRestoreIntMask(savedMask);
 }

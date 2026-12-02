@@ -1,12 +1,12 @@
-void func_80028B50(void);
-s32 func_800339C0(s32);
-extern s32 D_80046D80;
+void waitForGfxTasks(void);
+s32 swapInterruptEnable(s32);
+extern s32 gfxRetraceFunc;
 
-void nuGfxFuncSet(s32 arg0) {
-    s32 temp_v0;
+/* Waits for pending GFX tasks, then installs the per-retrace callback with interrupts masked. */ void nuGfxFuncSet(s32 retraceFunc) {
+    s32 prevIntEnable;
 
-    func_80028B50();
-    temp_v0 = func_800339C0(1);
-    D_80046D80 = arg0;
-    func_800339C0(temp_v0);
+    waitForGfxTasks();
+    prevIntEnable = swapInterruptEnable(1);
+    gfxRetraceFunc = retraceFunc;
+    swapInterruptEnable(prevIntEnable);
 }

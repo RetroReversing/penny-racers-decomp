@@ -36,11 +36,11 @@ typedef struct Voice {
     s32 i84;             /* 0x84 */
 } Voice;
 
-void func_8002ABC8(s32 *arg0);
+void freeNote(s32 *arg0);
 void _n_freePVoice(s32 arg0);
-void func_8002E6E4(void *arg0, s16 arg1, s32 arg2);
+void voiceParamEvent(void *arg0, s16 arg1, s32 arg2);
 s32 func_8002E784(void *arg0, s16 *arg1, u16 *arg2, s32 arg3, s32 arg4);
-s32 func_8002EAE4(s32 arg0, s32 arg1, s16 arg2, s32 arg3);
+s32 stepVoiceVolume(s32 arg0, s32 arg1, s16 arg2, s32 arg3);
 void n_alLoadParam(void *arg0, s32 arg1, s32 arg2);
 void func_800346B0(char *arg0, char *arg1, s32 arg2);
 extern u16 D_80046F90[];
@@ -117,8 +117,8 @@ s32 runVoiceNotes(Voice *voice, s32 startPos, s32 resIn) {
                 curVoice->s5C = curVoice->u68;
                 curVoice->s5E = curVoice->u6E;
             } else {
-                curVoice->s5C = (s16) func_8002EAE4(curVoice->s5C, curVoice->i70, curVoice->s66, curVoice->u64);
-                curVoice->s5E = (s16) func_8002EAE4(curVoice->s5E, curVoice->i70, curVoice->s6C, curVoice->u6A);
+                curVoice->s5C = (s16) stepVoiceVolume(curVoice->s5C, curVoice->i70, curVoice->s66, curVoice->u64);
+                curVoice->s5E = (s16) stepVoiceVolume(curVoice->s5E, curVoice->i70, curVoice->s6C, curVoice->u6A);
             }
             if (curVoice->s5C == 0) {
                 curVoice->s5C = 1;
@@ -151,7 +151,7 @@ s32 runVoiceNotes(Voice *voice, s32 startPos, s32 resIn) {
         }
         case 15:
             result = func_8002E784(curVoice, &envStep, &envOffset, elapsed, result);
-            func_8002E6E4(curVoice, 4, 0);
+            voiceParamEvent(curVoice, 4, 0);
             break;
         case 0: {
             Note *note = curVoice->p7C;
@@ -173,7 +173,7 @@ s32 runVoiceNotes(Voice *voice, s32 startPos, s32 resIn) {
             break;
         default:
             result = func_8002E784(curVoice, &envStep, &envOffset, elapsed, result);
-            func_8002E6E4(curVoice, curVoice->p7C->type, curVoice->p7C->valC);
+            voiceParamEvent(curVoice, curVoice->p7C->type, curVoice->p7C->valC);
             break;
         }
         cur = curVoice->p7C;
@@ -184,7 +184,7 @@ s32 runVoiceNotes(Voice *voice, s32 startPos, s32 resIn) {
         if (next == NULL) {
             curVoice->i80 = 0;
         }
-        func_8002ABC8((s32 *) cur);
+        freeNote((s32 *) cur);
     }
     result = func_8002E784(curVoice, &envStep, &envOffset, remaining, result);
     if (curVoice->i70 > curVoice->i74) {

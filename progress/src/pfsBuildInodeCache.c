@@ -5351,7 +5351,7 @@ extern OSMesgQueue __osEepromTimerQ;
 extern OSPifRam __osEepPifRam;
 extern OSPifRam __osContPifRam;
 extern OSPifRam __osPfsPifRam;
-extern u8 __osMaxControllers;
+extern u8 osMaxControllers;
 
  
 

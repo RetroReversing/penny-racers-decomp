@@ -14,7 +14,7 @@ void setScreenTransition(s32, s32, s32, s32, s32);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 
 /* Runs the menu for player playerId: moves the cursor on up/down/left/right, plays the menu sounds, and moves to the next screen when the selection is confirmed. */ void updateMenuSelection(u16 playerId) {
     s32 buttons;
@@ -79,7 +79,7 @@ void func_801CF468(u16, s32, s32, s32);
             initModelTransforms();
             initObjList();
             createNoticeScreenObj();
-            func_801CF468(D_8018BC3C, 0, 0, 0);
+            setEntryColor(D_8018BC3C, 0, 0, 0);
             D_80168BB0 = menuChoice;
         }
         break;

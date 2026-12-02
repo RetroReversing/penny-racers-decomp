@@ -5,7 +5,7 @@ extern Obj D_8011F2F0[];
 extern u16 menuFadeLevel;
 extern u8 menuConfirmed;
 extern u8 D_80190CB0;
-extern u8 menuCursorPos[];
+extern u8 trackPointHeader[];
 extern u8 menuNextScene;
 
 /* Runs the two-row choice menu: up/down move each row's cursor, A confirms the row,
@@ -23,8 +23,8 @@ void updateChoiceMenu(u16 objIndex)
     case 0:
         *fadePtr = 0xFF;
         menuConfirmed = 0;
-        *choiceA = menuCursorPos[0] - 3;
-        *choiceB = menuCursorPos[1] - 5;
+        *choiceA = trackPointHeader[0] - 3;
+        *choiceB = trackPointHeader[1] - 5;
         menuObj->state = 0x10;
     case 0x10:
         if ((navInput & 8) && *choiceA != 1) {
@@ -35,7 +35,7 @@ void updateChoiceMenu(u16 objIndex)
             playStageSound(7, 0x3B);
             *choiceA = 0;
         }
-        menuCursorPos[0] = *choiceA + 3;
+        trackPointHeader[0] = *choiceA + 3;
         if (navInput & 0x10) {
             navInput = 0;
             playStageSound(7, 0x3D);
@@ -61,7 +61,7 @@ void updateChoiceMenu(u16 objIndex)
             playStageSound(7, 0x3B);
             *choiceB = 0;
         }
-        menuCursorPos[1] = *choiceB + 5;
+        trackPointHeader[1] = *choiceB + 5;
         if (navInput & 0x10) {
             navInput = 0;
             playStageSound(7, 0x3D);

@@ -55,3 +55,9 @@ typedef struct { u8 reserved_hi:3; u8 flag10:1; u8 reserved_lo:4; } PennyByteFla
 /* Byte color setters: clamp signed 16-bit channel values to 0..255 at offsets 0x17..0x19. */
 void func_8013EA18(u8 *object, s32 red, s32 green, s32 blue);
 void func_8013EA90(u8 *object, s32 redDelta, s32 greenDelta, s32 blueDelta);
+
+/* Track descriptor set up in trackInfo: piece count and track type. */
+typedef struct { u8 unk0; u8 trackType; u8 pieceCount; } TrackInfo;
+
+/* One track piece: variant flag, height, grid x/z cell and piece type (types >= 0x2E are mirrored). */
+typedef struct { u8 variant; u8 height; s8 gridX; s8 gridZ; s8 pieceType; } TrackPiece;

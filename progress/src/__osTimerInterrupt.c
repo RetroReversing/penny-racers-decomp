@@ -14,8 +14,8 @@ extern OSTimer *timerQueueHead;
 extern u32 lastTimerCount;
 extern s32 osSendMesg(OSMesgQueue *, OSMesg, s32);
 extern void __osSetTimerIntr(OSTime);
-extern void func_8003EBC0(u32);
-extern u32 func_8003EA20(void);
+extern void osSetCompare(u32);
+extern u32 osGetCount(void);
 extern OSTime func_80034530(OSTimer *);
 
 /* Timer interrupt: fires every timer whose remaining time has run out, re-arms periodic timers, and programs the compare register for the next one. */ void __osTimerInterrupt(void) {
@@ -30,12 +30,12 @@ extern OSTime func_80034530(OSTimer *);
         timer = timerQueueHead->next;
 
         if (timer == timerQueueHead) {
-            func_8003EBC0(0);
+            osSetCompare(0);
             lastTimerCount = 0;
             break;
         }
 
-        now = func_8003EA20();
+        now = osGetCount();
         elapsed = now - lastTimerCount;
         lastTimerCount = now;
 

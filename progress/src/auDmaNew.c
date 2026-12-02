@@ -5,7 +5,7 @@ extern s32 auDmaActive;
 extern s32 D_8005D7B4;
 extern char D_8005D7C0[];
 extern s32 D_8005DCB0;
-extern char D_8006E780[];
+extern char audioHeap[];
 extern char auDmaCallBack[];
 extern void alLink();
 extern void *alHeapDBAlloc();
@@ -30,13 +30,13 @@ extern void *alHeapDBAlloc();
         *(s32 *)node = 0;
         do {
             alLink(link, node);
-            *(void **)(D_8005D7C0 + offset) = alHeapDBAlloc(0, 0, D_8006E780, 1, bufSize);
+            *(void **)(D_8005D7C0 + offset) = alHeapDBAlloc(0, 0, audioHeap, 1, bufSize);
             node += 0x14;
             link += 0x14;
             offset += 0x14;
             i += 1;
         } while (i < 0x3F);
-        *(void **)(D_8005D7C0 + i * 0x14) = alHeapDBAlloc(0, 0, D_8006E780, 1, 0x400);
+        *(void **)(D_8005D7C0 + i * 0x14) = alHeapDBAlloc(0, 0, audioHeap, 1, 0x400);
         initCountPtr = &auDmaInitCount;
         *initCountPtr = *initCountPtr + 1;
     }

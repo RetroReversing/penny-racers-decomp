@@ -3424,16 +3424,16 @@ extern float	__libm_qnan_f;
 
 void guMtxXFMF(float mf[4][4], float x, float y, float z, float *ox, float *oy, float *oz);
 
-void guMtxCatF(float mf[4][4], float nf[4][4], float res[4][4])
+/* Multiplies two 4x4 float matrices, dst = lhs * rhs. The product goes through a temporary so dst may alias either input. */ void guMtxCatF(float lhs[4][4], float rhs[4][4], float dst[4][4])
 {
-    int	i, j, k;
-    float	temp[4][4];
+    int i, j, k;
+    float tmp[4][4];
 
     for (i=0; i<4; i++) {
         for (j=0; j<4; j++) {
-        temp[i][j] = 0.0;
+        tmp[i][j] = 0.0;
         for (k=0; k<4; k++) {
-            temp[i][j] += mf[i][k] * nf[k][j];
+            tmp[i][j] += lhs[i][k] * rhs[k][j];
         }
         }
     }
@@ -3441,7 +3441,7 @@ void guMtxCatF(float mf[4][4], float nf[4][4], float res[4][4])
      
     for (i=0; i<4; i++) {
         for (j=0; j<4; j++) {
-        res[i][j] = temp[i][j];
+        dst[i][j] = tmp[i][j];
         }
     }
 }

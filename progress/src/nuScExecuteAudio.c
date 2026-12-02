@@ -3,7 +3,7 @@ s32 osRecvMesg();
 s32 osSendMesg();
 s32 osSpTaskLoad();
 s32 func_80039A2C();
-s32 func_80039A60();
+s32 clearRspSignal0();
 s32 func_80039A80();
 extern char auTaskQueue[];
 extern u8 *curGfxTask;
@@ -21,7 +21,7 @@ extern u8 *curGfxTask;
         yieldedTask = curGfxTask;
         if (yieldedTask != 0) {
             yieldState = 2;
-            func_80039A60();
+            clearRspSignal0();
             osRecvMesg(auTaskQueue + 0xA8, &doneMsg, 1);
             if (func_80039A80(yieldedTask + 0x10) != 0) {
                 yieldState = 1;

@@ -19,7 +19,7 @@ typedef struct {
     u16 pad2;
     f32 x, y, z;
 } Point;
-extern u16 D_8006FAF0[];
+extern u16 stageState[];
 extern Obj D_8011F2F0[];
 extern Point *sZonePointTables[];
 extern Car sCars[];
@@ -39,7 +39,7 @@ void updateCarZoneEffects(void)
     f32 dz;
     u16 i;
 
-    points = sZonePointTables[D_8006FAF0[0x10]];
+    points = sZonePointTables[stageState[0x10]];
     if (points != 0) {
         for (i = 0; i < 7; i++) {
             if (sCars[i].id != 0xFFFF && !(sCars[i].state & 0x18)) {

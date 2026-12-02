@@ -1,22 +1,22 @@
 extern unsigned short D_8006FB10;
-extern short D_800DD2C0;
+extern short sTrackEditorRects;
 f32 __cosf(f32);
 f32 __sinf();
 u16 objCreate();
-s32 func_800DF1E0();
+s32 copyPathNodeData();
 s32 updateRouteFlags();
 s32 racerUpdateTrackWindow();
-s32 func_8012AD20();
+s32 loadColorPalette();
 s32 func_801D65BC();
 s32 stopStageSound();
-f32 func_801F9C8C(f32, f32);
+f32 approxAtan2(f32, f32);
 s32 initRowTable();
-s32 func_80232360();
+s32 setPlayerSetType();
 s32 guMtxCatF();
 s32 guMtxXFMF(s32, s32, f32, s32);
 s32 guRotateF();
 f32 sqrtf(f32);
-extern char D_8006FAF0[];
+extern char stageState[];
 extern char sRowBoard[];
 extern char sNodeFlags[];
 extern char racerTimerFlags[];
@@ -63,12 +63,12 @@ extern unsigned int D_801E99B4[];
 extern char D_801E99B8[];
 extern char D_801E99BC[];
 extern char btnCyclePrevPressed[];
-extern char D_80221080[];
-extern char D_80221084[];
-extern char D_80221088[];
-extern char D_8022108C[];
-extern char D_80221090[];
-extern char D_80221094[];
+extern char savedPoses[];
+extern char savedRotY[];
+extern char savedRotZ[];
+extern char savedPosX[];
+extern char savedPosY[];
+extern char savedPosZ[];
 extern char D_80221098[];
 extern char D_8022109C[];
 extern char D_802210A0[];
@@ -86,10 +86,10 @@ extern char D_80237FCC[];
 extern char D_80237FD0[];
 extern char D_80237FD4[];
 extern char carPartFrameTable[];
-extern s32 func_8012FFF0;
-extern s32 func_80135544;
-extern s32 func_80135C64;
-extern s32 func_80136A28;
+extern s32 updateRacerCamera;
+extern s32 updateResultRowSlide;
+extern s32 updateResultRowState;
+extern s32 drawResultRow;
 inline static char *inline_fn(int arg0, char *arg1, char *arg2)
 {
   return D_80237FCC + ((*((arg0 + arg1) + (*arg2))) * 0x10);
@@ -405,9 +405,9 @@ void func_8012E4DC(u16 arg0)
     temp_fs0_2 = __cosf((D_80183AFC * 3.14f) / 180.0f);
     temp_fs3_2 = (temp_fs3 - ((temp_fs0_2 * __sinf(((*temp_s0_2) * 3.14f) / 180.0f)) * (*temp_s1))) + temp_s6;
     temp_v0_8 = inline_fn2(temp_s4) * 0x24;
-    temp_ft0 = temp_s7 - (*((f32 *) (D_80221080 + temp_v0_8)));
-    temp_fv0_4 = temp_s5 - (*((f32 *) (D_80221084 + temp_v0_8)));
-    temp_fv1_4 = temp_s6 - (*((f32 *) (D_80221088 + temp_v0_8)));
+    temp_ft0 = temp_s7 - (*((f32 *) (savedPoses + temp_v0_8)));
+    temp_fv0_4 = temp_s5 - (*((f32 *) (savedRotY + temp_v0_8)));
+    temp_fv1_4 = temp_s6 - (*((f32 *) (savedRotZ + temp_v0_8)));
     temp_fa0_2 = ((temp_ft0 * temp_ft0) + (temp_fv0_4 * temp_fv0_4)) + (temp_fv1_4 * temp_fv1_4);
     temp_fv0_5 = sqrtf(temp_fa0_2);
     var_fs5 = temp_fv0_5;
@@ -421,18 +421,18 @@ void func_8012E4DC(u16 arg0)
       if ((*(D_8022AFE0 + (inline_fn2(temp_a0) * 0x8F0))) == 0)
       {
         temp_v0_9 = inline_fn2(temp_s4) * 0x24;
-        *((f32 *) (D_80221080 + temp_v0_9)) = (temp_fs0_3 * temp_fv1_5) + (*((f32 *) (D_80221080 + temp_v0_9)));
-        *((f32 *) (D_80221084 + temp_v0_9)) = (temp_fs1 * temp_fv1_5) + (*((f32 *) (D_80221084 + temp_v0_9)));
-        *((f32 *) (D_80221088 + temp_v0_9)) = (temp_fs2 * temp_fv1_5) + (*((f32 *) (D_80221088 + temp_v0_9)));
+        *((f32 *) (savedPoses + temp_v0_9)) = (temp_fs0_3 * temp_fv1_5) + (*((f32 *) (savedPoses + temp_v0_9)));
+        *((f32 *) (savedRotY + temp_v0_9)) = (temp_fs1 * temp_fv1_5) + (*((f32 *) (savedRotY + temp_v0_9)));
+        *((f32 *) (savedRotZ + temp_v0_9)) = (temp_fs2 * temp_fv1_5) + (*((f32 *) (savedRotZ + temp_v0_9)));
       }
     }
     var_v1 = inline_fn2(temp_s4);
     if ((*(D_8022AFE0 + (inline_fn2(temp_a0) * 0x8F0))) == 0)
     {
       temp_v0_10 = var_v1 * 0x24;
-      temp_fs0_4 = temp_fs4_2 - (*((f32 *) (D_80221080 + temp_v0_10)));
-      temp_fs1_2 = temp_s2 - (*((f32 *) (D_80221084 + temp_v0_10)));
-      temp_fs2_2 = temp_fs3_2 - (*((f32 *) (D_80221088 + temp_v0_10)));
+      temp_fs0_4 = temp_fs4_2 - (*((f32 *) (savedPoses + temp_v0_10)));
+      temp_fs1_2 = temp_s2 - (*((f32 *) (savedRotY + temp_v0_10)));
+      temp_fs2_2 = temp_fs3_2 - (*((f32 *) (savedRotZ + temp_v0_10)));
       temp_fa0_3 = ((temp_fs0_4 * temp_fs0_4) + (temp_fs1_2 * temp_fs1_2)) + (temp_fs2_2 * temp_fs2_2);
       temp_fv0_7 = sqrtf(temp_fa0_3);
       var_ft0 = temp_fv0_7;
@@ -448,16 +448,16 @@ void func_8012E4DC(u16 arg0)
         temp_fv1_6 = var_fv1 / var_ft0;
 
         temp_v0_11 = inline_fn2(temp_s4) * 0x24;
-        *((f32 *) (D_80221080 + temp_v0_11)) = (temp_fs0_4 * temp_fv1_6) + (*((f32 *) (D_80221080 + temp_v0_11)));
-        *((f32 *) (D_80221084 + temp_v0_11)) = (temp_fs1_2 * temp_fv1_6) + (*((f32 *) (D_80221084 + temp_v0_11)));
-        *((f32 *) (D_80221088 + temp_v0_11)) = (temp_fs2_2 * temp_fv1_6) + (*((f32 *) (D_80221088 + temp_v0_11)));
+        *((f32 *) (savedPoses + temp_v0_11)) = (temp_fs0_4 * temp_fv1_6) + (*((f32 *) (savedPoses + temp_v0_11)));
+        *((f32 *) (savedRotY + temp_v0_11)) = (temp_fs1_2 * temp_fv1_6) + (*((f32 *) (savedRotY + temp_v0_11)));
+        *((f32 *) (savedRotZ + temp_v0_11)) = (temp_fs2_2 * temp_fv1_6) + (*((f32 *) (savedRotZ + temp_v0_11)));
       }
       var_v1 = temp_s4 & 0xFFFF;
     }
     temp_v0_12 = var_v1 * 0x24;
-    temp_fs0_5 = temp_s7 - (*((f32 *) (D_8022108C + temp_v0_12)));
-    temp_fs1_3 = temp_s5 - (*((f32 *) (D_80221090 + temp_v0_12)));
-    temp_fs2_3 = temp_s6 - (*((f32 *) (D_80221094 + temp_v0_12)));
+    temp_fs0_5 = temp_s7 - (*((f32 *) (savedPosX + temp_v0_12)));
+    temp_fs1_3 = temp_s5 - (*((f32 *) (savedPosY + temp_v0_12)));
+    temp_fs2_3 = temp_s6 - (*((f32 *) (savedPosZ + temp_v0_12)));
     temp_fa0_4 = ((temp_fs0_5 * temp_fs0_5) + (temp_fs1_3 * temp_fs1_3)) + (temp_fs2_3 * temp_fs2_3);
     temp_fv0_8 = sqrtf(temp_fa0_4);
     var_ft0_2 = temp_fv0_8;
@@ -473,9 +473,9 @@ void func_8012E4DC(u16 arg0)
       temp_fv1_7 = var_fv1_2 / var_ft0_2;
 
       temp_v0_13 = inline_fn2(temp_s4) * 0x24;
-      *((f32 *) (D_8022108C + temp_v0_13)) = (temp_fs0_5 * temp_fv1_7) + (*((f32 *) (D_8022108C + temp_v0_13)));
-      *((f32 *) (D_80221090 + temp_v0_13)) = (temp_fs1_3 * temp_fv1_7) + (*((f32 *) (D_80221090 + temp_v0_13)));
-      *((f32 *) (D_80221094 + temp_v0_13)) = (temp_fs2_3 * temp_fv1_7) + (*((f32 *) (D_80221094 + temp_v0_13)));
+      *((f32 *) (savedPosX + temp_v0_13)) = (temp_fs0_5 * temp_fv1_7) + (*((f32 *) (savedPosX + temp_v0_13)));
+      *((f32 *) (savedPosY + temp_v0_13)) = (temp_fs1_3 * temp_fv1_7) + (*((f32 *) (savedPosY + temp_v0_13)));
+      *((f32 *) (savedPosZ + temp_v0_13)) = (temp_fs2_3 * temp_fv1_7) + (*((f32 *) (savedPosZ + temp_v0_13)));
     }
     var_v0 = inline_fn2(temp_a0);
     if ((D_8006FB10 == 0) && ((var_v0 = temp_a0 & 0xFFFF, (*((u8 *) (((char *) trackInfo) + 1))) == 6)))
@@ -507,7 +507,7 @@ void func_8012E4DC(u16 arg0)
     temp_v1_7 = temp_v0_14 & 0xFFFF;
     temp_a0_4 = (temp_v1_7 - 1) * 0x24;
     temp_v0_14 = temp_v1_7 * 0x24;
-    temp_v1_8 = temp_v0_14 + D_80221080;
+    temp_v1_8 = temp_v0_14 + savedPoses;
     temp_fv1_8 = *((f32 *) (D_80221098 + temp_v0_14));
     temp_fv0_9 = temp_fv1_8 + ((sp158 - temp_fv1_8) * 0.05f);
     *((f32 *) (((char *) temp_v1_8) + 0x18)) = temp_fv0_9;
@@ -520,11 +520,11 @@ void func_8012E4DC(u16 arg0)
     temp_fv0_11 = ((sp160 - temp_fv1_10) * 0.05f) + temp_fv1_10;
     *((f32 *) (((char *) temp_v1_8) + 0x20)) = temp_fv0_11;
     *((f32 *) (D_80221098 + temp_a0_4)) = temp_fv0_11;
-    temp_ft1 = (*((f32 *) (D_8022108C + temp_v0_14))) - (*((f32 *) (D_80221080 + temp_v0_14)));
+    temp_ft1 = (*((f32 *) (savedPosX + temp_v0_14))) - (*((f32 *) (savedPoses + temp_v0_14)));
     sp148[0] = temp_ft1;
-    temp_fv1_11 = (*((f32 *) (D_80221090 + temp_v0_14))) - (*((f32 *) (D_80221084 + temp_v0_14)));
+    temp_fv1_11 = (*((f32 *) (savedPosY + temp_v0_14))) - (*((f32 *) (savedRotY + temp_v0_14)));
     sp148[1] = temp_fv1_11;
-    temp_fv0_12 = (*((f32 *) (D_80221094 + temp_v0_14))) - (*((f32 *) (D_80221088 + temp_v0_14)));
+    temp_fv0_12 = (*((f32 *) (savedPosZ + temp_v0_14))) - (*((f32 *) (savedRotZ + temp_v0_14)));
     sp148[2] = temp_fv0_12;
     temp_fa0_5 = 1.0f / sqrtf(((temp_ft1 * temp_ft1) + (temp_fv1_11 * temp_fv1_11)) + (temp_fv0_12 * temp_fv0_12));
     temp_fa1 = temp_fa0_5 * sp148[0];
@@ -532,20 +532,20 @@ void func_8012E4DC(u16 arg0)
     sp148[1] *= temp_fa0_5;
     temp_fa0_6 = temp_fa0_5 * sp148[2];
     sp148[2] = temp_fa0_6;
-    lit_r = func_801F9C8C(temp_fa0_6, -temp_fa1);
+    lit_r = approxAtan2(temp_fa0_6, -temp_fa1);
     lit_0p0 = 0.0f;
     temp_fs3_3 = lit_r;
     temp_s0_3 = (inline_fn2(temp_s4) - 1) * 0x24;
-    *((f32 *) (D_80221080 + temp_s0_3)) = lit_0p0;
-    *((f32 *) (D_80221084 + temp_s0_3)) = lit_0p0;
-    *((f32 *) (D_80221088 + temp_s0_3)) = lit_0p0;
+    *((f32 *) (savedPoses + temp_s0_3)) = lit_0p0;
+    *((f32 *) (savedRotY + temp_s0_3)) = lit_0p0;
+    *((f32 *) (savedRotZ + temp_s0_3)) = lit_0p0;
     temp_fs1_5 = __sinf(temp_fs3_3) * 400.0f;
     temp_fs0_7 = __sinf(temp_fs3_3);
-    *((f32 *) (D_8022108C + temp_s0_3)) = temp_fs1_5 - ((temp_fs0_7 * __sinf(0.0f)) * 400.0f);
-    *((f32 *) (D_80221090 + temp_s0_3)) = __sinf(0.0f) * 400.0f;
+    *((f32 *) (savedPosX + temp_s0_3)) = temp_fs1_5 - ((temp_fs0_7 * __sinf(0.0f)) * 400.0f);
+    *((f32 *) (savedPosY + temp_s0_3)) = __sinf(0.0f) * 400.0f;
     temp_fs1_6 = __cosf(temp_fs3_3) * 400.0f;
     temp_fs0_8 = __cosf(temp_fs3_3);
-    *((f32 *) (D_80221094 + temp_s0_3)) = temp_fs1_6 - ((temp_fs0_8 * __sinf(0.0f)) * 400.0f);
+    *((f32 *) (savedPosZ + temp_s0_3)) = temp_fs1_6 - ((temp_fs0_8 * __sinf(0.0f)) * 400.0f);
     temp_a0_5 = *((s16 *) (D_8022AD04 + (inline_fn2(temp_a0) * 0x8F0)));
     if (temp_a0_5 < 4)
     {
@@ -578,7 +578,7 @@ void func_8012E4DC(u16 arg0)
       __base_D_8011F2F2 = sNodeFlags;
       temp_a0_7 = (temp_a0_6 * 2) + (inline_fn234(inline_fn2(temp_fp) + 1) + __base_D_8011F2F2);
       *temp_a0_7 &= 0xFFF7;
-      if (D_800DD2C0 == 1)
+      if (sTrackEditorRects == 1)
       {
         *(D_8011F2FD + inline_fn234(D_8018BC30)) = 2;
       }
@@ -586,7 +586,7 @@ void func_8012E4DC(u16 arg0)
       sp10 = (f32 *) 0x80;
       sp14 = temp_s4 & 0xFF;
       sp18 = NULL;
-      sp1C = &func_8012FFF0;
+      sp1C = &updateRacerCamera;
       sp20 = NULL;
       sp24[0] = 0;
       sp24[1] = 0;
@@ -605,7 +605,7 @@ void func_8012E4DC(u16 arg0)
         if ((*(D_8022AFE9 + temp_a1)) != 5)
         {
           *(D_8022AFE9 + temp_a1) = 1;
-          func_80232360(temp_a0_8, 0);
+          setPlayerSetType(temp_a0_8, 0);
         }
         temp_s0_4 = temp_a0 & 0xFFFF;
         if (D_80189CC8 == 0)
@@ -617,7 +617,7 @@ void func_8012E4DC(u16 arg0)
           sp10 = (f32 *) 0x81;
           sp14 = NULL;
           sp18 = NULL;
-          sp1C = &func_80135544;
+          sp1C = &updateResultRowSlide;
           sp20 = NULL;
           sp24[0] = 0;
           sp24[1] = 0;
@@ -655,7 +655,7 @@ void func_8012E4DC(u16 arg0)
         {
           func_801D65BC(0x11);
         }
-        if (D_800DD2C0 == D_80167E60)
+        if (sTrackEditorRects == D_80167E60)
         {
           func_801D65BC(5);
         }
@@ -684,8 +684,8 @@ temp_a0_10 = inline_fn2(temp_a0) * 0x8F0;
         sp10 = (f32 *) 0x80;
         sp14 = NULL;
         sp18 = NULL;
-        sp1C = &func_80135C64;
-        sp20 = &func_80136A28;
+        sp1C = &updateResultRowState;
+        sp20 = &drawResultRow;
         sp24[0] = 0;
         sp24[1] = 0;
         sp24[2] = 0;
@@ -696,12 +696,12 @@ temp_a0_10 = inline_fn2(temp_a0) * 0x8F0;
         sp24[7] = 0;
         sp24[8] = 0;
         *temp_s0_5 = objCreate(0, temp_a0 & 0xFF, 3, 0);
-        if (D_80167E60 == D_800DD2C0)
+        if (D_80167E60 == sTrackEditorRects)
         {
           *(D_8011F2FD + inline_fn234(D_80190C90)) = 2;
           *(D_8011F2FD + inline_fn234(playerFadeObj)) = 2;
           var_a0_3 = temp_a0 & 0xFFFF;
-          if (D_800DD2C0 == 1)
+          if (sTrackEditorRects == 1)
           {
             *(D_8011F2FD + inline_fn234(D_8018BC30)) = 2;
             goto block_85;
@@ -735,7 +735,7 @@ break;
         temp_a0_13 = inline_fn234(inline_fn2(temp_fp));
         __repair_web_temp_s1_3 = inline_fn2(temp_a0);
         *((void **) (((char *) (*((s32 *) (sPathNodes + inline_fn234(*((u16 *) (D_8011F304 + temp_a0_13))))))) + 4)) = (void *) (((*(D_80183AF0 + __repair_web_temp_s1_3)) * 0xC) + D_80237D18);
-        func_800DF1E0(*((u16 *) (D_8011F304 + temp_a0_13)), (__repair_web_temp_s1_3 * 0x8F0) + D_8022A980);
+        copyPathNodeData(*((u16 *) (D_8011F304 + temp_a0_13)), (__repair_web_temp_s1_3 * 0x8F0) + D_8022A980);
         temp_a0_14 = inline_fn234((temp_fp & 0xFFFF) + 5);
         *(__base_D_8011F308 + temp_a0_14) = *((f32 *) (carPartFrameUvs + ((*((((*(D_80183AF4 + __repair_web_temp_s1_3)) * 0x10) + carPartFrameTable) + (*(D_80183AF0 + __repair_web_temp_s1_3)))) * 0x10)));
         *((f32 *) (sPrimColorG + temp_a0_14)) = *((f32 *) inline_fn((*(D_80183AF4 + __repair_web_temp_s1_3)) * 0x10, carPartFrameTable, D_80183AF0 + __repair_web_temp_s1_3));
@@ -756,7 +756,7 @@ break;
           var_v1_5 = inline_fn2(temp_fp);
         }
         temp_v1_11 = inline_fn2(temp_a0);
-        func_8012AD20(*((u16 *) (D_8011F304 + inline_fn234(var_v1_5))), (temp_v1_11 * 0x8F0) + D_8022A980, *(D_80183AF0 + temp_v1_11), *(D_80183AF8 + temp_v1_11));
+        loadColorPalette(*((u16 *) (D_8011F304 + inline_fn234(var_v1_5))), (temp_v1_11 * 0x8F0) + D_8022A980, *(D_80183AF0 + temp_v1_11), *(D_80183AF8 + temp_v1_11));
       }
       temp_a0_16 = temp_a0;
       if ((*((s32 *) (btnCycleNextPressed + (temp_a0_16 * 0x70)))) == 1)

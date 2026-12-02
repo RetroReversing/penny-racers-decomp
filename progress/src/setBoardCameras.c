@@ -28,7 +28,7 @@ extern Game sRowBoard;
 extern s8 cursorY;
 extern s8 cursorX;
 extern Orbit D_801C6BC0;
-extern Camera D_80221080[];
+extern Camera savedPoses[];
 
 /* Places the two board cameras: view 0 orbits the cursor, view 1 looks at the board from a fixed angle. */ void setBoardCameras(void)
 {
@@ -45,38 +45,38 @@ extern Camera D_80221080[];
     D_801C6BC0.distance = 2000.0f;
     D_801C6BC0.yaw = 0.0f;
     D_801C6BC0.pitch = 85.0f;
-    D_80221080[i].atX = x * 400.0f * 0.5f;
-    D_80221080[i].atY = 20.0f;
-    D_80221080[i].atZ = z * 400.0f * 0.5f;
+    savedPoses[i].atX = x * 400.0f * 0.5f;
+    savedPoses[i].atY = 20.0f;
+    savedPoses[i].atZ = z * 400.0f * 0.5f;
     {
     f32 t = __sinf(D_801C6BC0.yaw * 3.1415927f / 180.0f) * D_801C6BC0.distance;
-    D_80221080[i].eyeX = t
+    savedPoses[i].eyeX = t
         - __sinf(D_801C6BC0.yaw * 3.1415927f / 180.0f) * __sinf(D_801C6BC0.pitch * 3.1415927f / 180.0f) * D_801C6BC0.distance
-        + D_80221080[i].atX;
+        + savedPoses[i].atX;
     }
-    D_80221080[i].eyeY = __sinf(D_801C6BC0.pitch * 3.1415927f / 180.0f) * D_801C6BC0.distance + D_80221080[i].atY;
+    savedPoses[i].eyeY = __sinf(D_801C6BC0.pitch * 3.1415927f / 180.0f) * D_801C6BC0.distance + savedPoses[i].atY;
     {
     f32 t = __cosf(D_801C6BC0.yaw * 3.1415927f / 180.0f) * D_801C6BC0.distance;
-    D_80221080[i].eyeZ = t
+    savedPoses[i].eyeZ = t
         - __cosf(D_801C6BC0.yaw * 3.1415927f / 180.0f) * __sinf(D_801C6BC0.pitch * 3.1415927f / 180.0f) * D_801C6BC0.distance
-        + D_80221080[i].atZ;
+        + savedPoses[i].atZ;
     }
 
     yaw = 0.0f;
     pitch = 40.0f;
     j = sRowBoard.view[1].slot;
-    D_80221080[j].atX = yaw;
-    D_80221080[j].atY = -65.0f;
-    D_80221080[j].atZ = yaw;
+    savedPoses[j].atX = yaw;
+    savedPoses[j].atY = -65.0f;
+    savedPoses[j].atZ = yaw;
     {
     f32 t = __sinf(yaw * 3.1415927f / 180.0f) * 1050.0f;
-    D_80221080[j].eyeX = t
-        - __sinf(yaw * 3.1415927f / 180.0f) * __sinf(pitch * 3.1415927f / 180.0f) * 1050.0f + D_80221080[j].atX;
+    savedPoses[j].eyeX = t
+        - __sinf(yaw * 3.1415927f / 180.0f) * __sinf(pitch * 3.1415927f / 180.0f) * 1050.0f + savedPoses[j].atX;
     }
-    D_80221080[j].eyeY = __sinf(pitch * 3.1415927f / 180.0f) * 1050.0f + D_80221080[j].atY;
+    savedPoses[j].eyeY = __sinf(pitch * 3.1415927f / 180.0f) * 1050.0f + savedPoses[j].atY;
     {
     f32 t = __cosf(yaw * 3.1415927f / 180.0f) * 1050.0f;
-    D_80221080[j].eyeZ = t
-        - __cosf(yaw * 3.1415927f / 180.0f) * __sinf(pitch * 3.1415927f / 180.0f) * 1050.0f + D_80221080[j].atZ;
+    savedPoses[j].eyeZ = t
+        - __cosf(yaw * 3.1415927f / 180.0f) * __sinf(pitch * 3.1415927f / 180.0f) * 1050.0f + savedPoses[j].atZ;
     }
 }

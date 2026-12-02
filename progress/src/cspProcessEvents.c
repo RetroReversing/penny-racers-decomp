@@ -14,7 +14,7 @@ M2C_UNK __n_seqpReleaseVoice(void *, M2C_UNK *, M2C_UNK);
 M2C_UNK __seqpStopOsc(void *, M2C_UNK *);
 M2C_UNK __unmapVoice(void *, M2C_UNK *);
 s32 __voiceNeedsNoteKill(void *, M2C_UNK *, M2C_UNK);
-s16 __vsVol(M2C_UNK *, void *);
+s16 computeVoiceVolume(M2C_UNK *, void *);
 M2C_UNK alEvtqFlushType(s32, M2C_UNK);
 s32 alEvtqNextEvent(void *, void *);
 M2C_UNK alEvtqPostEvent(void *, void *, s32);
@@ -22,14 +22,14 @@ M2C_UNK func_8002B454(void *);
 M2C_UNK func_8002B534(void *, void *);
 M2C_UNK __n_setUsptFromTempo(void *, f32);
 M2C_UNK __CSPPostNextSeqEvent(void *);
-s32 func_80031B94(M2C_UNK *, s32);
+s32 getRemainingTime(M2C_UNK *, s32);
 M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK n_alSynFreeVoice(M2C_UNK *);
 M2C_UNK n_alSynSetPitch(M2C_UNK *, f32);
-M2C_UNK n_alSynSetVol(M2C_UNK *, s16, s32);
+M2C_UNK nAlSynSetVolume(M2C_UNK *, s16, s32);
 M2C_UNK n_alSynStopVoice(M2C_UNK *);
 
-extern const char D_8004A270[];
+extern const char cspAssertStrFile[];
 extern const char D_8004A274[];
 /* Drains the sequence-player (CSP) event queue and applies each event to its voices, returning the next delay. */ s32 cspProcessEvents(void *csp) {
     u16 __repair_narrow_0;
@@ -101,7 +101,7 @@ s32 __repair_phase_temp_s3;
             delta = M2C_FIELD(csp, s32 *, 0x40);
             M2C_FIELD(vs, s32 *, 0x24) = M2C_FIELD(csp, s32 *, 0x1C) + delta;
             vs[0x30] = M2C_FIELD(csp, u8 *, 0x44);
-            n_alSynSetVol(voice, __vsVol(vs, csp), delta);
+            nAlSynSetVolume(voice, computeVoiceVolume(vs, csp), delta);
             break;
         }
         case 22: {
@@ -109,7 +109,7 @@ s32 __repair_phase_temp_s3;
             osc = M2C_FIELD(csp, s32 *, 0x40);
             delta = M2C_FIELD(csp, s32 (**)(s32, f32 *), 0x74)(osc, &sp20);
             vs[0x36] = (u8) sp20;
-            n_alSynSetVol(vs + 4, __vsVol(vs, csp), func_80031B94(vs, M2C_FIELD(csp, s32 *, 0x1C)));
+            nAlSynSetVolume(vs + 4, computeVoiceVolume(vs, csp), getRemainingTime(vs, M2C_FIELD(csp, s32 *, 0x1C)));
             msg.type = 0x16;
             msg.a = vs;
             msg.b = osc;
@@ -143,8 +143,8 @@ s32 __repair_phase_temp_s3;
             if (var_s1 != NULL) {
                 var_a0_2 = var_s1;
                 do {
-                    __repair_phase_temp_s3 = (s16)(__vsVol(var_a0_2, csp));
-                    n_alSynSetVol((s8 *) var_s1 + 4, __repair_phase_temp_s3, func_80031B94(var_s1, M2C_FIELD(csp, s32 *, 0x1C)));
+                    __repair_phase_temp_s3 = (s16)(computeVoiceVolume(var_a0_2, csp));
+                    nAlSynSetVolume((s8 *) var_s1 + 4, __repair_phase_temp_s3, getRemainingTime(var_s1, M2C_FIELD(csp, s32 *, 0x1C)));
                     var_s1 = *var_s1;
                     var_a0_2 = var_s1;
                 } while (var_s1 != NULL);
@@ -198,7 +198,7 @@ block_50:
             goto block_50;
         case 13:
             if (M2C_FIELD(csp, s32 *, 0x2C) == 1) {
-                func_800346B0(D_8004A270, D_8004A274, 0x111);
+                func_800346B0(cspAssertStrFile, D_8004A274, 0x111);
             }
             M2C_FIELD(csp, M2C_UNK **, 0x18) = (M2C_UNK *) M2C_FIELD(csp, M2C_UNK **, 0x3C);
             __n_setUsptFromTempo(csp, 500000.0f);
@@ -209,7 +209,7 @@ block_50:
             break;
         case 14:
             if (M2C_FIELD(csp, s32 *, 0x2C) != 0) {
-                func_800346B0(D_8004A270, D_8004A274, 0x11B);
+                func_800346B0(cspAssertStrFile, D_8004A274, 0x11B);
             }
             temp_a1_2 = M2C_FIELD(csp, M2C_UNK **, 0x3C);
             M2C_FIELD(csp, M2C_UNK **, 0x20) = temp_a1_2;
@@ -218,7 +218,7 @@ block_50:
         case 1:
         case 3:
         case 4:
-            func_800346B0(D_8004A270, D_8004A274, 0x128);
+            func_800346B0(cspAssertStrFile, D_8004A274, 0x128);
             goto block_50;
         }
         temp_v0 = alEvtqNextEvent(csp + 0x48, csp + 0x38);

@@ -59,7 +59,7 @@ extern SlotF slotBaseZ[];
 extern SlotF D_8011F308[];
 extern SlotF slotOffsetZ[];
 extern Car sCars[];
-extern Setup D_8006FAF0;
+extern Setup stageState;
 extern Gfx noticeBackgroundDl[];
 extern u8 viewIndex;
 extern u16 D_802002F0;
@@ -67,7 +67,7 @@ extern u16 D_802002F2;
 extern u16 D_802002EC;
 extern u16 D_802002EE;
 extern u16 D_80232840[];
-extern u16 D_80233EC0;
+extern u16 menuFirstObjId;
 extern u8 *D_802002D0[];
 extern u8 D_802002DC[];
 extern u8 D_80203554[];
@@ -91,8 +91,8 @@ void drawFiveDigitNumber(Gfx **, u16, u16, s32, u8 *, s32, u16);
         PULSE(D_802002EC, D_802002EE, 4, 0xFB)
     }
     gfxSetPrimAlpha(gfxp, 0x64);
-    for (i = 0; i < D_80232840[D_8006FAF0.course]; i++) {
-        drawText(gfxp, (u32)(racerAngles[D_80233EC0 + i].v / 30.0f + 160.0f), (u32)(slotBaseZ[D_80233EC0 + i].v / 30.0f + 120.0f), 8, D_802002DC, D_80203554);
+    for (i = 0; i < D_80232840[stageState.course]; i++) {
+        drawText(gfxp, (u32)(racerAngles[menuFirstObjId + i].v / 30.0f + 160.0f), (u32)(slotBaseZ[menuFirstObjId + i].v / 30.0f + 120.0f), 8, D_802002DC, D_80203554);
     }
     gfxSetPrimAlpha(gfxp, D_802002F0);
     for (i = 0; i < 6; i++) {

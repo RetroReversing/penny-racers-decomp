@@ -6,8 +6,8 @@ extern u16 D_8021F024;
 extern u16 D_8021F026;
 extern u16 D_8021EFF8;
 extern s16 skipFirstRowFlag;
-extern s8 D_8021E20B[][9];
-extern u8 D_8021B00C[];
+extern s8 slotRecords[][9];
+extern u8 slotFlagBytes[];
 extern f32 carouselX[];
 extern f32 carouselY[];
 extern f32 carouselZ[];
@@ -25,7 +25,7 @@ void updateCarousel(void);
     switch (entry->f0) {
     case 0:
         if (skipFirstRowFlag == 0) {
-            if (D_8021E20B[entry->f0][0] == 1) {
+            if (slotRecords[entry->f0][0] == 1) {
                 if (*entry->f50 != 0) {
                     goto flags;
                 }
@@ -36,7 +36,7 @@ void updateCarousel(void);
                 slotC->f18 = 200.0f;
                 slotD->f18 = -200.0f;
                 slotE->f18 = 200.0f;
-            } else if (D_8021B00C[0] == 0) {
+            } else if (slotFlagBytes[0] == 0) {
                 if (*entry->f50 != 0) {
                     goto flags;
                 }

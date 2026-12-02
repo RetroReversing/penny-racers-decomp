@@ -4,8 +4,8 @@ void gfxSetPrimAlpha(int arg0, int a);
 void gfxSetPrimColor(int a, int b, int c, int d, int e);
 extern u8 noticeStates[];
 extern u8 D_80190C98;
-extern u8 D_8021F028;
-extern u8 D_8021F029;
+extern u8 musicVolumeLevel;
+extern u8 sfxEnabled;
 extern u8 D_8021F02A;
 
 /* Draws the sound options screen for the object at objIdx: volume bars, cursor highlights and the bar fill, into the display list gfxp. Runs once the object leaves state 0. */
@@ -64,12 +64,12 @@ void drawSoundOptions(int gfxp, unsigned int objIdx)
     gfxSetPrimColor(gfxp, colors[3], colors[3], colors[3], 0xFF);
     gfxDrawSprite(gfxp, 0x81, 0xCC, 0xC, 9);
     gfxSetPrimColor(gfxp, 0, 0, 0, 0x80);
-    k = 0x15 - D_8021F028;
+    k = 0x15 - musicVolumeLevel;
     while (k != 0) {
         gfxDrawSprite(gfxp, (s16)(0xF4 - k * 8), 0x4D, 0xB, 0x55);
         k = k - 1;
     }
-    k = 0x15 - D_8021F029;
+    k = 0x15 - sfxEnabled;
     while (k != 0) {
         gfxDrawSprite(gfxp, (s16)(0xF4 - k * 8), 0x7E, 0xB, 0x55);
         k = k - 1;

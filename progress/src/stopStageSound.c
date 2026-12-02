@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern char D_801D7DF0[];
+extern char stageSoundSlots[];
 extern char D_801D7E06[];
 
-void stopStageSound(s32 arg0) {
-    s32 temp_v0;
+/* Marks a stage sound slot as stopped (state 3) and zeroes its 16-bit field at offset 0x16. */ void stopStageSound(s32 slot) {
+    s32 slotOffset;
 
-    temp_v0 = arg0 * 0x2C;
-    *(D_801D7DF0 + temp_v0) = 3;
-    *(s16 *)(D_801D7E06 + temp_v0) = 0;
+    slotOffset = slot * 0x2C;
+    *(stageSoundSlots + slotOffset) = 3;
+    *(s16 *)(D_801D7E06 + slotOffset) = 0;
 }

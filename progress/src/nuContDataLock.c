@@ -1,10 +1,10 @@
-s32 func_800339C0(s32);
-extern s32 D_8006F9D4;
+s32 swapInterruptEnable(s32);
+extern s32 nuContDataLocked;
 
-void nuContDataLock(void) {
-    s32 temp_v0;
+/* Sets nuContDataLocked with interrupts disabled, then restores the previous interrupt state. */ void nuContDataLock(void) {
+    s32 prevInterruptState;
 
-    temp_v0 = func_800339C0(1);
-    D_8006F9D4 = 1;
-    func_800339C0(temp_v0);
+    prevInterruptState = swapInterruptEnable(1);
+    nuContDataLocked = 1;
+    swapInterruptEnable(prevInterruptState);
 }

@@ -1,57 +1,65 @@
-/* identical to osDestroyThread in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+/* Removes a thread from its queue and from the all-threads list, then restores the interrupt mask. */
+typedef struct OSThread {
+    struct OSThread *next;
+    s32 priority;
+    struct OSThread **queue;
+    struct OSThread *tlnext;
+    u16 state;
+} OSThread;
+
 s32 func_8003E894();
-s32 func_8003EAC0();
-s32 func_8003EAE0();
-s32 func_80034300();
-extern void *D_800470DC;
-extern void *D_800470E0;
+s32 __osDisableInt();
+s32 osRestoreIntMask();
+s32 __osDequeueThread();
+extern OSThread *allThreads;
+extern OSThread *__osRunningThread;
 
-void osDestroyThread(void *arg0)
+void osDestroyThread(OSThread *thread)
 {
-  s32 temp_s1;
-  void *var_s0;
-  void *var_v0;
-  void *var_v1;
+  s32 savedMask;
+  OSThread *target;
+  OSThread *prev;
+  OSThread *node;
 
-  var_s0 = arg0;
-  temp_s1 = func_8003EAC0();
-  if (arg0 == NULL)
+  target = thread;
+  savedMask = __osDisableInt();
+  if (thread == NULL)
   {
-    var_s0 = D_800470E0;
+    target = __osRunningThread;
   }
-  else if (*((u16 *) (((char *) var_s0) + 0x10)) != 1)
+  else if (thread->state != 1)
   {
-    func_80034300(*((s32 *) (((char *) var_s0) + 8)), var_s0);
+    __osDequeueThread(thread->queue, thread);
   }
 
-  if (D_800470DC == var_s0)
+  if (allThreads == target)
   {
-    D_800470DC = *((void **) (((char *) var_s0) + 0xC));
+    allThreads = target->tlnext;
     goto done;
   }
   goto walk;
 unlink:
-  *((void **) (((char *) var_v1) + 0xC)) = *((void **) (((char *) var_s0) + 0xC));
+  prev->tlnext = target->tlnext;
   goto done;
 walk:
-  var_v1 = D_800470DC;
-  var_v0 = *((void **) (((char *) var_v1) + 0xC));
-  if (var_v0 != NULL)
+  prev = allThreads;
+  node = prev->tlnext;
+  if (node != NULL)
   {
     do
     {
-      if (var_v0 == var_s0)
+      if (node == target)
       {
         goto unlink;
       }
-      var_v1 = var_v0;
-      var_v0 = *((void **) (((char *) var_v0) + 0xC));
-    } while (var_v0 != NULL);
+      prev = node;
+      node = node->tlnext;
+    } while (node != NULL);
   }
 done:
-  if (var_s0 == D_800470E0)
+  if (target == __osRunningThread)
   {
     func_8003E894();
   }
-  func_8003EAE0(temp_s1);
+  osRestoreIntMask(savedMask);
 }

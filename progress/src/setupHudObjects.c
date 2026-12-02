@@ -3,7 +3,7 @@ s32 dmaRomToRam(void *, void *, s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
 extern u8 D_1B0E50[];
 extern u8 D_1F9030[];
-extern u8 D_8006FAF0[];
+extern u8 stageState[];
 extern u8 D_8011F2F4[];
 extern u8 playerSlots[];
 extern u8 D_80196448[];
@@ -13,13 +13,13 @@ extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
 extern u8 D_801C7AD0;
 extern u8 D_801D5A90[];
-extern u8 D_802D6890[];
+extern u8 segmentRamStart[];
 
 /* Sets up the HUD: creates the HUD objects and their flags, DMAs the HUD asset segment from ROM into RAM, and starts the screen transition. */
 void setupHudObjects(void) {
     s32 objOff;
 
-    *(u16 *)(D_8006FAF0 + 0x20) = 0;
+    *(u16 *)(stageState + 0x20) = 0;
     objOff = (objCreate(0, 0, 3, 0, 0x40, 0xFF, 0, NULL, D_801B7204, 0, 0, 0, 0, 0, 0, 0, 0, 0) & 0xFFFF) * 0x64;
     *(u16 *)(D_8011F2F4 + objOff) = *(u16 *)(D_8011F2F4 + objOff) | 0x20;
     hudSlotIndex = objCreate(0, 0, 3, 0, 0x7C, 0, 0, D_80196448, D_801B63E4, 0, 0, 0, 0, 0, 0, 0, 0, 0);
@@ -27,6 +27,6 @@ void setupHudObjects(void) {
     D_801C7ABD = 0xF0;
     D_801C7AD0 = 0;
     objCreate(0, 0, 3, 0, 0x7F, 0, 0, D_801D5A90, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    dmaRomToRam(D_1B0E50, D_802D6890, D_1F9030 - D_1B0E50);
+    dmaRomToRam(D_1B0E50, segmentRamStart, D_1F9030 - D_1B0E50);
     setScreenTransition(1, 0x1E, 0, 0, 0);
 }

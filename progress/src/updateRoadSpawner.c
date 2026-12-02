@@ -8,7 +8,7 @@ extern u8 D_80239818[];
 extern void updateBallWithTrail(), drawSmokePuff();
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, s32, s32, s32, f32, f32, f32);
 u16 raceAllocSlot(void);
-void func_8013E958(u16, s32, s16, f32, f32, f32, u16);
+void attachHitSlot(u16, s32, s16, f32, f32, f32, u16);
 void queueObjEvent(u16, s32);
 u32 nextRandom(void);
 f32 sqrtf(f32);
@@ -67,7 +67,7 @@ void updateRoadSpawner(u16 index)
             nearCar = nextRandom() & 7;
             e = objCreate(0, 0, 1, 0, 0x5B, 0xC8, D_80239818, updateBallWithTrail, drawSmokePuff, x, y, z, 0, 0, 0, 5.0f, 5.0f, 5.0f);
             if ((u16) (e + 2) >= 2U) {
-                func_8013E958(id, e, 0x40, (x2 - x) * D_80168844[nearCar].c, D_80168844[nearCar].a, (z2 - z) * D_80168844[nearCar].c, D_80168844[nearCar].d);
+                attachHitSlot(id, e, 0x40, (x2 - x) * D_80168844[nearCar].c, D_80168844[nearCar].a, (z2 - z) * D_80168844[nearCar].c, D_80168844[nearCar].d);
                 D_8011F2F0[e].f48 = D_80168844[nearCar].b;
                 if (x2 == -1196.0f) {
                     D_8011F2F0[e].f44 = 1.0f;

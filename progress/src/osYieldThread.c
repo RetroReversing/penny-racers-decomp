@@ -4,21 +4,21 @@
 
 s32 func_8003E734();
 s32 __osDisableInt();
-s32 func_8003EAE0();
-extern char D_800470D8[];
-extern void *D_800470E0;
+s32 osRestoreIntMask();
+extern char __osRunQueue[];
+extern void *__osRunningThread;
 static inline char *inline_fn()
 {
-  return ((char *) D_800470E0) + 0x10;
+  return ((char *) __osRunningThread) + 0x10;
 }
 
-void osYieldThread(void)
+/* Yields the running thread: marks its state as runnable (2) and saves its context into the run queue, with interrupts masked. */ void osYieldThread(void)
 {
-  int new_var;
-  s32 temp_s0;
-  temp_s0 = __osDisableInt();
-  new_var = 2;
-  *((s16 *) inline_fn()) = new_var;
-  func_8003E734(&D_800470D8, 2);
-  func_8003EAE0(temp_s0);
+  int yieldState;
+  s32 savedMask;
+  savedMask = __osDisableInt();
+  yieldState = 2;
+  *((s16 *) inline_fn()) = yieldState;
+  func_8003E734(&__osRunQueue, 2);
+  osRestoreIntMask(savedMask);
 }

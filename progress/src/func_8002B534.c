@@ -9,24 +9,24 @@ typedef struct { s32 ticks; u8 status,byte1,byte2; u32 duration; } Midi;
 typedef struct { s16 type,pad; union { Midi midi; struct { VS *vs; void *state; u8 chan; } osc; struct { void *voice; s32 delta; u8 vol; } vol; } msg; } Event;
 typedef struct { s16 priority,fxBus; u8 unityPitch; } Config;
 typedef struct { u8 pad0[0x1c]; s32 curTime; Bank *bank; s32 uspt,nextDelta,state; u16 mask; s16 vol; u8 maxChannels, debugFlags; u8 pad1[0x2a]; Chan *chanState; VS *vAllocHead,*vAllocTail,*vFreeList; s32 (*initOsc)(void **,f32 *,u8,u8,u8,u8); } Player;
-void *__lookupVoice(void *, u8, u8);
-void *__mapVoice(void *, u8, u8, u8);
+void *lookupVoice(void *, u8, u8);
+void *allocVoice(void *, u8, u8, u8);
 void __n_seqpReleaseVoice(void *, void *, s32);
-void __setInstChanState(void *, void *, u8);
+void setInstChanState(void *, void *, u8);
 s32 __vsPan(void *, void *);
-s16 __vsVol(void *, void *);
+s16 computeVoiceVolume(void *, void *);
 void alEvtqPostEvent(void *, void *, s32);
-s32 func_8002FFD0(void *, Config *);
-void func_80030250(void *, s32);
-void func_80030540(void *, void *, f32, s16, s32, s32, s32);
+s32 acquireVoice(void *, Config *);
+void queueVoiceParam(void *, s32);
+void queueSoundPlay(void *, void *, f32, s16, s32, s32, s32);
 Sound *func_800319F4(void *, u8, u8, u8);
-s32 func_80031B94(void *, s32);
+s32 getRemainingTime(void *, s32);
 void func_800346B0(const char *, const char *, s32);
 void n_alSynSetPan(void *, s32);
 void n_alSynSetPitch(void *, f32);
-void n_alSynSetVol(void *, s16, s32);
+void nAlSynSetVolume(void *, s16, s32);
 extern u8 D_8021F02A;
-extern const char D_8004A270[], D_8004A274[];
+extern const char cspAssertStrFile[], D_8004A274[];
 void func_8002B534(Player *seqp, Event *event) {
     void *voice;
     VS *vs;
@@ -58,10 +58,10 @@ void func_8002B534(Player *seqp, Event *event) {
             config.priority = seqp->chanState[chan].priority;
             config.fxBus = 0;
             config.unityPitch = 0;
-            vstate = __mapVoice(seqp,key,vel,chan);
+            vstate = allocVoice(seqp,key,vel,chan);
             if (!vstate) break;
             do { voice = &vstate->voice; } while (0);
-            func_8002FFD0(voice,&config);
+            acquireVoice(voice,&config);
             vstate->sound = sound;
             vstate->envPhase = 0;
             if (seqp->chanState[chan].sustain > 63) vstate->phase = 2;
@@ -93,9 +93,9 @@ void func_8002B534(Player *seqp, Event *event) {
             pitch = vstate->pitch * seqp->chanState[chan].pitchBend * vstate->vibrato;
             fxmix = seqp->chanState[chan].fxmix;
             pan = __vsPan(vstate,seqp);
-            vol = __vsVol(vstate,seqp);
+            vol = computeVoiceVolume(vstate,seqp);
             deltaTime = sound->envelope->attackTime;
-            if (D_8021F02A == 0) { func_80030540(voice,sound->wavetable,pitch,vol,pan,fxmix,deltaTime); } else { pan = 0x40; func_80030540(voice,sound->wavetable,pitch,vol,pan,fxmix,deltaTime); }
+            if (D_8021F02A == 0) { queueSoundPlay(voice,sound->wavetable,pitch,vol,pan,fxmix,deltaTime); } else { pan = 0x40; queueSoundPlay(voice,sound->wavetable,pitch,vol,pan,fxmix,deltaTime); }
             evt.type = 6; evt.msg.vol.voice = voice; evt.msg.vol.vol = sound->envelope->decayVolume; evt.msg.vol.delta = sound->envelope->decayTime;
             alEvtqPostEvent((u8 *)seqp+0x48,&evt,deltaTime);
             if (midi->duration) {
@@ -106,20 +106,20 @@ void func_8002B534(Player *seqp, Event *event) {
             break;
         }
     case 0x80:
-        vstate = __lookupVoice(seqp,key,chan);
+        vstate = lookupVoice(seqp,key,chan);
         if (!vstate) break;
         if (vstate->phase == 2) vstate->phase = 4;
         else { vstate->phase = 3; __n_seqpReleaseVoice(seqp,&vstate->voice,vstate->sound->envelope->releaseTime); }
         break;
     case 0xa0:
-        vstate = __lookupVoice(seqp,key,chan);
+        vstate = lookupVoice(seqp,key,chan);
         if (!vstate) break;
         vstate->velocity = byte2;
-        n_alSynSetVol(&vstate->voice,__vsVol(vstate,seqp),func_80031B94(vstate,seqp->curTime));
+        nAlSynSetVolume(&vstate->voice,computeVoiceVolume(vstate,seqp),getRemainingTime(vstate,seqp->curTime));
         break;
     case 0xd0:
         for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel == chan) {
-            vs->velocity = byte1; n_alSynSetVol(&vs->voice,__vsVol(vs,seqp),func_80031B94(vs,seqp->curTime));
+            vs->velocity = byte1; nAlSynSetVolume(&vs->voice,computeVoiceVolume(vs,seqp),getRemainingTime(vs,seqp->curTime));
         }
         break;
     case 0xb0:
@@ -130,7 +130,7 @@ void func_8002B534(Player *seqp, Event *event) {
             break;
         case 7:
             seqp->chanState[chan].vol=byte2;
-            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan && vs->envPhase!=3) { vol=__vsVol(vs,seqp); n_alSynSetVol(&vs->voice,vol,func_80031B94(vs,seqp->curTime)); }
+            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan && vs->envPhase!=3) { vol=computeVoiceVolume(vs,seqp); nAlSynSetVolume(&vs->voice,vol,getRemainingTime(vs,seqp->curTime)); }
             break;
         case 16: seqp->chanState[chan].priority=byte2; break;
         case 64:
@@ -143,13 +143,13 @@ void func_8002B534(Player *seqp, Event *event) {
             break;
         case 91:
             seqp->chanState[chan].fxmix=byte2;
-            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan) func_80030250(&vs->voice,byte2);
+            for (vs=seqp->vAllocHead;vs;vs=vs->next) if (vs->channel==chan) queueVoiceParam(&vs->voice,byte2);
             break;
         }
         break;
     case 0xc0:
-        if (!seqp->bank) func_800346B0(D_8004A270,D_8004A274,0x295);
-        if (key < seqp->bank->instCount) __setInstChanState(seqp,seqp->bank->instArray[key],chan);
+        if (!seqp->bank) func_800346B0(cspAssertStrFile,D_8004A274,0x295);
+        if (key < seqp->bank->instCount) setInstChanState(seqp,seqp->bank->instArray[key],chan);
         break;
     case 0xe0: {
         s32 bendVal;

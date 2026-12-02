@@ -9,13 +9,13 @@ typedef struct { s32 active; OSThread *thread; OSMesgQueue *cmdQueue; OSMesgQueu
 extern void __osTimerServicesInit(void);
 extern void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 extern void osSetEventMesg(u32, OSMesgQueue *, OSMesg);
-extern OSPri func_8003EDA0(OSThread *);
+extern OSPri osGetThreadPri(OSThread *);
 extern void osSetThreadPri(OSThread *, OSPri);
 extern u32 __osDisableInt(void);
 extern void osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
 extern void __osViInit(void);
 extern void osStartThread(OSThread *);
-extern void func_8003EAE0(u32);
+extern void osRestoreIntMask(u32);
 OSDevMgr __osViDevMgr = { 0 };
 u32 __additional_scanline = 0;
 static struct { OSThread thread; unsigned char gap[8]; } viThreadStorage;
@@ -43,7 +43,7 @@ static void viMgrMain(void *arg);
     osSetEventMesg(7, &viEventQueue, &viRetraceMsg);
     osSetEventMesg(3, &viEventQueue, &viCounterMsg);
     oldPri = -1;
-    myPri = func_8003EDA0(0);
+    myPri = osGetThreadPri(0);
     if (myPri < pri) {
         oldPri = myPri;
         osSetThreadPri(0, pri);
@@ -59,7 +59,7 @@ static void viMgrMain(void *arg);
     osCreateThread(&viThreadStorage.thread, 0, viMgrMain, &__osViDevMgr, &viThreadStack[4096], pri);
     __osViInit();
     osStartThread(&viThreadStorage.thread);
-    func_8003EAE0(savedMask);
+    osRestoreIntMask(savedMask);
     if (oldPri != -1) {
         osSetThreadPri(0, oldPri);
     }

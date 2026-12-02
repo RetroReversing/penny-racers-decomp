@@ -19,12 +19,12 @@ typedef struct {
     u8 pad9[0x8E4 - 0x8E0]; u16 f8E4; s16 f8E6; s16 f8E8;
 } Obj;
 extern Rec D_8011F2F0[];
-extern struct { u8 pad[0x20]; u16 v; } D_8006FAF0;
+extern struct { u8 pad[0x20]; u16 v; } stageState;
 extern Node *D_80236EA0[];
 extern u8 D_80236F58[];
 extern f32 D_80237070[];
-extern f32 D_80168574[];
-extern u16 D_80233EC0;
+extern f32 trackKillY[];
+extern u16 menuFirstObjId;
 s16 findPathNodeContaining(u16, f32, f32, f32);
 
 /* Steers an AI racer along the track path: when it reaches its target node it advances to the next path node, then snaps its target point and speed to it. */ void followTrackPath(Obj *obj) {
@@ -38,7 +38,7 @@ s16 findPathNodeContaining(u16, f32, f32, f32);
 
     if (obj->f870 >= 0x79) {
         obj->f6 |= 0x10;
-        node = D_80236EA0[D_8006FAF0.v];
+        node = D_80236EA0[stageState.v];
         while (node->id != obj->f8E4) {
             if (node->flag == 0) {
                 break;
@@ -65,7 +65,7 @@ s16 findPathNodeContaining(u16, f32, f32, f32);
             }
         } else {
             min = 1000000.0f;
-            node = D_80236EA0[D_8006FAF0.v];
+            node = D_80236EA0[stageState.v];
             nearest = 0;
             while (node->flag != 0) {
                 f32 ex = rec->x - node->x;
@@ -104,16 +104,16 @@ s16 findPathNodeContaining(u16, f32, f32, f32);
         obj->f74C = 0;
         obj->f7B4 = obj->f7B8 = obj->f7BC = 0.0f;
         obj->f7C0 = obj->f7C8 = obj->f7C4 = 0.0f;
-        obj->f7D0 = findPathNodeContaining(D_80233EC0, rec->x, rec->y, rec->z);
+        obj->f7D0 = findPathNodeContaining(menuFirstObjId, rec->x, rec->y, rec->z);
         obj->f7D2 = 0;
-        obj->f814 = findPathNodeContaining(D_80233EC0, rec->x, rec->y, rec->z);
+        obj->f814 = findPathNodeContaining(menuFirstObjId, rec->x, rec->y, rec->z);
         obj->f816 = 0;
     }
 done:
     if (D_80236F58[obj->f8E4] == 0 && !(rec->y < D_80237070[obj->f8E4])) {
         do { } while (0);
-        if (rec->y <= D_80168574[D_8006FAF0.v]) {
-            rec->y = D_80168574[D_8006FAF0.v];
+        if (rec->y <= trackKillY[stageState.v]) {
+            rec->y = trackKillY[stageState.v];
             obj->f7B4 = obj->f7B8 = obj->f7BC = 0.0f;
             obj->f7C0 = obj->f7C8 = obj->f7C4 = 0.0f;
             obj->f870++;

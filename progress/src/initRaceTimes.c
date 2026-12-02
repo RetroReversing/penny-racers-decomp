@@ -18,7 +18,7 @@ extern Kind D_802CC544[];
 extern Part D_802CF7D4[];
 extern Curve D_802CF134[];
 extern Row D_802CC020[];
-s32 func_80224030(s32);
+s32 quantizeStickAxis(s32);
 
 /* Sets up one race object from the course data: bonus total, track points, and the time thresholds used for scoring. */ void initRaceTimes(Obj *obj)
 {
@@ -63,7 +63,7 @@ s32 func_80224030(s32);
     a = 0;
     obj->unk55C = 0;
     do {
-        v = D_802CF134[obj->unk240].ptr[func_80224030((s16) a)];
+        v = D_802CF134[obj->unk240].ptr[quantizeStickAxis((s16) a)];
         if (obj->unk55C < v) {
             obj->unk55C = v;
         }

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 f32 __cosf(f32);                                    /* extern */
 f32 __sinf();                     /* extern */
 M2C_UNK func_801D65BC(M2C_UNK);                     /* extern */
-M2C_UNK func_80232360(s32, M2C_UNK);                /* extern */
+M2C_UNK setPlayerSetType(s32, M2C_UNK);                /* extern */
 M2C_UNK guMtxCatF(M2C_UNK *, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK guMtxXFMF(M2C_UNK *, f32, f32, f32 *);      /* extern */
 M2C_UNK guRotateF(M2C_UNK *, f32, f32 *, f32 *);    /* extern */
@@ -28,7 +28,7 @@ M2C_UNK racerUpdateTrackWindow(void *, M2C_UNK, s32); /* extern */
 f32 sqrtf(f32);                                     /* extern */
 M2C_UNK stopStageSound(s16);                        /* extern */
 M2C_UNK updateRouteFlags(void *, M2C_UNK, s32);     /* extern */
-extern M2C_UNK D_8006FAF0;
+extern M2C_UNK stageState;
 typedef struct { u16 f0; u8 pad[98]; } Slot_8011F2FD;
 extern Slot_8011F2FD D_8011F2FD[];
 extern M2C_UNK D_8011F304;
@@ -65,12 +65,12 @@ extern u16 D_801E975A;
 extern M2C_UNK btnUpPressed;
 extern M2C_UNK btnDownPressed;
 extern M2C_UNK btnRightPressed;
-extern M2C_UNK D_80221080;
-extern M2C_UNK D_80221084;
-extern M2C_UNK D_80221088;
-extern M2C_UNK D_8022108C;
-extern M2C_UNK D_80221090;
-extern M2C_UNK D_80221094;
+extern M2C_UNK savedPoses;
+extern M2C_UNK savedRotY;
+extern M2C_UNK savedRotZ;
+extern M2C_UNK savedPosX;
+extern M2C_UNK savedPosY;
+extern M2C_UNK savedPosZ;
 extern M2C_UNK D_80221098;
 extern M2C_UNK D_8022109C;
 extern M2C_UNK D_802210A0;
@@ -80,10 +80,10 @@ extern M2C_UNK D_8022AF3C;
 extern M2C_UNK D_8022AFE0;
 extern M2C_UNK D_8022AFE9;
 extern M2C_UNK D_8022B011;
-extern M2C_UNK func_8012FFF0;
-extern M2C_UNK func_80135544;
-extern M2C_UNK func_80135C64;
-extern M2C_UNK func_80136A28;
+extern M2C_UNK updateRacerCamera;
+extern M2C_UNK updateResultRowSlide;
+extern M2C_UNK updateResultRowState;
+extern M2C_UNK drawResultRow;
 extern M2C_UNK playerSlots;
 extern M2C_UNK racerTimerFlags;
 extern M2C_UNK sNodeFlags;
@@ -331,9 +331,9 @@ void func_8012C4F4(u16 arg0) {
 
             } else {
                 temp_v0_3 = (temp_s6 & 0xFFFF) * 0x24;
-                *(&D_80221080 + temp_v0_3) = var_fp;
-                *(&D_80221084 + temp_v0_3) = var_s4;
-                *(&D_80221088 + temp_v0_3) = var_s7;
+                *(&savedPoses + temp_v0_3) = var_fp;
+                *(&savedRotY + temp_v0_3) = var_s4;
+                *(&savedRotZ + temp_v0_3) = var_s7;
                 temp_s0 = (temp_s5 & 0xFFFF) * 0x8F0;
                 temp_v0_4 = *(&slotObjIds + temp_s0) * 0x64;
                 temp_fs0 = *(&D_8011F318 + temp_v0_4);
@@ -407,20 +407,20 @@ block_49:
                     var_v1_2 = temp_s6 & 0xFFFF;
                 }
                 temp_a0_2 = var_v1_2 * 0x24;
-                *(&D_8022108C + temp_a0_2) = var_fp + sp158;
-                *(&D_80221090 + temp_a0_2) = var_s4 + sp15C;
-                *(&D_80221094 + temp_a0_2) = var_s7 + M2C_BITS_F32(sp160);
+                *(&savedPosX + temp_a0_2) = var_fp + sp158;
+                *(&savedPosY + temp_a0_2) = var_s4 + sp15C;
+                *(&savedPosZ + temp_a0_2) = var_s7 + M2C_BITS_F32(sp160);
                 temp_v0_5 = (var_v1_2 - 1) * 0x24;
-                temp_v1_6 = temp_v0_5 + &D_80221080;
+                temp_v1_6 = temp_v0_5 + &savedPoses;
                 M2C_FIELD(temp_v1_6, f32 *, 0x18) = sp164;
                 *(&D_80221098 + temp_a0_2) = sp164;
                 M2C_FIELD(temp_v1_6, f32 *, 0x1C) = sp168;
                 *(&D_8022109C + temp_a0_2) = sp168;
                 M2C_FIELD(temp_v1_6, f32 **, 0x20) = sp16C;
                 *(&D_802210A0 + temp_a0_2) = sp16C;
-                *(&D_8022108C + temp_v0_5) = sp158;
-                *(&D_80221090 + temp_v0_5) = sp15C;
-                *(&D_80221094 + temp_v0_5) = sp160;
+                *(&savedPosX + temp_v0_5) = sp158;
+                *(&savedPosY + temp_v0_5) = sp15C;
+                *(&savedPosZ + temp_v0_5) = sp160;
             }
         } else {
             temp_v1_7 = temp_s5 & 0xFFFF;
@@ -437,9 +437,9 @@ block_49:
                 *(&D_80183AC0 + temp_a0_3) = 180.0f;
                 *(&D_80183AD0 + temp_a0_3) = *(&D_80167E74 + (*(&D_80189B30 + temp_v1_7) * 4));
                 temp_v0_6 = ((temp_s6 & 0xFFFF) - 1) * 0x24;
-                *(&D_80221080 + temp_v0_6) = 0;
-                *(&D_80221084 + temp_v0_6) = 0;
-                *(&D_80221088 + temp_v0_6) = 0;
+                *(&savedPoses + temp_v0_6) = 0;
+                *(&savedRotY + temp_v0_6) = 0;
+                *(&savedRotZ + temp_v0_6) = 0;
                 *(&playerSlots + (sp18E * 0x64)) = 1;
             }
         }
@@ -470,9 +470,9 @@ block_49:
         temp_fs3_2 = (temp_fs3 - (temp_fs0_5 * __sinf((*temp_s1_2 * 3.14f) / 180.0f) * *temp_s0_2)) + var_s7;
         if (*(&D_8022AFE0 + (temp_s2 * 0x8F0)) == 0) {
             temp_v0_7 = (temp_s6 & 0xFFFF) * 0x24;
-            temp_ft0 = var_fp - *(&D_80221080 + temp_v0_7);
-            temp_fv0 = var_s4 - *(&D_80221084 + temp_v0_7);
-            temp_fv1_3 = var_s7 - *(&D_80221088 + temp_v0_7);
+            temp_ft0 = var_fp - *(&savedPoses + temp_v0_7);
+            temp_fv0 = var_s4 - *(&savedRotY + temp_v0_7);
+            temp_fv1_3 = var_s7 - *(&savedRotZ + temp_v0_7);
             temp_fv0_2 = sqrtf((temp_ft0 * temp_ft0) + (temp_fv0 * temp_fv0) + (temp_fv1_3 * temp_fv1_3));
             temp_fs0_6 = var_fp - temp_fs5_2;
             temp_fs1_2 = var_s4 - temp_fs4;
@@ -481,14 +481,14 @@ block_49:
             if (temp_fv0_2 < temp_fv0_3) {
                 temp_fv1_4 = (temp_fv0_2 - temp_fv0_3) / temp_fv0_3;
                 temp_v0_8 = (temp_s6 & 0xFFFF) * 0x24;
-                *(&D_80221080 + temp_v0_8) = (temp_fs0_6 * temp_fv1_4) + *(&D_80221080 + temp_v0_8);
-                *(&D_80221084 + temp_v0_8) = (temp_fs1_2 * temp_fv1_4) + *(&D_80221084 + temp_v0_8);
-                *(&D_80221088 + temp_v0_8) = (temp_fs2 * temp_fv1_4) + *(&D_80221088 + temp_v0_8);
+                *(&savedPoses + temp_v0_8) = (temp_fs0_6 * temp_fv1_4) + *(&savedPoses + temp_v0_8);
+                *(&savedRotY + temp_v0_8) = (temp_fs1_2 * temp_fv1_4) + *(&savedRotY + temp_v0_8);
+                *(&savedRotZ + temp_v0_8) = (temp_fs2 * temp_fv1_4) + *(&savedRotZ + temp_v0_8);
             }
             temp_v0_9 = (temp_s6 & 0xFFFF) * 0x24;
-            temp_fs0_7 = temp_fs5_2 - *(&D_80221080 + temp_v0_9);
-            temp_fs1_3 = temp_fs4 - *(&D_80221084 + temp_v0_9);
-            temp_fs2_2 = temp_fs3_2 - *(&D_80221088 + temp_v0_9);
+            temp_fs0_7 = temp_fs5_2 - *(&savedPoses + temp_v0_9);
+            temp_fs1_3 = temp_fs4 - *(&savedRotY + temp_v0_9);
+            temp_fs2_2 = temp_fs3_2 - *(&savedRotZ + temp_v0_9);
             temp_fa0_2 = (temp_fs0_7 * temp_fs0_7) + (temp_fs1_3 * temp_fs1_3) + (temp_fs2_2 * temp_fs2_2);
             temp_fv0_4 = sqrtf(temp_fa0_2);
             var_ft0 = temp_fv0_4;
@@ -512,16 +512,16 @@ block_49:
                 if (*(&D_8022AFE0 + (temp_v1_10 * 0x8F0)) == 0) {
 block_30:
                     temp_v0_10 = (temp_s6 & 0xFFFF) * 0x24;
-                    *(&D_80221080 + temp_v0_10) = var_fs0 + *(&D_80221080 + temp_v0_10);
-                    *(&D_80221084 + temp_v0_10) = var_fs1 + *(&D_80221084 + temp_v0_10);
-                    *(&D_80221088 + temp_v0_10) = var_fs2 + *(&D_80221088 + temp_v0_10);
+                    *(&savedPoses + temp_v0_10) = var_fs0 + *(&savedPoses + temp_v0_10);
+                    *(&savedRotY + temp_v0_10) = var_fs1 + *(&savedRotY + temp_v0_10);
+                    *(&savedRotZ + temp_v0_10) = var_fs2 + *(&savedRotZ + temp_v0_10);
                 }
             }
         }
         temp_v0_11 = (temp_s6 & 0xFFFF) * 0x24;
-        temp_fs0_8 = var_fp - *(&D_8022108C + temp_v0_11);
-        temp_fs1_4 = var_s4 - *(&D_80221090 + temp_v0_11);
-        temp_fs2_3 = var_s7 - *(&D_80221094 + temp_v0_11);
+        temp_fs0_8 = var_fp - *(&savedPosX + temp_v0_11);
+        temp_fs1_4 = var_s4 - *(&savedPosY + temp_v0_11);
+        temp_fs2_3 = var_s7 - *(&savedPosZ + temp_v0_11);
         temp_fa0_3 = (temp_fs0_8 * temp_fs0_8) + (temp_fs1_4 * temp_fs1_4) + (temp_fs2_3 * temp_fs2_3);
         temp_fv0_6 = sqrtf(temp_fa0_3);
         var_ft0_2 = temp_fv0_6;
@@ -538,9 +538,9 @@ block_30:
 block_37:
             temp_fv1_7 = var_fv1 / var_ft0_2;
             temp_v0_12 = (temp_s6 & 0xFFFF) * 0x24;
-            *(&D_8022108C + temp_v0_12) = (temp_fs0_8 * temp_fv1_7) + *(&D_8022108C + temp_v0_12);
-            *(&D_80221090 + temp_v0_12) = (temp_fs1_4 * temp_fv1_7) + *(&D_80221090 + temp_v0_12);
-            *(&D_80221094 + temp_v0_12) = (temp_fs2_3 * temp_fv1_7) + *(&D_80221094 + temp_v0_12);
+            *(&savedPosX + temp_v0_12) = (temp_fs0_8 * temp_fv1_7) + *(&savedPosX + temp_v0_12);
+            *(&savedPosY + temp_v0_12) = (temp_fs1_4 * temp_fv1_7) + *(&savedPosY + temp_v0_12);
+            *(&savedPosZ + temp_v0_12) = (temp_fs2_3 * temp_fv1_7) + *(&savedPosZ + temp_v0_12);
         }
         temp_s0_3 = sp19E * 0x64;
         sp10 = NULL;
@@ -551,9 +551,9 @@ block_37:
         guMtxXFMF(&sp48, 0.0f, 0.0f, (f32 *)0x43C80000);
         temp_s3 = temp_s6 & 0xFFFF;
         temp_s1_3 = (temp_s3 - 1) * 0x24;
-        *(&D_8022108C + temp_s1_3) = sp158;
-        *(&D_80221090 + temp_s1_3) = sp15C;
-        *(&D_80221094 + temp_s1_3) = sp160;
+        *(&savedPosX + temp_s1_3) = sp158;
+        *(&savedPosY + temp_s1_3) = sp15C;
+        *(&savedPosZ + temp_s1_3) = sp160;
         temp_fs0_9 = *(&D_8011F318 + temp_s0_3);
         temp_fs1_5 = *(&D_8011F31C + temp_s0_3);
         sp10 = NULL;
@@ -569,7 +569,7 @@ block_37:
         sp18 = &sp16C;
         guMtxXFMF(&sp108, 0.0f, 1.0f, NULL);
         temp_v0_13 = temp_s3 * 0x24;
-        temp_v1_11 = temp_v0_13 + &D_80221080;
+        temp_v1_11 = temp_v0_13 + &savedPoses;
         temp_fv1_8 = *(&D_80221098 + temp_v0_13);
         temp_fv0_8 = ((sp164 - temp_fv1_8) * 0.05f) + temp_fv1_8;
         M2C_FIELD(temp_v1_11, f32 *, 0x18) = temp_fv0_8;
@@ -584,7 +584,7 @@ block_37:
         *(&D_80221098 + temp_s1_3) = temp_fv0_10;
     }
     var_v0 = temp_s5 & 0xFFFF;
-    if ((M2C_FIELD(&D_8006FAF0, u16 *, 0x20) == 0) && (var_v0 = temp_s5 & 0xFFFF, (M2C_FIELD(trackInfo, u8 *, 1) == 6))) {
+    if ((M2C_FIELD(&stageState, u16 *, 0x20) == 0) && (var_v0 = temp_s5 & 0xFFFF, (M2C_FIELD(trackInfo, u8 *, 1) == 6))) {
         racerUpdateTrackWindow((var_v0 * 0x8F0) + &D_8022AF3C, 4, temp_s5 & 0xFF);
     } else {
         updateRouteFlags((var_v0 * 0x8F0) + &D_8022AF3C, 4, temp_s5 & 0xFF);
@@ -594,7 +594,7 @@ block_37:
         if (*(&D_8022AFE0 + (temp_s2_2 * 0x8F0)) == 0) {
             if (*(&btnUpPressed + (temp_s2_2 * 0x70)) == 1) {
                 temp_a0_5 = temp_s2_2 * 4;
-                if ((*(&D_80189B30 + temp_s2_2) == 0) || (temp_v0_14 = *(&D_80189B30 + temp_s2_2) - 1, *(&D_80189B30 + temp_s2_2) = temp_v0_14, *(&D_8018B520 + temp_s2_2) = temp_v0_14, temp_a1_3 = temp_a0_5 + &D_80183AE0, *temp_a1_3 = *(&D_80167E80 + (*(&D_80189B30 + temp_s2_2) * 4)), temp_s0_4 = temp_a0_5 + &D_80183AB0, *temp_s0_4 = *(&D_80167E68 + (*(&D_80189B30 + temp_s2_2) * 4)), temp_s1_4 = temp_a0_5 + &D_80183AD0, *temp_s1_4 = *(&D_80167E74 + (*(&D_80189B30 + temp_s2_2) * 4)), *(&D_80183A90 + temp_a0_5) = 1.0f, *(&D_80183AA0 + temp_a0_5) = 1.0f, temp_s4 = *(&sPrimColorG + (sp19E * 0x64)) + *temp_a1_3, temp_fa0_4 = sp194 + *(&D_80183AC0 + temp_a0_5), D_80183A88 = temp_fa0_4, temp_fs5_3 = __sinf((temp_fa0_4 * 3.14f) / 180.0f, temp_a0_5, (s32) temp_a1_3) * *temp_s0_4, temp_fs0_10 = __sinf((D_80183A88 * 3.14f) / 180.0f), temp_fs5_4 = (temp_fs5_3 - (temp_fs0_10 * __sinf((*temp_s1_4 * 3.14f) / 180.0f) * *temp_s0_4)) + var_fp, temp_fs4_2 = (__sinf((*temp_s1_4 * 3.14f) / 180.0f) * *temp_s0_4) + temp_s4, temp_fs3_3 = __cosf((D_80183A88 * 3.14f) / 180.0f) * *temp_s0_4, temp_fs0_11 = __cosf((D_80183A88 * 3.14f) / 180.0f), temp_fs3_4 = (temp_fs3_3 - (temp_fs0_11 * __sinf((*temp_s1_4 * 3.14f) / 180.0f) * *temp_s0_4)) + var_s7, temp_v0_15 = (temp_s6 & 0xFFFF) * 0x24, *(&D_80221080 + temp_v0_15) = temp_fs5_4, *(&D_80221084 + temp_v0_15) = temp_fs4_2, *(&D_80221088 + temp_v0_15) = temp_fs3_4, *(&D_8022108C + temp_v0_15) = var_fp, *(&D_80221090 + temp_v0_15) = temp_s4, *(&D_80221094 + temp_v0_15) = var_s7, (*(&D_80189B30 + temp_s2_2) == 0))) {
+                if ((*(&D_80189B30 + temp_s2_2) == 0) || (temp_v0_14 = *(&D_80189B30 + temp_s2_2) - 1, *(&D_80189B30 + temp_s2_2) = temp_v0_14, *(&D_8018B520 + temp_s2_2) = temp_v0_14, temp_a1_3 = temp_a0_5 + &D_80183AE0, *temp_a1_3 = *(&D_80167E80 + (*(&D_80189B30 + temp_s2_2) * 4)), temp_s0_4 = temp_a0_5 + &D_80183AB0, *temp_s0_4 = *(&D_80167E68 + (*(&D_80189B30 + temp_s2_2) * 4)), temp_s1_4 = temp_a0_5 + &D_80183AD0, *temp_s1_4 = *(&D_80167E74 + (*(&D_80189B30 + temp_s2_2) * 4)), *(&D_80183A90 + temp_a0_5) = 1.0f, *(&D_80183AA0 + temp_a0_5) = 1.0f, temp_s4 = *(&sPrimColorG + (sp19E * 0x64)) + *temp_a1_3, temp_fa0_4 = sp194 + *(&D_80183AC0 + temp_a0_5), D_80183A88 = temp_fa0_4, temp_fs5_3 = __sinf((temp_fa0_4 * 3.14f) / 180.0f, temp_a0_5, (s32) temp_a1_3) * *temp_s0_4, temp_fs0_10 = __sinf((D_80183A88 * 3.14f) / 180.0f), temp_fs5_4 = (temp_fs5_3 - (temp_fs0_10 * __sinf((*temp_s1_4 * 3.14f) / 180.0f) * *temp_s0_4)) + var_fp, temp_fs4_2 = (__sinf((*temp_s1_4 * 3.14f) / 180.0f) * *temp_s0_4) + temp_s4, temp_fs3_3 = __cosf((D_80183A88 * 3.14f) / 180.0f) * *temp_s0_4, temp_fs0_11 = __cosf((D_80183A88 * 3.14f) / 180.0f), temp_fs3_4 = (temp_fs3_3 - (temp_fs0_11 * __sinf((*temp_s1_4 * 3.14f) / 180.0f) * *temp_s0_4)) + var_s7, temp_v0_15 = (temp_s6 & 0xFFFF) * 0x24, *(&savedPoses + temp_v0_15) = temp_fs5_4, *(&savedRotY + temp_v0_15) = temp_fs4_2, *(&savedRotZ + temp_v0_15) = temp_fs3_4, *(&savedPosX + temp_v0_15) = var_fp, *(&savedPosY + temp_v0_15) = temp_s4, *(&savedPosZ + temp_v0_15) = var_s7, (*(&D_80189B30 + temp_s2_2) == 0))) {
                     temp_v1_12 = ((temp_s5 & 0xFFFF) * 2) + (((sp19E + 1) * 0x64) + &sNodeFlags);
                     *temp_v1_12 |= 8;
                     var_v0_2 = sp18E * 0x64;
@@ -633,12 +633,12 @@ block_37:
                     temp_fs0_13 = __cosf((D_80183A88 * 3.14f) / 180.0f);
                     temp_fs3_6 = (temp_fs3_5 - (temp_fs0_13 * __sinf((*temp_s1_5 * 3.14f) / 180.0f) * *temp_s0_5)) + var_s7;
                     temp_v0_17 = (temp_s6 & 0xFFFF) * 0x24;
-                    *(&D_80221080 + temp_v0_17) = temp_fs5_6;
-                    *(&D_80221084 + temp_v0_17) = temp_fs4_3;
-                    *(&D_80221088 + temp_v0_17) = temp_fs3_6;
-                    *(&D_8022108C + temp_v0_17) = var_fp;
-                    *(&D_80221090 + temp_v0_17) = temp_s4_2;
-                    *(&D_80221094 + temp_v0_17) = var_s7;
+                    *(&savedPoses + temp_v0_17) = temp_fs5_6;
+                    *(&savedRotY + temp_v0_17) = temp_fs4_3;
+                    *(&savedRotZ + temp_v0_17) = temp_fs3_6;
+                    *(&savedPosX + temp_v0_17) = var_fp;
+                    *(&savedPosY + temp_v0_17) = temp_s4_2;
+                    *(&savedPosZ + temp_v0_17) = var_s7;
                 }
                 temp_a1_5 = temp_s5 & 0xFFFF;
                 if (*(&D_80189B30 + temp_a1_5) == 0) {
@@ -696,7 +696,7 @@ block_76:
             sp10 = (f32 *)0x80;
             sp14 = temp_s6 & 0xFF;
             sp18 = NULL;
-            sp1C = &func_8012FFF0;
+            sp1C = &updateRacerCamera;
             sp20 = NULL;
             sp24 = 0;
             sp28 = 0;
@@ -713,7 +713,7 @@ block_76:
                 temp_a1_6 = temp_a0_10 * 0x8F0;
                 if (*(&D_8022AFE9 + temp_a1_6) != 5) {
                     *(&D_8022AFE9 + temp_a1_6) = 1;
-                    func_80232360(temp_a0_10, 0);
+                    setPlayerSetType(temp_a0_10, 0);
                 }
                 temp_s0_6 = temp_s5 & 0xFFFF;
                 if (D_80189CC8 == 0) {
@@ -723,7 +723,7 @@ block_76:
                     sp10 = (f32 *)0x81;
                     sp14 = NULL;
                     sp18 = NULL;
-                    sp1C = &func_80135544;
+                    sp1C = &updateResultRowSlide;
                     sp20 = NULL;
                     sp24 = 0;
                     sp28 = 0;
@@ -774,8 +774,8 @@ block_76:
                 sp10 = (f32 *)0x80;
                 sp14 = NULL;
                 sp18 = NULL;
-                sp1C = &func_80135C64;
-                sp20 = &func_80136A28;
+                sp1C = &updateResultRowState;
+                sp20 = &drawResultRow;
                 sp24 = 0;
                 sp28 = 0;
                 sp2C = 0;

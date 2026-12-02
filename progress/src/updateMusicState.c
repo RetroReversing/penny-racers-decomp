@@ -4,7 +4,7 @@ typedef struct { u8 pad0[0x20]; u16 id; } Snd;
 typedef struct { u8 pad0[0x2108]; s16 count; } Root;
 extern Obj D_8011F2F0[];
 extern Car sCars[];
-extern Snd D_8006FAF0;
+extern Snd stageState;
 extern Root sRowBoard;
 extern u8 D_8006FB38[];
 extern s32 D_80189900[];
@@ -14,7 +14,7 @@ extern s32 D_8018A244;
 extern s32 D_80189920;
 extern s32 D_80183BD8;
 extern u8 D_8022AFE9;
-void func_8022FDF0(u16, s32);
+void playStageMusic(u16, s32);
 void func_801D65BC();
 void alSeqpStop(void *);
 
@@ -26,8 +26,8 @@ void alSeqpStop(void *);
     stateObj = &D_8011F2F0[id];
     switch (stateObj->state) {
     case 0:
-        func_8022FDF0(D_8006FAF0.id, 0);
-        currentMusicId = D_8006FAF0.id;
+        playStageMusic(stageState.id, 0);
+        currentMusicId = stageState.id;
         stateObj->state = 1;
         for (i = 0; i < 7; i++) {
             D_80189900[i] = sCars[0].x879;
@@ -66,19 +66,19 @@ void alSeqpStop(void *);
                 D_80189C90 = 0;
             }
         } else if (D_8018A244 != 0) {
-            func_8022FDF0(D_8006FAF0.id, 1);
-            currentMusicId = D_8006FAF0.id;
+            playStageMusic(stageState.id, 1);
+            currentMusicId = stageState.id;
             stateObj->state = 2;
             D_80189C90 = 0;
-        } else if (currentMusicId != D_8006FAF0.id) {
-            func_8022FDF0(D_8006FAF0.id, 0);
-            currentMusicId = D_8006FAF0.id;
+        } else if (currentMusicId != stageState.id) {
+            playStageMusic(stageState.id, 0);
+            currentMusicId = stageState.id;
             D_80189C90 = 0;
         } else if (D_80189C90 != 0) {
             D_80189C90--;
             if (D_80189C90 == 1) {
-                func_8022FDF0(D_8006FAF0.id, 0);
-                currentMusicId = D_8006FAF0.id;
+                playStageMusic(stageState.id, 0);
+                currentMusicId = stageState.id;
                 D_80189C90 = 0;
             }
         }
@@ -123,15 +123,15 @@ void alSeqpStop(void *);
                 currentMusicId = 0xFF;
                 D_80189C90 = 0;
             }
-        } else if (currentMusicId != D_8006FAF0.id) {
-            func_8022FDF0(D_8006FAF0.id, 1);
-            currentMusicId = D_8006FAF0.id;
+        } else if (currentMusicId != stageState.id) {
+            playStageMusic(stageState.id, 1);
+            currentMusicId = stageState.id;
             D_80189C90 = 0;
         } else if (D_80189C90 != 0) {
             D_80189C90--;
             if (D_80189C90 == 1) {
-                func_8022FDF0(D_8006FAF0.id, 1);
-                currentMusicId = D_8006FAF0.id;
+                playStageMusic(stageState.id, 1);
+                currentMusicId = stageState.id;
                 D_80189C90 = 0;
             }
         }

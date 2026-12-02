@@ -4,7 +4,7 @@ typedef struct { u8 pad[0xC]; T *t; } G;
 typedef struct { u8 pad[0x1C]; void *o; s16 a; s16 p; f32 f; s32 z; s16 vol; u8 b; u8 c; } S;
 extern G *D_80046DF4;
 extern E soundDefs[];
-extern u8 D_8021F029[];
+extern u8 sfxEnabled[];
 
 /* Claims the first free sound state for soundId, owned by the given object, and returns its index or -1 when all are busy. */ s32 allocSoundState(u8 *owner, s32 soundId)
 {
@@ -18,7 +18,7 @@ extern u8 D_8021F029[];
         if (state->o == 0)
         {
             s32 scaledVolume;
-            scaledVolume = (s32)((((f32)soundDefs[soundId].v) * ((f32)D_8021F029[0])) * 0.047619f);
+            scaledVolume = (s32)((((f32)soundDefs[soundId].v) * ((f32)sfxEnabled[0])) * 0.047619f);
             state->o = owner;
             state->a = 5;
             state->z = 0;

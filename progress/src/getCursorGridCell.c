@@ -1,10 +1,10 @@
 typedef struct { u8 a, b; } Hdr;
-extern u8 func_8019A4F8(void);
+extern u8 getCursorEdgeCell(void);
 extern s8 cursorY;
 extern s8 cursorX;
 extern Hdr *trackInfo;
 
-/* Returns which of the 16 cells (4x4 grid) the cursor is on, for track mode 5; otherwise defers to func_8019A4F8. */ u8 getCursorGridCell(void)
+/* Returns which of the 16 cells (4x4 grid) the cursor is on, for track mode 5; otherwise defers to getCursorEdgeCell. */ u8 getCursorGridCell(void)
 {
     u8 cell;
     if (trackInfo->b == 5) {
@@ -44,7 +44,7 @@ extern Hdr *trackInfo;
             }
         }
     } else {
-        cell = func_8019A4F8();
+        cell = getCursorEdgeCell();
     }
     return cell;
 }

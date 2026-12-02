@@ -16,7 +16,7 @@ extern u8 sRowBoard[];
 extern s32 D_8011F060;
 extern u8 viewIndex;
 extern s32 D_80220E40;
-extern LookAt D_80221080[];
+extern LookAt savedPoses[];
 
 /* Appends the perspective and look-at display list commands for the current view to the display list at *dlPtr; the matrix slots are offset by D_8011F060. */
 void appendCameraDisplayList(void **dlPtr)
@@ -43,9 +43,9 @@ void appendCameraDisplayList(void **dlPtr)
     dl[1] = mtxOff + D_8011F060;
     mtxOff += 0x300;
     {
-        guLookAt(mtxOff + D_8011F060, D_80221080[camIdx].a, D_80221080[camIdx].b, D_80221080[camIdx].c,
-                 D_80221080[camIdx].d, D_80221080[camIdx].e, D_80221080[camIdx].f, D_80221080[camIdx].g,
-                 D_80221080[camIdx].h, D_80221080[camIdx].i);
+        guLookAt(mtxOff + D_8011F060, savedPoses[camIdx].a, savedPoses[camIdx].b, savedPoses[camIdx].c,
+                 savedPoses[camIdx].d, savedPoses[camIdx].e, savedPoses[camIdx].f, savedPoses[camIdx].g,
+                 savedPoses[camIdx].h, savedPoses[camIdx].i);
     }
     dl = *dlPtr;
     *dlPtr = dl + 2;

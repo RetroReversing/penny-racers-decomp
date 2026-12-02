@@ -1,5 +1,5 @@
 extern s8 blockPos[];
-extern s8 D_801C6BB1;
+extern s8 blockPosY;
 extern s8 cursorY;
 extern s8 cursorX;
 extern u8 blockDirection;
@@ -25,7 +25,7 @@ u8 isCursorOffBlockAhead(void)
         } else if (blockDirection == 1) {
             if (blockPos[0] != cursorX + 1 && blockPos[0] - 1 != cursorX + 1) {
                 offBlock = 1;
-            } else if (D_801C6BB1 != cursorY) {
+            } else if (blockPosY != cursorY) {
                 offBlock = 1;
             }
         } else if (blockDirection == 2) {

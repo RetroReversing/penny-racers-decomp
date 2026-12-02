@@ -13,20 +13,21 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern char D_8011F2F0[];
-extern char D_801D7D60[];
-extern s16 D_801D7DE8;
+extern char eventQueue[];
+extern s16 eventQueueCount;
 
-void queueObjEvent(s32 arg0, s16 arg1) {
-    void *temp_a0;
-    void *temp_v0;
+/* Queues the position and the given flags of object objIndex as a pending event, up to eight at a time. */
+void queueObjEvent(s32 objIndex, s16 eventFlags) {
+    void *obj;
+    void *event;
 
-    if (D_801D7DE8 < 8) {
-        temp_v0 = ((arg0 & 0xFFFF) * 0x64) + D_8011F2F0;
-        temp_a0 = (D_801D7DE8 * 0x10) + D_801D7D60;
-        { void *__fence_temp_a0; do { __fence_temp_a0 = temp_a0; } while (0); M2C_FIELD(__fence_temp_a0, f32 *, 0) = (f32) M2C_FIELD(temp_v0, f32 *, 0x18); }
-        { void *__fence_temp_a0; do { __fence_temp_a0 = temp_a0; } while (0); M2C_FIELD(__fence_temp_a0, f32 *, 4) = (f32) M2C_FIELD(temp_v0, f32 *, 0x1C); }
-        { void *__fence_temp_a0; do { __fence_temp_a0 = temp_a0; } while (0); M2C_FIELD(__fence_temp_a0, f32 *, 8) = (f32) M2C_FIELD(temp_v0, f32 *, 0x20); }
-        { void *__fence_temp_a0; do { __fence_temp_a0 = temp_a0; } while (0); M2C_FIELD(__fence_temp_a0, s16 *, 0xC) = arg1; }
-        D_801D7DE8 += 1;
+    if (eventQueueCount < 8) {
+        obj = ((objIndex & 0xFFFF) * 0x64) + D_8011F2F0;
+        event = (eventQueueCount * 0x10) + eventQueue;
+        { void *__fence_temp_a0; do { __fence_temp_a0 = event; } while (0); M2C_FIELD(__fence_temp_a0, f32 *, 0) = (f32) M2C_FIELD(obj, f32 *, 0x18); }
+        { void *__fence_temp_a0; do { __fence_temp_a0 = event; } while (0); M2C_FIELD(__fence_temp_a0, f32 *, 4) = (f32) M2C_FIELD(obj, f32 *, 0x1C); }
+        { void *__fence_temp_a0; do { __fence_temp_a0 = event; } while (0); M2C_FIELD(__fence_temp_a0, f32 *, 8) = (f32) M2C_FIELD(obj, f32 *, 0x20); }
+        { void *__fence_temp_a0; do { __fence_temp_a0 = event; } while (0); M2C_FIELD(__fence_temp_a0, s16 *, 0xC) = eventFlags; }
+        eventQueueCount += 1;
     }
 }

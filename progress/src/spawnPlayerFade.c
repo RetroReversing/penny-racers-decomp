@@ -5,16 +5,16 @@ typedef struct {
 
 extern ObjDataSlot D_8011F350[];
 extern u16 playerFadeObj;
-extern short D_800DD2C0;
+extern short sTrackEditorRects;
 extern u16 objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern u8 updatePlayerFade[];
-extern u8 func_801CEC2C[];
+extern u8 drawNoticeImageTiles[];
 extern u8 playerFadeData;
 
-/* Creates the player fade object and fills its data block: a 70-unit fade from the default colour, with a position picked by D_800DD2C0. */
-/* Creates the player fade object and fills its data block (colour, timing and a position chosen by D_800DD2C0). */ void spawnPlayerFade(void)
+/* Creates the player fade object and fills its data block: a 70-unit fade from the default colour, with a position picked by sTrackEditorRects. */
+/* Creates the player fade object and fills its data block (colour, timing and a position chosen by sTrackEditorRects). */ void spawnPlayerFade(void)
 {
-    playerFadeObj = objCreate(0, 0, 3, 0, 0x80, 0xFF, 0, updatePlayerFade, func_801CEC2C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    playerFadeObj = objCreate(0, 0, 3, 0, 0x80, 0xFF, 0, updatePlayerFade, drawNoticeImageTiles, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8011F350[playerFadeObj].data = &playerFadeData;
     D_8011F350[playerFadeObj].data[0] = 0;
     *(s16 *)(D_8011F350[playerFadeObj].data + 2) = 0x46;
@@ -24,7 +24,7 @@ extern u8 playerFadeData;
     D_8011F350[playerFadeObj].data[8] = 0xFF;
     D_8011F350[playerFadeObj].data[9] = 0xC8;
     *(s16 *)(D_8011F350[playerFadeObj].data + 0xA) = 0x6E;
-    if (D_800DD2C0 == 1) {
+    if (sTrackEditorRects == 1) {
         *(s16 *)(D_8011F350[playerFadeObj].data + 0xC) = 0xDB;
     } else {
         *(s16 *)(D_8011F350[playerFadeObj].data + 0xC) = 0x75;

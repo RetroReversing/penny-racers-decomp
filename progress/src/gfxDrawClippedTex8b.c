@@ -66,7 +66,7 @@ extern Sheet D_80200300[];
 #define G_TX_NOMASK 0
 #define G_TX_NOLOD 0
 #define G_TX_RENDERTILE 0
-void gfxDrawClippedTex8b(Gfx **gfxp, s16 x, s16 y, s16 s, s16 t, s16 width, s16 h, s16 texW, s16 texH, s16 tileW, s16 tileH, s16 left, s16 cy0, s16 cx1, s16 cy1, u8 *tex, u8 *tlut)
+/* Appends RDP commands that draw a 8-bit colour-indexed texture rectangle clipped to the given screen bounds, in tiles of tileW by tileH. */ void gfxDrawClippedTex8b(Gfx **gfxp, s16 x, s16 y, s16 s, s16 t, s16 width, s16 h, s16 texW, s16 texH, s16 tileW, s16 tileH, s16 left, s16 cy0, s16 cx1, s16 cy1, u8 *tex, u8 *tlut)
 {
     Gfx *g;
     s16 i;

@@ -10,8 +10,8 @@ extern Car sCars[];
 extern Slot sCarSlots[];
 extern Spec sCarSpecs[];
 extern Rec D_8011F2F0[];
-extern u16 D_80233EC0;
-void func_8022FE50(s32, u8, u8, s32);
+extern u16 menuFirstObjId;
+void spawnRaceCar(s32, u8, u8, s32);
 f32 __sinf(f32);
 f32 __cosf(f32);
 s16 findPathNodeContaining(u16, f32, f32, f32);
@@ -43,7 +43,7 @@ void placeCarsFromSteps(Step *step) {
         slot->f1C = spec->f18;
         slot->f20 = spec->f1C;
         slot->f24 = spec->f20;
-        func_8022FE50(0, step->car, step->car, 1);
+        spawnRaceCar(0, step->car, step->car, 1);
         rec = &D_8011F2F0[sCars[step->car].first];
         rec->x = step->x;
         rec->y = step->y + 0.1;
@@ -59,9 +59,9 @@ void placeCarsFromSteps(Step *step) {
         car->f7C0 = car->f790 = car->f7B4 = car->f784 = __sinf(step->angle * 3.14 / 180.0) * car->speed * -0.05;
         car->f7C4 = car->f794 = car->f7BC = car->f788 = 0.0f;
         car->f7C8 = car->f798 = car->f7BC = car->f78C = __cosf(step->angle * 3.14 / 180.0) * car->speed * -0.05;
-        car->f7D0 = findPathNodeContaining(D_80233EC0, rec->x, rec->y, rec->z);
+        car->f7D0 = findPathNodeContaining(menuFirstObjId, rec->x, rec->y, rec->z);
         car->f7D2 = 0;
-        car->f814 = findPathNodeContaining(D_80233EC0, rec->x, rec->y, rec->z);
+        car->f814 = findPathNodeContaining(menuFirstObjId, rec->x, rec->y, rec->z);
         car->f816 = 0;
         if (step->kind == 2) {
             car->f5EC = 0.0f;

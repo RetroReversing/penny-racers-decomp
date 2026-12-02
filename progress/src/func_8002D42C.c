@@ -1,4 +1,4 @@
-s32 func_8002DAE0(void *, u32);
+s32 readSeqVarLen(void *, u32);
 void func_8002D520(void *, u32, void *);
 
 void func_8002D42C(u8 *arg0, u8 *arg1) {
@@ -29,7 +29,7 @@ void func_8002D42C(u8 *arg0, u8 *arg1) {
     *(u32 *)(arg0 + 0x10) = var_s1;
     *(s32 *)(arg0 + 0xC) = *(s32 *)(arg0 + 0xC) + var_s1;
     if (*(s16 *)arg1 != 0x12) {
-        *(s32 *)(arg0 + 0xB8 + var_s2 * 4) += func_8002DAE0(arg0, var_s2);
+        *(s32 *)(arg0 + 0xB8 + var_s2 * 4) += readSeqVarLen(arg0, var_s2);
     }
     *(s32 *)(arg0 + 0x14) = 1;
 }

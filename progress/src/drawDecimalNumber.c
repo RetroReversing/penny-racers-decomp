@@ -1,5 +1,5 @@
 extern u16 decimalDivisors[];
-extern s32 D_801CF4C8;
+extern s32 glyphSheetImage;
 typedef struct { u16 v[5]; } Tab5;
 void drawGlyphCell(u32 *, u16, u16, u16, void *, u32);
 
@@ -30,7 +30,7 @@ void drawDecimalNumber(u32 *cursor, u16 x0, u16 y0, u16 xStep, u32 color, u8 dig
     y = y0;
     for (j = 5 - digitCount; j < 5; j++)
     {
-        drawGlyphCell(&state, x, y, digits[1][j], &D_801CF4C8, color);
+        drawGlyphCell(&state, x, y, digits[1][j], &glyphSheetImage, color);
         x = xStep + x;
     }
     *cursor = state;

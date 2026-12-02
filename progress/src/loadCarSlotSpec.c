@@ -7,7 +7,7 @@ extern Slot sCarSlots[];
 extern s16 carClassIndex;
 extern s32 btnCyclePrevPressed;
 extern char D_80232D34[], D_80232D44[], D_80232D58[], D_80232D6C[], D_80232D80[], D_80232D94[], D_80232DA8[], D_80232DBC[], D_80232DD0[], D_80232DE4[], D_80232DF8[], D_80232E0C[], D_80232E20[];
-u32 func_801FA38C(s32);
+u32 advanceRandom(s32);
 void func_80149FA8(u16);
 void debugPrintf(char *, ...);
 
@@ -42,7 +42,7 @@ void debugPrintf(char *, ...);
     slot->f18 = spec->f14;
     slot->f20 = spec->f1C;
     slot->f24 = spec->f20;
-    slot->f16A[entry] = func_801FA38C(0) % 10;
+    slot->f16A[entry] = advanceRandom(0) % 10;
     func_80149FA8(id);
     if (btnCyclePrevPressed != 0) {
         debugPrintf(D_80232D34, id, entry);

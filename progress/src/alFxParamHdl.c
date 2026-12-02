@@ -18,7 +18,7 @@ typedef struct FxState
   u8 pad[0x20];
   FxParam *params;
 } FxState;
-extern u8 *D_800473B0;
+extern u8 *alOpenFlag;
 extern f64 D_8004A870;
 extern f64 D_8004A878;
 void func_800346C0(void *);
@@ -47,7 +47,7 @@ s32 alFxParamHdl(FxState *fx, s32 paramId, s32 *valuePtr)
       fx->params[paramId].weightC = value;
       break;
     case 5:
-      fx->params[paramId].gain = (f32) ((((f64) (((f32) value) / 1000.0f)) * 2.0) / ((f64) (*((s32 *) (D_800473B0 + 0x44)))));
+      fx->params[paramId].gain = (f32) ((((f64) (((f32) value) / 1000.0f)) * 2.0) / ((f64) (*((s32 *) (alOpenFlag + 0x44)))));
       break;
     case 6:
     {

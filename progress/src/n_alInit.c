@@ -13,15 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK n_alSynNew(M2C_UNK);                     /* extern */
-extern s32 D_80046DF0;
+extern s32 alInitialized;
 extern s32 D_80046DF4;
 
-void n_alInit(s32 arg0, M2C_UNK arg1) {
-    if (D_80046DF0 == 0) {
-        D_80046DF0 = arg0;
+/* One-time audio library init: records the globals pointer and creates the synth from the config, unless already set up. */
+void n_alInit(s32 globals, M2C_UNK config) {
+    if (alInitialized == 0) {
+        alInitialized = globals;
         if (D_80046DF4 == 0) {
-            D_80046DF4 = arg0;
-            n_alSynNew(arg1);
+            D_80046DF4 = globals;
+            n_alSynNew(config);
         }
     }
 }

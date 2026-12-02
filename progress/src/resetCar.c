@@ -127,7 +127,7 @@ typedef struct {
     u16 u8EC;
 } Car;
 typedef struct { u8 pad0[0x20]; u16 u20; } Glob;
-extern Glob D_8006FAF0;
+extern Glob stageState;
 extern u8 D_80229B20[];
 extern u8 D_802352F4[];
 
@@ -264,7 +264,7 @@ extern u8 D_802352F4[];
     }
     car->u594 = 0;
     car->u596 = 1;
-    car->u597 = D_802352F4[D_8006FAF0.u20];
+    car->u597 = D_802352F4[stageState.u20];
     car->u598 = 0;
     car->u59C = 0;
 }

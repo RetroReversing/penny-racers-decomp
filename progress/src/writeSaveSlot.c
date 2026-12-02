@@ -1,0 +1,28 @@
+s32 func_80029890(u8, void *, s32);
+s32 computeSaveSlotChecksum(s32, void *);
+extern u8 saveSlotBlocks[];
+extern u8 D_801E97CC[];
+/* Writes one save slot: recomputes its checksum, then stores its 0x30-byte record at the slot's EEPROM offset. */ void writeSaveSlot(s32 slot)
+{
+  s32 temp_s1;
+  s32 slotIdx;
+  if (temp_s1 || slot)
+  {
+s32 __repair_branch_temp_s1_0;
+
+    slotIdx = slot & 0xFFFF;
+    __repair_branch_temp_s1_0 = slotIdx * 0x30;
+    computeSaveSlotChecksum(slotIdx, __repair_branch_temp_s1_0 + (D_801E97CC));
+    func_80029890(*((saveSlotBlocks) + slotIdx), __repair_branch_temp_s1_0 + ((D_801E97CC) - 0x2C), 0x30);
+  }
+  else
+  {
+s32 __repair_branch_temp_s1_1;
+
+    slotIdx = slot & 0xFFFF;
+    __repair_branch_temp_s1_1 = slotIdx * 0x30;
+    computeSaveSlotChecksum(slotIdx, __repair_branch_temp_s1_1 + (D_801E97CC));
+    func_80029890(*((saveSlotBlocks) + slotIdx), __repair_branch_temp_s1_1 + ((D_801E97CC) - 0x2C), 0x30);
+  }
+}
+

@@ -59,7 +59,7 @@ extern SlotF racerBaseHeights[];
 extern SlotF slotBaseZ[];
 extern SlotB racerTimerFlags[];
 extern u8 D_80182E20[];
-extern Vtx D_8018B530[][4][4];
+extern Vtx skidTrailVerts[][4][4];
 #define gDPSetPrimColor(pkt, m, l, r, g, b, a) gDma(pkt, _S(0xfa, 24, 8) | _S(m, 8, 8) | _S(l, 0, 8), (_S(r, 24, 8) | _S(g, 16, 8) | _S(b, 8, 8) | _S(a, 0, 8)))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define TXL2WORDS_4b(w) ((w)/16 > 1 ? (w)/16 : 1)
@@ -83,9 +83,9 @@ typedef struct { s32 w[4]; } Quad;
 extern SlotH playerSlots[];
 extern SlotB D_8011F2F0[];
 extern Course D_8022AFD4[];
-extern s32 D_80046834;
+extern s32 trailMtxIndex;
 extern Quad D_80189DC8[][7][4];
-extern Quad D_80189970[][4];
+extern Quad skidQuadVerts[][4];
 void drawPlayerIcon(Gfx **gfxp, u16 id) {
     u8 slot;
     f32 progress;
@@ -100,9 +100,9 @@ void drawPlayerIcon(Gfx **gfxp, u16 id) {
         gDPSetPrimColor((*gfxp)++, 0, 0, 0, 0, 0, racerTimerFlags[id].v);
         gDPLoadTextureBlock_4b((*gfxp)++, D_80182E20, 4, 32, 1, 0, 2, 2, 0, 0, 0, 0);
         for (i = 0; i < 4; i++) {
-            D_80189DC8[D_80046834][slot][i] = D_80189970[slot][i];
+            D_80189DC8[trailMtxIndex][slot][i] = skidQuadVerts[slot][i];
         }
-        gSPVertex((*gfxp)++, &D_80189DC8[D_80046834][slot][0], 4, 0);
+        gSPVertex((*gfxp)++, &D_80189DC8[trailMtxIndex][slot][0], 4, 0);
         if (progress >= 0.0f) {
             gSP2Triangles((*gfxp)++, 0, 1, 2, 0, 1, 3, 2, 0);
         } else {

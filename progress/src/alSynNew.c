@@ -4076,7 +4076,7 @@ typedef struct ALMainBus_s {
 
 void    alMainBusNew(ALMainBus *m, void *ptr, s32 len);
 Acmd    *alMainBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_80036C70(void *filter, s32 paramID, void *param);
+s32     alMainBusParam(void *filter, s32 paramID, void *param);
 
 
 
@@ -4090,7 +4090,7 @@ typedef struct ALAuxBus_s {
 
 void    alAuxBusNew(ALAuxBus *m, void *ptr, s32 len);
 Acmd    *alAuxBusPull(void *f, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p);
-s32     func_80035ADC(void *filter, s32 paramID, void *param);
+s32     alAuxBusParam(void *filter, s32 paramID, void *param);
 
 void    alResampleNew(ALResampler *r, ALHeap *hp);
 Acmd    *alResamplePull(void *f, s16 *outp, s32 out, s32 sampleOffset, Acmd *p);
@@ -4168,10 +4168,10 @@ typedef struct PVoice_s {
  
 
 
-ALParam         *__allocParam(void);
+ALParam         *allocAudioParam(void);
 void            __freeParam(ALParam *param);
 void            _freePVoice(ALSynth *drvr, PVoice *pvoice);
-void            _collectPVoices(ALSynth *drvr);
+void            collectPVoices(ALSynth *drvr);
 
 s32             _timeToSamples(ALSynth *ALSynth, s32 micros);
 ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
@@ -4197,8 +4197,8 @@ extern void __assert(const char *, const char *, int);
 
 
 
-static s32 __nextSampleTime(ALSynth *drvr, ALPlayer **client);
-static s32 _timeToSamplesNoRound(ALSynth *ALSynth, s32 micros);
+static s32 nAlSynNextEventTime(ALSynth *drvr, ALPlayer **client);
+static s32 timeUsToSamplesRounded(ALSynth *ALSynth, s32 micros);
 
  
 
@@ -4214,16 +4214,16 @@ Acmd *alAudioFrame(Acmd *cmdList, s32 *cmdLen, s16 *outBuf, s32 outLen);
 
 
 
-ALParam *__allocParam();
+ALParam *allocAudioParam();
 void __freeParam(ALParam *param);
-void _collectPVoices(ALSynth *drvr);
+void collectPVoices(ALSynth *drvr);
 void _freePVoice(ALSynth *drvr, PVoice *pvoice);
  
 
 
 
 
-s32 _timeToSamplesNoRound(ALSynth *synth, s32 micros);
+s32 timeUsToSamplesRounded(ALSynth *synth, s32 micros);
 s32 _timeToSamples(ALSynth *synth, s32 micros);
 
 
@@ -4279,7 +4279,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
     } else
 
 
-    	func_80036C70(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
+    	alMainBusParam(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
 
      
 
@@ -4306,7 +4306,7 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
         alEnvmixerNew(&pv->envmixer, heap);
         alEnvmixerParam(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
 
-        func_80035ADC(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
+        alAuxBusParam(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
 
         pv->channelKnob   = (ALFilter *)&pv->envmixer;
     }

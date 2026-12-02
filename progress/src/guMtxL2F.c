@@ -1,35 +1,35 @@
 /* identical to guMtxL2F in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void guMtxL2F(f32 *arg0, s32 *arg1)
+/* Converts a 4x4 fixed-point matrix (integer and fraction halves packed per word) into floats, scaling by 1/65536. */ void guMtxL2F(f32 *mtxF, s32 *mtxFixed)
 {
     volatile s32 sp0;
     volatile s32 sp4;
-    s32 var_t1;
-    s32 var_a3;
-    s32 temp_v0;
-    s32 temp_v1;
-    s32 *var_a1;
-    u16 *var_t0;
-    f32 *var_a2;
+    s32 row;
+    s32 col;
+    s32 fixedA;
+    s32 fixedB;
+    s32 *intWords;
+    u16 *fractions;
+    f32 *dest;
 
-    var_t0 = (u16 *) ((char *) arg1 + 0x20);
-    var_t1 = 0;
-    var_a1 = arg1;
+    fractions = (u16 *) ((char *) mtxFixed + 0x20);
+    row = 0;
+    intWords = mtxFixed;
     do {
-        var_a3 = 0;
-        var_a2 = arg0;
+        col = 0;
+        dest = mtxF;
         do {
-            temp_v0 = (*var_a1 & 0xFFFF0000) | var_t0[0];
-            sp0 = temp_v0;
-            temp_v1 = ((*var_a1 << 0x10) & 0xFFFF0000) | var_t0[1];
-            sp4 = temp_v1;
-            var_a2[0] = (f32) temp_v0 * 0.000015258789f;
-            var_a2[1] = (f32) temp_v1 * 0.000015258789f;
-            var_a3 += 1;
-            var_t0 += 2;
-            var_a1 += 1;
-            var_a2 += 2;
-        } while (var_a3 < 2);
-        var_t1 += 1;
-        arg0 += 4;
-    } while (var_t1 < 4);
+            fixedA = (*intWords & 0xFFFF0000) | fractions[0];
+            sp0 = fixedA;
+            fixedB = ((*intWords << 0x10) & 0xFFFF0000) | fractions[1];
+            sp4 = fixedB;
+            dest[0] = (f32) fixedA * 0.000015258789f;
+            dest[1] = (f32) fixedB * 0.000015258789f;
+            col += 1;
+            fractions += 2;
+            intWords += 1;
+            dest += 2;
+        } while (col < 2);
+        row += 1;
+        mtxF += 4;
+    } while (row < 4);
 }

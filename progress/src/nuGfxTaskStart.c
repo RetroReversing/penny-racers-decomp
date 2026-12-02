@@ -1,50 +1,50 @@
-extern u32 D_80046D90;
-extern s32 *D_8006A140;
+extern u32 nuGfxCfbNum;
+extern s32 *gfxThreadStack;
 extern u16 D_8006A144;
 extern u16 D_8006A146;
-extern u32 D_8006FB24;
+extern u32 nuGfxCfbIndex;
 extern s32 *D_8006FF68;
-extern volatile s32 D_80092C00;
+extern volatile s32 gfxPendingTasks;
 extern s32 screenColourImage;
-extern s32 *D_800DD3D8;
+extern s32 *nuGfxCfbPtr;
 extern s32 gfxMsgQueues;
 
-s32 func_800339C0();
+s32 swapInterruptEnable();
 void osWritebackDCacheAll();
 void osSendMesg();
 
-void nuGfxTaskStart(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 *msg;
-    s32 *entry;
-    s32 *var_a1;
-    s32 flag;
+/* Fills the next graphics task message from the task table and posts it to the gfx message queue. */ void nuGfxTaskStart(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 *task;
+    s32 *taskEntry;
+    s32 *dataPtr;
+    s32 useColourRing;
     s32 ret;
-    u32 idx;
+    u32 ringIdx;
 
-    msg = D_8006A140;
-    entry = (s32 *)(arg2 * 8 + (u32)D_8006FF68);
-    msg[16] = arg0;
-    msg[17] = arg1;
-    msg[8] = entry[0];
-    msg[10] = entry[1];
-    msg[2] = arg3;
-    msg[3] = screenColourImage;
-    flag = arg3 & 1;
-    var_a1 = (s32 *)arg1;
-    if (flag != 0) {
-        idx = D_8006FB24 + 1;
-        var_a1 = D_800DD3D8;
-        msg[21] = (s32)&D_8006A146;
-        D_8006FB24 = idx;
-        screenColourImage = var_a1[idx % D_80046D90];
+    task = gfxThreadStack;
+    taskEntry = (s32 *)(arg2 * 8 + (u32)D_8006FF68);
+    task[16] = arg0;
+    task[17] = arg1;
+    task[8] = taskEntry[0];
+    task[10] = taskEntry[1];
+    task[2] = arg3;
+    task[3] = screenColourImage;
+    useColourRing = arg3 & 1;
+    dataPtr = (s32 *)arg1;
+    if (useColourRing != 0) {
+        ringIdx = nuGfxCfbIndex + 1;
+        dataPtr = nuGfxCfbPtr;
+        task[21] = (s32)&D_8006A146;
+        nuGfxCfbIndex = ringIdx;
+        screenColourImage = dataPtr[ringIdx % nuGfxCfbNum];
     } else {
-        msg[21] = (s32)&D_8006A144;
+        task[21] = (s32)&D_8006A144;
     }
-    ret = func_800339C0(1, var_a1, entry, flag);
-    D_80092C00 += 1;
-    D_80092C00;
-    func_800339C0(ret);
+    ret = swapInterruptEnable(1, dataPtr, taskEntry, useColourRing);
+    gfxPendingTasks += 1;
+    gfxPendingTasks;
+    swapInterruptEnable(ret);
     osWritebackDCacheAll();
-    osSendMesg(&gfxMsgQueues, D_8006A140, 1);
-    D_8006A140 = (s32 *)*D_8006A140;
+    osSendMesg(&gfxMsgQueues, gfxThreadStack, 1);
+    gfxThreadStack = (s32 *)*gfxThreadStack;
 }

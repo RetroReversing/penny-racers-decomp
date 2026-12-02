@@ -9,9 +9,9 @@ extern u8 D_404F10[];
 extern u8 D_8030BD90[];
 extern s32 D_8021B01C;
 extern s32 D_8021B020;
-extern Prompt D_8021B128;
+extern Prompt slotWords;
 extern s8 D_8021E20C[][9];
-extern s8 D_8021E20B[][9];
+extern s8 slotRecords[][9];
 extern s32 D_8021AFEC[];
 extern u8 D_8021B1B4;
 extern Half skipFirstRowFlag;
@@ -20,7 +20,7 @@ extern View D_800DD2C8[];
 extern s16 D_8021E16C[];
 extern s16 D_8021EFA4;
 extern s32 D_8021AFE4;
-extern u8 D_8021B00C[];
+extern u8 slotFlagBytes[];
 extern u8 D_8021B010[];
 extern Pick randomSequenceTable[];
 extern u16 sCarSlots;
@@ -28,18 +28,18 @@ extern s16 carClassIndex;
 extern u8 D_80168C60[];
 extern u8 D_8021B014[];
 extern Colour D_8021F260;
-extern u8 D_8021B084;
+extern u8 menuArrowStarted;
 void dmaRomToRam(void *, void *, s32);
 void createSceneObjects(void);
 void initRowTable(s32);
 s32 objCreate(s32, u8, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_80208444(u16);
+void updateResultsMenu(u16);
 void drawResultsPanel(void);
-void func_80209310(void);
-void func_8020A160(s32);
+void drawResultsMenuPanel(void);
+void initCarouselForPlayer(s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
 u8 func_80149F40(u16, s32, s32);
-u8 func_801FD530(s32, u8);
+u8 getTableEntry(s32, u8);
 
 /* Sets up the results screen: reloads its data from ROM, lays out the viewports, spawns the panel objects and resets the prompt state. */ void initResultsScreen(void) {
     s32 i;
@@ -48,11 +48,11 @@ u8 func_801FD530(s32, u8);
     D_8021B01C = 0;
     D_8021B020 = 0;
     createSceneObjects();
-    D_8021B128.state = 0;
-    D_8021B128.choice = 0;
+    slotWords.state = 0;
+    slotWords.choice = 0;
     for (i = 0; i < 4; i++) {
         D_8021E20C[i][0] = 0;
-        D_8021E20B[i][0] = 0;
+        slotRecords[i][0] = 0;
         D_8021AFEC[i] = 0;
     }
     D_8021B1B4 = 0;
@@ -83,24 +83,24 @@ u8 func_801FD530(s32, u8);
         D_800DD2C8[i].ch = 0xF0;
     }
     for (i = 0; i <= skipFirstRowFlag.v; i++) {
-        D_8021E16C[i] = objCreate(0, i, 3, 0, 0x78, 0, 0, 0, func_80209310, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-        func_8020A160(i);
+        D_8021E16C[i] = objCreate(0, i, 3, 0, 0x78, 0, 0, 0, drawResultsMenuPanel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        initCarouselForPlayer(i);
         D_8021E20C[i][0] = 0;
     }
-    D_8021EFA4 = objCreate(0, 0, 3, 0, 0x40, 0, 0, func_80208444, drawResultsPanel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    D_8021EFA4 = objCreate(0, 0, 3, 0, 0x40, 0, 0, updateResultsMenu, drawResultsPanel, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     if (skipFirstRowFlag.v == 1) {
         D_8021AFE4 = 0x28;
     } else {
         D_8021AFE4 = 0;
     }
     setScreenTransition(1, 6, 0, 0, 0);
-    if (skipFirstRowFlag.v == 0 && D_8021B00C[0] == 1) {
-        D_8021B128.state = 1;
+    if (skipFirstRowFlag.v == 0 && slotFlagBytes[0] == 1) {
+        slotWords.state = 1;
         skipFirstRowFlag.first = 1;
         D_8021AFEC[0] = 0;
         D_8021B010[0] = 0;
         for (i = 0; i < 8; i++) {
-            D_8021B010[0] += func_801FD530(i, func_80149F40(sCarSlots, i, (&randomSequenceTable[i])->t[randomSequenceTable[i].sel]));
+            D_8021B010[0] += getTableEntry(i, func_80149F40(sCarSlots, i, (&randomSequenceTable[i])->t[randomSequenceTable[i].sel]));
         }
         if (D_8021B010[0] > D_80168C60[carClassIndex]) {
             D_8021B014[0] = 1;
@@ -112,5 +112,5 @@ u8 func_801FD530(s32, u8);
     D_8021F260.g = 0;
     D_8021F260.b = 0;
     D_8021F260.a = 0;
-    D_8021B084 = 0;
+    menuArrowStarted = 0;
 }

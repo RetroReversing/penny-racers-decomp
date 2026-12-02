@@ -10,8 +10,8 @@ s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
 extern Effect D_8011F2F0[];
 extern EffectKind effectKinds[];
 extern u8 D_802390C8;
-void func_801434CC(void);
-void func_801435A8(void);
+void updateEffectParticle(void);
+void drawRingParticleColor(void);
 
 /* Spawns `count` effect objects evenly spaced on a circle of radius `radius` around source effect `srcId`, each moving outward at `speed`; the ring starts at `phaseDeg` and uses the source's height or the effect kind's height when `useKindHeight` is set. */
 void spawnRingEffects(u16 srcId, s32 life, f32 speed, f32 size, f32 radius, f32 phaseDeg, u16 count, u16 type, u8 objParam, u8 useKindHeight)
@@ -37,7 +37,7 @@ void spawnRingEffects(u16 srcId, s32 life, f32 speed, f32 size, f32 radius, f32 
         angle = (i * step + phaseDeg) * 0.0174f;
         s = __sinf(angle);
         c = __cosf(angle);
-        r = objCreate(0, 0, 1, 0, 0x5B, objParam, &D_802390C8, func_801434CC, func_801435A8,
+        r = objCreate(0, 0, 1, 0, 0x5B, objParam, &D_802390C8, updateEffectParticle, drawRingParticleColor,
                           s * radius + src->x, height, c * radius + src->z, 0, 0, 0, size, size, size);
         if ((u16) (r + 2) >= 2) {
             dst = &D_8011F2F0[(u16) r];

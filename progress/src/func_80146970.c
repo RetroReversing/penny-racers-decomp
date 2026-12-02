@@ -5,7 +5,7 @@ extern u8 D_80189CBE;
 extern u8 D_80190CB0;
 extern u16 D_80190CAE;
 s32 getMenuNavMask(s32, s32, u8);
-void func_80148688(s32, u8);
+void cycleMenuOption(s32, u8);
 void playMenuSound(s32);
 
 void func_80146970(void)
@@ -21,7 +21,7 @@ void func_80146970(void)
         playMenuSound(0x3B);
     }
     p = &D_80190CB0;
-    func_80148688(flags & 0xFF, *p);
+    cycleMenuOption(flags & 0xFF, *p);
     do { } while (0);
     if (flags & 0x10) {
         flags = 0;

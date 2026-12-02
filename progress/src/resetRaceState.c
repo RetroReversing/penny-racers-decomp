@@ -11,7 +11,7 @@ extern s16 D_8018A44A[];
 extern s16 D_80189C94;
 extern s8 D_8018A43C;
 extern s8 D_8018D678;
-extern s8 D_8021F028[];
+extern s8 musicVolumeLevel[];
 
 /* Resets all per-race state: slot records, the 7 car structs, the 8 car slot entries, object and model lists, and the timers. Called once from bootGame. */
 void resetRaceState(void)
@@ -37,9 +37,9 @@ void resetRaceState(void)
         *(s16 *)(sCarSlots + off + 8) = i;
         *(s16 *)(sCarSlots + off + 10) = i;
     }
-    D_8021F028[0] = 0x15;
-    D_8021F028[1] = 0x15;
-    D_8021F028[2] = 0;
+    musicVolumeLevel[0] = 0x15;
+    musicVolumeLevel[1] = 0x15;
+    musicVolumeLevel[2] = 0;
     for (i = 0; i < 4; i++) {
         D_8018A44A[i] = 0;
     }

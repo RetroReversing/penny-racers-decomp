@@ -1,26 +1,26 @@
 s32 _n_handleEvent(void *);
 s32 func_8002D0CC(void *, void *);
 s32 alEvtqPostEvent(void *, s16 *, s32);
-s32 _n_sndpVoiceHandler(void *arg0)
+/* Sndp voice handler loop: dispatches the pending event, or posts a stop message if the state is 5, then repeats until the next event returns nonzero. */ s32 _n_sndpVoiceHandler(void *sndp)
 {
-  s16 sp10[8];
-  unsigned long ret;
+  s16 eventMsg[8];
+  unsigned long result;
   do
   {
-    if ((*((s16 *) (((s8 *) arg0) + 0x28))) == 5)
+    if ((*((s16 *) (((s8 *) sndp) + 0x28))) == 5)
     {
-      sp10[0] = 5;
-      alEvtqPostEvent(((s8 *) arg0) + 0x14, sp10, *((s32 *) (((s8 *) arg0) + 0x48)));
+      eventMsg[0] = 5;
+      alEvtqPostEvent(((s8 *) sndp) + 0x14, eventMsg, *((s32 *) (((s8 *) sndp) + 0x48)));
     }
     else
     {
-      _n_handleEvent(((s8 *) arg0) + 0x28);
+      _n_handleEvent(((s8 *) sndp) + 0x28);
     }
-    ret = func_8002D0CC(((s8 *) arg0) + 0x14, ((s8 *) arg0) + 0x28);
-    *((s32 *) (((s8 *) arg0) + 0x4C)) = ret;
+    result = func_8002D0CC(((s8 *) sndp) + 0x14, ((s8 *) sndp) + 0x28);
+    *((s32 *) (((s8 *) sndp) + 0x4C)) = result;
   }
-  while (ret == 0);
-  *((s32 *) (((s8 *) arg0) + 0x50)) += ret;
-  return *((s32 *) (((s8 *) arg0) + 0x4C));
+  while (result == 0);
+  *((s32 *) (((s8 *) sndp) + 0x50)) += result;
+  return *((s32 *) (((s8 *) sndp) + 0x4C));
 }
 

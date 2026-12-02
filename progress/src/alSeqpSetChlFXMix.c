@@ -1,20 +1,21 @@
 s32 alEvtqPostEvent(s32, s16 *, s32);
 
 typedef struct {
-    s16 a;
-    s32 b;
-    u8 c;
-    u8 d;
-    u8 e;
-} Blk;
+    s16 type;
+    s32 val;
+    u8 status;
+    u8 controller;
+    u8 value;
+} ChannelEvent;
 
-void alSeqpSetChlFXMix(s32 arg0, s32 arg1, s8 arg2) {
-    Blk blk;
+/* Sets a channel's effect mix (MIDI controller 0x5B, effect 1 depth) by posting an event to the sound driver's queue. */
+void alSeqpSetChlFXMix(s32 driver, s32 channel, s8 mix) {
+    ChannelEvent event;
 
-    blk.a = 2;
-    blk.b = 0;
-    blk.c = arg1 | 0xB0;
-    blk.d = 0x5B;
-    blk.e = arg2;
-    alEvtqPostEvent(arg0 + 0x48, (s16 *)&blk, 0);
+    event.type = 2;
+    event.val = 0;
+    event.status = channel | 0xB0;
+    event.controller = 0x5B;
+    event.value = mix;
+    alEvtqPostEvent(driver + 0x48, (s16 *)&event, 0);
 }

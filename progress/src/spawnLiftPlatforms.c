@@ -2,7 +2,7 @@ typedef struct { f32 x, y, z; } Vec3;
 typedef struct { u8 pad0[2]; s16 r, g, b, a; u8 pad0a[3]; u8 flag; u8 pad0e[0x30]; s16 unk3E; s16 unk40; u8 pad42[0x22]; } Obj64;
 typedef struct { u8 pad0[4]; void *anim; u8 pad8[0x68]; f32 radius; u8 pad74[8]; } Obj7C;
 extern Obj64 D_8011F2F0[];
-extern Obj7C hitSlots[];
+extern Obj7C hitSlotPool[];
 extern Vec3 D_80168814[];
 extern u8 D_802397E4[];
 extern u8 sCars[];
@@ -36,8 +36,8 @@ void initHitSlot(u16, s32, s16, f32, f32, f32, u16);
                 liftObjPtr->unk3E = 0;
                 liftObjPtr->unk40 = 100 - liftIdx * 10;
                 initHitSlot(hitSlot, liftObj, 0x40, 0.0f, 0.0f, 0.0f, 0);
-                hitSlots[hitSlot].radius = 35.0f;
-                hitSlots[hitSlot].anim = sCars;
+                hitSlotPool[hitSlot].radius = 35.0f;
+                hitSlotPool[hitSlot].anim = sCars;
             } else {
                 func_8013E49C(allocId);
             }

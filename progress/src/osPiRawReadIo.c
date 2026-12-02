@@ -1,19 +1,19 @@
 /* identical to func_8008CFF0 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern u32 D_80000308;
+extern u32 osRomBase;
 extern char D_8004A9C4[];
 extern char D_8004A9C8[];
 s32 func_800346B0(void *, void *, s32);
 
-/* Reads one 32-bit word from the cartridge (ROM) at romOffset, relative to D_80000308,
+/* Reads one 32-bit word from the cartridge (ROM) at romOffset, relative to osRomBase,
  * through the uncached cart window, into *dst. Waits until the PI DMA/IO is idle first.
  * Asserts when dst is NULL. Always returns 0. */
-s32 osPiRawReadIo(s32 romOffsetArg, s32 *dstArg)
+/* Reads one 32-bit word from cartridge ROM at romOffset (relative to osRomBase) into *dst, waiting for the PI to be idle first. */ s32 osPiRawReadIo(s32 romAddrIn, s32 *dstIn)
 {
-  s32 *dst;
+  s32 *dstPtr;
   s32 romOffset;
-  romOffset = romOffsetArg;
-  dst = dstArg;
-  if (dst == NULL)
+  romOffset = romAddrIn;
+  dstPtr = dstIn;
+  if (dstPtr == NULL)
   {
     func_800346B0(D_8004A9C4, D_8004A9C8, 0x3D);
   }
@@ -21,7 +21,7 @@ s32 osPiRawReadIo(s32 romOffsetArg, s32 *dstArg)
   {
   }
 
-  *dst = *((s32 *) (((*((u32 *) &D_80000308)) | romOffset) | 0xA0000000));
+  *dstPtr = *((s32 *) (((*((u32 *) &osRomBase)) | romOffset) | 0xA0000000));
   do { } while (0);
   return 0;
 }

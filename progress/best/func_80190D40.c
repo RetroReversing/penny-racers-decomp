@@ -1,5 +1,5 @@
 extern u8 cursorY;
-extern char D_801C6BE0[];
+extern char trackCellObjIds[];
 extern u8 cursorX;
 extern char glyphLine[];
 extern char glyphCode[];
@@ -234,7 +234,7 @@ u8 func_80190D40(long long arg0)
 
   }
 
-  if (((((var_v0_6 >= 0x18U) | (((u32) ((s8) var_a2)) >> 0x1F)) == 0) && (((s8) var_a2) < 0x18)) && ((var_v0_6 = var_t2 & 0xFF, (*((u16 *) (D_801C6BE0 + (((((s8) var_a2) * 0x18) + ((s8) var_a0)) * 2)))) != 0xFFFF)))
+  if (((((var_v0_6 >= 0x18U) | (((u32) ((s8) var_a2)) >> 0x1F)) == 0) && (((s8) var_a2) < 0x18)) && ((var_v0_6 = var_t2 & 0xFF, (*((u16 *) (trackCellObjIds + (((((s8) var_a2) * 0x18) + ((s8) var_a0)) * 2)))) != 0xFFFF)))
   {
     var_t0 = *((u16 *) (trackPointIndexByCell + ((((s8) var_a2) * 0x18) + ((s8) var_a0))));
   }
@@ -243,7 +243,7 @@ u8 func_80190D40(long long arg0)
     var_t0 = *((u8 *) (((char *) trackInfo) + 2));
     var_v0_6 = var_t2 & 0xFF;
   }
-  if (((((0x18U <= var_v0_6) | (((u32) ((s8) var_t1)) >> 0x1F)) == 0) && (((s8) var_t1) < 0x18)) && ((*((u16 *) (D_801C6BE0 + (((((s8) var_t1) * 0x18) + ((s8) var_t2)) * 2)))) != 0xFFFF))
+  if (((((0x18U <= var_v0_6) | (((u32) ((s8) var_t1)) >> 0x1F)) == 0) && (((s8) var_t1) < 0x18)) && ((*((u16 *) (trackCellObjIds + (((((s8) var_t1) * 0x18) + ((s8) var_t2)) * 2)))) != 0xFFFF))
   {
     do
     {

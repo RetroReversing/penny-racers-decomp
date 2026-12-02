@@ -4,7 +4,7 @@ typedef union { long m[4][4]; long long force; } Mtx;
 typedef struct { u8 car; u8 pad[0x63]; } Entry;
 typedef struct { f32 unk0; u8 pad[0x8EC]; } CarF;
 typedef struct { u8 unk0; u8 pad[0x8EF]; } CarB;
-extern s32 D_80046834;
+extern s32 trailMtxIndex;
 extern Entry racerTimerFlags[];
 extern CarF D_8022AEB8[];
 extern CarB D_8022AEE8[];
@@ -26,11 +26,11 @@ void drawCarModel(Gfx **gfx, u16 entryIndex)
 
     tilt = 102.0f - (waveTableLookup(D_8022AEE8[carIdx].unk0 * 10) * 100.0f + D_8022AEB8[carIdx].unk0) * 0.019f;
     guTranslate(&offset, 472.0f, -318.0f, -637.0f);
-    guRotate(&D_8018D460[D_80046834][carIdx], tilt, 0.0f, 0.0f, 1.0f);
-    guMtxCatL(&D_8018D460[D_80046834][carIdx], &offset, &D_8018D460[D_80046834][carIdx]);
+    guRotate(&D_8018D460[trailMtxIndex][carIdx], tilt, 0.0f, 0.0f, 1.0f);
+    guMtxCatL(&D_8018D460[trailMtxIndex][carIdx], &offset, &D_8018D460[trailMtxIndex][carIdx]);
 
     GCMD((*gfx)++, 0xE7000000, 0);
-    GCMD((*gfx)++, 0x01020040, (u32)&D_8018D460[D_80046834][carIdx] - 0x80000000);
+    GCMD((*gfx)++, 0x01020040, (u32)&D_8018D460[trailMtxIndex][carIdx] - 0x80000000);
     GCMD((*gfx)++, 0xB6000000, 0xF3205);
     GCMD((*gfx)++, 0xB7000000, 0x204);
     GCMD((*gfx)++, 0xFCFFFFFF, 0xFFFE793C);

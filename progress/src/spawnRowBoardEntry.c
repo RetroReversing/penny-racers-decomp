@@ -1,6 +1,6 @@
 extern u16 objCreate(s32, s32, s32, s32, s32, s32, s32, void *, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern void updatePlayerFade();
-extern void func_801CEC2C();
+extern void drawNoticeImageTiles();
 extern u8 playerFadeData[];
 extern u16 boardSlideRecord;
 typedef struct {
@@ -15,7 +15,7 @@ extern Src sRowBoard;
 void spawnRowBoardEntry(s32 valA, s32 valB, s32 valC, s32 valD, u8 flags)
 {
     u16 *p = &boardSlideRecord;
-    *p = objCreate(0, 0, 3, 0, flags, 0xFF, 0, updatePlayerFade, func_801CEC2C, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    *p = objCreate(0, 0, 3, 0, flags, 0xFF, 0, updatePlayerFade, drawNoticeImageTiles, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8011F350[*p].data = (Data *) playerFadeData;
     D_8011F350[*p].data->b0 = 0;
     D_8011F350[*p].data->f2 = 0x46;

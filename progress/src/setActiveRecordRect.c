@@ -11,19 +11,19 @@ typedef struct
     s16 f10;
 } Rec;
 
-void setActiveRecordRect(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4)
+/* Sets the position, size and flag of the active record's rect in the current racer slot. */ void setActiveRecordRect(s32 x, s32 y, s32 w, s32 h, u8 flag)
 {
-    Rec *r;
+    Rec *rec;
     do {
-    r = (Rec *) D_8011F350[D_801E9B32 * 25];
+    rec = (Rec *) D_8011F350[D_801E9B32 * 25];
     } while (0);
-    r->fA = arg0 + 1;
+    rec->fA = x + 1;
     do {
-    r->fC = arg1 + 1;
+    rec->fC = y + 1;
     } while (0);
-    r->fE = ((arg2 & 0xFFFF) + 2) * 24 - 2;
+    rec->fE = ((w & 0xFFFF) + 2) * 24 - 2;
     do {
-    r->f10 = ((arg3 & 0xFFFF) + 2) * 24 - 2;
+    rec->f10 = ((h & 0xFFFF) + 2) * 24 - 2;
     } while (0);
-    r->f9 = arg4;
+    rec->f9 = flag;
 }

@@ -1,22 +1,22 @@
 /* identical to midiReadVarLen (matched), with its names changed by decompdecomp */
 /* identical to seqReadVarLen (matched), with its names changed by decompdecomp */
-int seqReadVarLen(void *arg0) {
-    u8 *temp_v0;
-    u8 *temp_v1_2;
-    u8 temp_v1;
-    int var_a0;
+/* Reads a MIDI variable-length quantity from the sequence's read position, advancing it. */ int seqReadVarLen(void *seq) {
+    u8 *readPtr;
+    u8 *nextPtr;
+    u8 nextByte;
+    int value;
 
-    temp_v0 = *(u8 **)((s8 *)arg0 + 8);
-    *(u8 **)((s8 *)arg0 + 8) = temp_v0 + 1;
-    var_a0 = *temp_v0;
-    if (var_a0 & 0x80) {
-        var_a0 &= 0x7F;
+    readPtr = *(u8 **)((s8 *)seq + 8);
+    *(u8 **)((s8 *)seq + 8) = readPtr + 1;
+    value = *readPtr;
+    if (value & 0x80) {
+        value &= 0x7F;
         do {
-            temp_v1_2 = *(u8 **)((s8 *)arg0 + 8);
-            *(u8 **)((s8 *)arg0 + 8) = temp_v1_2 + 1;
-            temp_v1 = *temp_v1_2;
-            var_a0 = (var_a0 << 7) + (temp_v1 & 0x7F);
-        } while (temp_v1 & 0x80);
+            nextPtr = *(u8 **)((s8 *)seq + 8);
+            *(u8 **)((s8 *)seq + 8) = nextPtr + 1;
+            nextByte = *nextPtr;
+            value = (value << 7) + (nextByte & 0x7F);
+        } while (nextByte & 0x80);
     }
-    return var_a0;
+    return value;
 }

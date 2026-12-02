@@ -54,7 +54,7 @@ void func_800346B0(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
-Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
+Acmd *appendLowPassFilter(void *lp, s32 buff, s32 count, Acmd *p);
 
 /* Builds the RSP audio command list for one reverb pass: loads and mixes each delay section, saves its feedback, and copies the result to the output. */ Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
 {
@@ -106,7 +106,7 @@ Acmd *_filterBuffer(void *lp, s32 buff, s32 count, Acmd *p);
             cmd = _saveBuffer(r, in_ptr, buff1, outCount, cmd);
         }
         if (d->lp) {
-            cmd = _filterBuffer(d->lp, buff2, outCount, cmd);
+            cmd = appendLowPassFilter(d->lp, buff2, outCount, cmd);
         }
         if (!d->rs) {
             cmd = _saveBuffer(r, out_ptr, buff2, outCount, cmd);

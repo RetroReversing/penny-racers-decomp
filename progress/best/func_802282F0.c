@@ -4,7 +4,7 @@ inline static u16 __repair_inline(u16 a)
 }
 
 s32 queueObjEvent(u16, s32);
-f32 func_801F9BE8(f32, f32);
+f32 shortestAngleDelta(f32, f32);
 s32 angleFromDelta(s32, s32);
 s32 quickSortGroupKeys(s32, s32, s32);
 f32 sqrtf();
@@ -552,7 +552,7 @@ s32 __repair_phase_sp4C;
             *((s8 *) (((char *) temp_s1_2) + 0x8C8)) = 0;
             *((f32 *) (((char *) temp_s1_2) + 0x8CC)) = 360.0f;
             temp_fs0 = (f32) (angleFromDelta((s32) temp_fs1_2, (s32) temp_fs2_2) & 0xFFFF);
-            if (func_801F9BE8(temp_fs0, (f32) (angleFromDelta((s32) var_s2, (s32) var_fs5) & 0xFFFF)) < 0.0f)
+            if (shortestAngleDelta(temp_fs0, (f32) (angleFromDelta((s32) var_s2, (s32) var_fs5) & 0xFFFF)) < 0.0f)
             {
               *((s8 *) (((char *) temp_s1_2) + 0x8C9)) = 1;
             }
@@ -584,7 +584,7 @@ s32 __repair_phase_sp4C;
                 *((s8 *) (((char *) temp_s1_2) + 0x8C8)) = 0;
                 *((f32 *) (((char *) temp_s1_2) + 0x8CC)) = 360.0f;
                 temp_fs0_2 = (f32) (angleFromDelta((s32) temp_fs1_2, (s32) temp_fs2_2) & 0xFFFF);
-                if (func_801F9BE8(temp_fs0_2, (f32) (angleFromDelta((s32) var_s2, (s32) var_fs5) & 0xFFFF)) < 0.0f)
+                if (shortestAngleDelta(temp_fs0_2, (f32) (angleFromDelta((s32) var_s2, (s32) var_fs5) & 0xFFFF)) < 0.0f)
                 {
                   *((s8 *) (((char *) temp_s1_2) + 0x8C9)) = 1;
                 }
@@ -656,7 +656,7 @@ s32 __repair_phase_sp4C;
             *((f32 *) (((char *) temp_s0_4) + 0x8CC)) = 360.0f;
             *((s8 *) (((char *) temp_s0_4) + 0x8C9)) = 1;
             temp_fs0_3 = (f32) (angleFromDelta((s32) temp_s4_2, (s32) temp_s5_2) & 0xFFFF);
-            if (func_801F9BE8(temp_fs0_3, (f32) (angleFromDelta((s32) var_fs3_2, (s32) var_fs4) & 0xFFFF)) < 0.0f)
+            if (shortestAngleDelta(temp_fs0_3, (f32) (angleFromDelta((s32) var_fs3_2, (s32) var_fs4) & 0xFFFF)) < 0.0f)
             {
               *((s8 *) (((char *) temp_s0_4) + 0x8C9)) = 1;
             }
@@ -689,7 +689,7 @@ s32 __repair_phase_sp4C;
                 *((s8 *) (((char *) temp_s0_4) + 0x8C9)) = 1;
                 *((f32 *) (((char *) temp_s0_4) + 0x8CC)) = 360.0f;
                 temp_fs0_4 = (f32) (angleFromDelta((s32) temp_s4_2, (s32) temp_s5_2) & 0xFFFF);
-                if (func_801F9BE8(temp_fs0_4, (f32) (angleFromDelta((s32) var_fs3_2, (s32) var_fs4) & 0xFFFF)) < 0.0f)
+                if (shortestAngleDelta(temp_fs0_4, (f32) (angleFromDelta((s32) var_fs3_2, (s32) var_fs4) & 0xFFFF)) < 0.0f)
                 {
                   *((s8 *) (((char *) temp_s0_4) + 0x8C9)) = 1;
                 }

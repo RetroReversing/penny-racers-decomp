@@ -5303,7 +5303,7 @@ extern void __osCleanupThread(void);
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osTimerInterrupt(void);
-extern u32 __osProbeTLB(void *);
+extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
 extern OSThread *__osRunningThread;

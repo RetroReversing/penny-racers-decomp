@@ -1,7 +1,7 @@
-extern s32 D_8006FB30;
+extern s32 gfxBlankAfterTask;
 void osViBlack(s32);
 
-void nuGfxDisplayOff(void) {
-    D_8006FB30 = 0;
+/* Clears the post-task blank flag and blacks out the video output, turning the display off. */ void nuGfxDisplayOff(void) {
+    gfxBlankAfterTask = 0;
     osViBlack(1);
 }

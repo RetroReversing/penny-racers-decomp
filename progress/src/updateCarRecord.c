@@ -6,7 +6,7 @@ void liftCopyFlags(u16);
 void updateCarPadInputs(u16, Car *);
 void func_80226BA0(u16, Car *);
 void updatePlayerCarInput(u16, Car *);
-void func_80228290(u16, Car *);
+void updateCarSpeedPenalty(u16, Car *);
 
 /* Updates the record for car id from its car's speed and tilt, then runs the handler for that car's kind. */ void updateCarRecord(u16 id) {
     Rec *rec = &D_8011F2F0[id];
@@ -52,7 +52,7 @@ void func_80228290(u16, Car *);
             break;
         case 4:
         case 5:
-            func_80228290(id, car);
+            updateCarSpeedPenalty(id, car);
             break;
         }
     }

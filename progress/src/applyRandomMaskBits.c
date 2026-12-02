@@ -1,8 +1,8 @@
-s32 func_80149778(s32);
+s32 shouldUpdateSlotRows(s32);
 u32 nextRandom(void);
 typedef struct { u8 mode; u8 pad1; u8 flags; u8 pad3; } Hdr;
 extern Hdr D_80189B34;
-extern u8 D_8018A277[];
+extern u8 menuRowFlags[];
 extern u16 D_8018A27C;
 typedef struct { s32 f[8]; } Rec;
 extern Rec randomMasks[];
@@ -17,9 +17,9 @@ extern s16 carClassIndex;
         do {
             rnd = nextRandom() & 3;
             slot = rnd != 3; slot = -slot; slot &= rnd;
-            maskIdx = D_8018A277[slot] & 0xF;
-        } while (func_80149778((u8) maskIdx) & 0xFF);
-        D_8018A277[slot] |= 0x20;
+            maskIdx = menuRowFlags[slot] & 0xF;
+        } while (shouldUpdateSlotRows((u8) maskIdx) & 0xFF);
+        menuRowFlags[slot] |= 0x20;
         if (D_8018A27C & 1) randomMasks[maskIdx].f[1] |= 0x200000;
         if (D_8018A27C & 2) randomMasks[maskIdx].f[1] |= 0x400000;
         if (D_8018A27C & 4) randomMasks[maskIdx].f[1] |= 0x800000;

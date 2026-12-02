@@ -24,9 +24,9 @@ extern u8 D_803156C4[];
 extern u8 D_801B50B0[];
 extern u8 D_801B5F90[];
 void appendCursorGfx();
-void func_801B3E18();
-void func_801B41D8();
-void func_801B42C8();
+void updateMenuObjBob();
+void updateMenuObjBobSlow();
+void drawPlayerHud();
 void stepHudSlotAnim();
 void drawRaceStatusPanel();
 void initCursorObjects();
@@ -44,7 +44,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
     }
     if (D_801C6B29 == 0) {
         initCursorObjects();
-        boardCursorObj = objCreate(0, 0, 3, 0, 0x54, 0xF0, 0, func_801B3E18, appendCursorGfx,
+        boardCursorObj = objCreate(0, 0, 3, 0, 0x54, 0xF0, 0, updateMenuObjBob, appendCursorGfx,
                                    cursorX * 400.0f * 0.5f, 0.0f, cursorY * 400.0f * 0.5f,
                                    0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
         D_8011F2F0[boardCursorObj].flags |= 0x20;
@@ -52,7 +52,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
         D_801C6B29 = 1;
     }
     if (D_801C6B2A == 0) {
-        D_8011F2F0[objCreate(0, 0, 3, 0, 0x41, 0xFF, 0, func_801B41D8, func_801B42C8,
+        D_8011F2F0[objCreate(0, 0, 3, 0, 0x41, 0xFF, 0, updateMenuObjBobSlow, drawPlayerHud,
                                  0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f)].flags |= 0x20;
         D_801C6B2A = 1;
     }

@@ -1,5 +1,5 @@
 extern void debugPrintf();
-extern void func_80026D40();
+extern void debugPrintFlags();
 extern char D_80046850[];
 extern char D_800469A0[];
 extern char D_80046B14[];
@@ -35,8 +35,8 @@ extern char D_8004A1F0[];
 /* Debug dump of a faulting thread: prints its saved general-purpose registers, FPU registers and fault cause. */ void printFaultContext(u8 *ctx) {
     do { debugPrintf(D_80049ED4, *(s32 *)(ctx + 0x14)); } while (0);
     debugPrintf(D_80049EEC, *(s32 *)(ctx + 0x11C));
-    func_80026D40(*(s32 *)(ctx + 0x120), D_80049EFC, D_80046850);
-    func_80026D40(*(s32 *)(ctx + 0x118), D_80049F04, D_800469A0);
+    debugPrintFlags(*(s32 *)(ctx + 0x120), D_80049EFC, D_80046850);
+    debugPrintFlags(*(s32 *)(ctx + 0x118), D_80049F04, D_800469A0);
     debugPrintf(D_80049F08, *(s32 *)(ctx + 0x124));
     debugPrintf(D_80049F1C, *(s64 *)(ctx + 0x20), *(s64 *)(ctx + 0x28), *(s64 *)(ctx + 0x30));
     debugPrintf(D_80049F44, *(s64 *)(ctx + 0x38), *(s64 *)(ctx + 0x40), *(s64 *)(ctx + 0x48));
@@ -48,7 +48,7 @@ extern char D_8004A1F0[];
     debugPrintf(D_8004A034, *(s64 *)(ctx + 0xC8), *(s64 *)(ctx + 0xD0), *(s64 *)(ctx + 0xD8));
     debugPrintf(D_8004A05C, *(s64 *)(ctx + 0xE0), *(s64 *)(ctx + 0xE8), *(s64 *)(ctx + 0xF0));
     debugPrintf(D_8004A084, *(s64 *)(ctx + 0xF8), *(s64 *)(ctx + 0x100));
-    func_80026D40(*(s32 *)(ctx + 0x12C), D_8004A0A0, D_80046B14);
+    debugPrintFlags(*(s32 *)(ctx + 0x12C), D_8004A0A0, D_80046B14);
     debugPrintf(D_8004A0A8, (f64)*(f32 *)(ctx + 0x134), (f64)*(f32 *)(ctx + 0x13C), (f64)*(f32 *)(ctx + 0x144), (f64)*(f32 *)(ctx + 0x14C));
     debugPrintf(D_8004A0D0, (f64)*(f32 *)(ctx + 0x154), (f64)*(f32 *)(ctx + 0x15C), (f64)*(f32 *)(ctx + 0x164), (f64)*(f32 *)(ctx + 0x16C));
     debugPrintf(D_8004A0F8, (f64)*(f32 *)(ctx + 0x174), (f64)*(f32 *)(ctx + 0x17C), (f64)*(f32 *)(ctx + 0x184), (f64)*(f32 *)(ctx + 0x18C));

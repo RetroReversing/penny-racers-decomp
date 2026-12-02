@@ -7,7 +7,7 @@ extern u16 D_8018BC3C;
 extern s32 btnModePressed;
 extern s32 D_8021AFDC;
 extern s32 menuChoice;
-extern s8 D_8021B079;
+extern s8 unlockAllFlag;
 extern u8 D_8021B0B0;
 extern s8 menuCursor;
 extern f32 D_8021E140;
@@ -19,9 +19,9 @@ extern u16 D_8021F02C;
 void initObjList(void);
 void initModelTransforms(void);
 void playMenuSound(s32);
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
-void func_80205EBC(f32 *, s32, f32, s32, s32);
+void animateLoopingBounce(f32 *, s32, f32, s32, s32);
 void createNoticeScreenObj(void);
 
 /* Steps the title-screen sequence for entry entryIdx: waits for the intro to finish, runs the start-menu fly-in timer, then hands off to the next screen. */ void updateTitleSequence(u16 entryIdx)
@@ -46,7 +46,7 @@ void createNoticeScreenObj(void);
         menuChoice = 2;
         playerSlots[entryIdx].f0 = 2;
         if (*(u16 *) ((u8 *) state - 0x68) == 0x3404) {
-          D_8021B079 = 1;
+          unlockAllFlag = 1;
         }
       } else if (btnModePressed == 1 && D_8021E678 != 2) {
         D_8021E678 = 1;
@@ -58,7 +58,7 @@ void createNoticeScreenObj(void);
     }
     { s32 v; if (D_8021E168 >= 0x22) v = 0x22; else v = D_8021E168 + 0xA; D_8021E168 = v; }
     if (D_8021E168 == 0x22 && D_8021E678 == 0) {
-      func_80205EBC(&D_8021E140, 0, D_8021EEA0, D_8021EEB4, D_8021B0B0);
+      animateLoopingBounce(&D_8021E140, 0, D_8021EEA0, D_8021EEB4, D_8021B0B0);
       if ((s32) D_8021E140 == (s32) D_8021EEA0) {
         D_8021EEA0 = D_8021EEA0 / 1.8;
       }
@@ -82,7 +82,7 @@ void createNoticeScreenObj(void);
       initModelTransforms();
       initObjList();
       createNoticeScreenObj();
-      func_801CF468(D_8018BC3C, 0, 0, 0);
+      setEntryColor(D_8018BC3C, 0, 0, 0);
       D_8021AFDC = 0;
       D_80168BB0 = menuChoice;
     }

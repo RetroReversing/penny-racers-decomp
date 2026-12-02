@@ -1,4 +1,4 @@
-void func_8012AD20(u16, void *, u8, u8);
+void loadColorPalette(u16, void *, u8, u8);
 s16 func_80149F40(u8, s32, s8);
 void setCarPartSprites(void *);
 
@@ -40,7 +40,7 @@ extern s8 D_8021E2DB[];
 extern s8 D_8021E2FD[];
 extern s8 D_8021E31F[];
 extern Sel D_8021EEA7;
-extern u8 D_8021F048[][0xE];
+extern u8 noticeSlotBytes[][0xE];
 extern u8 D_8021F0A0[][0x20];
 extern Anim D_80237DC0[];
 extern u16 previewObjIndex;
@@ -72,7 +72,7 @@ void updateCarPreview(u16 objIndex)
         setCarPartSprites(car);
         body = D_8021E231[(tableRow = sel->id * 0x110) + sel->a];
         ((Script *) D_8011F2F0[D_8011F2F0[previewObjIndex].link].script)->anim = &D_80237DC0[body];
-        func_8012AD20(D_8011F2F0[previewObjIndex].link, D_8021F0A0[sel->id], body, D_8021F048[sel->id][body]);
+        loadColorPalette(D_8011F2F0[previewObjIndex].link, D_8021F0A0[sel->id], body, noticeSlotBytes[sel->id][body]);
         if (*obj->script == 0) {
             obj->angle -= D_8021DD18;
             if (obj->angle < 0.0f) {

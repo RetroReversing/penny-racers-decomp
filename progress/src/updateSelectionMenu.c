@@ -29,13 +29,13 @@ extern Menu selectionMenu;
 extern s32 D_80168BB0;
 s32 getMenuNavMask(u32, s32, s32);
 void updateColorCycle(s32);
-u8 func_8020FFD0(s32, s32, s32);
+u8 getMenuSlotValue(s32, s32, s32);
 void playMenuSound(s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
-void func_801CF468(s32, s32, s32, s32);
+void setEntryColor(s32, s32, s32, s32);
 
 /* Runs the selection menu: moves the cursor, adjusts per-slot values and handles confirm or cancel. */ void updateSelectionMenu(u16 arg0)
 {
@@ -90,10 +90,10 @@ void func_801CF468(s32, s32, s32, s32);
                 selectionMenu.bits = (selectionMenu.bits & 0x3F) | 0x80;
             }
         }
-        selectionMenu.val = func_8020FFD0(selectionMenu.player, selectionMenu.cur, selectionMenu.vals[selectionMenu.cur]);
+        selectionMenu.val = getMenuSlotValue(selectionMenu.player, selectionMenu.cur, selectionMenu.vals[selectionMenu.cur]);
         selectionMenu.total = 0;
         for (i = 0; i < 8; i++) {
-            selectionMenu.total += func_8020FFD0(selectionMenu.player, (u8)i, selectionMenu.vals[i]);
+            selectionMenu.total += getMenuSlotValue(selectionMenu.player, (u8)i, selectionMenu.vals[i]);
         }
         if (input & 0x10) {
             input = 0;
@@ -145,7 +145,7 @@ void func_801CF468(s32, s32, s32, s32);
             initModelTransforms();
             initObjList();
             createNoticeScreenObj();
-            func_801CF468(D_8018BC3C, 0, 0, 0);
+            setEntryColor(D_8018BC3C, 0, 0, 0);
             D_8021AFDC = 0x10;
             D_80168BB0 = *screenMode;
         }

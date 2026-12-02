@@ -11,7 +11,7 @@ typedef struct { f32 ex; f32 ey; f32 ez; f32 ax; f32 ay; f32 az; f32 ux; f32 uy;
 typedef struct { s16 active; u8 pad2[2]; s16 view; u8 pad6[6]; s16 width; s16 height; u8 pad10[0x18]; } Player;
 typedef struct { u8 pad0[0x2108]; Player player[4]; } Root;
 extern Root sRowBoard;
-extern Camera D_80221080[];
+extern Camera savedPoses[];
 extern Dyn *D_8011F060;
 extern u8 viewIndex;
 extern s16 D_800DD2CC;
@@ -32,6 +32,6 @@ void setViewMatrices(Gfx **gfxp) {
     }
     gSPPerspNormalize((*gfxp)++, perspNorm);
     gSPMatrix((*gfxp)++, &D_8011F060->proj[viewSlot], 3);
-    guLookAt(&D_8011F060->view[viewSlot], D_80221080[viewSlot].ex, D_80221080[viewSlot].ey, D_80221080[viewSlot].ez, D_80221080[viewSlot].ax, D_80221080[viewSlot].ay, D_80221080[viewSlot].az, D_80221080[viewSlot].ux, D_80221080[viewSlot].uy, D_80221080[viewSlot].uz);
+    guLookAt(&D_8011F060->view[viewSlot], savedPoses[viewSlot].ex, savedPoses[viewSlot].ey, savedPoses[viewSlot].ez, savedPoses[viewSlot].ax, savedPoses[viewSlot].ay, savedPoses[viewSlot].az, savedPoses[viewSlot].ux, savedPoses[viewSlot].uy, savedPoses[viewSlot].uz);
     gSPMatrix((*gfxp)++, &D_8011F060->view[viewSlot], 1);
 }

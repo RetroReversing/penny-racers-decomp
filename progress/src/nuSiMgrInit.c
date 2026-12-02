@@ -5,21 +5,21 @@ s32 osStartThread(s32 *);
 s32 osContInit(s32 *, u8 *, s32 *);
 extern s32 D_80063DA0;
 extern s32 D_80063DC0;
-extern s32 D_80065F70;
-extern s32 D_80092BF8;
+extern s32 gfxMesgBuf;
+extern s32 nuSiClientList;
 extern s32 D_80092BFC;
 extern s32 contStartMesgQ;
 extern s32 nuSiMgrThread;
-u8 nuSiMgrInit(void)
+/* Starts the serial-interface manager: sets up its message queue, initialises the controllers and returns the bit mask of connected pads. */ u8 nuSiMgrInit(void)
 {
-  s32 sp18[4];
-  u8 sp28;
-  D_80092BF8 = 0;
+  s32 statusData[4];
+  u8 connectedBits;
+  nuSiClientList = 0;
   D_80092BFC = 0;
   func_80033A90(&contStartMesgQ, &D_80063DA0, 8);
   func_80034090(5, &contStartMesgQ, 0);
-  osContInit(&contStartMesgQ, &sp28, sp18);
-  osCreateThread(&D_80063DC0, 5, &nuSiMgrThread, 0, &D_80065F70, 0x73);
+  osContInit(&contStartMesgQ, &connectedBits, statusData);
+  osCreateThread(&D_80063DC0, 5, &nuSiMgrThread, 0, &gfxMesgBuf, 0x73);
   osStartThread(&D_80063DC0);
-  return sp28;
+  return connectedBits;
 }

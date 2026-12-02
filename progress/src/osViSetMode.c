@@ -3,22 +3,22 @@
 /* identical to func_8008F260 in V-RALLY (matched), with its names changed by decompdecomp */
 
 s32 __osDisableInt();
-s32 func_8003EAE0();
-extern void *D_800481F4;
-void osViSetMode(void *arg0)
+s32 osRestoreIntMask();
+extern void *viNext;
+/* Queues a new VI mode on the pending retrace message with interrupts disabled, sets its ready flag, then restores the interrupt mask. */ void osViSetMode(void *mode)
 {
-  void *new_var3;
-  void **new_var2;
-  char *new_var;
-  s32 temp_v0;
+  void *modeObj;
+  void **modeSlot;
+  char *viMsg;
+  s32 savedMask;
   void *temp_a1;
-  temp_v0 = __osDisableInt();
-  new_var = (char *) D_800481F4;
-  *((void **) (((char *) D_800481F4) + 8)) = arg0;
+  savedMask = __osDisableInt();
+  viMsg = (char *) viNext;
+  *((void **) (((char *) viNext) + 8)) = mode;
   ;
-  new_var2 = (void **) (((char *) D_800481F4) + 8);
-  *((s16 *) (new_var + 0)) = 1;
-  new_var3 = *new_var2;
-  *((s32 *) (new_var + 0xC)) = (s32) (*((s32 *) (((char *) (*new_var2)) + 4)));
-  func_8003EAE0(temp_v0, new_var3);
+  modeSlot = (void **) (((char *) viNext) + 8);
+  *((s16 *) (viMsg + 0)) = 1;
+  modeObj = *modeSlot;
+  *((s32 *) (viMsg + 0xC)) = (s32) (*((s32 *) (((char *) (*modeSlot)) + 4)));
+  osRestoreIntMask(savedMask, modeObj);
 }

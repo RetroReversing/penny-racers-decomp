@@ -3,21 +3,21 @@ extern u8 contSiMesgQ[];
 extern u8 contRetraceMesgQ[];
 extern u8 contReadData[];
 extern u8 contQueryData[];
-extern s32 D_8006F9D4;
+extern s32 nuContDataLocked;
 extern void (*D_80046DA0)(s16);
 
 typedef struct { s16 mesg; void *rtnMesgQ; void *dataPtr; } SiMesg;
 
 static inline s32 contRetrace(SiMesg *mesg) {
     u8 *q;
-    if (D_8006F9D4 != 0) {
+    if (nuContDataLocked != 0) {
         return 1;
     }
     q = contRetraceMesgQ;
     osRecvMesg(q, 0, 0);
     osContStartReadData(contStartMesgQ);
     osRecvMesg(contStartMesgQ, 0, 1);
-    if (!(D_8006F9D4 & 1)) {
+    if (!(nuContDataLocked & 1)) {
         osSendMesg(contSiMesgQ, 0, 1);
         osContGetReadData(contReadData);
         osRecvMesg(contSiMesgQ, 0, 1);

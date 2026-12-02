@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002A780();                            /* extern */
-extern s32 D_80046DF0;
+M2C_UNK clearAudioState();                            /* extern */
+extern s32 alInitialized;
 extern s32 D_80046DF4;
 
-void n_alClose(void) {
-    if (D_80046DF0 != 0) {
-        func_8002A780();
-        D_80046DF0 = 0;
+/* Shuts down the audio library: clears the audio state and resets the init flags if it was initialized. */ void n_alClose(void) {
+    if (alInitialized != 0) {
+        clearAudioState();
+        alInitialized = 0;
         D_80046DF4 = 0;
     }
 }

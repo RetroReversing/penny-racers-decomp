@@ -5,30 +5,30 @@ typedef struct {
     s32 d;
 } Quad;
 
-s32 alCSPGetChlProgram(s8 *arg0, s32 arg1) {
-    s32 *tbl;
-    s32 *p;
-    s32 key[6];
-    s32 i;
-    s32 n;
-    s32 k;
-    s16 cnt;
+/* Returns the index in the synth's program table whose key matches the given channel's key, or -1 if none matches. */ s32 alCSPGetChlProgram(s8 *csp, s32 chlIndex) {
+    s32 *progTable;
+    s32 *entry;
+    s32 chlKey[6];
+    s32 index;
+    s32 limit;
+    s32 wantKey;
+    s16 count;
 
-    tbl = *(s32 **)(arg0 + 0x20);
-    *(Quad *)key = *(Quad *)((arg1 & 0xFF) * 16 + *(s8 **)(arg0 + 0x60));
-    cnt = *(s16 *)tbl;
-    i = 0;
-    if (cnt > 0) {
-        k = key[0];
-        n = cnt;
-        p = tbl;
+    progTable = *(s32 **)(csp + 0x20);
+    *(Quad *)chlKey = *(Quad *)((chlIndex & 0xFF) * 16 + *(s8 **)(csp + 0x60));
+    count = *(s16 *)progTable;
+    index = 0;
+    if (count > 0) {
+        wantKey = chlKey[0];
+        limit = count;
+        entry = progTable;
         do {
-            if (p[3] == k) {
-                return i;
+            if (entry[3] == wantKey) {
+                return index;
             }
-            i++;
-            p++;
-        } while (i < n);
+            index++;
+            entry++;
+        } while (index < limit);
     }
     return -1;
 }

@@ -1,25 +1,25 @@
-extern f32 func_80127000(void *arg0, void *arg1);
-s8 vec3DotSign(volatile long long arg0, volatile int arg1, s32 arg2)
+extern f32 vec3Dot(void *arg0, void *arg1);
+/* Returns 1 if the dot product of the two vectors is positive, otherwise -1. */ s8 vec3DotSign(volatile long long arg0, volatile int arg1, s32 arg2)
 {
-  f32 r;
-  s8 s;
+  f32 dot;
+  s8 sign;
   do
   {
-    r = func_80127000(&arg0, &arg2);
-    if (0.0f < r)
+    dot = vec3Dot(&arg0, &arg2);
+    if (0.0f < dot)
     {
-      s = 1;
+      sign = 1;
     }
-    if (r == 0.0f)
+    if (dot == 0.0f)
     {
-      s = -1;
+      sign = -1;
     }
   }
   while (0);
-  if (r < 0.0f)
+  if (dot < 0.0f)
   {
-    s = -1;
+    sign = -1;
   }
-  return s;
+  return sign;
 }
 

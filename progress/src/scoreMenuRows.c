@@ -1,6 +1,6 @@
 extern u8 menuRowScores[];
-extern u8 menuRowList;
-extern u8 D_8018A277[];
+extern u8 menuRowLast;
+extern u8 menuRowFlags[];
 extern u32 randomMasks[][8];
 
 /* Scores each menu row into menuRowScores by how many random-mask bits it adds beyond the selected mask, with a one-bit correction. */ void scoreMenuRows(u8 selected)
@@ -17,9 +17,9 @@ extern u32 randomMasks[][8];
         menuRowScores[i] = 0;
     }
     {
-        for (i = 0; i < menuRowList; i++) {
+        for (i = 0; i < menuRowLast; i++) {
             newBits = 0;
-            maskIndex = D_8018A277[i] & 0xF;
+            maskIndex = menuRowFlags[i] & 0xF;
             for (j = 0; j < 8; j++) {
                 mask = 1;
                 rowBits = randomMasks[maskIndex][j];

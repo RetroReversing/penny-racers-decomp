@@ -30,14 +30,14 @@ typedef struct {
   u16 id;
 } Obj;
 extern Rec D_8011F2F0[];
-extern u8 D_8006FAF0[];
-extern f32 D_80168574[];
+extern u8 stageState[];
+extern f32 trackKillY[];
 extern u8 D_802390C8[];
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, s32, s32, s32, f32, f32, f32);
 void ballMoveCollide(void *, s32, s32, s32, f32, f32, f32);
 void queueObjEvent(s32, s32);
-void func_8016410C(void);
-void func_80164324(void);
+void updateEffectObject(void);
+void appendBallTimerPrimColorGfx(void);
 
 extern u16 liftHitIndex;
 typedef struct { f32 v; u8 pad[0x8EC]; } Big;
@@ -101,7 +101,7 @@ void updateBallRecord(u16 index)
     }
     if (rec->y < -5000.0f)
     {
-      r = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, func_8016410C, func_80164324, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+      r = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, updateEffectObject, appendBallTimerPrimColorGfx, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
       if ((u16) (r + 2) >= 2)
       {
         D_8011F2F0[(u16) r].unk2 = D_8011F2F0[(u16) r].unk4 = D_8011F2F0[(u16) r].unk6 = D_8011F2F0[(u16) r].unk8 = 0x40;
@@ -121,7 +121,7 @@ void updateBallRecord(u16 index)
   case 1:
     if (liftHitCars(index, obj) & 0xFF)
     {
-      r = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, func_8016410C, func_80164324, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+      r = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, updateEffectObject, appendBallTimerPrimColorGfx, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
       if ((u16) (r + 2) >= 2)
       {
         D_8011F2F0[(u16) r].unk2 = D_8011F2F0[(u16) r].unk4 = D_8011F2F0[(u16) r].unk6 = D_8011F2F0[(u16) r].unk8 = 0x40;

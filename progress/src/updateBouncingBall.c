@@ -2,9 +2,9 @@ typedef struct { u8 pad0[2]; u16 h2; u16 h4; u16 h6; u16 h8; u8 padA[3]; u8 coun
 typedef struct { u8 f0; u8 f1; u8 f2; u8 f3; s16 s4; s16 s6; f32 x; f32 y; f32 z; } Ball;
 typedef struct Data { u8 pad0[8]; f32 vx; f32 vy; f32 vz; s16 timer; u8 pad16[6]; Ball ball; u8 pad30[0x46]; u16 id; } Data;
 extern Obj D_8011F2F0[];
-extern u8 D_8018A448;
+extern u8 hazardSpawnCount;
 extern u8 sprayDef[];
-extern void func_80142894();
+extern void updateDebrisPiece();
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, s32, s32, s32, f32, f32, f32);
 void ballMoveCollide(Ball *, f32, f32, f32, f32, f32, f32);
 s32 func_8013E49C(u16);
@@ -30,7 +30,7 @@ u32 nextRandom(void);
             for (i = 0; i < 5; i++) {
                 u16 sparkId;
 
-                sparkId = objCreate(0, 0, 1, 0, 0x5B, (u8) (i * 10 - 0x80), sprayDef, func_80142894, 0, obj->x, obj->y, obj->z, 0, 0, 0, 3.0f, 3.0f, 3.0f);
+                sparkId = objCreate(0, 0, 1, 0, 0x5B, (u8) (i * 10 - 0x80), sprayDef, updateDebrisPiece, 0, obj->x, obj->y, obj->z, 0, 0, 0, 3.0f, 3.0f, 3.0f);
                 if ((u16) (sparkId + 2) >= 2U) {
                     Obj *spark = &D_8011F2F0[sparkId];
 
@@ -56,7 +56,7 @@ u32 nextRandom(void);
             for (i = 0; i < 5; i++) {
                 u16 sparkId;
 
-                sparkId = objCreate(0, 0, 1, 0, 0x5B, (u8) (i * 10 - 0x80), sprayDef, func_80142894, 0, obj->x, obj->y, obj->z, 0, 0, 0, 3.0f, 3.0f, 3.0f);
+                sparkId = objCreate(0, 0, 1, 0, 0x5B, (u8) (i * 10 - 0x80), sprayDef, updateDebrisPiece, 0, obj->x, obj->y, obj->z, 0, 0, 0, 3.0f, 3.0f, 3.0f);
                 if ((u16) (sparkId + 2) >= 2U) {
                     Obj *spark = &D_8011F2F0[sparkId];
 
@@ -81,7 +81,7 @@ u32 nextRandom(void);
         if (--data->timer == 0) {
             func_8013E49C(data->id);
             D_8011F2F0[ballId].count = 2;
-            D_8018A448--;
+            hazardSpawnCount--;
         }
         break;
     }

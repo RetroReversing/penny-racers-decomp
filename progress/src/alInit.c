@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 D_800473B0;
+extern s32 alOpenFlag;
 
-void alInit(s32 arg0) {
-    if (D_800473B0 == 0) {
-        D_800473B0 = arg0;
+/* Opens the audio library once: records the open flag and creates the synth on the first call. */ void alInit(s32 openFlag) {
+    if (alOpenFlag == 0) {
+        alOpenFlag = openFlag;
         alSynNew();
     }
 }

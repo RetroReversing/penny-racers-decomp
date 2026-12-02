@@ -1,0 +1,18 @@
+u32 getCursorGridCell();
+extern s8 cursorY;
+inline static int inline_fn(int arg0)
+{
+  return arg0;
+}
+
+/* Returns bit 1 of the current cursor grid cell (right half of the grid), or 0 when cursorY is at the edge (0x17 or more). */ /* Returns bit 1 of the current cursor grid cell, or 0 when the cursor is on the bottom row. */ s32 getCursorCellRightHalf(void)
+{
+  s32 flag;
+  flag = 0;
+  if (cursorY < 0x17)
+  {
+    flag = inline_fn((getCursorGridCell() >> 1) & 1);
+  }
+  return flag & 0xFF;
+}
+

@@ -1,4 +1,4 @@
-s32 func_80129C1C(u8 *, f32, f32, f32, s32, f32, s32);
+s32 sweepObjectAgainstTrackWide(u8 *, f32, f32, f32, s32, f32, s32);
 extern u8 D_8011F2F0[];
 
 /* Per-frame update for the shadow object linked to a ball: follows the ball, probes the ground below it and fades with height. */ void updateBallShadow(s32 shadowIndex)
@@ -12,7 +12,7 @@ extern u8 D_8011F2F0[];
     ballIndex = (u16) (u32) *(f32 *) (shadow + 0x44);
     ball = D_8011F2F0 + ballIndex * 100;
     *(u16 *) (probe + 4) = *(u16 *) (*(u8 **) (ball + 0x60) + 0x20);
-    func_80129C1C(probe, *(f32 *) (ball + 0x18), *(f32 *) (ball + 0x1C), *(f32 *) (ball + 0x20), 0, -240.0f, 0);
+    sweepObjectAgainstTrackWide(probe, *(f32 *) (ball + 0x18), *(f32 *) (ball + 0x1C), *(f32 *) (ball + 0x20), 0, -240.0f, 0);
     *(f32 *) (shadow + 0x18) = *(f32 *) (ball + 0x18) + 0.5f;
     *(f32 *) (shadow + 0x20) = *(f32 *) (ball + 0x20) - 0.5f;
     if (probe[1] != 0) {

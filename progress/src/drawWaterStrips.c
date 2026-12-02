@@ -54,7 +54,7 @@ typedef union { Gwords words; long long force; } Gfx;
 typedef struct { u16 state; u8 pad2[0x62]; } Slot;
 extern Slot noticeStates[];
 typedef struct { u8 pad0[0x20]; u16 course; } Setup;
-extern Setup D_8006FAF0;
+extern Setup stageState;
 extern u16 *D_801680C8[];
 extern u8 *D_801680F0[];
 extern Gfx D_800E1C00[];
@@ -74,16 +74,16 @@ extern u8 waveVertices[];
         noticeStates[objIndex].state = 1;
         break;
     case 1:
-        if (D_8006FAF0.course == 2 || D_8006FAF0.course == 7) {
+        if (stageState.course == 2 || stageState.course == 7) {
             gSPDisplayList((*gfxp)++, D_800E1AE0);
         } else {
             gSPDisplayList((*gfxp)++, D_800E1C00);
         }
         gSPClearGeometryMode((*gfxp)++, 0x2000);
-        gDPLoadTLUT_pal16((*gfxp)++, 0, D_801680C8[D_8006FAF0.course]);
+        gDPLoadTLUT_pal16((*gfxp)++, 0, D_801680C8[stageState.course]);
         gSPVertex((*gfxp)++, waveVertices, 16, 0);
         for (i = 0; i < 7; i++) {
-            gDPLoadTextureTile_4b((*gfxp)++, D_801680F0[D_8006FAF0.course], 2, 224, 32, i * 32, 0, i * 32 + 31, 31, 0, 2, 2, 0, 0, 0, 0);
+            gDPLoadTextureTile_4b((*gfxp)++, D_801680F0[stageState.course], 2, 224, 32, i * 32, 0, i * 32 + 31, 31, 0, 2, 2, 0, 0, 0, 0);
             gSP2Triangles((*gfxp)++, i, i + 8, i + 1, 0, i + 1, i + 8, i + 9, 0);
         }
         break;

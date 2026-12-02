@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s16 objCreate();
 s32 resetSlotStates();
-s32 func_80209AEC();
+s32 resetSavedPoses();
 s32 initRowBoard();
 extern char D_801D5A90[];
 extern char D_801D6670[];
@@ -25,7 +25,7 @@ extern char D_8022026C[];
 
 /* Runs three scene setup routines, then creates the two scene objects and the two overlay objects. */ void createSceneObjects(void) {
     resetSlotStates();
-    func_80209AEC();
+    resetSavedPoses();
     initRowBoard();
     D_8021EFFA = objCreate(0, 0, 3, 0, 0x50, 0xFF, 0, NULL, &D_8021FE04, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     D_8021F00E = objCreate(0, 0, 3, 0, 0x50, 0xFF, 0, NULL, &D_8022026C, 0, 0, 0, 0, 0, 0, 0, 0, 0);

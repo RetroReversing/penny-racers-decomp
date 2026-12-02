@@ -4,7 +4,7 @@ extern void __osPackEepReadData(u8);
 extern s32 __osEepStatus(s32, u16 *);
 extern void __osSiRawStartDma(s32, void *);
 extern s32 osRecvMesg(s32, void *, s32);
-extern u8 D_80092C04;
+extern u8 contNeedsRequest;
 extern u8 osEepPifBuffer[];
 
 /* Reads one 8-byte block from the EEPROM at the given block address into buffer. Returns 0 on success, -1 if the address is out of range, or 8 if the EEPROM is not ready or is absent. */
@@ -40,7 +40,7 @@ u32 osEepromRead(s32 mq, u8 address, u8 *buffer) {
     __osSiRawStartDma(1, osEepPifBuffer);
     osRecvMesg(mq, 0, 1);
     __osSiRawStartDma(0, osEepPifBuffer);
-    D_80092C04 = 4;
+    contNeedsRequest = 4;
     osRecvMesg(mq, 0, 1);
     for (i = 3; i >= 0; i--) cursor++;
     __builtin_memcpy(recvBuf, cursor, 12);

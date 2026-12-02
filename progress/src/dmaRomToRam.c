@@ -8,20 +8,22 @@ typedef struct {
     s32 size;
 } IoMesg;
 
-void dmaRomToRam(s32 arg0, s32 arg1, s32 arg2) {
-    IoMesg mb;
-    u32 queue[6];
-    u32 msg;
+/* Copies size bytes from the cartridge ROM at romAddr into RAM at ramAddr,
+ * waiting until the DMA has finished. */
+void dmaRomToRam(s32 romAddr, s32 ramAddr, s32 size) {
+    IoMesg ioMsg;
+    u32 replyQueue[6];
+    u32 replyMsg;
     s32 handle;
 
     handle = osCartRomInit();
-    osCreateMesgQueue(queue, &msg, 1);
-    func_800338B0(arg1, arg2);
-    mb.pri = 0;
-    mb.retQueue = queue;
-    mb.dramAddr = arg1;
-    mb.devAddr = arg0;
-    mb.size = arg2;
-    osEPiStartDma(handle, (u8 *)&mb, 0);
-    osRecvMesg(queue, &msg, 1);
+    osCreateMesgQueue(replyQueue, &replyMsg, 1);
+    osInvalDCache(ramAddr, size);
+    ioMsg.pri = 0;
+    ioMsg.retQueue = replyQueue;
+    ioMsg.dramAddr = ramAddr;
+    ioMsg.devAddr = romAddr;
+    ioMsg.size = size;
+    osEPiStartDma(handle, (u8 *)&ioMsg, 0);
+    osRecvMesg(replyQueue, &replyMsg, 1);
 }

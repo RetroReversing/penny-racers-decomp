@@ -35,10 +35,10 @@ typedef struct {
   u8 pad74[8];
 } Race;
 u16 raceAllocSlot(void);
-void func_800DF1E0(u16, u16 *);
+void copyPathNodeData(u16, u16 *);
 void liftPushCars(s32, Race *);
 void queueObjEvent(s32, s16);
-void func_8022FE50(s32, s32, s32, s32);
+void spawnRaceCar(s32, s32, s32, s32);
 extern volatile u16 gameState;
 extern s16 D_800DAB30;
 extern s16 D_800DAB32;
@@ -58,7 +58,7 @@ extern u8 D_800DAB54;
 extern Obj D_8011F2F0[];
 extern Race *D_8018A280;
 extern s32 sLiftHit;
-extern Race hitSlots[];
+extern Race hitSlotPool[];
 extern s16 carClassIndex;
 extern Car sCars[];
 extern Car D_8022DD10;
@@ -97,7 +97,7 @@ extern u8 D_80322A4C[];
         D_800DAB4C = 0;
         D_800DAB50 = 0;
         D_800DAB54 = 0;
-        func_8022FE50(6, 6, 6, 1);
+        spawnRaceCar(6, 6, 6, 1);
         switch (carClassIndex)
         {
         case 0:
@@ -121,7 +121,7 @@ extern u8 D_80322A4C[];
           break;
         }
         D_8011F2F0[D_8011F2F0[car->obj].child].model->unk4 = D_80237980;
-        func_800DF1E0(D_8011F2F0[car->obj].child, car->unk210);
+        copyPathNodeData(D_8011F2F0[car->obj].child, car->unk210);
         D_8011F2F0[(u16) (u32) D_8011F2F0[car->obj].unk44].unk4C = 0.4f;
         D_8011F2F0[car->obj + 5].model->unk4 = 0;
         D_8011F2F0[car->obj + 6].model->unk4 = 0;
@@ -133,7 +133,7 @@ extern u8 D_80322A4C[];
         racerObj->scale[0] += racerObj->scale[0];
         racerObj->scale[1] += racerObj->scale[1];
         racerObj->scale[2] += racerObj->scale[2];
-        D_8018A280 = &hitSlots[slot];
+        D_8018A280 = &hitSlotPool[slot];
         D_8018A280->unk70 = 30.0f;
         for (carIndex = 0; carIndex < 7; carIndex++)
         {

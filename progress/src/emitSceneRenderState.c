@@ -1,5 +1,5 @@
 typedef struct { u32 w0, w1; } Cmd;
-extern u8 D_8006FAF0[];
+extern u8 stageState[];
 
 #define PACK(r, g, b, a) ((((r) << 8) & 0xF800) | (((g) << 3) & 0x7C0) | (((b) >> 2) & 0x3E) | ((a) & 1))
 #define EMIT(pkt, a, b) { Cmd *_g = (Cmd *)(pkt); _g->w0 = (a); _g->w1 = (b); }
@@ -10,7 +10,7 @@ void emitSceneRenderState(Cmd **dl)
     u32 fillR, fillG, fillB;
     u32 envR, envG, envB;
 
-    switch (*(u16 *) (D_8006FAF0 + 0x20)) {
+    switch (*(u16 *) (stageState + 0x20)) {
     case 5:
         fillR = 0xA; fillG = 0xA; fillB = 0x32;
         envR = 0xFF; envG = 0xFF; envB = 0xFF;
@@ -34,7 +34,7 @@ void emitSceneRenderState(Cmd **dl)
     EMIT((*dl)++, 0xBA001402, 0x00300000);
     EMIT((*dl)++, 0xF7000000, (PACK(fillR, fillG, fillB, 1) << 16) | PACK(fillR, fillG, fillB, 1));
     EMIT((*dl)++, 0xF64FC3BC, 0);
-    if (*(u16 *) (D_8006FAF0 + 0x20) == 2 || *(u16 *) (D_8006FAF0 + 0x20) == 7) {
+    if (*(u16 *) (stageState + 0x20) == 2 || *(u16 *) (stageState + 0x20) == 7) {
         EMIT((*dl)++, 0xF8000000, (envR << 24) | (envG << 16) | (envB << 8) | 0xFF);
         EMIT((*dl)++, 0xBC000008, 0x0500FC00);
     }

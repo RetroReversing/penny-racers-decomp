@@ -4,8 +4,8 @@ extern u8 D_80189B36[];
 extern u16 D_80189C98;
 extern u8 D_80189C9A[];
 extern u16 D_80189CC6[];
-extern u8 menuRowList;
-extern u8 D_8018A277[];
+extern u8 menuRowLast;
+extern u8 menuRowFlags[];
 s32 getMenuNavMask(s32, s32, u8);
 void playMenuSound(s32);
 
@@ -26,7 +26,7 @@ void playMenuSound(s32);
             }
         }
         if (navFlags & 2) {
-            if (D_80189C9A[0] != menuRowList - 1) {
+            if (D_80189C9A[0] != menuRowLast - 1) {
                 moved = 1;
                 D_80189C9A[0]++;
             }
@@ -65,7 +65,7 @@ void playMenuSound(s32);
     }
     if (navFlags & 0x10) {
         soundId = 0x3E;
-        if (!(D_8018A277[D_80189C9A[0]] & 0x10)) {
+        if (!(menuRowFlags[D_80189C9A[0]] & 0x10)) {
             soundId = 0x3D;
             D_80189B36[0] &= 0xEF;
             *(s16 *)(D_80189C9A - 2) = 0x30;

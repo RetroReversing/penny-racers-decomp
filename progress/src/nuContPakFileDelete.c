@@ -1,10 +1,10 @@
-/* adapted from similar verified C in nuContPakFileNum in PENNY RACERS (matched), with its names changed by decompdecomp */
-extern s32 D_80046D6C;
-extern s32 D_80092BE0;
+/* Deletes a controller Pak file by sending a delete request to the SI manager queue and waiting for its reply, if the Pak library is initialized. */
+extern s32 nuContPakInitialized;
+extern s32 nuSiMesgQueue;
 
-void nuContPakFileDelete(s32 arg0, s32 arg1, s32 arg2)
+void nuContPakFileDelete(s32 fileId, s32 gameId, s32 extId)
 {
-    s32 queue[6];
+    s32 replyQueue[6];
     struct {
         s16 type;
         s16 pad;
@@ -12,18 +12,18 @@ void nuContPakFileDelete(s32 arg0, s32 arg1, s32 arg2)
         s32 a;
         s32 b;
         s32 c;
-    } f;
+    } request;
     s32 pad[2];
-    s32 buf;
+    s32 msg;
 
-    if (D_80046D6C) {
-        osCreateMesgQueue(queue, &buf, 1);
-        f.a = arg0;
-        f.type = 0x2005;
-        f.q = (s32)queue;
-        f.b = arg1;
-        f.c = arg2;
-        osSendMesg(&D_80092BE0, &f, 1);
-        osRecvMesg(queue, NULL, 1);
+    if (nuContPakInitialized) {
+        osCreateMesgQueue(replyQueue, &msg, 1);
+        request.a = fileId;
+        request.type = 0x2005;
+        request.q = (s32)replyQueue;
+        request.b = gameId;
+        request.c = extId;
+        osSendMesg(&nuSiMesgQueue, &request, 1);
+        osRecvMesg(replyQueue, NULL, 1);
     }
 }

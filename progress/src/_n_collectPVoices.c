@@ -16,15 +16,15 @@ M2C_UNK alLink(s32, void *);                 /* extern */
 M2C_UNK alUnlink(s32);                         /* extern */
 extern void *D_80046DF4;
 
-void _n_collectPVoices(void) {
-    s32 var_s0;
+/* Moves every voice on the active list (head at +0x20 of the synth struct in D_80046DF4) back onto the free list at +0x10. */ void _n_collectPVoices(void) {
+    s32 voice;
 
-    var_s0 = M2C_FIELD(D_80046DF4, s32 *, 0x20);
-    if (var_s0 != 0) {
+    voice = M2C_FIELD(D_80046DF4, s32 *, 0x20);
+    if (voice != 0) {
         do {
-            alUnlink(var_s0);
-            alLink(var_s0, D_80046DF4 + 0x10);
-            var_s0 = M2C_FIELD(D_80046DF4, s32 *, 0x20);
-        } while (var_s0 != 0);
+            alUnlink(voice);
+            alLink(voice, D_80046DF4 + 0x10);
+            voice = M2C_FIELD(D_80046DF4, s32 *, 0x20);
+        } while (voice != 0);
     }
 }

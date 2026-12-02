@@ -1,6 +1,6 @@
 extern u8 D_8011F2F4[];
 extern u16 creditsCursor;
-extern u8 D_8006FAF0[];
+extern u8 stageState[];
 s32 initModelTransforms();
 s32 initObjList();
 void initRowTable(s32 arg0);
@@ -28,5 +28,5 @@ void drawCreditsScreen();
     objCreate(0, 0, 3, 0, 2, 0xFF, 0, 0, appendRowBoardDisplayList, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 4, 0xFF, 0, 0, appendViewCameraDL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 200, 0, 0, updateCreditsMenu, drawCreditsScreen, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    *(u16 *)(D_8006FAF0 + 0x20) = 1;
+    *(u16 *)(stageState + 0x20) = 1;
 }

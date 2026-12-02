@@ -1,23 +1,24 @@
-/* Partial candidate from function #273520 in project #72; rechecked locally. */
-s32 __osContDataCrc(u8 *p)
+/* Computes the controller-pak CRC-8 (polynomial 0x85) over 32 data bytes; the final pass (byteIndex 32) shifts out the remaining bits. */
+s32 __osContDataCrc(u8 *data)
 {
-  u8 ret = 0;
-  s32 i, j;
-  u8 mask;
-  for (i = 0; i < 33; i++)
-  {
-    for (j = 7; j >= 0; j--)
-    {
-      mask = (ret & 0x80) ? 0x85 : 0;
-      ret <<= 1;
-      if (i != 32)
-      {
-        ret |= (*p >> j) & 1;
-      }
-      ret ^= mask;
-    }
-    p++;
-  }
-  return ret & 0xFF;
-}
+    u8 crc = 0;
+    s32 byteIndex;
+    s32 bitIndex;
+    u8 poly;
 
+    for (byteIndex = 0; byteIndex < 33; byteIndex++)
+    {
+        for (bitIndex = 7; bitIndex >= 0; bitIndex--)
+        {
+            poly = (crc & 0x80) ? 0x85 : 0;
+            crc <<= 1;
+            if (byteIndex != 32)
+            {
+                crc |= (*data >> bitIndex) & 1;
+            }
+            crc ^= poly;
+        }
+        data++;
+    }
+    return crc & 0xFF;
+}

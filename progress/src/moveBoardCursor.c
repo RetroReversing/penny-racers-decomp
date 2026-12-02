@@ -3,21 +3,21 @@ unsigned long getCursorDirection(s32);
 extern s8 cursorY;
 extern s8 cursorX;
 
-void moveBoardCursor(s32 arg0)
+/* Moves the board cursor one cell in the pressed direction (0 up, 1 left, 2 down, 3 right) within the 24x24 board and plays the cursor sound. */ void moveBoardCursor(s32 buttons)
 {
-    s32 cmd;
+    s32 direction;
 
-    cmd = getCursorDirection(arg0 & 0xFFFF);
-    if ((u8)cmd == 0 && cursorY > 0) {
+    direction = getCursorDirection(buttons & 0xFFFF);
+    if ((u8)direction == 0 && cursorY > 0) {
         cursorY = cursorY - 1;
         playMenuSound(0x3B);
-    } else if ((u8)cmd == 2 && cursorY < 0x17) {
+    } else if ((u8)direction == 2 && cursorY < 0x17) {
         cursorY = cursorY + 1;
         playMenuSound(0x3B);
-    } else if ((u8)cmd == 1 && cursorX > 0) {
+    } else if ((u8)direction == 1 && cursorX > 0) {
         cursorX = cursorX - 1;
         playMenuSound(0x3B);
-    } else if ((u8)cmd == 3 && cursorX < 0x17) {
+    } else if ((u8)direction == 3 && cursorX < 0x17) {
         cursorX = cursorX + 1;
         playMenuSound(0x3B);
     }

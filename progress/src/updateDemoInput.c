@@ -9,10 +9,10 @@ extern u16 D_80189948;
 extern u8 D_80189CC0[];
 extern u8 D_80189B36[];
 extern u16 D_80189C98;
-extern u16 D_80190CAC;
+extern u16 menuSlotCount;
 u32 nextRandom(void);
-void func_80148688(s32, s32);
-s32 func_8014BAC0(void);
+void cycleMenuOption(s32, s32);
+s32 getMenuNavMaskAllRows(void);
 void playMenuSound(s32);
 
 /* Advances the scripted demo input for player playerId: walks the demo step table, holds buttons for timed steps, and starts the race when the start button is pressed. */ void updateDemoInput(u16 playerId) {
@@ -47,7 +47,7 @@ void playMenuSound(s32);
             if (!(demo->count & demo->mask)) {
                 buttons = demo->flags | buttons;
             }
-            func_80148688(buttons, D_80190CB0);
+            cycleMenuOption(buttons, D_80190CB0);
             if (D_80183BD4 == D_80189948) {
                 demo->step++;
             }
@@ -113,16 +113,16 @@ void playMenuSound(s32);
             demo->timer--;
             buttons = demo->flags | buttons;
         }
-        func_80148688(buttons, D_80190CB0);
+        cycleMenuOption(buttons, D_80190CB0);
         if (demo->timer == 0) {
             demo->step++;
             player->mode = 1;
         }
         break;
     }
-    if (func_8014BAC0() & 0x10) {
+    if (getMenuNavMaskAllRows() & 0x10) {
         for (i = 0; i < 0x96; i++) {
-            func_80148688(2, D_80190CB0);
+            cycleMenuOption(2, D_80190CB0);
             if (D_80183BD4 == D_80189948) {
                 buttons = 0x10;
                 break;
@@ -135,7 +135,7 @@ void playMenuSound(s32);
     if ((buttons & 0x10) && !(D_80183BD4 & 0x1000)) {
         playMenuSound(0x3D);
         D_80189B36[0] &= 0xEF;
-        D_80189C98 = D_80190CAC;
+        D_80189C98 = menuSlotCount;
     }
     demo->count++;
 }

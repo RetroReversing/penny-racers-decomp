@@ -1,4 +1,4 @@
-u8 func_8014BA14(u16);
+u8 getNoticeKind(u16);
 void func_801D65BC(s32);
 typedef struct
 {
@@ -12,7 +12,7 @@ typedef struct
 extern Rec8014B890 D_8011F2F0[];
 extern u16 D_80189C9E;
 extern u16 D_80189CAA;
-extern u8 D_8018BC35[];
+extern u8 rowSkipTable[];
 extern s16 D_80190CB2;
 
 /* Steps notice slot slotIndex through its state machine: picks a notice kind once a slot is free (0 = wait, 0x11 = counting down, 0xF0 = done), then plays the matching cue and sets the slot's display mode. */
@@ -27,12 +27,12 @@ extern s16 D_80190CB2;
     case 0:
       for (freeIndex = 0; freeIndex < 6; freeIndex++)
       {
-        if (D_8018BC35[freeIndex] == 0)
+        if (rowSkipTable[freeIndex] == 0)
           break;
       }
       if (freeIndex < 3)
       {
-        slot->kind = func_8014BA14(D_80189C9E);
+        slot->kind = getNoticeKind(D_80189C9E);
         if (slot->kind == 0)
           func_801D65BC(0x12);
         if (slot->kind == 1)
@@ -41,7 +41,7 @@ extern s16 D_80190CB2;
       }
       else
       {
-        slot->kind = func_8014BA14(D_80189CAA);
+        slot->kind = getNoticeKind(D_80189CAA);
         if (slot->kind < 2)
           func_801D65BC(0x13);
         *timer = 0xC8;

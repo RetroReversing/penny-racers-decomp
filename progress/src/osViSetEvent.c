@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,16 +11,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __osDisableInt();                                /* extern */
-M2C_UNK func_8003EAE0(s32);                         /* extern */
-extern void *D_800481F4;
+typedef struct OSViNextLayout { u8 pad00[2]; s16 retraceCount; u8 pad04[0xC]; s32 msgQueue; s32 msg; } OSViNextLayout;
+s32 __osDisableInt();
+M2C_UNK osRestoreIntMask(s32);
+extern void *viNext;
 
-void osViSetEvent(s32 arg0, s32 arg1, s16 arg2) {
-    s32 temp_a0;
+/* Stores the message queue, message and retrace count for the next VI retrace event. */
+void osViSetEvent(s32 msgQueue, s32 msg, s16 retraceCount) {
+    s32 savedIntMask;
 
-    temp_a0 = __osDisableInt();
-    M2C_FIELD(D_800481F4, s32 *, 0x10) = arg0;
-    M2C_FIELD(D_800481F4, s32 *, 0x14) = arg1;
-    M2C_FIELD(D_800481F4, s16 *, 2) = arg2;
-    func_8003EAE0(temp_a0);
+    savedIntMask = __osDisableInt();
+    ((OSViNextLayout *)viNext)->msgQueue = msgQueue;
+    ((OSViNextLayout *)viNext)->msg = msg;
+    ((OSViNextLayout *)viNext)->retraceCount = retraceCount;
+    osRestoreIntMask(savedIntMask);
 }

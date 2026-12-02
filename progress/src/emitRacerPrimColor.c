@@ -2,17 +2,17 @@ extern u8 racerTimerFlags[];
 extern u8 sPathNodes[];
 extern u8 D_8011F350[];
 
-void emitRacerPrimColor(u32 **arg0, s32 arg1) {
-    s32 off;
-    u32 *buf;
-    u8 *src;
+/* Writes a G_SETPRIMCOLOR display-list command (0xFA) for an object when its timer flag is set and its path node is active. */ void emitRacerPrimColor(u32 **dlPtr, s32 objId) {
+    s32 offset;
+    u32 *dl;
+    u8 *obj;
 
-    off = (arg1 & 0xFFFF) * 100;
-    if (racerTimerFlags[off] != 0 && *(u8 *)*(void **)(sPathNodes + off) != 0) {
-        src = *(u8 **)(D_8011F350 + off);
-        buf = *arg0;
-        *arg0 = buf + 2;
-        buf[0] = 0xFA000000;
-        buf[1] = (src[0x17] << 24) | (src[0x18] << 16) | (src[0x19] << 8) | racerTimerFlags[off];
+    offset = (objId & 0xFFFF) * 100;
+    if (racerTimerFlags[offset] != 0 && *(u8 *)*(void **)(sPathNodes + offset) != 0) {
+        obj = *(u8 **)(D_8011F350 + offset);
+        dl = *dlPtr;
+        *dlPtr = dl + 2;
+        dl[0] = 0xFA000000;
+        dl[1] = (obj[0x17] << 24) | (obj[0x18] << 16) | (obj[0x19] << 8) | racerTimerFlags[offset];
     }
 }

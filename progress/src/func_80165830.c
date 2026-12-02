@@ -2,7 +2,7 @@ typedef struct { u8 pad0[2]; u16 unk2_; u8 pad4[0x14]; f32 x, y, z; u8 pad24[0x3
 typedef struct { u8 pad0[2]; u16 obj; u8 pad4[0x55A]; s16 ammo; u16 flags; u8 pad562[0x336]; s32 state; u8 pad89C[0x34]; u8 unk8D0; } Car;
 typedef struct { u16 unk0; u8 pad2[2]; Car *car; f32 unk8; f32 unkC; u8 pad10[4]; u16 unk14; u8 pad16[0x66]; } Row;
 extern Cam D_8011F2F0[];
-extern Row hitSlots[];
+extern Row hitSlotPool[];
 extern u8 D_802399EC[], D_80239A20[], D_80239A54[];
 extern void updateCarOutroSpin(void), updateCarIntroSpin(void), updateExhaustPuff(void), updateDustPuff(void), updateRacerIntro(void);
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, s32, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -30,13 +30,13 @@ void func_80165830(Car *car, u16 kind) {
                 func_8013E49C(id);
                 return;
             }
-            hitSlots[id].unk8 = 10.0f;
-            hitSlots[id].unkC = 270.0f;
-            hitSlots[id].unk0 = car->obj;
-            hitSlots[id].car = car;
-            hitSlots[id].unk14 = 0xFF;
+            hitSlotPool[id].unk8 = 10.0f;
+            hitSlotPool[id].unkC = 270.0f;
+            hitSlotPool[id].unk0 = car->obj;
+            hitSlotPool[id].car = car;
+            hitSlotPool[id].unk14 = 0xFF;
             car->unk8D0 = 0xF0;
-            D_8011F2F0[h].ctl = &hitSlots[id];
+            D_8011F2F0[h].ctl = &hitSlotPool[id];
             rec = &D_8011F2F0[car->obj];
             if (car->ammo > 0) {
                 car->ammo--;

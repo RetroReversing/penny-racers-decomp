@@ -3452,7 +3452,7 @@ extern void __osSetCount(u32);
 extern u32  __osGetSR(void);
 extern void __osSetSR(u32);
 extern u32  func_8003EAC0(void);
-extern void func_8003EAE0(u32);
+extern void osRestoreIntMask(u32);
 extern u32  __osGetWatchLo(void);
 extern void __osSetWatchLo(u32);
 
@@ -4037,17 +4037,17 @@ extern struct __osThreadTail
 extern void func_8003E734(OSThread **);
 extern void __osDequeueThread(OSThread **, OSThread *);
 extern void __osEnqueueThread(OSThread **, OSThread *);
-extern OSThread *func_8003E884(OSThread **);
+extern OSThread *__osPopThread(OSThread **);
 extern void __osDispatchThread(void);
 extern void __osCleanupThread(void);
 
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osTimerInterrupt(void);
-extern u32 __osProbeTLB(void *);
+extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
-extern OSThread *D_800470E0;
+extern OSThread *__osRunningThread;
 extern OSThread *__osActiveQueue;
 extern OSThread *__osFaultedThread;
 extern OSThread *__osRunQueue;
@@ -4078,7 +4078,7 @@ extern int __osDpDeviceBusy(void);
 
 
 
-s32 osRecvMesg(OSMesgQueue* mq, OSMesg* msg, s32 flags) {
+/* Takes the next message from a queue, waiting for one when flags is set, and wakes a blocked sender. */ s32 osRecvMesg(OSMesgQueue* mq, OSMesg* msg, s32 flags) {
     register u32 saveMask;
 
 
@@ -4087,10 +4087,10 @@ s32 osRecvMesg(OSMesgQueue* mq, OSMesg* msg, s32 flags) {
 
     while ((((  mq  )->validCount)  == 0) ) {
         if (flags == 0 ) {
-            func_8003EAE0(saveMask);
+            osRestoreIntMask(saveMask);
             return -1;
         } else {
-            D_800470E0->state = (1 << 3) ;
+            __osRunningThread->state = (1 << 3) ;
             func_8003E734(&mq->mtqueue);
         }
     }
@@ -4103,9 +4103,9 @@ s32 osRecvMesg(OSMesgQueue* mq, OSMesg* msg, s32 flags) {
     mq->validCount--;
 
     if (mq->fullqueue->next != 0 ) {
-        osStartThread(func_8003E884(&mq->fullqueue));
+        osStartThread(__osPopThread(&mq->fullqueue));
     }
 
-    func_8003EAE0(saveMask);
+    osRestoreIntMask(saveMask);
     return 0;
 }

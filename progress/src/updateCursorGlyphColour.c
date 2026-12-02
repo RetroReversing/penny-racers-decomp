@@ -1,5 +1,5 @@
 extern u8 *trackInfo;
-extern u8 D_801CA130;
+extern u8 selectedPointIdx;
 extern s8 cursorX;
 extern u8 glyphCode[];
 extern u8 glyphLine[];
@@ -13,15 +13,15 @@ extern u8 sPrimColorG[];
   inList = 0;
   if (trackInfo[0] == 3)
   {
-    glyph = glyphCode[D_801CA130 * 5];
+    glyph = glyphCode[selectedPointIdx * 5];
   }
   else
   {
- do { glyph = glyphCode[D_801CA130 * 5] - 0x2E; } while (0);
+ do { glyph = glyphCode[selectedPointIdx * 5] - 0x2E; } while (0);
   }
   if (cursorX < 0x17)
   {
-    if (D_801CA130 != trackInfo[2])
+    if (selectedPointIdx != trackInfo[2])
     {
       objSlot = objIdx & 0xFFFF;
       if (((u8) (glyph - 0x16)) < 0x14)
@@ -30,7 +30,7 @@ s32 __repair_branch_var_v1_0;
 
         s32 off_1;
         off_1 = objSlot * 100;
-        __repair_branch_var_v1_0 = 0x3C; __repair_branch_var_v1_0 += glyphLine[D_801CA130 * 5];
+        __repair_branch_var_v1_0 = 0x3C; __repair_branch_var_v1_0 += glyphLine[selectedPointIdx * 5];
         *((f32 *) (sPrimColorG + off_1)) = ((f32) __repair_branch_var_v1_0) * 0.5f;
       }
       else
@@ -39,7 +39,7 @@ s32 __repair_branch_var_v1_1;
 
         s32 off_2;
         off_2 = objSlot * 100;
-        __repair_branch_var_v1_1 = glyphLine[D_801CA130 * 5];
+        __repair_branch_var_v1_1 = glyphLine[selectedPointIdx * 5];
         *((f32 *) (sPrimColorG + off_2)) = ((f32) __repair_branch_var_v1_1) * 0.5f;
       }
     }

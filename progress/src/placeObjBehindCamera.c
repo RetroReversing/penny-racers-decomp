@@ -3,8 +3,8 @@ f32 __sinf(f32);
 extern u8 sRowBoard[];
 extern f32 sCameraYaw;
 typedef struct { f32 x, y, z, ox, oy, oz, a, b, c; } Rec;
-extern Rec D_80221080[];
-#define R(o) (*(Rec *)((u8 *)D_80221080 + (o)))
+extern Rec savedPoses[];
+#define R(o) (*(Rec *)((u8 *)savedPoses + (o)))
 
 /* Places the record at the row-board index ahead of the camera, using camera yaw and a fixed 40 degree tilt. */ void placeObjBehindCamera(void)
 {

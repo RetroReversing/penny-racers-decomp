@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 __osDisableInt();                                /* extern */
-M2C_UNK func_8003EAE0(s32);                         /* extern */
-extern void *D_800481F4;
+M2C_UNK osRestoreIntMask(s32);                         /* extern */
+extern void *viNext;
 
-void osViSetYScale(f32 arg0) {
-    s32 temp_v0;
+/* Sets the vertical scale on the next VI context (f32 at +0x24) and enables the scale flag bit in its control word, with interrupts disabled. */ void osViSetYScale(f32 yScale) {
+    s32 savedIntMask;
 
-    temp_v0 = __osDisableInt();
-    M2C_FIELD(D_800481F4, f32 *, 0x24) = arg0;
-    M2C_FIELD(D_800481F4, u16 *, 0) = (u16) (M2C_FIELD(D_800481F4, u16 *, 0) | 4);
-    func_8003EAE0(temp_v0);
+    savedIntMask = __osDisableInt();
+    M2C_FIELD(viNext, f32 *, 0x24) = yScale;
+    M2C_FIELD(viNext, u16 *, 0) = (u16) (M2C_FIELD(viNext, u16 *, 0) | 4);
+    osRestoreIntMask(savedIntMask);
 }

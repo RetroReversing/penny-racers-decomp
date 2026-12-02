@@ -16,7 +16,7 @@ M2C_UNK gfxSetup2DState();                            /* extern */
 M2C_UNK gfxSetPrimAlpha(s32, M2C_UNK);                /* extern */
 M2C_UNK drawText(s32, M2C_UNK, s32, M2C_UNK, M2C_UNK *, M2C_UNK *); /* extern */
 M2C_UNK drawNumber(s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32, s32); /* extern */
-extern M2C_UNK D_8006FAF0;
+extern M2C_UNK stageState;
 extern M2C_UNK fontPalette;
 extern s32 creditsFrame;
 extern M2C_UNK strStageNo;
@@ -40,7 +40,7 @@ extern u16 creditsCursor;
     gfxSetup2DState();
     gfxSetPrimAlpha(gfxp, 0xFF);
     drawText(gfxp, 0x78, 0x46, 8, &fontPalette, &strStageNo);
-    drawNumber(gfxp, 0xC8, 0x46, 8, &fontPalette, 1, (s32) M2C_FIELD(&D_8006FAF0, s16 *, 0x20));
+    drawNumber(gfxp, 0xC8, 0x46, 8, &fontPalette, 1, (s32) M2C_FIELD(&stageState, s16 *, 0x20));
     drawText(gfxp, 0x70, 0x50, 8, &fontPalette, &strDivider);
     drawText(gfxp, 0x70, 0xC8, 8, &fontPalette, &strDivider);
     drawText(gfxp, 0x18, 0x10, 8, &fontPalette, &strVersion);

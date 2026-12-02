@@ -1,9 +1,9 @@
 /* adapted from similar verified C in osPfsIsPlug in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef struct { u16 type; u8 status; u8 errno; } CS;
-extern u8 D_8006FE78;
+extern u8 osMaxControllers;
 extern char D_800D555E[];
 s32 __osPfsRequestData(s32);
-void func_80041100();
+void osPfsGetInitData();
 void __osSiGetAccess();
 void __osSiRelAccess();
 s32 __osSiRawStartDma();
@@ -26,14 +26,14 @@ s32 osRecvMesg(s32, s32 *, s32);
         osRecvMesg(msgQueue, &dummy, 1);
         ret = __osSiRawStartDma(0, pifRam);
         osRecvMesg(msgQueue, &dummy, 1);
-        func_80041100(&bitPattern, padInfo);
-        for (channel = 0; channel < D_8006FE78; channel++) {
+        osPfsGetInitData(&bitPattern, padInfo);
+        for (channel = 0; channel < osMaxControllers; channel++) {
             if (!(padInfo[channel].status & 4)) { retries--; break; }
         }
-        if (channel != D_8006FE78) continue;
+        if (channel != osMaxControllers) continue;
         retries = 0;
     } while (retries > 0);
-    for (channel = 0; channel < D_8006FE78; channel++) {
+    for (channel = 0; channel < osMaxControllers; channel++) {
         if (padInfo[channel].errno == 0 && (padInfo[channel].status & 1)) connected |= 1 << channel;
     }
     __osSiRelAccess();

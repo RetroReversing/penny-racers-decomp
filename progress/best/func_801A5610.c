@@ -1,5 +1,5 @@
 extern signed char blockPos;
-extern signed char D_801C6BB1;
+extern signed char blockPosY;
 extern signed char finishPos;
 extern signed char D_801C7063;
 s32 rewriteGlyphCellIfLine();
@@ -10,8 +10,8 @@ s32 updateGlyphCell();
 s32 updateGlyphCellFromB();
 s32 tryReplaceGlyph();
 s32 tryReplaceGlyphAlt();
-s32 func_801BB1F0();
-s32 func_801BFA1C();
+s32 spawnTrackPointProps();
+s32 spawnTrackPointObjects();
 s32 findGlyphIndex();
 extern char D_8011F2FD[];
 extern char sPrimColorG[];
@@ -22,29 +22,29 @@ extern char D_801C5EC0[];
 extern char glyphTableB[];
 extern char glyphTableC[];
 extern u16 D_801C6BB4;
-extern u16 D_801C6BB6;
-extern u8 D_801C6BB8;
-extern char D_801C6BE0[];
+extern u16 finishMarkerObjId;
+extern u8 neighbourAIdx;
+extern char trackCellObjIds[];
 extern u16 D_801C7066[];
-extern u16 D_801C7078;
-extern u8 D_801C707A;
+extern u16 cursorCellIndex;
+extern u8 neighbourBIdx;
 extern char glyphLine[];
 extern char D_801C7082[];
 extern char D_801C7083[];
 extern unsigned char glyphCode[];
 extern u16 placedBlockObj;
-extern s8 D_801C746C;
+extern s8 finishPointIdx;
 extern char trackPointLinks[];
 extern void * volatile trackInfo;
-extern u8 hudGlyph;
-extern s8 D_801C7AB5;
+extern u8 cursorGlyph;
+extern s8 moveCooldown;
 extern u8 trackPointEntryCount;
-extern s8 D_801C7AB7;
-extern u8 D_801C7AB9;
+extern s8 blockPointIdx;
+extern u8 secondNeighbourAIdx;
 extern char trackPointIndexByCell[];
 extern char D_801C7D34[];
-extern u8 D_801CA130;
-extern u8 D_801CA13D;
+extern u8 selectedPointIdx;
+extern u8 secondNeighbourBIdx;
 extern char D_8031445C[];
 s32 func_801A5610(void)
 {
@@ -376,52 +376,52 @@ s32 func_801A5610(void)
   var_s5 = 0;
   do
   {
-    temp_s1 = findGlyphIndex(D_801C6BB8);
+    temp_s1 = findGlyphIndex(neighbourAIdx);
   }
   while (0);
   do
   {
-    temp_s3 = findGlyphIndex(D_801C707A);
+    temp_s3 = findGlyphIndex(neighbourBIdx);
   }
   while (0);
   if ((*(u8 *)trackInfo) == 3)
   {
-    var_a2 = *(glyphCode + (D_801CA130 * 5));
-    var_a1 = *(glyphCode + (D_801C6BB8 * 5));
-    var_s2 = *(glyphCode + (D_801C707A * 5));
+    var_a2 = *(glyphCode + (selectedPointIdx * 5));
+    var_a1 = *(glyphCode + (neighbourAIdx * 5));
+    var_s2 = *(glyphCode + (neighbourBIdx * 5));
   }
   else
   {
-    var_a2 = (*(glyphCode + (D_801CA130 * 5))) - 0x2E;
-    var_a1 = (*(glyphCode + (D_801C6BB8 * 5))) - 0x2E;
-    var_s2 = (*(glyphCode + (D_801C707A * 5))) - 0x2E;
+    var_a2 = (*(glyphCode + (selectedPointIdx * 5))) - 0x2E;
+    var_a1 = (*(glyphCode + (neighbourAIdx * 5))) - 0x2E;
+    var_s2 = (*(glyphCode + (neighbourBIdx * 5))) - 0x2E;
   }
-  if ((*(glyphLine + (D_801CA130 * 5))) == 0)
+  if ((*(glyphLine + (selectedPointIdx * 5))) == 0)
   {
-    if (D_801C7AB5 > 0)
+    if (moveCooldown > 0)
     {
       if (((u32) (var_a2 & 0xFF)) < 5U)
       {
-        if (rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLine(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = rewriteGlyphCellIfLineOffset(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = rewriteGlyphCellIfLineOffset(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 5) & 0xFF)) < 5U)
       {
-        var_v0_3 = updateGlyphCell(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
+        var_v0_3 = updateGlyphCell(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF;
         goto block_11;
       }
       if (((u32) ((var_a2 - 0xA) & 0xFF)) < 3U)
       {
-        var_v0_3 = rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
+        var_v0_3 = rewriteGlyphCellIfLine(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF;
         goto block_11;
       }
       if (((u32) ((var_a2 - 0xD) & 0xFF)) < 3U)
       {
-        var_v0_3 = rewriteGlyphCellIfLineOffset(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF;
+        var_v0_3 = rewriteGlyphCellIfLineOffset(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF;
         block_11:
         if (var_v0_3 != 0)
         {
@@ -432,29 +432,29 @@ s32 func_801A5610(void)
       }
       if (((u32) ((var_a2 - 0x10) & 0xFF)) < 3U)
       {
-        if (rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLine(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = updateGlyphCell(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = updateGlyphCell(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x13) & 0xFF)) < 3U)
       {
-        if (rewriteGlyphCellIfLineOffset(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLineOffset(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = updateGlyphCell(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = updateGlyphCell(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x16) & 0xFF)) < 5U)
       {
         if (((u32) (var_a1 & 0xFF)) < 5U)
         {
-          if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0 = D_801C6BB8 * 5;
+            temp_a0 = neighbourAIdx * 5;
             if ((*(glyphLine + temp_a0)) == 0x3C)
             {
               *(glyphCode + temp_a0) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
@@ -465,32 +465,32 @@ s32 func_801A5610(void)
         else
           if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
         {
-          if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_2 = D_801C6BB8 * 5;
+            temp_a0_2 = neighbourAIdx * 5;
             if ((*(glyphLine + temp_a0_2)) == 0x3C)
             {
               *(glyphLine + temp_a0_2) = 0x78;
-              var_v0_4 = D_801C6BB8 * 5;
+              var_v0_4 = neighbourAIdx * 5;
               var_v1 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
               goto block_42;
             }
           }
         }
         else
-          if (((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5)))))
+          if (((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5)))))
         {
-          if (D_801C7AB7 == D_801C7AB9)
+          if (blockPointIdx == secondNeighbourAIdx)
           {
             var_s5 = 1;
           }
-          if (D_801C746C == D_801C7AB9)
+          if (finishPointIdx == secondNeighbourAIdx)
           {
             var_s4 = 1;
           }
-          var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
-          *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-          var_v0_4 = D_801C6BB8 * 5;
+          var_s6 = rewriteGlyphCellIfLine(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2) & 0xFF);
+          *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+          var_v0_4 = neighbourAIdx * 5;
           var_v1 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
           block_42:
           *(glyphCode + var_v0_4) = var_v1;
@@ -500,31 +500,31 @@ s32 func_801A5610(void)
 
           if ((*(u8 *)trackInfo) == 4)
           {
-            temp_v1 = D_801C6BB8 * 5;
+            temp_v1 = neighbourAIdx * 5;
             *(glyphCode + temp_v1) = (*(glyphCode + temp_v1)) + 0x2E;
           }
         }
-        var_v0_2 = rewriteGlyphCellIfLineOffset(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = rewriteGlyphCellIfLineOffset(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x1B) & 0xFF)) < 5U)
       {
-        if (rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+        if (rewriteGlyphCellIfLine(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF)
         {
           var_s0 = 1;
         }
         if (((u32) (var_s2 & 0xFF)) < 5U)
         {
-          if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_3 = D_801C707A * 5;
+            temp_a0_3 = neighbourBIdx * 5;
             if ((*(glyphLine + temp_a0_3)) == 0x3C)
             {
               *(glyphCode + temp_a0_3) = *(D_801C5EB8 + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_2 = D_801C707A * 5;
+                temp_v1_2 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_2) = (*(glyphCode + temp_v1_2)) + 0x2E;
               }
             }
@@ -533,39 +533,39 @@ s32 func_801A5610(void)
         else
           if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
         {
-          if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+          if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0x3C;
-            *(glyphCode + (D_801C707A * 5)) = *(D_801C5EB8 + (temp_s3 & 0xFF));
+            var_s7 = rewriteGlyphCellIfLineOffset(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+            *(glyphCode + (neighbourBIdx * 5)) = *(D_801C5EB8 + (temp_s3 & 0xFF));
             var_s0 |= 2;
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_3 = D_801C707A * 5;
+              temp_v1_3 = neighbourBIdx * 5;
               *(glyphCode + temp_v1_3) = (*(glyphCode + temp_v1_3)) + 0x2E;
             }
           }
         }
         else
-          if ((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+          if ((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
         {
-          temp_a0_4 = D_801C707A * 5;
+          temp_a0_4 = neighbourBIdx * 5;
           if ((*(glyphLine + temp_a0_4)) == 0x3C)
           {
             *(glyphLine + temp_a0_4) = 0x78;
-            *(glyphCode + (D_801C707A * 5)) = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
+            *(glyphCode + (neighbourBIdx * 5)) = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
             var_s0 |= 2;
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_4 = D_801C707A * 5;
+              temp_v1_4 = neighbourBIdx * 5;
               *(glyphCode + temp_v1_4) = (*(glyphCode + temp_v1_4)) + 0x2E;
             }
           }
@@ -577,9 +577,9 @@ s32 func_801A5610(void)
         {
           if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_5 = D_801C6BB8 * 5;
+              temp_a0_5 = neighbourAIdx * 5;
               if ((*(glyphLine + temp_a0_5)) == 0x3C)
               {
                 *(glyphCode + temp_a0_5) = *(glyphTableC + (temp_s1 & 0xFF));
@@ -590,32 +590,32 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_6 = D_801C6BB8 * 5;
+              temp_a0_6 = neighbourAIdx * 5;
               if ((*(glyphLine + temp_a0_6)) == 0x3C)
               {
                 *(glyphLine + temp_a0_6) = 0x78;
-                var_v0_5 = D_801C6BB8 * 5;
+                var_v0_5 = neighbourAIdx * 5;
                 var_v1_2 = *(glyphTableA + (temp_s1 & 0xFF));
                 goto block_85;
               }
             }
           }
           else
-            if (((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5)))))
+            if (((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5)))))
           {
-            if (D_801C7AB7 == D_801C7AB9)
+            if (blockPointIdx == secondNeighbourAIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801C7AB9)
+            if (finishPointIdx == secondNeighbourAIdx)
             {
               var_s4 = 1;
             }
-            var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
-            *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-            var_v0_5 = D_801C6BB8 * 5;
+            var_s6 = updateGlyphCell(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2) & 0xFF);
+            *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+            var_v0_5 = neighbourAIdx * 5;
             var_v1_2 = *(glyphTableC + (temp_s1 & 0xFF));
             block_85:
             *(glyphCode + var_v0_5) = var_v1_2;
@@ -625,33 +625,33 @@ s32 func_801A5610(void)
 
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_5 = D_801C6BB8 * 5;
+              temp_v1_5 = neighbourAIdx * 5;
               *(glyphCode + temp_v1_5) = (*(glyphCode + temp_v1_5)) + 0x2E;
             }
           }
           block_88:
-          var_v0_2 = updateGlyphCellFromB(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+          var_v0_2 = updateGlyphCellFromB(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
 
           goto block_1016;
         }
         if (((u32) ((var_a2 - 0x25) & 0xFF)) < 5U)
         {
-          if (updateGlyphCell(D_801CA130, D_801C6BB8, temp_s1 & 0xFF) & 0xFF)
+          if (updateGlyphCell(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF) & 0xFF)
           {
             var_s0 = 1;
           }
           if (((u32) ((var_s2 - 5) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_7 = D_801C707A * 5;
+              temp_a0_7 = neighbourBIdx * 5;
               if ((*(glyphLine + temp_a0_7)) == 0x3C)
               {
                 *(glyphCode + temp_a0_7) = *(glyphTableB + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_6 = D_801C707A * 5;
+                  temp_v1_6 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_6) = (*(glyphCode + temp_v1_6)) + 0x2E;
                 }
               }
@@ -660,43 +660,43 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
             {
-              if (D_801C7AB7 == D_801CA13D)
+              if (blockPointIdx == secondNeighbourBIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801CA13D)
+              if (finishPointIdx == secondNeighbourBIdx)
               {
                 var_s4 = 1;
               }
               do
               {
-                var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
+                var_s7 = updateGlyphCellFromB(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
               }
               while (0);
-              *(glyphLine + (D_801C707A * 5)) = 0x3C;
-              *(glyphCode + (D_801C707A * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
+              *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+              *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_7 = D_801C707A * 5;
+                temp_v1_7 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_7) = (*(glyphCode + temp_v1_7)) + 0x2E;
               }
             }
           }
           else
-            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
           {
-            temp_a0_8 = D_801C707A * 5;
+            temp_a0_8 = neighbourBIdx * 5;
             if ((*(glyphLine + temp_a0_8)) == 0x3C)
             {
               *(glyphLine + temp_a0_8) = 0x78;
-              *(glyphCode + (D_801C707A * 5)) = *(glyphTableA + (temp_s3 & 0xFF));
+              *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableA + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_8 = D_801C707A * 5;
+                temp_v1_8 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_8) = (*(glyphCode + temp_v1_8)) + 0x2E;
               }
             }
@@ -706,16 +706,16 @@ s32 func_801A5610(void)
         {
           switch ((s8) var_a2)
           {
-            updateGlyphCellFromB(D_801CA130, D_801C707A, temp_s3 & 0xFF);
+            updateGlyphCellFromB(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF);
             var_s0 = 2;
             break;
-            updateGlyphCell(D_801CA130, D_801C6BB8, temp_s1 & 0xFF);
+            updateGlyphCell(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF);
             var_s0 = 1;
             break;
-            rewriteGlyphCellIfLineOffset(D_801CA130, D_801C707A, temp_s3 & 0xFF);
+            rewriteGlyphCellIfLineOffset(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF);
             var_s0 = 2;
             break;
-            rewriteGlyphCellIfLine(D_801CA130, D_801C6BB8, temp_s1 & 0xFF);
+            rewriteGlyphCellIfLine(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF);
             var_s0 = 1;
             break;
           }
@@ -724,19 +724,19 @@ s32 func_801A5610(void)
       }
       goto block_1022;
     }
-    if (D_801C7AB5 < 0)
+    if (moveCooldown < 0)
     {
       if (((u32) ((var_a2 - 0x16) & 0xFF)) < 5U)
       {
         if (((u32) (var_a1 & 0xFF)) < 5U)
         {
-          if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_9 = D_801C6BB8 * 5;
+            temp_a0_9 = neighbourAIdx * 5;
             if ((*(glyphLine + temp_a0_9)) == 0x3C)
             {
               *(glyphLine + temp_a0_9) = 0;
-              *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+              *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
               goto block_137;
             }
           }
@@ -744,27 +744,27 @@ s32 func_801A5610(void)
         else
           if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
         {
-          if ((D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C6BB8 * 5))) == 0x3C))
+          if ((neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourAIdx * 5))) == 0x3C))
           {
-            if (D_801C7AB7 == D_801C7AB9)
+            if (blockPointIdx == secondNeighbourAIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801C7AB9)
+            if (finishPointIdx == secondNeighbourAIdx)
             {
               var_s4 = 1;
             }
-            var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
-            *(glyphLine + (D_801C6BB8 * 5)) = 0;
-            *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+            var_s6 = tryBoardMove(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2) & 0xFF);
+            *(glyphLine + (neighbourAIdx * 5)) = 0;
+            *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
             goto block_137;
           }
         }
         else
-          if ((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))))
+          if ((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))))
         {
-          temp_a0_10 = D_801C6BB8 * 5;
-          if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_10)))
+          temp_a0_10 = neighbourAIdx * 5;
+          if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_10)))
           {
             *(glyphCode + temp_a0_10) = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
             block_137:
@@ -772,21 +772,21 @@ s32 func_801A5610(void)
 
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_9 = D_801C6BB8 * 5;
+              temp_v1_9 = neighbourAIdx * 5;
               *(glyphCode + temp_v1_9) = (*(glyphCode + temp_v1_9)) + 0x2E;
             }
           }
         }
-        var_a0 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
+        var_a0 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(selectedPointIdx) & 0xFF));
         goto block_201;
       }
       if (((u32) ((var_a2 - 0x1B) & 0xFF)) < 5U)
       {
         if (((u32) (var_s2 & 0xFF)) < 5U)
         {
-          if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_11 = D_801C707A * 5;
+            temp_a0_11 = neighbourBIdx * 5;
             if ((*(glyphLine + temp_a0_11)) == 0x3C)
             {
               *(glyphLine + temp_a0_11) = 0;
@@ -797,10 +797,10 @@ s32 func_801A5610(void)
         else
           if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
         {
-          if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_12 = D_801C707A * 5;
-            if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_12)))
+            temp_a0_12 = neighbourBIdx * 5;
+            if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_12)))
             {
               *(glyphCode + temp_a0_12) = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
               goto block_158;
@@ -808,51 +808,51 @@ s32 func_801A5610(void)
           }
         }
         else
-          if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C707A * 5))) == 0x3C))
+          if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0x3C))
         {
-          if (D_801C7AB7 == D_801CA13D)
+          if (blockPointIdx == secondNeighbourBIdx)
           {
             var_s5 = 1;
           }
-          if (D_801C746C == D_801CA13D)
+          if (finishPointIdx == secondNeighbourBIdx)
           {
             var_s4 = 1;
           }
           loop_goto_1:
           {
-            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2) & 0xFF);
+            var_s7 = tryBoardMoveAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2) & 0xFF);
           }
           if (0)
           {
               goto loop_goto_1;
           }
-          *(glyphLine + (D_801C707A * 5)) = 0;
+          *(glyphLine + (neighbourBIdx * 5)) = 0;
           block_157:
-          *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
+          *(glyphCode + (neighbourBIdx * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
 
           block_158:
           var_s0 = 2;
 
           if ((*(u8 *)trackInfo) == 4)
           {
-            temp_v1_10 = D_801C707A * 5;
+            temp_v1_10 = neighbourBIdx * 5;
             *(glyphCode + temp_v1_10) = (*(glyphCode + temp_v1_10)) + 0x2E;
           }
         }
-        var_a0 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
+        var_a0 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(selectedPointIdx) & 0xFF));
         goto block_201;
       }
       if (((u32) ((var_a2 - 0x20) & 0xFF)) < 5U)
       {
         if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
         {
-          if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_13 = D_801C6BB8 * 5;
+            temp_a0_13 = neighbourAIdx * 5;
             if ((*(glyphLine + temp_a0_13)) == 0x3C)
             {
               *(glyphLine + temp_a0_13) = 0;
-              *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+              *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
               goto block_178;
             }
           }
@@ -860,27 +860,27 @@ s32 func_801A5610(void)
         else
           if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
         {
-          if ((D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C6BB8 * 5))) == 0x3C))
+          if ((neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourAIdx * 5))) == 0x3C))
           {
-            if (D_801C7AB7 == D_801C7AB9)
+            if (blockPointIdx == secondNeighbourAIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801C7AB9)
+            if (finishPointIdx == secondNeighbourAIdx)
             {
               var_s4 = 1;
             }
-            var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2) & 0xFF);
-            *(glyphLine + (D_801C6BB8 * 5)) = 0;
-            *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+            var_s6 = tryReplaceGlyph(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2) & 0xFF);
+            *(glyphLine + (neighbourAIdx * 5)) = 0;
+            *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
             goto block_178;
           }
         }
         else
-          if ((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))))
+          if ((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))))
         {
-          temp_a0_14 = D_801C6BB8 * 5;
-          if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_14)))
+          temp_a0_14 = neighbourAIdx * 5;
+          if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_14)))
           {
             *(glyphCode + temp_a0_14) = *(glyphTableA + (temp_s1 & 0xFF));
             block_178:
@@ -888,7 +888,7 @@ s32 func_801A5610(void)
 
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_11 = D_801C6BB8 * 5;
+              temp_v1_11 = neighbourAIdx * 5;
               *(glyphCode + temp_v1_11) = (*(glyphCode + temp_v1_11)) + 0x2E;
             }
           }
@@ -899,9 +899,9 @@ s32 func_801A5610(void)
       {
         if (((u32) ((var_s2 - 5) & 0xFF)) < 5U)
         {
-          if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_15 = D_801C707A * 5;
+            temp_a0_15 = neighbourBIdx * 5;
             if ((*(glyphLine + temp_a0_15)) == 0x3C)
             {
               *(glyphLine + temp_a0_15) = 0;
@@ -912,10 +912,10 @@ s32 func_801A5610(void)
         else
           if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
         {
-          if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+          if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
           {
-            temp_a0_16 = D_801C707A * 5;
-            if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_16)))
+            temp_a0_16 = neighbourBIdx * 5;
+            if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_16)))
             {
               *(glyphCode + temp_a0_16) = *(glyphTableA + (temp_s3 & 0xFF));
               goto block_198;
@@ -923,53 +923,53 @@ s32 func_801A5610(void)
           }
         }
         else
-          if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C707A * 5))) == 0x3C))
+          if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0x3C))
         {
-          if (D_801C7AB7 == D_801CA13D)
+          if (blockPointIdx == secondNeighbourBIdx)
           {
             var_s5 = 1;
           }
-          if (D_801C746C == D_801CA13D)
+          if (finishPointIdx == secondNeighbourBIdx)
           {
             var_s4 = 1;
           }
-          var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2) & 0xFF);
-          *(glyphLine + (D_801C707A * 5)) = 0;
+          var_s7 = tryReplaceGlyphAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2) & 0xFF);
+          *(glyphLine + (neighbourBIdx * 5)) = 0;
           block_197:
-          *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+          *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
 
           block_198:
           var_s0 = 2;
 
           if ((*(u8 *)trackInfo) == 4)
           {
-            temp_v1_12 = D_801C707A * 5;
+            temp_v1_12 = neighbourBIdx * 5;
             *(glyphCode + temp_v1_12) = (*(glyphCode + temp_v1_12)) + 0x2E;
           }
         }
         block_200:
-        var_a0 = *(glyphTableA + (findGlyphIndex(D_801CA130) & 0xFF));
+        var_a0 = *(glyphTableA + (findGlyphIndex(selectedPointIdx) & 0xFF));
 
         block_201:
-        hudGlyph = var_a0;
+        cursorGlyph = var_a0;
 
       }
     }
   }
   else
   {
-    temp_a3 = *(glyphLine + (D_801CA130 * 5));
+    temp_a3 = *(glyphLine + (selectedPointIdx * 5));
     if (temp_a3 == 0x3C)
     {
-      if (D_801C7AB5 > 0)
+      if (moveCooldown > 0)
       {
         if (((u32) (var_a2 & 0xFF)) < 5U)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_17 = D_801C6BB8 * 5;
+              temp_a0_17 = neighbourAIdx * 5;
               var_v0_6 = var_s2 & 0xFF;
               if ((*(glyphLine + temp_a0_17)) == temp_a3)
               {
@@ -985,14 +985,14 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_18 = D_801C6BB8 * 5;
+              temp_a0_18 = neighbourAIdx * 5;
               var_v0_6 = var_s2 & 0xFF;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_18)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_18)))
               {
                 *(glyphLine + temp_a0_18) = 0x78;
-                var_v0_7 = D_801C6BB8 * 5;
+                var_v0_7 = neighbourAIdx * 5;
                 var_v1_3 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
                 goto block_222;
               }
@@ -1007,22 +1007,22 @@ s32 func_801A5610(void)
             var_v0_6 = var_s2 & 0xFF;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
                 var_v0_6 = var_s2 & 0xFF;
-                if ((*(glyphLine + (D_801C6BB8 * 5))) == 0)
+                if ((*(glyphLine + (neighbourAIdx * 5))) == 0)
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                  var_v0_7 = D_801C6BB8 * 5;
+                  var_s6 = rewriteGlyphCellIfLine(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                  var_v0_7 = neighbourAIdx * 5;
                   var_v1_3 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                   block_222:
                   *(glyphCode + var_v0_7) = var_v1_3;
@@ -1032,7 +1032,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_13 = D_801C6BB8 * 5;
+                    temp_v1_13 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_13) = (*(glyphCode + temp_v1_13)) + 0x2E;
                   }
                   goto block_225;
@@ -1048,10 +1048,10 @@ s32 func_801A5610(void)
           }
           if (var_v0_6 < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_19 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_19)))
+              temp_a0_19 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_19)))
               {
                 *(glyphCode + temp_a0_19) = *(D_801C5EB8 + (temp_s3 & 0xFF));
                 goto block_560;
@@ -1063,19 +1063,19 @@ s32 func_801A5610(void)
             var_v0_8 = var_s2 - 0x1B;
             if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
             {
-              if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+              if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
               {
-                if (D_801C7AB7 == D_801CA13D)
+                if (blockPointIdx == secondNeighbourBIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801CA13D)
+                if (finishPointIdx == secondNeighbourBIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-                *(glyphLine + (D_801C707A * 5)) = 0x3C;
-                var_v0_9 = D_801C707A * 5;
+                var_s7 = rewriteGlyphCellIfLineOffset(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+                *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+                var_v0_9 = neighbourBIdx * 5;
                 var_v1_4 = *(D_801C5EB8 + (temp_s3 & 0xFF));
                 goto block_559;
               }
@@ -1091,11 +1091,11 @@ s32 func_801A5610(void)
         {
           if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_20 = D_801C6BB8 * 5;
+              temp_a0_20 = neighbourAIdx * 5;
               var_v0_10 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_20)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_20)))
               {
                 *(glyphCode + temp_a0_20) = *(glyphTableC + (temp_s1 & 0xFF));
                 goto block_256;
@@ -1109,14 +1109,14 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_21 = D_801C6BB8 * 5;
+              temp_a0_21 = neighbourAIdx * 5;
               var_v0_10 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_21)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_21)))
               {
                 *(glyphLine + temp_a0_21) = 0x78;
-                var_v0_11 = D_801C6BB8 * 5;
+                var_v0_11 = neighbourAIdx * 5;
                 var_v1_5 = *(glyphTableA + (temp_s1 & 0xFF));
                 goto block_255;
               }
@@ -1131,22 +1131,22 @@ s32 func_801A5610(void)
             var_v0_10 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x25) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
                 var_v0_10 = var_s2 - 5;
-                if ((*(glyphLine + (D_801C6BB8 * 5))) == 0)
+                if ((*(glyphLine + (neighbourAIdx * 5))) == 0)
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                  var_v0_11 = D_801C6BB8 * 5;
+                  var_s6 = updateGlyphCell(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                  var_v0_11 = neighbourAIdx * 5;
                   var_v1_5 = *(glyphTableC + (temp_s1 & 0xFF));
                   block_255:
                   *(glyphCode + var_v0_11) = var_v1_5;
@@ -1156,7 +1156,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_14 = D_801C6BB8 * 5;
+                    temp_v1_14 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_14) = (*(glyphCode + temp_v1_14)) + 0x2E;
                   }
                   goto block_258;
@@ -1172,10 +1172,10 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_10 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_22 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_22)))
+              temp_a0_22 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_22)))
               {
                 *(glyphCode + temp_a0_22) = *(glyphTableB + (temp_s3 & 0xFF));
                 goto block_560;
@@ -1185,31 +1185,31 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+            if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
             {
-              if (D_801C7AB7 == D_801CA13D)
+              if (blockPointIdx == secondNeighbourBIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801CA13D)
+              if (finishPointIdx == secondNeighbourBIdx)
               {
                 var_s4 = 1;
               }
-              var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-              *(glyphLine + (D_801C707A * 5)) = 0x3C;
-              var_v0_9 = D_801C707A * 5;
+              var_s7 = updateGlyphCellFromB(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+              *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+              var_v0_9 = neighbourBIdx * 5;
               var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
               goto block_559;
             }
           }
           else
-            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
           {
-            temp_a0_23 = D_801C707A * 5;
-            if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_23)))
+            temp_a0_23 = neighbourBIdx * 5;
+            if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_23)))
             {
               *(glyphLine + temp_a0_23) = 0x78;
-              var_v0_9 = D_801C707A * 5;
+              var_v0_9 = neighbourBIdx * 5;
               var_v1_4 = *(glyphTableA + (temp_s3 & 0xFF));
               goto block_559;
             }
@@ -1220,11 +1220,11 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_24 = D_801C6BB8 * 5;
+              temp_a0_24 = neighbourAIdx * 5;
               var_v0_12 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_24)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_24)))
               {
                 *(glyphCode + temp_a0_24) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                 goto block_293;
@@ -1238,14 +1238,14 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_25 = D_801C6BB8 * 5;
+              temp_a0_25 = neighbourAIdx * 5;
               var_v0_12 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_25)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_25)))
               {
                 *(glyphLine + temp_a0_25) = 0x78;
-                var_v0_13 = D_801C6BB8 * 5;
+                var_v0_13 = neighbourAIdx * 5;
                 var_v1_6 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
                 goto block_292;
               }
@@ -1260,22 +1260,22 @@ s32 func_801A5610(void)
             var_v0_12 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
                 var_v0_12 = var_s2 - 5;
-                if ((*(glyphLine + (D_801C6BB8 * 5))) == 0)
+                if ((*(glyphLine + (neighbourAIdx * 5))) == 0)
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                  var_v0_13 = D_801C6BB8 * 5;
+                  var_s6 = rewriteGlyphCellIfLine(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                  var_v0_13 = neighbourAIdx * 5;
                   var_v1_6 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                   block_292:
                   *(glyphCode + var_v0_13) = var_v1_6;
@@ -1285,7 +1285,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_15 = D_801C6BB8 * 5;
+                    temp_v1_15 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_15) = (*(glyphCode + temp_v1_15)) + 0x2E;
                   }
                   goto block_295;
@@ -1301,10 +1301,10 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_12 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_26 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_26)))
+              temp_a0_26 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_26)))
               {
                 *(glyphCode + temp_a0_26) = *(glyphTableB + (temp_s3 & 0xFF));
                 goto block_560;
@@ -1314,31 +1314,31 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+            if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
             {
-              if (D_801C7AB7 == D_801CA13D)
+              if (blockPointIdx == secondNeighbourBIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801CA13D)
+              if (finishPointIdx == secondNeighbourBIdx)
               {
                 var_s4 = 1;
               }
-              var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-              *(glyphLine + (D_801C707A * 5)) = 0x3C;
-              var_v0_9 = D_801C707A * 5;
+              var_s7 = updateGlyphCellFromB(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+              *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+              var_v0_9 = neighbourBIdx * 5;
               var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
               goto block_559;
             }
           }
           else
-            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
           {
-            temp_a0_27 = D_801C707A * 5;
-            if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_27)))
+            temp_a0_27 = neighbourBIdx * 5;
+            if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_27)))
             {
               *(glyphLine + temp_a0_27) = 0x78;
-              var_v0_9 = D_801C707A * 5;
+              var_v0_9 = neighbourBIdx * 5;
               var_v1_4 = *(glyphTableA + (temp_s3 & 0xFF));
               goto block_559;
             }
@@ -1349,11 +1349,11 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_28 = D_801C6BB8 * 5;
+              temp_a0_28 = neighbourAIdx * 5;
               var_v0_14 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_28)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_28)))
               {
                 *(glyphCode + temp_a0_28) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_330;
@@ -1367,22 +1367,22 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
               var_v0_14 = var_s2 - 5;
-              if ((*(glyphLine + (D_801C6BB8 * 5))) == 0)
+              if ((*(glyphLine + (neighbourAIdx * 5))) == 0)
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = rewriteGlyphCellIfLineOffset(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                var_v0_15 = D_801C6BB8 * 5;
+                var_s6 = rewriteGlyphCellIfLineOffset(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                var_v0_15 = neighbourAIdx * 5;
                 var_v1_7 = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_329;
               }
@@ -1397,14 +1397,14 @@ s32 func_801A5610(void)
             var_v0_14 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_29 = D_801C6BB8 * 5;
+                temp_a0_29 = neighbourAIdx * 5;
                 var_v0_14 = var_s2 - 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_29)))
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_29)))
                 {
                   *(glyphLine + temp_a0_29) = 0x78;
-                  var_v0_15 = D_801C6BB8 * 5;
+                  var_v0_15 = neighbourAIdx * 5;
                   var_v1_7 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
                   block_329:
                   *(glyphCode + var_v0_15) = var_v1_7;
@@ -1414,7 +1414,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_16 = D_801C6BB8 * 5;
+                    temp_v1_16 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_16) = (*(glyphCode + temp_v1_16)) + 0x2E;
                   }
                   goto block_332;
@@ -1430,10 +1430,10 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_14 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_30 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_30)))
+              temp_a0_30 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_30)))
               {
                 *(glyphCode + temp_a0_30) = *(glyphTableB + (temp_s3 & 0xFF));
                 goto block_560;
@@ -1443,31 +1443,31 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+            if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
             {
-              if (D_801C7AB7 == D_801CA13D)
+              if (blockPointIdx == secondNeighbourBIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801CA13D)
+              if (finishPointIdx == secondNeighbourBIdx)
               {
                 var_s4 = 1;
               }
-              var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-              *(glyphLine + (D_801C707A * 5)) = 0x3C;
-              var_v0_9 = D_801C707A * 5;
+              var_s7 = updateGlyphCellFromB(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+              *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+              var_v0_9 = neighbourBIdx * 5;
               var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
               goto block_559;
             }
           }
           else
-            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
           {
-            temp_a0_31 = D_801C707A * 5;
-            if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_31)))
+            temp_a0_31 = neighbourBIdx * 5;
+            if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_31)))
             {
               *(glyphLine + temp_a0_31) = 0x78;
-              var_v0_9 = D_801C707A * 5;
+              var_v0_9 = neighbourBIdx * 5;
               var_v1_4 = *(glyphTableA + (temp_s3 & 0xFF));
               goto block_559;
             }
@@ -1478,11 +1478,11 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_32 = D_801C6BB8 * 5;
+              temp_a0_32 = neighbourAIdx * 5;
               var_v0_16 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_32)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_32)))
               {
                 *(glyphCode + temp_a0_32) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                 goto block_367;
@@ -1496,14 +1496,14 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_33 = D_801C6BB8 * 5;
+              temp_a0_33 = neighbourAIdx * 5;
               var_v0_16 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_33)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_33)))
               {
                 *(glyphLine + temp_a0_33) = 0x78;
-                var_v0_17 = D_801C6BB8 * 5;
+                var_v0_17 = neighbourAIdx * 5;
                 var_v1_8 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
                 goto block_366;
               }
@@ -1518,22 +1518,22 @@ s32 func_801A5610(void)
             var_v0_16 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
                 var_v0_16 = var_s2 - 5;
-                if ((*(glyphLine + (D_801C6BB8 * 5))) == 0)
+                if ((*(glyphLine + (neighbourAIdx * 5))) == 0)
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                  var_v0_17 = D_801C6BB8 * 5;
+                  var_s6 = rewriteGlyphCellIfLine(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                  var_v0_17 = neighbourAIdx * 5;
                   var_v1_8 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                   block_366:
                   *(glyphCode + var_v0_17) = var_v1_8;
@@ -1543,7 +1543,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_17 = D_801C6BB8 * 5;
+                    temp_v1_17 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_17) = (*(glyphCode + temp_v1_17)) + 0x2E;
                   }
                   goto block_369;
@@ -1559,10 +1559,10 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_16 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_34 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_34)))
+              temp_a0_34 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_34)))
               {
                 *(glyphCode + temp_a0_34) = *(glyphTableC + (temp_s3 & 0xFF));
                 goto block_560;
@@ -1572,32 +1572,32 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_35 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_35)))
+              temp_a0_35 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_35)))
               {
                 *(glyphLine + temp_a0_35) = 0x78;
-                var_v0_9 = D_801C707A * 5;
+                var_v0_9 = neighbourBIdx * 5;
                 var_v1_4 = *(glyphTableA + (temp_s3 & 0xFF));
                 goto block_559;
               }
             }
           }
           else
-            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = updateGlyphCell(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0x3C;
-            var_v0_9 = D_801C707A * 5;
+            var_s7 = updateGlyphCell(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+            var_v0_9 = neighbourBIdx * 5;
             var_v1_4 = *(glyphTableC + (temp_s3 & 0xFF));
             goto block_559;
           }
@@ -1607,11 +1607,11 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_36 = D_801C6BB8 * 5;
+              temp_a0_36 = neighbourAIdx * 5;
               var_v0_18 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_36)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_36)))
               {
                 *(glyphCode + temp_a0_36) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_404;
@@ -1625,22 +1625,22 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
               var_v0_18 = var_s2 - 5;
-              if ((*(glyphLine + (D_801C6BB8 * 5))) == 0)
+              if ((*(glyphLine + (neighbourAIdx * 5))) == 0)
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = rewriteGlyphCellIfLineOffset(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                var_v0_19 = D_801C6BB8 * 5;
+                var_s6 = rewriteGlyphCellIfLineOffset(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                var_v0_19 = neighbourAIdx * 5;
                 var_v1_9 = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_403;
               }
@@ -1655,14 +1655,14 @@ s32 func_801A5610(void)
             var_v0_18 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_37 = D_801C6BB8 * 5;
+                temp_a0_37 = neighbourAIdx * 5;
                 var_v0_18 = var_s2 - 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_37)))
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_37)))
                 {
                   *(glyphLine + temp_a0_37) = 0x78;
-                  var_v0_19 = D_801C6BB8 * 5;
+                  var_v0_19 = neighbourAIdx * 5;
                   var_v1_9 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
                   block_403:
                   *(glyphCode + var_v0_19) = var_v1_9;
@@ -1672,7 +1672,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_18 = D_801C6BB8 * 5;
+                    temp_v1_18 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_18) = (*(glyphCode + temp_v1_18)) + 0x2E;
                   }
                   goto block_406;
@@ -1688,10 +1688,10 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_18 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_38 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_38)))
+              temp_a0_38 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_38)))
               {
                 *(glyphCode + temp_a0_38) = *(glyphTableC + (temp_s3 & 0xFF));
                 goto block_560;
@@ -1701,32 +1701,32 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_39 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_39)))
+              temp_a0_39 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_39)))
               {
                 *(glyphLine + temp_a0_39) = 0x78;
-                var_v0_9 = D_801C707A * 5;
+                var_v0_9 = neighbourBIdx * 5;
                 var_v1_4 = *(glyphTableA + (temp_s3 & 0xFF));
                 goto block_559;
               }
             }
           }
           else
-            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = updateGlyphCell(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0x3C;
-            var_v0_9 = D_801C707A * 5;
+            var_s7 = updateGlyphCell(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+            var_v0_9 = neighbourBIdx * 5;
             var_v1_4 = *(glyphTableC + (temp_s3 & 0xFF));
             goto block_559;
           }
@@ -1737,10 +1737,10 @@ s32 func_801A5610(void)
           {
             if (((u32) (var_s2 & 0xFF)) < 5U)
             {
-              if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_40 = D_801C707A * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_40)))
+                temp_a0_40 = neighbourBIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_40)))
                 {
                   *(glyphCode + temp_a0_40) = *(D_801C5EB8 + (temp_s3 & 0xFF));
                   goto block_441;
@@ -1750,31 +1750,31 @@ s32 func_801A5610(void)
             else
               if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
             {
-              if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+              if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
               {
-                if (D_801C7AB7 == D_801CA13D)
+                if (blockPointIdx == secondNeighbourBIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801CA13D)
+                if (finishPointIdx == secondNeighbourBIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C707A * 5)) = 0x3C;
-                var_v0_20 = D_801C707A * 5;
+                var_s7 = rewriteGlyphCellIfLineOffset(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+                var_v0_20 = neighbourBIdx * 5;
                 var_v1_10 = *(D_801C5EB8 + (temp_s3 & 0xFF));
                 goto block_440;
               }
             }
             else
-              if ((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+              if ((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
             {
-              temp_a0_41 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_41)))
+              temp_a0_41 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_41)))
               {
                 *(glyphLine + temp_a0_41) = 0x78;
-                var_v0_20 = D_801C707A * 5;
+                var_v0_20 = neighbourBIdx * 5;
                 var_v1_10 = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
                 block_440:
                 *(glyphCode + var_v0_20) = var_v1_10;
@@ -1784,22 +1784,22 @@ s32 func_801A5610(void)
 
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_19 = D_801C707A * 5;
+                  temp_v1_19 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_19) = (*(glyphCode + temp_v1_19)) + 0x2E;
                 }
               }
             }
-            var_a0_2 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
+            var_a0_2 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(selectedPointIdx) & 0xFF));
             goto block_506;
           }
           if (((u32) ((var_a2 - 0x1B) & 0xFF)) < 5U)
           {
             if (((u32) (var_a1 & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_42 = D_801C6BB8 * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_42)))
+                temp_a0_42 = neighbourAIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_42)))
                 {
                   *(glyphCode + temp_a0_42) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                   goto block_462;
@@ -1809,32 +1809,32 @@ s32 func_801A5610(void)
             else
               if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_43 = D_801C6BB8 * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_43)))
+                temp_a0_43 = neighbourAIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_43)))
                 {
                   *(glyphLine + temp_a0_43) = 0x78;
-                  var_v0_21 = D_801C6BB8 * 5;
+                  var_v0_21 = neighbourAIdx * 5;
                   var_v1_11 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
                   goto block_461;
                 }
               }
             }
             else
-              if (((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C6BB8 * 5))) == 0))
+              if (((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourAIdx * 5))) == 0))
             {
-              if (D_801C7AB7 == D_801C7AB9)
+              if (blockPointIdx == secondNeighbourAIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801C7AB9)
+              if (finishPointIdx == secondNeighbourAIdx)
               {
                 var_s4 = 1;
               }
-              var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-              *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-              var_v0_21 = D_801C6BB8 * 5;
+              var_s6 = rewriteGlyphCellIfLine(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+              *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+              var_v0_21 = neighbourAIdx * 5;
               var_v1_11 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
               block_461:
               *(glyphCode + var_v0_21) = var_v1_11;
@@ -1844,21 +1844,21 @@ s32 func_801A5610(void)
 
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_20 = D_801C6BB8 * 5;
+                temp_v1_20 = neighbourAIdx * 5;
                 *(glyphCode + temp_v1_20) = (*(glyphCode + temp_v1_20)) + 0x2E;
               }
             }
-            var_a0_2 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(D_801CA130) & 0xFF));
+            var_a0_2 = *(u16 *)(D_801C5EA8 + (findGlyphIndex(selectedPointIdx) & 0xFF));
             goto block_506;
           }
           if (((u32) ((var_a2 - 0x20) & 0xFF)) < 5U)
           {
             if (((u32) ((var_s2 - 5) & 0xFF)) < 5U)
             {
-              if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_44 = D_801C707A * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_44)))
+                temp_a0_44 = neighbourBIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_44)))
                 {
                   *(glyphCode + temp_a0_44) = *(glyphTableB + (temp_s3 & 0xFF));
                   goto block_483;
@@ -1868,31 +1868,31 @@ s32 func_801A5610(void)
             else
               if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
             {
-              if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+              if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
               {
-                if (D_801C7AB7 == D_801CA13D)
+                if (blockPointIdx == secondNeighbourBIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801CA13D)
+                if (finishPointIdx == secondNeighbourBIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C707A * 5)) = 0x3C;
-                var_v0_22 = D_801C707A * 5;
+                var_s7 = updateGlyphCellFromB(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+                var_v0_22 = neighbourBIdx * 5;
                 var_v1_12 = *(glyphTableB + (temp_s3 & 0xFF));
                 goto block_482;
               }
             }
             else
-              if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+              if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
             {
-              temp_a0_45 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_45)))
+              temp_a0_45 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_45)))
               {
                 *(glyphLine + temp_a0_45) = 0x78;
-                var_v0_22 = D_801C707A * 5;
+                var_v0_22 = neighbourBIdx * 5;
                 var_v1_12 = *(glyphTableA + (temp_s3 & 0xFF));
                 block_482:
                 *(glyphCode + var_v0_22) = var_v1_12;
@@ -1902,7 +1902,7 @@ s32 func_801A5610(void)
 
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_21 = D_801C707A * 5;
+                  temp_v1_21 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_21) = (*(glyphCode + temp_v1_21)) + 0x2E;
                 }
               }
@@ -1914,10 +1914,10 @@ s32 func_801A5610(void)
             var_a0 = var_a0 + 0x2E;
             if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_46 = D_801C6BB8 * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_46)))
+                temp_a0_46 = neighbourAIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_46)))
                 {
                   *(glyphCode + temp_a0_46) = *(glyphTableC + (temp_s1 & 0xFF));
                   goto block_503;
@@ -1927,32 +1927,32 @@ s32 func_801A5610(void)
             else
               if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_47 = D_801C6BB8 * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_47)))
+                temp_a0_47 = neighbourAIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_47)))
                 {
                   *(glyphLine + temp_a0_47) = 0x78;
-                  var_v0_23 = D_801C6BB8 * 5;
+                  var_v0_23 = neighbourAIdx * 5;
                   var_v1_13 = *(glyphTableA + (temp_s1 & 0xFF));
                   goto block_502;
                 }
               }
             }
             else
-              if (((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C6BB8 * 5))) == 0))
+              if (((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourAIdx * 5))) == 0))
             {
-              if (D_801C7AB7 == D_801C7AB9)
+              if (blockPointIdx == secondNeighbourAIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801C7AB9)
+              if (finishPointIdx == secondNeighbourAIdx)
               {
                 var_s4 = 1;
               }
-              var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-              *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-              var_v0_23 = D_801C6BB8 * 5;
+              var_s6 = updateGlyphCell(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+              *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+              var_v0_23 = neighbourAIdx * 5;
               var_v1_13 = *(glyphTableC + (temp_s1 & 0xFF));
               block_502:
               *(glyphCode + var_v0_23) = var_v1_13;
@@ -1962,12 +1962,12 @@ s32 func_801A5610(void)
 
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_22 = D_801C6BB8 * 5;
+                temp_v1_22 = neighbourAIdx * 5;
                 *(glyphCode + temp_v1_22) = (*(glyphCode + temp_v1_22)) + 0x2E;
               }
             }
             block_505:
-            var_a0_2 = *(glyphTableA + (findGlyphIndex(D_801CA130) & 0xFF));
+            var_a0_2 = *(glyphTableA + (findGlyphIndex(selectedPointIdx) & 0xFF));
 
             block_506:
             var_a0 = var_a0_2;
@@ -1983,10 +1983,10 @@ s32 func_801A5610(void)
             {
               if (((u32) ((var_s2 - 5) & 0xFF)) < 5U)
               {
-                if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_48 = D_801C707A * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_48)))
+                  temp_a0_48 = neighbourBIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_48)))
                   {
                     *(glyphCode + temp_a0_48) = *(glyphTableB + (temp_s3 & 0xFF));
                     goto block_560;
@@ -1996,31 +1996,31 @@ s32 func_801A5610(void)
               else
                 if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
               {
-                if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+                if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
                 {
-                  if (D_801C7AB7 == D_801CA13D)
+                  if (blockPointIdx == secondNeighbourBIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801CA13D)
+                  if (finishPointIdx == secondNeighbourBIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s7 = updateGlyphCellFromB(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C707A * 5)) = 0x3C;
-                  var_v0_9 = D_801C707A * 5;
+                  var_s7 = updateGlyphCellFromB(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+                  var_v0_9 = neighbourBIdx * 5;
                   var_v1_4 = *(glyphTableB + (temp_s3 & 0xFF));
                   goto block_559;
                 }
               }
               else
-                if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+                if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
               {
-                temp_a0_49 = D_801C707A * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_49)))
+                temp_a0_49 = neighbourBIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_49)))
                 {
                   *(glyphLine + temp_a0_49) = 0x78;
-                  var_v0_9 = D_801C707A * 5;
+                  var_v0_9 = neighbourBIdx * 5;
                   var_v1_4 = *(glyphTableA + (temp_s3 & 0xFF));
                   block_559:
                   *(glyphCode + var_v0_9) = var_v1_4;
@@ -2030,7 +2030,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_23 = D_801C707A * 5;
+                    temp_v1_23 = neighbourBIdx * 5;
                     *(glyphCode + temp_v1_23) = (*(glyphCode + temp_v1_23)) + 0x2E;
                   }
                 }
@@ -2038,10 +2038,10 @@ s32 func_801A5610(void)
               break;
               if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
               {
-                if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_50 = D_801C6BB8 * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_50)))
+                  temp_a0_50 = neighbourAIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_50)))
                   {
                     *(glyphCode + temp_a0_50) = *(glyphTableC + (temp_s1 & 0xFF));
                     goto block_580;
@@ -2051,32 +2051,32 @@ s32 func_801A5610(void)
               else
                 if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
               {
-                if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_51 = D_801C6BB8 * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_51)))
+                  temp_a0_51 = neighbourAIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_51)))
                   {
                     *(glyphLine + temp_a0_51) = 0x78;
-                    var_v0_24 = D_801C6BB8 * 5;
+                    var_v0_24 = neighbourAIdx * 5;
                     var_v1_14 = *(glyphTableA + (temp_s1 & 0xFF));
                     goto block_579;
                   }
                 }
               }
               else
-                if (((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C6BB8 * 5))) == 0))
+                if (((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourAIdx * 5))) == 0))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = updateGlyphCell(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                var_v0_24 = D_801C6BB8 * 5;
+                var_s6 = updateGlyphCell(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                var_v0_24 = neighbourAIdx * 5;
                 var_v1_14 = *(glyphTableC + (temp_s1 & 0xFF));
                 block_579:
                 *(glyphCode + var_v0_24) = var_v1_14;
@@ -2086,17 +2086,17 @@ s32 func_801A5610(void)
 
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_24 = D_801C6BB8 * 5;
+                  temp_v1_24 = neighbourAIdx * 5;
                   *(glyphCode + temp_v1_24) = (*(glyphCode + temp_v1_24)) + 0x2E;
                 }
               }
               break;
               if (((u32) (var_s2 & 0xFF)) < 5U)
               {
-                if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_52 = D_801C707A * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_52)))
+                  temp_a0_52 = neighbourBIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_52)))
                   {
                     *(glyphCode + temp_a0_52) = *(D_801C5EB8 + (temp_s3 & 0xFF));
                     goto block_560;
@@ -2108,19 +2108,19 @@ s32 func_801A5610(void)
                 var_v0_8 = var_s2 - 0x1B;
                 if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
                 {
-                  if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801C707A * 5))) == 0))
+                  if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (neighbourBIdx * 5))) == 0))
                   {
-                    if (D_801C7AB7 == D_801CA13D)
+                    if (blockPointIdx == secondNeighbourBIdx)
                     {
                       var_s5 = 1;
                     }
-                    if (D_801C746C == D_801CA13D)
+                    if (finishPointIdx == secondNeighbourBIdx)
                     {
                       var_s4 = 1;
                     }
-                    var_s7 = rewriteGlyphCellIfLineOffset(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                    *(glyphLine + (D_801C707A * 5)) = 0x3C;
-                    var_v0_9 = D_801C707A * 5;
+                    var_s7 = rewriteGlyphCellIfLineOffset(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                    *(glyphLine + (neighbourBIdx * 5)) = 0x3C;
+                    var_v0_9 = neighbourBIdx * 5;
                     var_v1_4 = *(D_801C5EB8 + (temp_s3 & 0xFF));
                     goto block_559;
                   }
@@ -2128,13 +2128,13 @@ s32 func_801A5610(void)
                 else
                 {
                   block_555:
-                  if ((((u32) (var_v0_8 & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+                  if ((((u32) (var_v0_8 & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
                   {
-                    temp_a0_53 = D_801C707A * 5;
-                    if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_53)))
+                    temp_a0_53 = neighbourBIdx * 5;
+                    if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_53)))
                     {
                       *(glyphLine + temp_a0_53) = 0x78;
-                      var_v0_9 = D_801C707A * 5;
+                      var_v0_9 = neighbourBIdx * 5;
                       var_v1_4 = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
                       goto block_559;
                     }
@@ -2145,10 +2145,10 @@ s32 func_801A5610(void)
               break;
               if (((u32) (var_a1 & 0xFF)) < 5U)
               {
-                if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_54 = D_801C6BB8 * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_54)))
+                  temp_a0_54 = neighbourAIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_54)))
                   {
                     *(glyphCode + temp_a0_54) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                     goto block_580;
@@ -2158,32 +2158,32 @@ s32 func_801A5610(void)
               else
                 if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
               {
-                if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_55 = D_801C6BB8 * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_55)))
+                  temp_a0_55 = neighbourAIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_55)))
                   {
                     *(glyphLine + temp_a0_55) = 0x78;
-                    var_v0_24 = D_801C6BB8 * 5;
+                    var_v0_24 = neighbourAIdx * 5;
                     var_v1_14 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
                     goto block_579;
                   }
                 }
               }
               else
-                if (((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801C6BB8 * 5))) == 0))
+                if (((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (neighbourAIdx * 5))) == 0))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = rewriteGlyphCellIfLine(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0x3C;
-                var_v0_24 = D_801C6BB8 * 5;
+                var_s6 = rewriteGlyphCellIfLine(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0x3C;
+                var_v0_24 = neighbourAIdx * 5;
                 var_v1_14 = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
                 goto block_579;
               }
@@ -2193,23 +2193,23 @@ s32 func_801A5610(void)
           }
         }
         var_fv0 = 60.0f;
-        var_v0_25 = (*(D_801C6BE0 + (D_801C7078 * 2))) * 0x64;
+        var_v0_25 = (*(trackCellObjIds + (cursorCellIndex * 2))) * 0x64;
         goto block_1023;
       }
-      if (D_801C7AB5 < 0)
+      if (moveCooldown < 0)
       {
         if (((u32) (var_a2 & 0xFF)) < 5U)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_56 = D_801C6BB8 * 5;
+              temp_a0_56 = neighbourAIdx * 5;
               var_v0_26 = var_s2 & 0xFF;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_56)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_56)))
               {
                 *(glyphLine + temp_a0_56) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_601;
               }
             }
@@ -2221,26 +2221,26 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 == (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx == (*(u8 *)((char *)trackInfo + 2)))
             {
               var_v0_26 = var_s2 & 0xFF;
             }
             else
             {
               var_v0_26 = var_s2 & 0xFF;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5))))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5))))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                var_s6 = tryBoardMove(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0;
+                *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_601;
               }
             }
@@ -2250,9 +2250,9 @@ s32 func_801A5610(void)
             var_v0_26 = var_s2 & 0xFF;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_57 = D_801C6BB8 * 5;
+                temp_a0_57 = neighbourAIdx * 5;
                 var_v0_26 = var_s2 & 0xFF;
                 if ((*(glyphLine + temp_a0_57)) == 0)
                 {
@@ -2262,7 +2262,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_25 = D_801C6BB8 * 5;
+                    temp_v1_25 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_25) = (*(glyphCode + temp_v1_25)) + 0x2E;
                   }
                   goto block_603;
@@ -2278,17 +2278,17 @@ s32 func_801A5610(void)
           }
           if (var_v0_26 < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_58 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_58)))
+              temp_a0_58 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_58)))
               {
                 *(glyphLine + temp_a0_58) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
+                *(glyphCode + (neighbourBIdx * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_26 = D_801C707A * 5;
+                  temp_v1_26 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_26) = (*(glyphCode + temp_v1_26)) + 0x2E;
                 }
               }
@@ -2297,39 +2297,39 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_59 = D_801C707A * 5;
+              temp_a0_59 = neighbourBIdx * 5;
               if ((*(glyphLine + temp_a0_59)) == 0)
               {
                 *(glyphCode + temp_a0_59) = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_27 = D_801C707A * 5;
+                  temp_v1_27 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_27) = (*(glyphCode + temp_v1_27)) + 0x2E;
                 }
               }
             }
           }
           else
-            if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0;
-            *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
+            var_s7 = tryBoardMoveAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0;
+            *(glyphCode + (neighbourBIdx * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
             var_s0 |= 2;
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_28 = D_801C707A * 5;
+              temp_v1_28 = neighbourBIdx * 5;
               *(glyphCode + temp_v1_28) = (*(glyphCode + temp_v1_28)) + 0x2E;
             }
           }
@@ -2339,14 +2339,14 @@ s32 func_801A5610(void)
         {
           if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_60 = D_801C6BB8 * 5;
+              temp_a0_60 = neighbourAIdx * 5;
               var_v0_27 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_60)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_60)))
               {
                 *(glyphLine + temp_a0_60) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+                *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                 goto block_640;
               }
             }
@@ -2358,22 +2358,22 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
               var_v0_27 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5))))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5))))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+                var_s6 = tryReplaceGlyph(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0;
+                *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                 goto block_640;
               }
             }
@@ -2387,9 +2387,9 @@ s32 func_801A5610(void)
             var_v0_27 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x25) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_61 = D_801C6BB8 * 5;
+                temp_a0_61 = neighbourAIdx * 5;
                 var_v0_27 = var_s2 - 5;
                 if ((*(glyphLine + temp_a0_61)) == 0)
                 {
@@ -2399,7 +2399,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_29 = D_801C6BB8 * 5;
+                    temp_v1_29 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_29) = (*(glyphCode + temp_v1_29)) + 0x2E;
                   }
                   goto block_642;
@@ -2415,17 +2415,17 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_27 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_62 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_62)))
+              temp_a0_62 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_62)))
               {
                 *(glyphLine + temp_a0_62) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+                *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_30 = D_801C707A * 5;
+                  temp_v1_30 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_30) = (*(glyphCode + temp_v1_30)) + 0x2E;
                 }
               }
@@ -2434,39 +2434,39 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_63 = D_801C707A * 5;
+              temp_a0_63 = neighbourBIdx * 5;
               if ((*(glyphLine + temp_a0_63)) == 0)
               {
                 *(glyphCode + temp_a0_63) = *(glyphTableA + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_31 = D_801C707A * 5;
+                  temp_v1_31 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_31) = (*(glyphCode + temp_v1_31)) + 0x2E;
                 }
               }
             }
           }
           else
-            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0;
-            *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+            var_s7 = tryReplaceGlyphAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0;
+            *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
             var_s0 |= 2;
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_32 = D_801C707A * 5;
+              temp_v1_32 = neighbourBIdx * 5;
               *(glyphCode + temp_v1_32) = (*(glyphCode + temp_v1_32)) + 0x2E;
             }
           }
@@ -2476,14 +2476,14 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_64 = D_801C6BB8 * 5;
+              temp_a0_64 = neighbourAIdx * 5;
               var_v0_28 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_64)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_64)))
               {
                 *(glyphLine + temp_a0_64) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_679;
               }
             }
@@ -2495,22 +2495,22 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
               var_v0_28 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5))))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5))))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                var_s6 = tryBoardMove(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0;
+                *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_679;
               }
             }
@@ -2524,9 +2524,9 @@ s32 func_801A5610(void)
             var_v0_28 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_65 = D_801C6BB8 * 5;
+                temp_a0_65 = neighbourAIdx * 5;
                 var_v0_28 = var_s2 - 5;
                 if ((*(glyphLine + temp_a0_65)) == 0)
                 {
@@ -2536,7 +2536,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_33 = D_801C6BB8 * 5;
+                    temp_v1_33 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_33) = (*(glyphCode + temp_v1_33)) + 0x2E;
                   }
                   goto block_681;
@@ -2552,17 +2552,17 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_28 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_66 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_66)))
+              temp_a0_66 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_66)))
               {
                 *(glyphLine + temp_a0_66) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+                *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_34 = D_801C707A * 5;
+                  temp_v1_34 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_34) = (*(glyphCode + temp_v1_34)) + 0x2E;
                 }
               }
@@ -2571,39 +2571,39 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_67 = D_801C707A * 5;
+              temp_a0_67 = neighbourBIdx * 5;
               if ((*(glyphLine + temp_a0_67)) == 0)
               {
                 *(glyphCode + temp_a0_67) = *(glyphTableA + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_35 = D_801C707A * 5;
+                  temp_v1_35 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_35) = (*(glyphCode + temp_v1_35)) + 0x2E;
                 }
               }
             }
           }
           else
-            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0;
-            *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+            var_s7 = tryReplaceGlyphAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0;
+            *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
             var_s0 |= 2;
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_36 = D_801C707A * 5;
+              temp_v1_36 = neighbourBIdx * 5;
               *(glyphCode + temp_v1_36) = (*(glyphCode + temp_v1_36)) + 0x2E;
             }
           }
@@ -2613,11 +2613,11 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_68 = D_801C6BB8 * 5;
+              temp_a0_68 = neighbourAIdx * 5;
               var_v0_29 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_68)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_68)))
               {
                 *(glyphLine + temp_a0_68) = 0;
                 goto block_718;
@@ -2631,9 +2631,9 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_69 = D_801C6BB8 * 5;
+              temp_a0_69 = neighbourAIdx * 5;
               var_v0_29 = var_s2 - 5;
               if ((*(glyphLine + temp_a0_69)) == 0)
               {
@@ -2652,30 +2652,30 @@ s32 func_801A5610(void)
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
               var_v0_29 = var_s2 - 5;
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
                 var_v0_29 = var_s2 - 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5))))
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5))))
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryBoardMoveAlt(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0;
+                  var_s6 = tryBoardMoveAlt(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0;
                   block_718:
-                  *(glyphCode + (D_801C6BB8 * 5)) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
+                  *(glyphCode + (neighbourAIdx * 5)) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
 
                   block_719:
                   var_s0 = 1;
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_37 = D_801C6BB8 * 5;
+                    temp_v1_37 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_37) = (*(glyphCode + temp_v1_37)) + 0x2E;
                   }
                   block_721:
@@ -2687,17 +2687,17 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_29 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_70 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_70)))
+              temp_a0_70 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_70)))
               {
                 *(glyphLine + temp_a0_70) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+                *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_38 = D_801C707A * 5;
+                  temp_v1_38 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_38) = (*(glyphCode + temp_v1_38)) + 0x2E;
                 }
               }
@@ -2706,39 +2706,39 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_71 = D_801C707A * 5;
+              temp_a0_71 = neighbourBIdx * 5;
               if ((*(glyphLine + temp_a0_71)) == 0)
               {
                 *(glyphCode + temp_a0_71) = *(glyphTableA + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_39 = D_801C707A * 5;
+                  temp_v1_39 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_39) = (*(glyphCode + temp_v1_39)) + 0x2E;
                 }
               }
             }
           }
           else
-            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0;
-            *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+            var_s7 = tryReplaceGlyphAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0;
+            *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
             var_s0 |= 2;
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_40 = D_801C707A * 5;
+              temp_v1_40 = neighbourBIdx * 5;
               *(glyphCode + temp_v1_40) = (*(glyphCode + temp_v1_40)) + 0x2E;
             }
           }
@@ -2748,14 +2748,14 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_72 = D_801C6BB8 * 5;
+              temp_a0_72 = neighbourAIdx * 5;
               var_v0_30 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_72)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_72)))
               {
                 *(glyphLine + temp_a0_72) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_758;
               }
             }
@@ -2768,22 +2768,22 @@ s32 func_801A5610(void)
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
             var_v0_30 = var_s2 - 5;
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
               var_v0_30 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5))))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5))))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                var_s6 = tryBoardMove(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0;
+                *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_758;
               }
             }
@@ -2793,9 +2793,9 @@ s32 func_801A5610(void)
             var_v0_30 = var_s2 - 5;
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_73 = D_801C6BB8 * 5;
+                temp_a0_73 = neighbourAIdx * 5;
                 var_v0_30 = var_s2 - 5;
                 if ((*(glyphLine + temp_a0_73)) == 0)
                 {
@@ -2805,7 +2805,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_41 = D_801C6BB8 * 5;
+                    temp_v1_41 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_41) = (*(glyphCode + temp_v1_41)) + 0x2E;
                   }
                   goto block_760;
@@ -2821,17 +2821,17 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_30 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_74 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_74)))
+              temp_a0_74 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_74)))
               {
                 *(glyphLine + temp_a0_74) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
+                *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_42 = D_801C707A * 5;
+                  temp_v1_42 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_42) = (*(glyphCode + temp_v1_42)) + 0x2E;
                 }
               }
@@ -2840,38 +2840,38 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
             {
-              if (D_801C7AB7 == D_801CA13D)
+              if (blockPointIdx == secondNeighbourBIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801CA13D)
+              if (finishPointIdx == secondNeighbourBIdx)
               {
                 var_s4 = 1;
               }
-              var_s7 = tryReplaceGlyph(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-              *(glyphLine + (D_801C707A * 5)) = 0;
-              *(glyphCode + (D_801C707A * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
+              var_s7 = tryReplaceGlyph(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+              *(glyphLine + (neighbourBIdx * 5)) = 0;
+              *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_43 = D_801C707A * 5;
+                temp_v1_43 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_43) = (*(glyphCode + temp_v1_43)) + 0x2E;
               }
             }
           }
           else
-            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
           {
-            temp_a0_75 = D_801C707A * 5;
+            temp_a0_75 = neighbourBIdx * 5;
             if ((*(glyphLine + temp_a0_75)) == 0)
             {
               *(glyphCode + temp_a0_75) = *(glyphTableA + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_44 = D_801C707A * 5;
+                temp_v1_44 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_44) = (*(glyphCode + temp_v1_44)) + 0x2E;
               }
             }
@@ -2882,11 +2882,11 @@ s32 func_801A5610(void)
         {
           if (((u32) (var_a1 & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_76 = D_801C6BB8 * 5;
+              temp_a0_76 = neighbourAIdx * 5;
               var_v0_31 = var_s2 - 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_76)))
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_76)))
               {
                 *(glyphLine + temp_a0_76) = 0;
                 goto block_797;
@@ -2900,9 +2900,9 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_77 = D_801C6BB8 * 5;
+              temp_a0_77 = neighbourAIdx * 5;
               var_v0_31 = var_s2 - 5;
               if ((*(glyphLine + temp_a0_77)) == 0)
               {
@@ -2921,29 +2921,29 @@ s32 func_801A5610(void)
             if (((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U)
             {
               var_v0_31 = var_s2 - 5;
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5))))
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5))))
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryBoardMoveAlt(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0;
+                  var_s6 = tryBoardMoveAlt(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0;
                   block_797:
-                  *(glyphCode + (D_801C6BB8 * 5)) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
+                  *(glyphCode + (neighbourAIdx * 5)) = *(__base_D_801C5EC0 + (temp_s1 & 0xFF));
 
                   block_798:
                   var_s0 = 1;
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_45 = D_801C6BB8 * 5;
+                    temp_v1_45 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_45) = (*(glyphCode + temp_v1_45)) + 0x2E;
                   }
                   block_800:
@@ -2955,17 +2955,17 @@ s32 func_801A5610(void)
           }
           if (((u32) (var_v0_31 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_78 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_78)))
+              temp_a0_78 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_78)))
               {
                 *(glyphLine + temp_a0_78) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
+                *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_46 = D_801C707A * 5;
+                  temp_v1_46 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_46) = (*(glyphCode + temp_v1_46)) + 0x2E;
                 }
               }
@@ -2974,38 +2974,38 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
           {
-            if ((D_801C707A != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if ((neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
             {
-              if (D_801C7AB7 == D_801CA13D)
+              if (blockPointIdx == secondNeighbourBIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801CA13D)
+              if (finishPointIdx == secondNeighbourBIdx)
               {
                 var_s4 = 1;
               }
-              var_s7 = tryReplaceGlyph(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-              *(glyphLine + (D_801C707A * 5)) = 0;
-              *(glyphCode + (D_801C707A * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
+              var_s7 = tryReplaceGlyph(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+              *(glyphLine + (neighbourBIdx * 5)) = 0;
+              *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableB + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_47 = D_801C707A * 5;
+                temp_v1_47 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_47) = (*(glyphCode + temp_v1_47)) + 0x2E;
               }
             }
           }
           else
-            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2))))
+            if ((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2))))
           {
-            temp_a0_79 = D_801C707A * 5;
+            temp_a0_79 = neighbourBIdx * 5;
             if ((*(glyphLine + temp_a0_79)) == 0)
             {
               *(glyphCode + temp_a0_79) = *(glyphTableA + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_48 = D_801C707A * 5;
+                temp_v1_48 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_48) = (*(glyphCode + temp_v1_48)) + 0x2E;
               }
             }
@@ -3014,23 +3014,23 @@ s32 func_801A5610(void)
         else
           if (((u32) ((var_a2 - 0x16) & 0xFF)) < 5U)
         {
-          if (tryBoardMove(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+          if (tryBoardMove(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
           {
             var_s0 = 1;
           }
           if (((u32) (var_s2 & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_80 = D_801C707A * 5;
-              if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_80)))
+              temp_a0_80 = neighbourBIdx * 5;
+              if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_80)))
               {
                 *(glyphLine + temp_a0_80) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
+                *(glyphCode + (neighbourBIdx * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_49 = D_801C707A * 5;
+                  temp_v1_49 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_49) = (*(glyphCode + temp_v1_49)) + 0x2E;
                 }
               }
@@ -3039,39 +3039,39 @@ s32 func_801A5610(void)
           else
             if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
           {
-            if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+            if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
             {
-              temp_a0_81 = D_801C707A * 5;
+              temp_a0_81 = neighbourBIdx * 5;
               if ((*(glyphLine + temp_a0_81)) == 0)
               {
                 *(glyphCode + temp_a0_81) = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
                 var_s0 |= 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_50 = D_801C707A * 5;
+                  temp_v1_50 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_50) = (*(glyphCode + temp_v1_50)) + 0x2E;
                 }
               }
             }
           }
           else
-            if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+            if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
           {
-            if (D_801C7AB7 == D_801CA13D)
+            if (blockPointIdx == secondNeighbourBIdx)
             {
               var_s5 = 1;
             }
-            if (D_801C746C == D_801CA13D)
+            if (finishPointIdx == secondNeighbourBIdx)
             {
               var_s4 = 1;
             }
-            var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-            *(glyphLine + (D_801C707A * 5)) = 0;
-            *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
+            var_s7 = tryBoardMoveAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+            *(glyphLine + (neighbourBIdx * 5)) = 0;
+            *(glyphCode + (neighbourBIdx * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
             var_s0 |= 2;
             if ((*(u8 *)trackInfo) == 4)
             {
-              temp_v1_51 = D_801C707A * 5;
+              temp_v1_51 = neighbourBIdx * 5;
               *(glyphCode + temp_v1_51) = (*(glyphCode + temp_v1_51)) + 0x2E;
             }
           }
@@ -3082,13 +3082,13 @@ s32 func_801A5610(void)
           {
             if (((u32) (var_a1 & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_82 = D_801C6BB8 * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_82)))
+                temp_a0_82 = neighbourAIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_82)))
                 {
                   *(glyphLine + temp_a0_82) = 0;
-                  *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                  *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                   goto block_859;
                 }
               }
@@ -3096,26 +3096,26 @@ s32 func_801A5610(void)
             else
               if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
             {
-              if ((D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5)))))
+              if ((neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5)))))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                var_s6 = tryBoardMove(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0;
+                *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                 goto block_859;
               }
             }
             else
-              if ((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))))
+              if ((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))))
             {
-              temp_a0_83 = D_801C6BB8 * 5;
+              temp_a0_83 = neighbourAIdx * 5;
               if ((*(glyphLine + temp_a0_83)) == 0)
               {
                 *(glyphCode + temp_a0_83) = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
@@ -3124,33 +3124,33 @@ s32 func_801A5610(void)
 
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_52 = D_801C6BB8 * 5;
+                  temp_v1_52 = neighbourAIdx * 5;
                   *(glyphCode + temp_v1_52) = (*(glyphCode + temp_v1_52)) + 0x2E;
                 }
               }
             }
-            var_v0_32 = tryBoardMoveAlt(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+            var_v0_32 = tryBoardMoveAlt(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
             goto block_904;
           }
           if (((u32) ((var_a2 - 0x20) & 0xFF)) < 5U)
           {
-            if (tryReplaceGlyph(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+            if (tryReplaceGlyph(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
             {
               var_s0 = 1;
             }
             if (((u32) ((var_s2 - 5) & 0xFF)) < 5U)
             {
-              if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_84 = D_801C707A * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_84)))
+                temp_a0_84 = neighbourBIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_84)))
                 {
                   *(glyphLine + temp_a0_84) = 0;
-                  *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+                  *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
                   var_s0 |= 2;
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_53 = D_801C707A * 5;
+                    temp_v1_53 = neighbourBIdx * 5;
                     *(glyphCode + temp_v1_53) = (*(glyphCode + temp_v1_53)) + 0x2E;
                   }
                 }
@@ -3159,39 +3159,39 @@ s32 func_801A5610(void)
             else
               if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
             {
-              if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_85 = D_801C707A * 5;
+                temp_a0_85 = neighbourBIdx * 5;
                 if ((*(glyphLine + temp_a0_85)) == 0)
                 {
                   *(glyphCode + temp_a0_85) = *(glyphTableA + (temp_s3 & 0xFF));
                   var_s0 |= 2;
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_54 = D_801C707A * 5;
+                    temp_v1_54 = neighbourBIdx * 5;
                     *(glyphCode + temp_v1_54) = (*(glyphCode + temp_v1_54)) + 0x2E;
                   }
                 }
               }
             }
             else
-              if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+              if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
             {
-              if (D_801C7AB7 == D_801CA13D)
+              if (blockPointIdx == secondNeighbourBIdx)
               {
                 var_s5 = 1;
               }
-              if (D_801C746C == D_801CA13D)
+              if (finishPointIdx == secondNeighbourBIdx)
               {
                 var_s4 = 1;
               }
-              var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D) & 0xFF);
-              *(glyphLine + (D_801C707A * 5)) = 0;
-              *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+              var_s7 = tryReplaceGlyphAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx) & 0xFF);
+              *(glyphLine + (neighbourBIdx * 5)) = 0;
+              *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
               var_s0 |= 2;
               if ((*(u8 *)trackInfo) == 4)
               {
-                temp_v1_55 = D_801C707A * 5;
+                temp_v1_55 = neighbourBIdx * 5;
                 *(glyphCode + temp_v1_55) = (*(glyphCode + temp_v1_55)) + 0x2E;
               }
             }
@@ -3201,13 +3201,13 @@ s32 func_801A5610(void)
           {
             if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
             {
-              if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+              if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
               {
-                temp_a0_86 = D_801C6BB8 * 5;
-                if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_86)))
+                temp_a0_86 = neighbourAIdx * 5;
+                if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_86)))
                 {
                   *(glyphLine + temp_a0_86) = 0;
-                  *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+                  *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                   goto block_901;
                 }
               }
@@ -3215,26 +3215,26 @@ s32 func_801A5610(void)
             else
               if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
             {
-              if ((D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5)))))
+              if ((neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5)))))
               {
-                if (D_801C7AB7 == D_801C7AB9)
+                if (blockPointIdx == secondNeighbourAIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801C7AB9)
+                if (finishPointIdx == secondNeighbourAIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+                var_s6 = tryReplaceGlyph(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourAIdx * 5)) = 0;
+                *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                 goto block_901;
               }
             }
             else
-              if ((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))))
+              if ((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))))
             {
-              temp_a0_87 = D_801C6BB8 * 5;
+              temp_a0_87 = neighbourAIdx * 5;
               if ((*(glyphLine + temp_a0_87)) == 0)
               {
                 *(glyphCode + temp_a0_87) = *(glyphTableA + (temp_s1 & 0xFF));
@@ -3243,12 +3243,12 @@ s32 func_801A5610(void)
 
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_56 = D_801C6BB8 * 5;
+                  temp_v1_56 = neighbourAIdx * 5;
                   *(glyphCode + temp_v1_56) = (*(glyphCode + temp_v1_56)) + 0x2E;
                 }
               }
             }
-            var_v0_32 = tryReplaceGlyphAlt(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+            var_v0_32 = tryReplaceGlyphAlt(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
             block_904:
             if (var_v0_32 != 0)
             {
@@ -3262,17 +3262,17 @@ s32 func_801A5610(void)
             {
               if (((u32) ((var_s2 - 5) & 0xFF)) < 5U)
               {
-                if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_88 = D_801C707A * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_88)))
+                  temp_a0_88 = neighbourBIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_88)))
                   {
                     *(glyphLine + temp_a0_88) = 0;
-                    *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+                    *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
                     var_s0 = 2;
                     if ((*(u8 *)trackInfo) == 4)
                     {
-                      temp_v1_57 = D_801C707A * 5;
+                      temp_v1_57 = neighbourBIdx * 5;
                       *(glyphCode + temp_v1_57) = (*(glyphCode + temp_v1_57)) + 0x2E;
                     }
                   }
@@ -3281,52 +3281,52 @@ s32 func_801A5610(void)
               else
                 if (((u32) ((var_s2 - 0x20) & 0xFF)) < 5U)
               {
-                if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_89 = D_801C707A * 5;
+                  temp_a0_89 = neighbourBIdx * 5;
                   if ((*(glyphLine + temp_a0_89)) == 0)
                   {
                     *(glyphCode + temp_a0_89) = *(glyphTableA + (temp_s3 & 0xFF));
                     var_s0 = 2;
                     if ((*(u8 *)trackInfo) == 4)
                     {
-                      temp_v1_58 = D_801C707A * 5;
+                      temp_v1_58 = neighbourBIdx * 5;
                       *(glyphCode + temp_v1_58) = (*(glyphCode + temp_v1_58)) + 0x2E;
                     }
                   }
                 }
               }
               else
-                if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+                if (((((u32) ((var_s2 - 0x25) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
               {
-                if (D_801C7AB7 == D_801CA13D)
+                if (blockPointIdx == secondNeighbourBIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801CA13D)
+                if (finishPointIdx == secondNeighbourBIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = tryReplaceGlyphAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C707A * 5)) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
+                var_s7 = tryReplaceGlyphAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourBIdx * 5)) = 0;
+                *(glyphCode + (neighbourBIdx * 5)) = *(glyphTableC + (temp_s3 & 0xFF));
                 var_s0 = 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_59 = D_801C707A * 5;
+                  temp_v1_59 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_59) = (*(glyphCode + temp_v1_59)) + 0x2E;
                 }
               }
               break;
               if (((u32) ((var_a1 - 5) & 0xFF)) < 5U)
               {
-                if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_90 = D_801C6BB8 * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_90)))
+                  temp_a0_90 = neighbourAIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_90)))
                   {
                     *(glyphLine + temp_a0_90) = 0;
-                    *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+                    *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                     goto block_981;
                   }
                 }
@@ -3334,26 +3334,26 @@ s32 func_801A5610(void)
               else
                 if (((u32) ((var_a1 - 0x20) & 0xFF)) < 5U)
               {
-                if ((D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5)))))
+                if ((neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5)))))
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryReplaceGlyph(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                  *(glyphCode + (D_801C6BB8 * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
+                  var_s6 = tryReplaceGlyph(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0;
+                  *(glyphCode + (neighbourAIdx * 5)) = *(glyphTableB + (temp_s1 & 0xFF));
                   goto block_981;
                 }
               }
               else
-                if ((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))))
+                if ((((u32) ((var_a1 - 0x25) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))))
               {
-                var_a0_3 = D_801C6BB8 * 5;
+                var_a0_3 = neighbourAIdx * 5;
                 if ((*(glyphLine + var_a0_3)) == 0)
                 {
                   var_v0_33 = *(glyphTableA + (temp_s1 & 0xFF));
@@ -3365,7 +3365,7 @@ s32 func_801A5610(void)
 
                   if ((*(u8 *)trackInfo) == 4)
                   {
-                    temp_v1_60 = D_801C6BB8 * 5;
+                    temp_v1_60 = neighbourAIdx * 5;
                     *(glyphCode + temp_v1_60) = (*(glyphCode + temp_v1_60)) + 0x2E;
                   }
                 }
@@ -3373,17 +3373,17 @@ s32 func_801A5610(void)
               break;
               if (((u32) (var_s2 & 0xFF)) < 5U)
               {
-                if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_91 = D_801C707A * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_91)))
+                  temp_a0_91 = neighbourBIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_91)))
                   {
                     *(glyphLine + temp_a0_91) = 0;
-                    *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
+                    *(glyphCode + (neighbourBIdx * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
                     var_s0 = 2;
                     if ((*(u8 *)trackInfo) == 4)
                     {
-                      temp_v1_61 = D_801C707A * 5;
+                      temp_v1_61 = neighbourBIdx * 5;
                       *(glyphCode + temp_v1_61) = (*(glyphCode + temp_v1_61)) + 0x2E;
                     }
                   }
@@ -3392,52 +3392,52 @@ s32 func_801A5610(void)
               else
                 if (((u32) ((var_s2 - 0x16) & 0xFF)) < 5U)
               {
-                if (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_92 = D_801C707A * 5;
+                  temp_a0_92 = neighbourBIdx * 5;
                   if ((*(glyphLine + temp_a0_92)) == 0)
                   {
                     *(glyphCode + temp_a0_92) = *(u16 *)(D_801C5EA8 + (temp_s3 & 0xFF));
                     var_s0 = 2;
                     if ((*(u8 *)trackInfo) == 4)
                     {
-                      temp_v1_62 = D_801C707A * 5;
+                      temp_v1_62 = neighbourBIdx * 5;
                       *(glyphCode + temp_v1_62) = (*(glyphCode + temp_v1_62)) + 0x2E;
                     }
                   }
                 }
               }
               else
-                if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (D_801C707A != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C707A * 5)))))
+                if (((((u32) ((var_s2 - 0x1B) & 0xFF)) < 5U) && (neighbourBIdx != (*(u8 *)((char *)trackInfo + 2)))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourBIdx * 5)))))
               {
-                if (D_801C7AB7 == D_801CA13D)
+                if (blockPointIdx == secondNeighbourBIdx)
                 {
                   var_s5 = 1;
                 }
-                if (D_801C746C == D_801CA13D)
+                if (finishPointIdx == secondNeighbourBIdx)
                 {
                   var_s4 = 1;
                 }
-                var_s7 = tryBoardMoveAlt(D_801C707A, D_801CA13D, findGlyphIndex(D_801CA13D, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                *(glyphLine + (D_801C707A * 5)) = 0;
-                *(glyphCode + (D_801C707A * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
+                var_s7 = tryBoardMoveAlt(neighbourBIdx, secondNeighbourBIdx, findGlyphIndex(secondNeighbourBIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                *(glyphLine + (neighbourBIdx * 5)) = 0;
+                *(glyphCode + (neighbourBIdx * 5)) = *(__base_D_801C5EC0 + (temp_s3 & 0xFF));
                 var_s0 = 2;
                 if ((*(u8 *)trackInfo) == 4)
                 {
-                  temp_v1_63 = D_801C707A * 5;
+                  temp_v1_63 = neighbourBIdx * 5;
                   *(glyphCode + temp_v1_63) = (*(glyphCode + temp_v1_63)) + 0x2E;
                 }
               }
               break;
               if (((u32) (var_a1 & 0xFF)) < 5U)
               {
-                if (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2)))
+                if (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2)))
                 {
-                  temp_a0_93 = D_801C6BB8 * 5;
-                  if ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + temp_a0_93)))
+                  temp_a0_93 = neighbourAIdx * 5;
+                  if ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + temp_a0_93)))
                   {
                     *(glyphLine + temp_a0_93) = 0;
-                    *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                    *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                     goto block_981;
                   }
                 }
@@ -3445,26 +3445,26 @@ s32 func_801A5610(void)
               else
                 if (((u32) ((var_a1 - 0x16) & 0xFF)) < 5U)
               {
-                if ((D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (D_801CA130 * 5))) == (*(glyphLine + (D_801C6BB8 * 5)))))
+                if ((neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))) && ((*(glyphLine + (selectedPointIdx * 5))) == (*(glyphLine + (neighbourAIdx * 5)))))
                 {
-                  if (D_801C7AB7 == D_801C7AB9)
+                  if (blockPointIdx == secondNeighbourAIdx)
                   {
                     var_s5 = 1;
                   }
-                  if (D_801C746C == D_801C7AB9)
+                  if (finishPointIdx == secondNeighbourAIdx)
                   {
                     var_s4 = 1;
                   }
-                  var_s6 = tryBoardMove(D_801C6BB8, D_801C7AB9, findGlyphIndex(D_801C7AB9, var_a1, (s8) var_a2, temp_a3) & 0xFF);
-                  *(glyphLine + (D_801C6BB8 * 5)) = 0;
-                  *(glyphCode + (D_801C6BB8 * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
+                  var_s6 = tryBoardMove(neighbourAIdx, secondNeighbourAIdx, findGlyphIndex(secondNeighbourAIdx, var_a1, (s8) var_a2, temp_a3) & 0xFF);
+                  *(glyphLine + (neighbourAIdx * 5)) = 0;
+                  *(glyphCode + (neighbourAIdx * 5)) = *(D_801C5EB8 + (temp_s1 & 0xFF));
                   goto block_981;
                 }
               }
               else
-                if ((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (D_801C6BB8 != (*(u8 *)((char *)trackInfo + 2))))
+                if ((((u32) ((var_a1 - 0x1B) & 0xFF)) < 5U) && (neighbourAIdx != (*(u8 *)((char *)trackInfo + 2))))
               {
-                var_a0_3 = D_801C6BB8 * 5;
+                var_a0_3 = neighbourAIdx * 5;
                 if ((*(glyphLine + var_a0_3)) == 0)
                 {
                   var_v0_33 = *(u16 *)(D_801C5EA8 + (temp_s1 & 0xFF));
@@ -3477,15 +3477,15 @@ s32 func_801A5610(void)
           }
         }
         __base_D_8011F30C = sPrimColorG;
-        *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7078 * 2))) * 0x64)) = 0;
+        *(__base_D_8011F30C + ((*(trackCellObjIds + (cursorCellIndex * 2))) * 0x64)) = 0;
       }
     }
     else
-      if ((*(glyphLine + (D_801CA130 * 5))) == 0x78)
+      if ((*(glyphLine + (selectedPointIdx * 5))) == 0x78)
     {
       if (((u32) (var_a2 & 0xFF)) < 5U)
       {
-        if (tryBoardMove(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+        if (tryBoardMove(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
         {
           var_s0 = 1;
         }
@@ -3493,52 +3493,52 @@ s32 func_801A5610(void)
       }
       if (((u32) ((var_a2 - 5) & 0xFF)) < 5U)
       {
-        if (tryReplaceGlyph(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+        if (tryReplaceGlyph(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = tryReplaceGlyphAlt(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = tryReplaceGlyphAlt(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0xA) & 0xFF)) < 3U)
       {
-        if (tryBoardMove(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+        if (tryBoardMove(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = tryReplaceGlyphAlt(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = tryReplaceGlyphAlt(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0xD) & 0xFF)) < 3U)
       {
-        if (tryBoardMoveAlt(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+        if (tryBoardMoveAlt(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = tryReplaceGlyphAlt(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = tryReplaceGlyphAlt(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x10) & 0xFF)) < 3U)
       {
-        if (tryBoardMove(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+        if (tryBoardMove(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = tryReplaceGlyph(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = tryReplaceGlyph(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       if (((u32) ((var_a2 - 0x13) & 0xFF)) < 3U)
       {
-        if (tryBoardMoveAlt(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF)
+        if (tryBoardMoveAlt(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF)
         {
           var_s0 = 1;
         }
-        var_v0_2 = tryReplaceGlyph(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = tryReplaceGlyph(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
         goto block_1016;
       }
       switch ((s8) var_a2)
       {
-        var_v0_2 = tryReplaceGlyphAlt(D_801CA130, D_801C707A, temp_s3 & 0xFF, temp_a3) & 0xFF;
+        var_v0_2 = tryReplaceGlyphAlt(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF, temp_a3) & 0xFF;
         block_1016:
         if (var_v0_2 != 0)
         {
@@ -3546,7 +3546,7 @@ s32 func_801A5610(void)
         }
 
         break;
-        var_v0_34 = tryReplaceGlyph(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF;
+        var_v0_34 = tryReplaceGlyph(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF;
         block_1020:
         if (var_v0_34 != 0)
         {
@@ -3555,15 +3555,15 @@ s32 func_801A5610(void)
 
         break;
         block_1015:
-        var_v0_2 = tryBoardMoveAlt(D_801CA130, D_801C707A, temp_s3 & 0xFF) & 0xFF;
+        var_v0_2 = tryBoardMoveAlt(selectedPointIdx, neighbourBIdx, temp_s3 & 0xFF) & 0xFF;
 
         goto block_1016;
-        var_v0_34 = tryBoardMove(D_801CA130, D_801C6BB8, temp_s1 & 0xFF, temp_a3) & 0xFF;
+        var_v0_34 = tryBoardMove(selectedPointIdx, neighbourAIdx, temp_s1 & 0xFF, temp_a3) & 0xFF;
         goto block_1020;
       }
 
       block_1022:
-      var_v0_25 = (*(D_801C6BE0 + (D_801C7078 * 2))) * 0x64;
+      var_v0_25 = (*(trackCellObjIds + (cursorCellIndex * 2))) * 0x64;
 
       var_fv0 = 30.0f;
       block_1023:
@@ -3571,20 +3571,20 @@ s32 func_801A5610(void)
 
     }
   }
-  if ((D_801C7AB7 == D_801C6BB8) || (D_801C7AB7 == D_801C707A))
+  if ((blockPointIdx == neighbourAIdx) || (blockPointIdx == neighbourBIdx))
   {
     var_s5 = 1;
   }
-  if ((D_801C746C == D_801C6BB8) || (D_801C746C == D_801C707A))
+  if ((finishPointIdx == neighbourAIdx) || (finishPointIdx == neighbourBIdx))
   {
     var_s4 = 1;
   }
-  if (((*(D_801C7082 + (D_801CA130 * 5))) == blockPos) && ((*(D_801C7083 + (D_801CA130 * 5))) == D_801C6BB1))
+  if (((*(D_801C7082 + (selectedPointIdx * 5))) == blockPos) && ((*(D_801C7083 + (selectedPointIdx * 5))) == blockPosY))
   {
     var_s5 = 1;
   }
   else
-    if (((*(D_801C7082 + (D_801CA130 * 5))) == finishPos) && ((*(D_801C7083 + (D_801CA130 * 5))) == D_801C7063))
+    if (((*(D_801C7082 + (selectedPointIdx * 5))) == finishPos) && ((*(D_801C7083 + (selectedPointIdx * 5))) == D_801C7063))
   {
     var_s4 = 1;
   }
@@ -3594,7 +3594,7 @@ s32 func_801A5610(void)
     {
       temp_s5 = *(trackPointIndexByCell + D_801C6BB4);
       temp_s4 = *(trackPointIndexByCell + D_801C7066[0]);
-      if (D_801C7AB5 > 0)
+      if (moveCooldown > 0)
       {
         temp_a1 = (temp_s5 & 0xFF) * 5;
         temp_v1_64 = *(glyphLine + temp_a1);
@@ -3605,9 +3605,9 @@ s32 func_801A5610(void)
           {
             if (temp_v1_64 == 0)
             {
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
               *(glyphLine + temp_a1) = 0x3C;
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
               *(glyphLine + temp_a2) = 0x3C;
               var_a1_2 = 0;
             }
@@ -3616,9 +3616,9 @@ s32 func_801A5610(void)
               temp_a1_2 = (temp_s5 & 0xFF) * 5;
               if ((*(glyphLine + temp_a1_2)) == 0x3C)
               {
-                *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 60.0f;
+                *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 60.0f;
                 *(glyphLine + temp_a1_2) = 0x78;
-                *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 60.0f;
+                *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 60.0f;
                 *(glyphLine + ((temp_s4 & 0xFF) * 5)) = 0x78;
               }
               var_a1_2 = 0;
@@ -3646,18 +3646,18 @@ s32 func_801A5610(void)
             while (((u32) (var_a1_2 & 0xFF)) < 4U);
             do
             {
-              func_801BFA1C(temp_s4_copy & 0xFF, 1, 0xFFFF, temp_a3_2);
+              spawnTrackPointObjects(temp_s4_copy & 0xFF, 1, 0xFFFF, temp_a3_2);
             }
             while (0);
             *(__base_D_8011F30C + (placedBlockObj * 0x64)) = (*((f32 *) (glyphLine + ((*(trackPointIndexByCell + D_801C6BB4)) * 5)))) * 0.5f;
             var_fv0_2 = *((f32 *) (glyphLine + ((*(trackPointIndexByCell + D_801C7066[0])) * 5)));
-            var_v1_15 = D_801C6BB6 * 0x64;
+            var_v1_15 = finishMarkerObjId * 0x64;
             goto block_1121;
           }
         }
       }
       var_v1_16 = var_s0 & 0xFF;
-      if (D_801C7AB5 < 0)
+      if (moveCooldown < 0)
       {
         temp_a0_97 = (temp_s5 & 0xFF) * 5;
         temp_v1_66 = *(glyphLine + temp_a0_97);
@@ -3668,9 +3668,9 @@ s32 func_801A5610(void)
           {
             if (temp_v1_66 == 0x3C)
             {
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 0;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 0;
               *(glyphLine + temp_a0_97) = 0;
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 0;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 0;
               *(glyphLine + temp_a1_3) = 0;
               var_a1_3 = 0;
             }
@@ -3679,9 +3679,9 @@ s32 func_801A5610(void)
               temp_a1_4 = (temp_s5 & 0xFF) * 5;
               if ((*(glyphLine + temp_a1_4)) == 0x78)
               {
-                *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
+                *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
                 *(glyphLine + temp_a1_4) = 0x3C;
-                *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
+                *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
                 *(glyphLine + ((temp_s4 & 0xFF) * 5)) = 0x3C;
               }
               var_a1_3 = 0;
@@ -3706,9 +3706,9 @@ s32 func_801A5610(void)
             }
             while (((u32) (var_a1_3 & 0xFF)) < 4U);
             *(__base_D_8011F30C + (placedBlockObj * 0x64)) = (*((f32 *) (glyphLine + ((*(trackPointIndexByCell + D_801C6BB4)) * 5)))) * 0.5f;
-            func_801BFA1C(temp_s4 & 0xFF, 1, 0xFFFF, temp_a3_3);
+            spawnTrackPointObjects(temp_s4 & 0xFF, 1, 0xFFFF, temp_a3_3);
             var_fv0_2 = *((f32 *) (glyphLine + ((*(trackPointIndexByCell + D_801C7066[0])) * 5)));
-            var_v1_15 = D_801C6BB6 * 0x64;
+            var_v1_15 = finishMarkerObjId * 0x64;
             goto block_1121;
           }
         }
@@ -3726,7 +3726,7 @@ s32 func_801A5610(void)
     if (var_s5 != 0)
     {
       temp_s5_2 = *(trackPointIndexByCell + D_801C6BB4);
-      if (D_801C7AB5 > 0)
+      if (moveCooldown > 0)
       {
         temp_v1_68 = *(glyphLine + ((temp_s5_2 & 0xFF) * 5));
         if (temp_v1_68 != 0x78)
@@ -3736,14 +3736,14 @@ s32 func_801A5610(void)
             var_a1_4 = 0;
             if ((*(glyphLine + ((temp_s5_2 & 0xFF) * 5))) == 0x3C)
             {
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 60.0f;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 60.0f;
               var_v0_37 = 0x78;
               goto block_1076;
             }
           }
           else
           {
-            *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
+            *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
             var_v0_37 = 0x3C;
             block_1076:
             *(glyphLine + ((temp_s5_2 & 0xFF) * 5)) = var_v0_37;
@@ -3774,7 +3774,7 @@ s32 func_801A5610(void)
           goto block_1093;
         }
       }
-      if (D_801C7AB5 < 0)
+      if (moveCooldown < 0)
       {
         temp_a0_100 = (temp_s5_2 & 0xFF) * 5;
         temp_v1_70 = *(glyphLine + temp_a0_100);
@@ -3782,7 +3782,7 @@ s32 func_801A5610(void)
         {
           if (temp_v1_70 == 0x3C)
           {
-            *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 0;
+            *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 0;
             *(glyphLine + temp_a0_100) = 0;
             var_a1_5 = 0;
           }
@@ -3792,7 +3792,7 @@ s32 func_801A5610(void)
             var_a1_5 = 0;
             if ((*(glyphLine + temp_a0_101)) == 0x78)
             {
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C6BB4 * 2))) * 0x64)) = 30.0f;
               *(glyphLine + temp_a0_101) = 0x3C;
             }
           }
@@ -3817,7 +3817,7 @@ s32 func_801A5610(void)
           while (((u32) (var_a1_5 & 0xFF)) < 4U);
           var_a0_5 = temp_s5_2 & 0xFF;
           block_1093:
-          func_801BFA1C(var_a0_5, 0, 0xFFFF, var_a3);
+          spawnTrackPointObjects(var_a0_5, 0, 0xFFFF, var_a3);
 
           *(__base_D_8011F30C + (placedBlockObj * 0x64)) = (*((f32 *) (glyphLine + ((*(trackPointIndexByCell + D_801C6BB4)) * 5)))) * 0.5f;
         }
@@ -3827,7 +3827,7 @@ s32 func_801A5610(void)
     if (var_s4 != 0)
     {
       temp_s4_2 = *(trackPointIndexByCell + D_801C7066[0]);
-      if (D_801C7AB5 > 0)
+      if (moveCooldown > 0)
       {
         var_a0_6 = (temp_s4_2 & 0xFF) * 5;
         temp_v1_72 = *(glyphLine + var_a0_6);
@@ -3839,14 +3839,14 @@ s32 func_801A5610(void)
             var_a1_6 = 0;
             if ((*(glyphLine + var_a0_6)) == 0x3C)
             {
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 60.0f;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 60.0f;
               var_v0_40 = 0x78;
               goto block_1103;
             }
           }
           else
           {
-            *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
+            *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
             var_v0_40 = 0x3C;
             block_1103:
             *(glyphLine + var_a0_6) = var_v0_40;
@@ -3878,7 +3878,7 @@ s32 func_801A5610(void)
         }
       }
       var_v1_16 = var_s0 & 0xFF;
-      if (D_801C7AB5 < 0)
+      if (moveCooldown < 0)
       {
         temp_a0_104 = (temp_s4_2 & 0xFF) * 5;
         temp_v1_74 = *(glyphLine + temp_a0_104);
@@ -3886,7 +3886,7 @@ s32 func_801A5610(void)
         {
           if (temp_v1_74 == 0x3C)
           {
-            *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 0;
+            *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 0;
             *(glyphLine + temp_a0_104) = 0;
             var_a1_7 = 0;
           }
@@ -3896,7 +3896,7 @@ s32 func_801A5610(void)
             var_a1_7 = 0;
             if ((*(glyphLine + temp_a0_105)) == 0x78)
             {
-              *(__base_D_8011F30C + ((*(D_801C6BE0 + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
+              *(__base_D_8011F30C + ((*(trackCellObjIds + (D_801C7066[0] * 2))) * 0x64)) = 30.0f;
               *(glyphLine + temp_a0_105) = 0x3C;
             }
           }
@@ -3921,9 +3921,9 @@ s32 func_801A5610(void)
           while (((u32) (var_a1_7 & 0xFF)) < 4U);
           var_a0_7 = temp_s4_2 & 0xFF;
           block_1120:
-          func_801BFA1C(var_a0_7, 1, 0xFFFF, var_a3_2);
+          spawnTrackPointObjects(var_a0_7, 1, 0xFFFF, var_a3_2);
 
-          var_v1_15 = D_801C6BB6 * 0x64;
+          var_v1_15 = finishMarkerObjId * 0x64;
           var_fv0_2 = *((f32 *) (glyphLine + ((*(trackPointIndexByCell + D_801C7066[0])) * 5)));
           block_1121:
           *(__base_D_8011F30C + var_v1_15) = var_fv0_2 * 0.5f;
@@ -3941,87 +3941,87 @@ s32 func_801A5610(void)
   }
   if (var_v1_16 == 1)
   {
-    temp_a1_5 = D_801C6BB8 * 5;
+    temp_a1_5 = neighbourAIdx * 5;
     temp_a0_107 = (((s8) (*(D_801C7082 + temp_a1_5))) + ((*(D_801C7083 + temp_a1_5)) * 0x18)) & 0xFFFF;
     *(D_801C7D34 + (temp_a0_107 * 0x10)) = ((*(glyphCode + temp_a1_5)) * 8) + D_8031445C;
-    *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_107 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_5))) * 0.5f;
+    *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_107 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_5))) * 0.5f;
     var_a1_8 = 0;
     do
     {
       temp_v1_76 = (var_a1_8 & 0xFF) * 2;
-      temp_a0_108 = *((u16 *) (temp_v1_76 + ((D_801C6BB8 * 8) + trackPointLinks)));
+      temp_a0_108 = *((u16 *) (temp_v1_76 + ((neighbourAIdx * 8) + trackPointLinks)));
       if (temp_a0_108 != 0xFFFF)
       {
         *((u16 *) (__base_D_8011F2FD + (temp_a0_108 * 0x64))) = 2;
-        *((s32 *) (temp_v1_76 + ((D_801C6BB8 * 8) + trackPointLinks))) = 0xFFFF;
+        *((s32 *) (temp_v1_76 + ((neighbourAIdx * 8) + trackPointLinks))) = 0xFFFF;
         trackPointEntryCount -= 1;
       }
       var_a1_8 += 1;
     }
     while (((u32) (var_a1_8 & 0xFF)) < 4U);
-    func_801BB1F0(D_801C6BB8, var_a1_8, 0xFFFF, temp_a3);
+    spawnTrackPointProps(neighbourAIdx, var_a1_8, 0xFFFF, temp_a3);
     if (var_s6 & 0xFF)
     {
-      temp_a1_6 = D_801C7AB9 * 5;
+      temp_a1_6 = secondNeighbourAIdx * 5;
       temp_a0_109 = (((s8) (*(D_801C7082 + temp_a1_6))) + ((*(D_801C7083 + temp_a1_6)) * 0x18)) & 0xFFFF;
       *(D_801C7D34 + (temp_a0_109 * 0x10)) = ((*(glyphCode + temp_a1_6)) * 8) + D_8031445C;
-      *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_109 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_6))) * 0.5f;
+      *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_109 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_6))) * 0.5f;
       var_a1_9 = 0;
       do
       {
         temp_v1_77 = (var_a1_9 & 0xFF) * 2;
-        temp_a0_110 = *((u16 *) (temp_v1_77 + ((D_801C7AB9 * 8) + trackPointLinks)));
+        temp_a0_110 = *((u16 *) (temp_v1_77 + ((secondNeighbourAIdx * 8) + trackPointLinks)));
         if (temp_a0_110 != 0xFFFF)
         {
           *((u16 *) (__base_D_8011F2FD + (temp_a0_110 * 0x64))) = 2;
-          *((s32 *) (temp_v1_77 + ((D_801C7AB9 * 8) + trackPointLinks))) = 0xFFFF;
+          *((s32 *) (temp_v1_77 + ((secondNeighbourAIdx * 8) + trackPointLinks))) = 0xFFFF;
           trackPointEntryCount -= 1;
         }
         var_a1_9 += 1;
       }
       while (((u32) (var_a1_9 & 0xFF)) < 4U);
-      var_a0_8 = D_801C7AB9;
+      var_a0_8 = secondNeighbourAIdx;
       goto block_1166;
     }
     return var_s0 & 0xFF;
   }
   if ((var_s0 & 0xFF) == 2)
   {
-    temp_a1_7 = D_801C707A * 5;
+    temp_a1_7 = neighbourBIdx * 5;
     temp_a0_111 = (((s8) (*(D_801C7082 + temp_a1_7))) + ((*(D_801C7083 + temp_a1_7)) * 0x18)) & 0xFFFF;
     *(D_801C7D34 + (temp_a0_111 * 0x10)) = ((*(glyphCode + temp_a1_7)) * 8) + D_8031445C;
-    *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_111 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_7))) * 0.5f;
+    *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_111 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_7))) * 0.5f;
     var_a1_10 = 0;
     do
     {
       temp_v1_78 = (var_a1_10 & 0xFF) * 2;
-      temp_a0_112 = *((u16 *) (temp_v1_78 + ((D_801C707A * 8) + trackPointLinks)));
+      temp_a0_112 = *((u16 *) (temp_v1_78 + ((neighbourBIdx * 8) + trackPointLinks)));
       if (temp_a0_112 != 0xFFFF)
       {
         *((u16 *) (__base_D_8011F2FD + (temp_a0_112 * 0x64))) = 2;
-        *((s32 *) (temp_v1_78 + ((D_801C707A * 8) + trackPointLinks))) = 0xFFFF;
+        *((s32 *) (temp_v1_78 + ((neighbourBIdx * 8) + trackPointLinks))) = 0xFFFF;
         trackPointEntryCount -= 1;
       }
       var_a1_10 += 1;
     }
     while (((u32) (var_a1_10 & 0xFF)) < 4U);
-    func_801BB1F0(D_801C707A, var_a1_10, 0xFFFF);
+    spawnTrackPointProps(neighbourBIdx, var_a1_10, 0xFFFF);
     if (var_s7 & 0xFF)
     {
-      temp_a1_8 = D_801CA13D * 5;
+      temp_a1_8 = secondNeighbourBIdx * 5;
       temp_a0_113 = (((s8) (*(D_801C7082 + temp_a1_8))) + ((*(D_801C7083 + temp_a1_8)) * 0x18)) & 0xFFFF;
       *(D_801C7D34 + (temp_a0_113 * 0x10)) = ((*(glyphCode + temp_a1_8)) * 8) + D_8031445C;
-      *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_113 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_8))) * 0.5f;
+      *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_113 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_8))) * 0.5f;
       var_a1_9 = 0;
       do
       {
         temp_v1_79 = (var_a1_9 & 0xFF) * 2;
 
-        temp_a0_114 = *((u16 *) (temp_v1_79 + ((D_801CA13D * 8) + trackPointLinks)));
+        temp_a0_114 = *((u16 *) (temp_v1_79 + ((secondNeighbourBIdx * 8) + trackPointLinks)));
         if (temp_a0_114 != 0xFFFF)
         {
           *((u16 *) (__base_D_8011F2FD + (temp_a0_114 * 0x64))) = 2;
-          *((s32 *) (temp_v1_79 + ((D_801CA13D * 8) + trackPointLinks))) = 0xFFFF;
+          *((s32 *) (temp_v1_79 + ((secondNeighbourBIdx * 8) + trackPointLinks))) = 0xFFFF;
           trackPointEntryCount -= 1;
         }
         var_a1_9 += 1;
@@ -4033,90 +4033,90 @@ s32 func_801A5610(void)
   if ((var_s0 & 0xFF) == 3)
   {
     var_a1_12 = 0;
-    temp_a1_9 = D_801C6BB8 * 5;
+    temp_a1_9 = neighbourAIdx * 5;
     temp_a0_115 = (((s8) (*(D_801C7082 + temp_a1_9))) + ((*(D_801C7083 + temp_a1_9)) * 0x18)) & 0xFFFF;
     *(D_801C7D34 + (temp_a0_115 * 0x10)) = ((*(glyphCode + temp_a1_9)) * 8) + D_8031445C;
-    *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_115 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_9))) * 0.5f;
+    *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_115 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_9))) * 0.5f;
     var_a1_11 = 0;
     do
     {
       temp_v1_80 = (var_a1_11 & 0xFF) * 2;
-      temp_a0_116 = *((u16 *) (temp_v1_80 + ((D_801C6BB8 * 8) + trackPointLinks)));
+      temp_a0_116 = *((u16 *) (temp_v1_80 + ((neighbourAIdx * 8) + trackPointLinks)));
       if (temp_a0_116 != 0xFFFF)
       {
         *((u16 *) (__base_D_8011F2FD + (temp_a0_116 * 0x64))) = 2;
-        *((s32 *) (temp_v1_80 + ((D_801C6BB8 * 8) + trackPointLinks))) = 0xFFFF;
+        *((s32 *) (temp_v1_80 + ((neighbourAIdx * 8) + trackPointLinks))) = 0xFFFF;
         trackPointEntryCount -= 1;
       }
       var_a1_11 += 1;
     }
     while (((u32) (var_a1_11 & 0xFF)) < 4U);
-    func_801BB1F0(D_801C6BB8, var_a1_11, 0xFFFF);
-    temp_a1_10 = D_801C707A * 5;
+    spawnTrackPointProps(neighbourAIdx, var_a1_11, 0xFFFF);
+    temp_a1_10 = neighbourBIdx * 5;
     temp_a0_117 = (((s8) (*(D_801C7082 + temp_a1_10))) + ((*(D_801C7083 + temp_a1_10)) * 0x18)) & 0xFFFF;
     *(D_801C7D34 + (temp_a0_117 * 0x10)) = ((*(glyphCode + temp_a1_10)) * 8) + D_8031445C;
-    *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_117 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_10))) * 0.5f;
+    *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_117 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_10))) * 0.5f;
     do
     {
       temp_v1_81 = (var_a1_12 & 0xFF) * 2;
-      temp_a0_118 = *((u16 *) (temp_v1_81 + ((D_801C707A * 8) + trackPointLinks)));
+      temp_a0_118 = *((u16 *) (temp_v1_81 + ((neighbourBIdx * 8) + trackPointLinks)));
       if (temp_a0_118 != 0xFFFF)
       {
         *((u16 *) (__base_D_8011F2FD + (temp_a0_118 * 0x64))) = 2;
-        *((s32 *) (temp_v1_81 + ((D_801C707A * 8) + trackPointLinks))) = 0xFFFF;
+        *((s32 *) (temp_v1_81 + ((neighbourBIdx * 8) + trackPointLinks))) = 0xFFFF;
         trackPointEntryCount -= 1;
       }
       var_a1_12 += 1;
     }
     while (((u32) (var_a1_12 & 0xFF)) < 4U);
-    func_801BB1F0(D_801C707A, var_a1_12, 0xFFFF);
+    spawnTrackPointProps(neighbourBIdx, var_a1_12, 0xFFFF);
     if (var_s6 & 0xFF)
     {
-      temp_a1_11 = D_801C7AB9 * 5;
+      temp_a1_11 = secondNeighbourAIdx * 5;
       temp_a0_119 = (((s8) (*(D_801C7082 + temp_a1_11))) + ((*(D_801C7083 + temp_a1_11)) * 0x18)) & 0xFFFF;
       *(D_801C7D34 + (temp_a0_119 * 0x10)) = ((*(glyphCode + temp_a1_11)) * 8) + D_8031445C;
-      *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_119 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_11))) * 0.5f;
+      *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_119 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_11))) * 0.5f;
       var_a1_13 = 0;
       do
       {
         temp_v1_82 = (var_a1_13 & 0xFF) * 2;
-        temp_a0_120 = *((u16 *) (temp_v1_82 + ((D_801C7AB9 * 8) + trackPointLinks)));
+        temp_a0_120 = *((u16 *) (temp_v1_82 + ((secondNeighbourAIdx * 8) + trackPointLinks)));
         if (temp_a0_120 != 0xFFFF)
         {
           *((u16 *) (__base_D_8011F2FD + (temp_a0_120 * 0x64))) = 2;
-          *((s32 *) (temp_v1_82 + ((D_801C7AB9 * 8) + trackPointLinks))) = 0xFFFF;
+          *((s32 *) (temp_v1_82 + ((secondNeighbourAIdx * 8) + trackPointLinks))) = 0xFFFF;
           trackPointEntryCount -= 1;
         }
         var_a1_13 += 1;
       }
       while (((u32) (var_a1_13 & 0xFF)) < 4U);
-      func_801BB1F0(D_801C7AB9, var_a1_13, 0xFFFF);
+      spawnTrackPointProps(secondNeighbourAIdx, var_a1_13, 0xFFFF);
     }
     if (var_s7 & 0xFF)
     {
-      temp_a1_12 = D_801CA13D * 5;
+      temp_a1_12 = secondNeighbourBIdx * 5;
       temp_a0_121 = (((s8) (*(D_801C7082 + temp_a1_12))) + ((*(D_801C7083 + temp_a1_12)) * 0x18)) & 0xFFFF;
       *(D_801C7D34 + (temp_a0_121 * 0x10)) = ((*(glyphCode + temp_a1_12)) * 8) + D_8031445C;
-      *(__base_D_8011F30C + ((*(D_801C6BE0 + (temp_a0_121 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_12))) * 0.5f;
+      *(__base_D_8011F30C + ((*(trackCellObjIds + (temp_a0_121 * 2))) * 0x64)) = (*((f32 *) (glyphLine + temp_a1_12))) * 0.5f;
       var_a1_9 = 0;
       do
       {
         temp_v1_83 = (var_a1_9 & 0xFF) * 2;
-        temp_a0_122 = *((u16 *) (temp_v1_83 + ((D_801CA13D * 8) + trackPointLinks)));
+        temp_a0_122 = *((u16 *) (temp_v1_83 + ((secondNeighbourBIdx * 8) + trackPointLinks)));
         if (temp_a0_122 != 0xFFFF)
         {
           *((u16 *) (__base_D_8011F2FD + (temp_a0_122 * 0x64))) = 2;
-          *((s32 *) (temp_v1_83 + ((D_801CA13D * 8) + trackPointLinks))) = 0xFFFF;
+          *((s32 *) (temp_v1_83 + ((secondNeighbourBIdx * 8) + trackPointLinks))) = 0xFFFF;
           trackPointEntryCount -= 1;
         }
         var_a1_9 += 1;
       }
       while (((u32) (var_a1_9 & 0xFF)) < 4U);
       block_1165:
-      var_a0_8 = D_801CA13D;
+      var_a0_8 = secondNeighbourBIdx;
 
       block_1166:
-      func_801BB1F0(var_a0_8, var_a1_9, 0xFFFF);
+      spawnTrackPointProps(var_a0_8, var_a1_9, 0xFFFF);
 
     }
     return var_s0 & 0xFF;

@@ -1,15 +1,15 @@
-extern u32 func_8014A79C(s32);
-extern s32 func_8014A080(s32, s32, s32, s32);
+extern u32 decimalToBcd(s32);
+extern s32 rotateLowBits(s32, s32, s32, s32);
 extern void gfxDrawText(u32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 sHexGlyphs[];
 extern s32 D_802D92A0[];
 extern s32 D_802D6898[];
 extern s32 D_801D4390[];
-extern s32 D_801CF4C8[];
+extern s32 glyphSheetImage[];
 
 /* Draws a hex value digit by digit, most significant first, using the small glyph set
    when isSmall is nonzero and the normal set otherwise. The value is shifted left one
-   nibble per step with func_8014A080, and digits below 10 are drawn. */
+   nibble per step with rotateLowBits, and digits below 10 are drawn. */
 void drawHexNumber(u32 *gfxState, s32 x, s32 y, s32 value, u8 digitCount, u8 isSmall)
 {
     u32 local = *gfxState;
@@ -17,7 +17,7 @@ void drawHexNumber(u32 *gfxState, s32 x, s32 y, s32 value, u8 digitCount, u8 isS
     s32 i;
     u32 v;
 
-    s1 = func_8014A79C((u16)value);
+    s1 = decimalToBcd((u16)value);
     {
         u32 mask = 0xF0000000;
         for (i = 0; i < 7; i++) {
@@ -30,7 +30,7 @@ void drawHexNumber(u32 *gfxState, s32 x, s32 y, s32 value, u8 digitCount, u8 isS
     }
 
     for (i = 0; i < (digitCount & 0xFF); i++) {
-        s1 = func_8014A080(s1, (((digitCount & 0xFF) * 4) - 1) & 0xFF, 4, 1);
+        s1 = rotateLowBits(s1, (((digitCount & 0xFF) * 4) - 1) & 0xFF, 4, 1);
         v = s1 & 0xF;
         if (v < 10) {
             if (isSmall == 0) {
@@ -39,7 +39,7 @@ void drawHexNumber(u32 *gfxState, s32 x, s32 y, s32 value, u8 digitCount, u8 isS
                               0xE, 0x10, 0xE0, 0x60);
             } else {
                 gfxDrawText(&local, (u16)(x + i * 10), (u16)y, 0xA,
-                              (s32)D_801D4390, sHexGlyphs[s1 & 0xF], 0, (s32)D_801CF4C8,
+                              (s32)D_801D4390, sHexGlyphs[s1 & 0xF], 0, (s32)glyphSheetImage,
                               0xA, 0xE, 0xA0, 0xFC);
             }
         }

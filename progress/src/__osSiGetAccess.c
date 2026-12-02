@@ -1,4 +1,4 @@
-/* identical to func_8003DA04 (matched), with its names changed by decompdecomp */
+/* identical to acquireMesgQueueLock (matched), with its names changed by decompdecomp */
 s32 func_80033A90();
 s32 osRecvMesg();
 s32 osSendMesg();
@@ -7,18 +7,18 @@ extern char D_80067C70[];
 extern char D_800677A8[];
 extern char D_800B6FF8[];
 
-extern s32 D_80048200;
-extern char D_800DE2B0[];
-extern char D_8006E770[];
+extern s32 siAccessInited;
+extern char siAccessQueue[];
+extern char siAccessMsgBuf[];
 
-void __osSiGetAccess(void)
+/* Lazily creates the SI access queue on first use, then blocks until the SI bus is granted to the caller. */ void __osSiGetAccess(void)
 {
-    s32 sp10;
+    s32 msg;
 
-    if (D_80048200 == 0) {
-        D_80048200 = 1;
-        osCreateMesgQueue(D_800DE2B0, D_8006E770, 1);
-        osSendMesg(D_800DE2B0, 0, 0);
+    if (siAccessInited == 0) {
+        siAccessInited = 1;
+        osCreateMesgQueue(siAccessQueue, siAccessMsgBuf, 1);
+        osSendMesg(siAccessQueue, 0, 0);
     }
-    osRecvMesg(D_800DE2B0, &sp10, 1);
+    osRecvMesg(siAccessQueue, &msg, 1);
 }

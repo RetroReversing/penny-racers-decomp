@@ -6,7 +6,7 @@ extern u32 randomMasks[][8];
 extern u32 kindMaskTable[];
 extern u32 baseMaskTable[];
 s32 nextRandom(void);
-u32 func_8014A030(u32, u16, s32);
+u32 updateMaskBit(u32, u16, s32);
 
 /* Builds the random bitmask table for the menu rows, using the kind's mask table, then clamps each entry to its field width. */ /* Builds the random bitmask table for the menu rows, using the kind's mask table, then clamps each entry to its field width. */ void buildRandomMasks(u8 kind) {
     u8 i;
@@ -33,15 +33,15 @@ u32 func_8014A030(u32, u16, s32);
                 randomMasks[row][i] &= ~word;
             }
             rec = &sCarSlots[row];
-            randomMasks[row][0] = func_8014A030(randomMasks[row][0], rec->a, 1);
+            randomMasks[row][0] = updateMaskBit(randomMasks[row][0], rec->a, 1);
             i = rec->b - 1;
-            randomMasks[row][5] = func_8014A030(randomMasks[row][5], i, 1);
+            randomMasks[row][5] = updateMaskBit(randomMasks[row][5], i, 1);
             i = rec->c;
             i--;
-            randomMasks[row][6] = func_8014A030(randomMasks[row][6], i, 1);
+            randomMasks[row][6] = updateMaskBit(randomMasks[row][6], i, 1);
             i = rec->d;
             i--;
-            randomMasks[row][7] = func_8014A030(randomMasks[row][7], i, 1);
+            randomMasks[row][7] = updateMaskBit(randomMasks[row][7], i, 1);
             for (i = 0; i < 8; i++) {
                 maskIdx = kind * 8 + i;
                 randomMasks[row][i] &= kindMaskTable[maskIdx];

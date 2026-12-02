@@ -3,10 +3,10 @@ extern void func_8013E49C(u16);
 extern s32 ballCheckZoneHit(s32, void *);
 extern void spawnCrashEffect(s32);
 extern void queueObjEvent(s32, s32);
-extern u8 D_8006FAF0[];
+extern u8 stageState[];
 extern u8 D_8011F2F0[];
 extern u8 D_8011F2FD[];
-extern f32 D_80168574[];
+extern f32 trackKillY[];
 
 /* Per-frame update for a ball fired by a car: moves it, expires it on timeout or zone hit, and releases the owner's active-ball count. */ void updateLaunchedBall(s32 ballSlot) {
     u8 *ball;
@@ -25,7 +25,7 @@ extern f32 D_80168574[];
     *(f32 *)(ball + 0x20) = *(f32 *)(object + 0x2C);
     life = *(u16 *)(object + 0x14) - 1;
     *(u16 *)(object + 0x14) = life;
-    if ((life << 16) == 0 || *(f32 *)(ball + 0x1C) < D_80168574[*(u16 *)(D_8006FAF0 + 0x20)]) {
+    if ((life << 16) == 0 || *(f32 *)(ball + 0x1C) < trackKillY[*(u16 *)(stageState + 0x20)]) {
         car = *(u8 **)(object + 4);
         carFlags = *(u16 *)(car + 0x560);
         activeCount = carFlags & 7;

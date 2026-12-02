@@ -1,22 +1,22 @@
 /* identical to osViBlack in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 __osDisableInt(s32 a0);
-void func_8003EAE0(s32 a0);
-extern u16 *D_800481F4;
+void osRestoreIntMask(s32 a0);
+extern u16 *viNext;
 
-/* Turns the VI blank bit (0x20 in the VI control word at D_800481F4) on when
+/* Turns the VI blank bit (0x20 in the VI control word at viNext) on when
  * active is non-zero, off otherwise. Interrupts are disabled around the update. */
-void osViBlack(s32 active)
+/* Turns the VI blank bit (0x20 in the VI control word at viNext) on when black is non-zero, off otherwise, with interrupts masked around the update. */ void osViBlack(s32 black)
 {
-    s32 saved_int;
-    u16 *ctrl;
+    s32 savedMask;
+    u16 *viCtrl;
 
-    saved_int = __osDisableInt(active);
-    if (active & 0xFF) {
-        ctrl = D_800481F4;
-        *ctrl = *ctrl | 0x20;
+    savedMask = __osDisableInt(black);
+    if (black & 0xFF) {
+        viCtrl = viNext;
+        *viCtrl = *viCtrl | 0x20;
     } else {
-        ctrl = D_800481F4;
-        *ctrl = *ctrl & 0xFFDF;
+        viCtrl = viNext;
+        *viCtrl = *viCtrl & 0xFFDF;
     }
-    func_8003EAE0(saved_int);
+    osRestoreIntMask(savedMask);
 }

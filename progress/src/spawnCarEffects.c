@@ -6,8 +6,8 @@ extern u8 D_80168408[];
 extern u8 D_802390C8[];
 extern u8 D_802378B4[];
 extern void updateBallFlight();
-extern void func_8016410C();
-extern void func_80164324();
+extern void updateEffectObject();
+extern void appendBallTimerPrimColorGfx();
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 raceAllocSlot(void);
 void launchBall(s32, s32, void *, s32, f32, f32, f32, f32, f32, f32, s32);
@@ -51,7 +51,7 @@ void spawnCarEffects(u16 id)
             p[1] = (s32) D_802378B4;
         }
         func_8003DF6C(car + 0x6D4, 0.0f, 15.0f, -40.0f, &v[0], &v[1], &v[2]);
-        h = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, func_8016410C, func_80164324,
+        h = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, updateEffectObject, appendBallTimerPrimColorGfx,
                           v[0] + rec->x, v[1] + rec->y, v[2] + rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
         if (h != 0xFFFE && h != 0xFFFF) {
             D_8011F2F0[h].unk2 = D_8011F2F0[h].unk4 = D_8011F2F0[h].unk6 = D_8011F2F0[h].unk8 = 0x40;

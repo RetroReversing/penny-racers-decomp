@@ -3,9 +3,9 @@ typedef struct { u8 pad0; u8 kind; u8 pad2[0xE]; u16 prev; u16 next; u16 child; 
 typedef struct { u16 a; u16 b; u8 pad[0x304]; } Node;
 extern Obj D_8011F2F0[];
 extern Node modelTransforms[];
-extern u16 D_800E1ED0;
+extern u16 modelTransformFree;
 extern u16 D_80126FF0;
-extern u16 D_80126FF2;
+extern u16 modelTransformInUse;
 extern u16 D_80126FF4;
 extern u16 objListHead;
 
@@ -36,11 +36,11 @@ extern u16 objListHead;
         D_80126FF4 = objIndex;
         D_8011F2F0[objIndex].kind = 0;
         if (D_8011F2F0[objIndex].link != 0xFFFF) {
-            D_800E1ED0++;
-            modelTransforms[D_80126FF2].a = D_8011F2F0[objIndex].link;
-            modelTransforms[D_8011F2F0[objIndex].link].b = D_80126FF2;
+            modelTransformFree++;
+            modelTransforms[modelTransformInUse].a = D_8011F2F0[objIndex].link;
+            modelTransforms[D_8011F2F0[objIndex].link].b = modelTransformInUse;
             modelTransforms[D_8011F2F0[objIndex].link].a = 0xFFFF;
-            D_80126FF2 = D_8011F2F0[objIndex].link;
+            modelTransformInUse = D_8011F2F0[objIndex].link;
         }
     }
 }

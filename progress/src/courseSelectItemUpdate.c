@@ -11,7 +11,7 @@ extern s8 D_8021E231[];
 extern u8 D_8021EECC[];
 extern u8 D_8021F036[];
 extern u8 D_8021F0A0[];
-void func_8012AD20(s32 arg0, void *arg1, s32 arg2, u8 arg3);
+void loadColorPalette(s32 arg0, void *arg1, s32 arg2, u8 arg3);
 
 /* Per-frame update for a course select menu item: while the item's path node is idle it refreshes the item's position and, for the highlighted item, counts its spin angle down and wraps it, otherwise it parks the angle at 333 degrees. */
 void courseSelectItemUpdate(s32 objIdx)
@@ -27,7 +27,7 @@ void courseSelectItemUpdate(s32 objIdx)
         courseSlot = menuInputLock;
         courseIdx = D_8021E231[(((courseSlot << 4) + courseSlot) << 4) + D_8011F2F0[itemOff]];
         itemObj = *(u16 *)(D_80190C98 + (courseIdx << 1));
-        func_8012AD20(*(u16 *)(D_8011F304 + itemObj * 100), D_8021F0A0 + (courseIdx << 5), courseIdx & 0xFF, D_8021F036[courseIdx]);
+        loadColorPalette(*(u16 *)(D_8011F304 + itemObj * 100), D_8021F0A0 + (courseIdx << 5), courseIdx & 0xFF, D_8021F036[courseIdx]);
         if (D_8011F2F0[itemOff] == D_8021EECC[-0xC]) {
             f32 angle;
             *(volatile f32 *)(D_8011F318 + itemOff) = *(f32 *)(D_8011F318 + itemOff) - 1.0f;

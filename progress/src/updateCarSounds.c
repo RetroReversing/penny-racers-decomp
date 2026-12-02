@@ -3,7 +3,7 @@ typedef struct { u8 kind; u8 pad[0x5F3]; Sub sub[4]; u8 pad2[0x21C]; } Car;
 typedef struct { u8 pad0[4]; s16 mode; u8 pad6[10]; f32 f; u8 pad14[0x18]; } Anim;
 typedef struct { s16 x; u8 pad[10]; } Rec12;
 extern Car sCars[];
-extern Anim D_801D7DF0[];
+extern Anim stageSoundSlots[];
 extern Rec12 soundDefs[];
 void playStageSound(s32, s16);
 void playStageSoundVol(s32, s16, s16);
@@ -29,10 +29,10 @@ void stopStageSound(s32);
                 if (id != -1) {
                     if (e != -1) {
                         playStageSound(id, e);
-                        D_801D7DF0[sCars[carIdx].sub[subIdx].id].f = 0.6f;
+                        stageSoundSlots[sCars[carIdx].sub[subIdx].id].f = 0.6f;
                         sCars[carIdx].sub[subIdx].e = e = -1;
                     } else {
-                        if (D_801D7DF0[id].mode == -1 && b != -1 && c == 2) {
+                        if (stageSoundSlots[id].mode == -1 && b != -1 && c == 2) {
                             playStageSoundVol(id, b, soundDefs[b].x);
                             playStageSound(id, b);
                             sCars[carIdx].sub[subIdx].c = c = 0;
@@ -48,7 +48,7 @@ void stopStageSound(s32);
                             sCars[carIdx].sub[subIdx].c = 0;
                             break;
                         }
-                        D_801D7DF0[id].f = d;
+                        stageSoundSlots[id].f = d;
                     }
                 }
             }

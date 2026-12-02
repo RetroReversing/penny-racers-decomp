@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 queueObjEvent();
-f32 func_801F9BE8();
+f32 shortestAngleDelta();
 s32 angleFromDelta();
 f32 intersectEdgeParam(f32, f32, void *, void *, f32, f32, f32, f32, f32, f32); /* extern */
 s32 updateCarPhysics();
@@ -348,7 +348,7 @@ void func_80226BA0(s32 arg0, void *arg1) {
     temp_fa1 = (f32) (angleFromDelta((s32) (((f32) (s32) temp_fs3 - *((s32 *)((s8 *)&slotOffsetZ + temp_s0))) - (temp_fs0_2 * var_fs2_2)), (s32) (((f32) (s32) temp_fs4 - *((s32 *)((s8 *)D_8011F308 + temp_s0))) - (temp_fs1_3 * var_fs2_2))) & 0xFFFF);
     temp_a0_6 = var_s5 & 0xFFFF;
     if (((sp26 == M2C_FIELD(arg1, u16 *, 0x8E4)) | (sp26 == temp_a0_6)) != 0) {
-        temp_fs0_3 = func_801F9BE8(temp_fs5, temp_s2, temp_a0_6) * 0.16f;
+        temp_fs0_3 = shortestAngleDelta(temp_fs5, temp_s2, temp_a0_6) * 0.16f;
         var_fv1_4 = -1.0f;
         if (temp_fs0_3 > 0.0f) {
             var_fv1_4 = 1.0f;
@@ -360,7 +360,7 @@ void func_80226BA0(s32 arg0, void *arg1) {
             goto block_79;
         }
     } else {
-        temp_fs0_4 = func_801F9BE8(temp_fs5, temp_fa1, temp_a0_6) * 0.6f;
+        temp_fs0_4 = shortestAngleDelta(temp_fs5, temp_fa1, temp_a0_6) * 0.6f;
         if (!(temp_fs0_4 > 0.0f)) {
             if (-temp_fs0_4 < 5.0f) {
                 goto block_71;
@@ -369,7 +369,7 @@ void func_80226BA0(s32 arg0, void *arg1) {
         }
         if (temp_fs0_4 < 5.0f) {
 block_71:
-            var_condition_bit = func_801F9BE8(temp_fs5, temp_s2) > 0.0f;
+            var_condition_bit = shortestAngleDelta(temp_fs5, temp_s2) > 0.0f;
         } else {
 block_72:
             var_condition_bit = temp_fs0_4 > 0.0f;

@@ -5349,9 +5349,9 @@ extern OSTimer __osEepromTimer;
 extern OSMesg __osEepromTimerMsg;
 extern OSMesgQueue __osEepromTimerQ;
 extern OSPifRam __osEepPifRam;
-extern OSPifRam D_8006F990;
+extern OSPifRam osContPifRam;
 extern OSPifRam __osPfsPifRam;
-extern u8 D_8006FE78;
+extern u8 osMaxControllers;
 
  
 
@@ -5394,21 +5394,21 @@ static void __osPackReadData(void);
 s32 osContStartReadData(OSMesgQueue* mq);
 
 static void __osPackReadData(void);
-void osContGetReadData(OSContPad* data) {
-    u8* ptr = (u8*)D_8006F990.ramarray;
-    __OSContReadFormat readformat;
-    int i;
+/* Copies each controller's button and stick state from the PIF RAM read response into its pad slot, and records any error code. */ void osContGetReadData(OSContPad* pads) {
+    u8* rawResponse = (u8*)osContPifRam.ramarray;
+    __OSContReadFormat response;
+    int port;
 
-    for (i = 0; i < D_8006FE78; i++, ptr += sizeof(__OSContReadFormat), data++) {
-        readformat = *(__OSContReadFormat*)ptr;
-        data->errno = ((( readformat ).rxsize & 0xC0 ) >> 4) ;
+    for (port = 0; port < osMaxControllers; port++, rawResponse += sizeof(__OSContReadFormat), pads++) {
+        response = *(__OSContReadFormat*)rawResponse;
+        pads->errno = ((( response ).rxsize & 0xC0 ) >> 4) ;
 
-        if (data->errno != 0) {
+        if (pads->errno != 0) {
             continue;
         }
 
-        data->button = readformat.button;
-        data->stick_x = readformat.stick_x;
-        data->stick_y = readformat.stick_y;
+        pads->button = response.button;
+        pads->stick_x = response.stick_x;
+        pads->stick_y = response.stick_y;
     }
 }

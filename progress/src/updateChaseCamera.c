@@ -33,12 +33,12 @@ extern Racer slotObjIds[];
 extern f32 D_802210A4, D_802210A8, D_802210AC, D_802210B0, D_802210B4, D_802210B8, D_802210BC, D_802210C0, D_802210C4;
 extern u16 D_8022B062;
 extern u8 D_8022AF3C[];
-extern Camera D_80221080[];
+extern Camera savedPoses[];
 void updateRouteFlags(void *, s32, s32);
 void guRotateF(f32 [4][4], f32, f32, f32, f32);
 void guMtxCatF(f32 [4][4], f32 [4][4], f32 [4][4]);
 void guMtxXFMF(f32 [4][4], f32, f32, f32, f32 *, f32 *, f32 *);
-f32 func_801F9C8C(f32, f32);
+f32 approxAtan2(f32, f32);
 
 /* Moves the chase camera for a view slot toward a point behind the lead car, easing its up vector toward the car's orientation. */ void updateChaseCamera(u16 id)
 {
@@ -90,29 +90,29 @@ f32 func_801F9C8C(f32, f32);
     guMtxCatF(spinY, spinX, spin);
     guMtxCatF(spin, spinZ, spin);
     guMtxXFMF(spin, 0.0f, 1.0f, 0.0f, &ux, &uy, &uz);
-    D_80221080[n - 1].upX = (cam = &D_80221080[n])->upX = D_80221080[n].upX + (ux - D_80221080[n].upX) * 0.05;
-    D_80221080[n - 1].upX = cam->upY = D_80221080[n].upY + (uy - D_80221080[n].upY) * 0.05;
-    D_80221080[n - 1].upX = cam->upZ = D_80221080[n].upZ + (uz - D_80221080[n].upZ) * 0.05;
-    dx = D_80221080[n].atX - D_80221080[n].eyeX;
-    dy = D_80221080[n].atY - D_80221080[n].eyeY;
-    dz = D_80221080[n].atZ - D_80221080[n].eyeZ;
+    savedPoses[n - 1].upX = (cam = &savedPoses[n])->upX = savedPoses[n].upX + (ux - savedPoses[n].upX) * 0.05;
+    savedPoses[n - 1].upX = cam->upY = savedPoses[n].upY + (uy - savedPoses[n].upY) * 0.05;
+    savedPoses[n - 1].upX = cam->upZ = savedPoses[n].upZ + (uz - savedPoses[n].upZ) * 0.05;
+    dx = savedPoses[n].atX - savedPoses[n].eyeX;
+    dy = savedPoses[n].atY - savedPoses[n].eyeY;
+    dz = savedPoses[n].atZ - savedPoses[n].eyeZ;
     len = sqrtf(dx * dx + dy * dy + dz * dz);
     pitch = 0.0f;
     inv = 1.0f / len;
     dx *= inv;
     dz *= inv;
-    yaw = func_801F9C8C(dz, -dx);
+    yaw = approxAtan2(dz, -dx);
     dist = 400.0f;
-    D_80221080[n - 1].eyeX = pitch;
-    D_80221080[n - 1].eyeY = pitch;
-    D_80221080[n - 1].eyeZ = pitch;
+    savedPoses[n - 1].eyeX = pitch;
+    savedPoses[n - 1].eyeY = pitch;
+    savedPoses[n - 1].eyeZ = pitch;
     {
         f32 t = __sinf(yaw) * dist;
-        D_80221080[n - 1].atX = t - __sinf(yaw) * __sinf(pitch) * dist;
+        savedPoses[n - 1].atX = t - __sinf(yaw) * __sinf(pitch) * dist;
     }
-    D_80221080[n - 1].atY = __sinf(pitch) * dist;
+    savedPoses[n - 1].atY = __sinf(pitch) * dist;
     {
         f32 t = __cosf(yaw) * dist;
-        D_80221080[n - 1].atZ = t - __cosf(yaw) * __sinf(pitch) * dist;
+        savedPoses[n - 1].atZ = t - __cosf(yaw) * __sinf(pitch) * dist;
     }
 }

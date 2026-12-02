@@ -19,7 +19,7 @@ extern u8 D_801F1890[];
 extern u8 D_801F1895[];
 extern u8 D_801E9010[];
 extern u8 D_801E9015[];
-extern u8 D_8021F028[];
+extern u8 musicVolumeLevel[];
 extern s32 D_801E9734;
 extern s32 D_801E9760;
 extern u8 D_801E979A;
@@ -37,9 +37,9 @@ extern s32 func_801E2FA4(void);
 extern s32 func_801E3010(void);
 extern void func_801E2EF4(void);
 extern void func_801E2EC4(s32 *);
-extern void func_801E2E00(u16, s32 *);
-extern void func_801E2E48(u16);
-extern void func_801E2F38(u16);
+extern void computeSaveSlotChecksum(u16, s32 *);
+extern void resetSaveSlot(u16);
+extern void writeSaveSlot(u16);
 
 /* Steps the save-data sync state machine for object objIndex: reads the controller pak, compares checksums, and writes or marks the save as changed. */ void updateSaveDataSync(u16 objIndex) {
     s32 i;
@@ -49,9 +49,9 @@ extern void func_801E2F38(u16);
     case 0:
         func_80029790();
         func_801E2EF4();
-        D_8021F028[0] = 0x15;
-        D_8021F028[1] = 0x15;
-        D_8021F028[2] = 0;
+        musicVolumeLevel[0] = 0x15;
+        musicVolumeLevel[1] = 0x15;
+        musicVolumeLevel[2] = 0;
         D_801E9015[0] = 0x15;
         D_801E9015[1] = 0x15;
         D_801E9015[2] = 0;
@@ -79,9 +79,9 @@ extern void func_801E2F38(u16);
                 changed = 1;
             }
             if (changed == 0) {
-                D_8021F028[0] = D_801F1895[0];
-                D_8021F028[1] = D_801F1895[1];
-                D_8021F028[2] = D_801F1895[2];
+                musicVolumeLevel[0] = D_801F1895[0];
+                musicVolumeLevel[1] = D_801F1895[1];
+                musicVolumeLevel[2] = D_801F1895[2];
                 D_8011F2F0[objIndex].unk3E = 2;
             } else {
                 D_8011F2F0[objIndex].unk3E = 3;
@@ -101,10 +101,10 @@ extern void func_801E2F38(u16);
         } else {
             D_801E979A = 0;
             for (i = 0; i < 9; i++) {
-                func_801E2E00(i, &D_801E9734);
+                computeSaveSlotChecksum(i, &D_801E9734);
                 if (D_801E9734 != D_801E97CC[i].unk0) {
-                    func_801E2E48(i);
-                    func_801E2F38(i);
+                    resetSaveSlot(i);
+                    writeSaveSlot(i);
                     D_801E979A++;
                 }
             }

@@ -1,9 +1,9 @@
 s32 objCreate(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800DEFF8();
+s32 hideObjectList();
 s32 func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 spawnSceneFadeObjects();
 extern u8 pendingScreenId;
-extern s32 func_801E2020;
+extern s32 updatePakMenuState;
 extern s32 func_801E3640;
 extern s32 updateSaveCheckState;
 
@@ -12,7 +12,7 @@ extern s32 updateSaveCheckState;
 void requestMenuScreen(u8 screenId, u8 param)
 {
     pendingScreenId = screenId;
-    func_800DEFF8();
+    hideObjectList();
     spawnSceneFadeObjects();
     if (screenId == 8) {
         func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xB4, 0x12, 0x1F, 0, 0x21);
@@ -23,6 +23,6 @@ void requestMenuScreen(u8 screenId, u8 param)
     } else if (screenId == 9) {
         objCreate(0, param, 3, 0, 0, 0xFF, 0, (s32) &updateSaveCheckState, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     } else {
-        objCreate(0, param, 3, 0, 0, 0xFF, 0, (s32) &func_801E2020, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+        objCreate(0, param, 3, 0, 0, 0xFF, 0, (s32) &updatePakMenuState, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     }
 }

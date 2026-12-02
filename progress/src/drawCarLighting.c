@@ -39,14 +39,14 @@ typedef struct { u8 c[6]; } Colors;
 typedef struct { u8 a[8]; u8 l[16]; } Lights1;
 extern SlotP sPathNodes[];
 extern SlotO D_8011F350[];
-extern Setup D_8006FAF0;
+extern Setup stageState;
 extern Car sCarSlots[];
 extern Colors D_80168118[];
 extern Lights1 D_8018B478[];
 extern u8 D_800E1852;
 extern u8 viewIndex;
-extern u8 D_80168166;
-extern u8 D_80183BE0[][2][0x800];
+extern u8 thumbBufferIndex;
+extern u8 viewThumbnails[][2][0x800];
 void setCarLight(Lights1 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 
 #define C(k) D_80168118[colorSet].c[k]
@@ -59,7 +59,7 @@ void drawCarLighting(Gfx **gfxp, u16 id) {
 
     if (*sPathNodes[id].flag == 0) {
         obj = D_8011F350[id].obj;
-        colorSet = D_8006FAF0.course;
+        colorSet = stageState.course;
         switch (obj->kind) {
         case 31:
         case 33:
@@ -93,7 +93,7 @@ void drawCarLighting(Gfx **gfxp, u16 id) {
         D_800E1852 = 1;
         gSPSetLights1((*gfxp)++, D_8018B478[obj->car]);
         if (sCarSlots[obj->car].type == 13) {
-            gDPLoadTextureBlock16((*gfxp)++, D_80183BE0[viewIndex][D_80168166], 0, 32, 32, 0, 0, 0, 5, 5, 0, 0);
+            gDPLoadTextureBlock16((*gfxp)++, viewThumbnails[viewIndex][thumbBufferIndex], 0, 32, 32, 0, 0, 0, 5, 5, 0, 0);
         }
     }
 }

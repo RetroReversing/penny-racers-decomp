@@ -7,7 +7,7 @@ extern u16 D_80190CB6;
 extern u8 D_8021EEC2[];
 extern struct { s32 value; } D_8021EFA0;
 extern void updateColorCycle(s32);
-extern void func_80211B90(void);
+extern void updateSelectionCursor(void);
 extern void updateMenuNavigation(void);
 extern void updateNameEntry(void);
 extern u16 objCreate(s32, s32, s32, s32, s32, s32, s32, void *, s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
@@ -41,7 +41,7 @@ void updateCourseSelectState(u16 objIndex)
       *childSlot = objCreate(0, 0, 3, 0, 0x4F, 0, 0, updateNameEntry, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
       D_8021EEC2[0] = 0;
       D_8021EEC2[-1] = 0x5A;
-      func_80211B90();
+      updateSelectionCursor();
       *(s32 *)(D_8021EEC2 + 0xDE) |= 0xC000;
       obj->unk3E = 0x21;
     case 0x21:

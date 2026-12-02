@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,13 +11,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80036B10();
+s32 alFilterNew();
 extern s32 alAuxBusPull;
-extern s32 func_80035ADC;
+extern s32 alAuxBusParam;
 
-void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_80036B10(arg0, &alAuxBusPull, &func_80035ADC, 6);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initialises an aux bus: no sources yet, room for maxSources entries in the sources array, and registered as a filter of type 6 (aux bus). */
+void alAuxBusNew(void *bus, void *sources, s32 maxSources) {
+    alFilterNew(bus, &alAuxBusPull, &alAuxBusParam, 6);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = maxSources;
+    M2C_FIELD(bus, s32 *, 0x1C) = sources;
 }

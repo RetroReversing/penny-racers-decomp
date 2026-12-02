@@ -13,7 +13,7 @@ extern u8 D_801F1890[];
 extern u8 D_801E9010[];
 extern u8 D_801E9015[];
 extern u8 D_801F1895[];
-extern u8 D_8021F028[];
+extern u8 musicVolumeLevel[];
 extern s32 D_801E9734;
 extern s32 D_801E9760;
 extern u16 D_801E9B32;
@@ -53,12 +53,12 @@ extern void func_800DF094(void);
                 }
             }
             if (mismatch == 0) {
-                D_801F1890[5] = D_8021F028[0];
-                D_801F1890[6] = D_8021F028[1];
-                D_801F1890[7] = D_8021F028[2];
-                D_801E9015[0] = D_8021F028[0];
-                D_801E9015[1] = D_8021F028[1];
-                D_801E9015[2] = D_8021F028[2];
+                D_801F1890[5] = musicVolumeLevel[0];
+                D_801F1890[6] = musicVolumeLevel[1];
+                D_801F1890[7] = musicVolumeLevel[2];
+                D_801E9015[0] = musicVolumeLevel[0];
+                D_801E9015[1] = musicVolumeLevel[1];
+                D_801E9015[2] = musicVolumeLevel[2];
                 if ((D_801E9D58 = func_80029890(0x3F, D_801F1890, 8)) != 0) {
                     D_8011F2F0[objIndex].unk3E = 9;
                     break;

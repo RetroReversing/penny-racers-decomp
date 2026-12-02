@@ -14,8 +14,8 @@ typedef struct { u8 pad[0x2108]; s16 mode; u8 pad210A[2]; s16 view; } Sys;
 extern Emitter D_8011F2F0[];
 extern Zone *D_801D7A78[];
 extern SndEntry soundDefs[];
-extern Listener D_80221080[];
-extern Race D_8006FAF0;
+extern Listener savedPoses[];
+extern Race stageState;
 extern Menu D_8006FB14;
 extern Sys sRowBoard;
 extern s32 D_801D7D40;
@@ -40,7 +40,7 @@ void updateAmbientSound(u16 arg0)
 
     switch (e->state) {
     case 0:
-        if (D_801D7A78[D_8006FAF0.course] != 0 && sRowBoard.mode < 2) {
+        if (D_801D7A78[stageState.course] != 0 && sRowBoard.mode < 2) {
             D_801D7DEA = 10;
             D_801D7F50 = -1;
             e->state = 1;
@@ -57,9 +57,9 @@ void updateAmbientSound(u16 arg0)
         }
         old = D_801D7F50;
         D_801D7F50 = 0;
-        pos = &D_80221080[sRowBoard.view];
+        pos = &savedPoses[sRowBoard.view];
         best = 10000.0f;
-        zone = D_801D7A78[D_8006FAF0.course];
+        zone = D_801D7A78[stageState.course];
         near = 0;
         while (zone->id != 0) {
             if (zone->id == 0x1F) {

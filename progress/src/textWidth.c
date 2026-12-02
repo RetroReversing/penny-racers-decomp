@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 textWidth(u16 *arg0, s32 arg1) {
-    s32 var_a2;
+/* Returns the x offset that centers a 0xFFFF-terminated glyph string on a 320-pixel line, ignoring trailing zero glyphs. */ s32 textWidth(u16 *text, s32 scale) {
+    s32 lastIndex;
 
-    var_a2 = 0;
-    if (*arg0 != 0xFFFF) {
+    lastIndex = 0;
+    if (*text != 0xFFFF) {
         do {
-            var_a2 += 1;
-        } while (arg0[var_a2 & 0xFFFF] != 0xFFFF);
+            lastIndex += 1;
+        } while (text[lastIndex & 0xFFFF] != 0xFFFF);
     }
     do {
-        var_a2 -= 1;
-    } while (arg0[var_a2 & 0xFFFF] == 0);
-    return ((s32) (0x140 - (((var_a2 & 0xFFFF) + 1) * (arg1 & 0xFF))) / 2) & 0xFFFF;
+        lastIndex -= 1;
+    } while (text[lastIndex & 0xFFFF] == 0);
+    return ((s32) (0x140 - (((lastIndex & 0xFFFF) + 1) * (scale & 0xFF))) / 2) & 0xFFFF;
 }

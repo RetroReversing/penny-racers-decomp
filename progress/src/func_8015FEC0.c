@@ -10,7 +10,7 @@ typedef struct { char pad0[2]; u16 unk2; char pad4[0x55A]; s16 unk55E; u16 unk56
 typedef struct { char pad0[0x18]; f32 x; f32 y; f32 z; char pad24[0x40]; } Cam;
 extern Cam D_8011F2F0[];
 typedef struct { s32 unk0; void *unk4; char pad8[0xE]; u8 unk16; char pad17[0x65]; } Slot;
-extern Slot hitSlots[];
+extern Slot hitSlotPool[];
 
 void func_8015FEC0(Car *car)
 {
@@ -30,7 +30,7 @@ void func_8015FEC0(Car *car)
                 return;
             }
             initHitSlot(slot, h, 0, 0, 0, 0, 0x258);
-            hitSlots[slot].unk4 = car;
+            hitSlotPool[slot].unk4 = car;
             car->unk8D0 = 0x78;
             car->unk560 |= 7;
             if (car->unk55E > 0)
@@ -45,8 +45,8 @@ void func_8015FEC0(Car *car)
                     break;
                 }
                 launchBall(slot, h, car, 0x40, 0, 0, 0, 0, 0, 0, 0x258);
-                hitSlots[slot].unk4 = car;
-                hitSlots[slot].unk16 = i;
+                hitSlotPool[slot].unk4 = car;
+                hitSlotPool[slot].unk16 = i;
                 queueObjEvent(h, 0x32);
             }
         }

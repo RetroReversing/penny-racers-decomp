@@ -3452,7 +3452,7 @@ extern void __osSetCount(u32);
 extern u32  __osGetSR(void);
 extern void __osSetSR(u32);
 extern u32  func_8003EAC0(void);
-extern void func_8003EAE0(u32);
+extern void osRestoreIntMask(u32);
 extern u32  __osGetWatchLo(void);
 extern void __osSetWatchLo(u32);
 
@@ -4036,21 +4036,21 @@ extern struct __osThreadTail
  
 extern void func_8003E734(OSThread **);
 extern void __osDequeueThread(OSThread **, OSThread *);
-extern void func_8003E83C(OSThread **, OSThread *);
-extern OSThread *func_8003E884(OSThread **);
+extern void __osEnqueueThread(OSThread **, OSThread *);
+extern OSThread *__osPopThread(OSThread **);
 extern void func_8003E894(void);
 extern void __osCleanupThread(void);
 
 extern void __osSetTimerIntr(OSTime);
 extern OSTime __osInsertTimer(OSTimer *);
 extern void __osTimerInterrupt(void);
-extern u32 __osProbeTLB(void *);
+extern u32 osProbeTLB(void *);
 extern int     __osSpDeviceBusy(void);
 
-extern OSThread *D_800470E0;
+extern OSThread *__osRunningThread;
 extern OSThread *__osActiveQueue;
 extern OSThread *__osFaultedThread;
-extern OSThread *D_800470D8;
+extern OSThread *__osRunQueue;
 
 extern OSTimer *__osTimerList;
 extern OSTimer __osBaseTimer;
@@ -4078,33 +4078,33 @@ extern int __osDpDeviceBusy(void);
 
 
 
-void osStartThread(OSThread* t) {
+/* Makes a thread runnable: queues it by priority on the run queue (or marks it waiting on its mutex queue), then reschedules if a higher-priority thread is ready. */ void osStartThread(OSThread* t) {
     register u32 saveMask = func_8003EAC0();
 
     switch (t->state) {
         case (1 << 3) :
             t->state = (1 << 1) ;
-            func_8003E83C(&D_800470D8, t);
+            __osEnqueueThread(&__osRunQueue, t);
             break;
         case (1 << 0) :
-            if (t->queue == 0  || t->queue == &D_800470D8) {
+            if (t->queue == 0  || t->queue == &__osRunQueue) {
                 t->state = (1 << 1) ;
-                func_8003E83C(&D_800470D8, t);
+                __osEnqueueThread(&__osRunQueue, t);
             } else {
                 t->state = (1 << 3) ;
-                func_8003E83C(t->queue, t);
-                func_8003E83C(&D_800470D8, func_8003E884(t->queue));
+                __osEnqueueThread(t->queue, t);
+                __osEnqueueThread(&__osRunQueue, __osPopThread(t->queue));
             }
             break;
 
     }
 
-    if (D_800470E0 == 0 ) {
+    if (__osRunningThread == 0 ) {
         func_8003E894();
-    } else if (D_800470E0->priority < D_800470D8->priority) {
-        D_800470E0->state = (1 << 1) ;
-        func_8003E734(&D_800470D8);
+    } else if (__osRunningThread->priority < __osRunQueue->priority) {
+        __osRunningThread->state = (1 << 1) ;
+        func_8003E734(&__osRunQueue);
     }
 
-    func_8003EAE0(saveMask);
+    osRestoreIntMask(saveMask);
 }

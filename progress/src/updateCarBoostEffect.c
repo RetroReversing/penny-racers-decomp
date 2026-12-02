@@ -5,7 +5,7 @@ extern Cam D_8011F2F0[];
 extern Obj carPartObjs[];
 extern u8 D_802390C8[];
 extern void stepSlotMotion();
-extern void func_8015FD04();
+extern void appendRacerPrimColor();
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 
 /* Runs one car's boost effect: ramps boost speed, ends it when the timer runs out, and spawns spark particles from the exhaust. */ void updateCarBoostEffect(u16 arg0)
@@ -34,7 +34,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
         *(f32 *)(ctl->car + 0x7C8) = *(f32 *)(ctl->car + 0x7BC);
     }
     if (!(ctl->timer & 7) && ctl->car[0x8A1] < 2) {
-        o = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, func_8015FD04,
+        o = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, appendRacerPrimColor,
                           *(f32 *)(ctl->car + 0x714), *(f32 *)(ctl->car + 0x714+4), *(f32 *)(ctl->car + 0x714+8), 0, 0, 0, 0.08f, 0.08f, 0.08f);
         if (o != 0xFFFE && o != 0xFFFF) {
             D_8011F2F0[o].unk2 = D_8011F2F0[o].unk4 = D_8011F2F0[o].unk6 = D_8011F2F0[o].unk8 = 0x40;
@@ -44,7 +44,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
             D_8011F2F0[o].unk3E = ctl->car[0x7CC];
             D_8011F2F0[o].unkE = *(u16 *)(ctl->car + 2);
         }
-        o = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, func_8015FD04,
+        o = objCreate(0, 0, 1, 0, 0x5B, 0x7F, D_802390C8, stepSlotMotion, appendRacerPrimColor,
                           *(f32 *)(ctl->car + 0x720), *(f32 *)(ctl->car + 0x720+4), *(f32 *)(ctl->car + 0x720+8), 0, 0, 0, 0.08f, 0.08f, 0.08f);
         if (o != 0xFFFE && o != 0xFFFF) {
             D_8011F2F0[o].unk2 = D_8011F2F0[o].unk4 = D_8011F2F0[o].unk6 = D_8011F2F0[o].unk8 = 0x40;

@@ -7,15 +7,27 @@ typedef struct {
     s32 delta;
 } EvtBuf;
 
-void __CSPPostNextSeqEvent(void *arg0) {
-    EvtBuf evt;
-    s32 temp_a0;
+typedef struct {
+    u8 pad00[0x18];
+    s32 seqData;
+    u8 pad1C[8];
+    s32 tempo;
+    u8 pad28[4];
+    s32 state;
+    u8 pad30[0x18];
+    u8 eventQueue[1];
+} SeqPlayer;
 
-    if (*(s32 *)((char *)arg0 + 0x2C) == 1) {
-        temp_a0 = *(s32 *)((char *)arg0 + 0x18);
-        if ((temp_a0 != 0) && ((__alCSeqNextDelta(temp_a0, &evt.delta) << 0x18) != 0)) {
+/* For a player in state 1 with sequence data left, reads the next sequence delta and posts it to the player's event queue, scaled by tempo. */
+void __CSPPostNextSeqEvent(SeqPlayer *player) {
+    EvtBuf evt;
+    s32 seqData;
+
+    if (player->state == 1) {
+        seqData = player->seqData;
+        if ((seqData != 0) && ((__alCSeqNextDelta(seqData, &evt.delta) << 0x18) != 0)) {
             evt.type = 0;
-            alEvtqPostEvent((char *)arg0 + 0x48, &evt.type, evt.delta * *(s32 *)((char *)arg0 + 0x24));
+            alEvtqPostEvent(player->eventQueue, &evt.type, evt.delta * player->tempo);
         }
     }
 }

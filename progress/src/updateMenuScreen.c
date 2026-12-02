@@ -21,7 +21,7 @@ void playMenuSound(s32);
 void initObjList(void);
 void initModelTransforms(void);
 void createNoticeScreenObj(void);
-void func_801CF468(s32, s32, s32, s32);
+void setEntryColor(s32, s32, s32, s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
 /* Per-frame menu state machine: waits for the load, handles cursor input, then starts the transition and publishes menuChoice. */ void updateMenuScreen(u16 slot)
 {
@@ -88,7 +88,7 @@ void setScreenTransition(s32, s32, s32, s32, s32);
         initModelTransforms();
         initObjList();
         createNoticeScreenObj();
-        func_801CF468(D_8018BC3C, 0, 0, 0);
+        setEntryColor(D_8018BC3C, 0, 0, 0);
         D_80168BB0 = menuChoice;
       }
       break;

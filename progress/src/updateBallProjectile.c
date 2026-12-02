@@ -25,14 +25,14 @@ typedef struct {
   u16 id;
 } Obj;
 extern Rec D_8011F2F0[];
-extern u8 D_8006FAF0[];
-extern f32 D_80168574[];
+extern u8 stageState[];
+extern f32 trackKillY[];
 extern u8 D_802390C8[];
 s32 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, s32, s32, s32, f32, f32, f32);
 void ballMoveCollide(void *, s32, s32, s32, f32, f32, f32);
 void queueObjEvent(s32, s32);
-void func_8016410C(void);
-void func_80164324(void);
+void updateEffectObject(void);
+void appendBallTimerPrimColorGfx(void);
 
 /* Advances a thrown ball projectile: moves it under gravity, collides it with cars and the track, and on impact or timeout clears the owning car's flag bits and spawns the impact effect. */ void updateBallProjectile(u16 recIdx)
 {
@@ -84,7 +84,7 @@ void func_80164324(void);
       obj->vy = 0.0f;
       return;
     }
-    if (rec->y < D_80168574[*(u16 *) (D_8006FAF0 + 0x20)])
+    if (rec->y < trackKillY[*(u16 *) (stageState + 0x20)])
     {
       ownerBits = *(u16 *) (obj->owner + 0x560) & 7;
       *(u16 *) (obj->owner + 0x560) &= 0xF8;
@@ -95,7 +95,7 @@ void func_80164324(void);
   }
   else if (liftHitCars(recIdx, obj) & 0xFF)
   {
-    newObjId = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, func_8016410C, func_80164324, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
+    newObjId = objCreate(0, 0, 1, 0, 0x5B, 0x9B, D_802390C8, updateEffectObject, appendBallTimerPrimColorGfx, rec->x, rec->y, rec->z, 0, 0, 0, 0.08f, 0.08f, 0.08f);
     if ((u16) (newObjId + 2) >= 2)
     {
       D_8011F2F0[(u16) newObjId].unk2 = D_8011F2F0[(u16) newObjId].unk4 = D_8011F2F0[(u16) newObjId].unk6 = D_8011F2F0[(u16) newObjId].unk8 = 0x40;

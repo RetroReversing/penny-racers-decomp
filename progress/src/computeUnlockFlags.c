@@ -1,5 +1,5 @@
 extern void debugPrintf(void *, u16);
-extern s32 func_8014A030(u16, s16, s32);
+extern s32 updateMaskBit(u16, s16, s32);
 extern u8 D_80183740[];
 extern u8 D_80189B34;
 extern u16 D_80189C94;
@@ -31,11 +31,11 @@ extern Save sCars;
             Save *save = &sCars;
             debugPrintf(D_80183740, save->f6);
             if (save->f596 < 4) {
-                D_8018A44A[menuCursorState.f16[2]] = func_8014A030(D_8018A44A[menuCursorState.f16[2]], menuCursorState.f0, 1);
+                D_8018A44A[menuCursorState.f16[2]] = updateMaskBit(D_8018A44A[menuCursorState.f16[2]], menuCursorState.f0, 1);
             }
             if (menuCursorState.f16[2] == 2) {
                 if (save->f596 == 1) {
-                    D_80189C94 = func_8014A030(D_80189C94, menuCursorState.f0, 1);
+                    D_80189C94 = updateMaskBit(D_80189C94, menuCursorState.f0, 1);
                 }
                 if (save->f230 == 0xA) {
                     D_8018A43C = 1;

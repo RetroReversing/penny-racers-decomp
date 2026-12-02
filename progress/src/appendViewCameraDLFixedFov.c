@@ -15,7 +15,7 @@ s32 guPerspective(s32, u16 *, f32, f32, f32, f32, f32);
 extern u8 sRowBoard[];
 extern s32 D_8011F060;
 extern u8 viewIndex;
-extern LookAt D_80221080[];
+extern LookAt savedPoses[];
 
 /* Appends the perspective and look-at matrix commands for the current view's camera to the display list, using a fixed 50-degree field of view. */ void appendViewCameraDLFixedFov(void **dlPtr)
 {
@@ -42,9 +42,9 @@ extern LookAt D_80221080[];
     dl[0] = 0x01030040;
     dl[1] = matOff + D_8011F060;
     matOff += 0x300;
-    guLookAt(matOff + D_8011F060, D_80221080[cam].a, D_80221080[cam].b, D_80221080[cam].c,
-             D_80221080[cam].d, D_80221080[cam].e, D_80221080[cam].f, D_80221080[cam].g,
-             D_80221080[cam].h, D_80221080[cam].i);
+    guLookAt(matOff + D_8011F060, savedPoses[cam].a, savedPoses[cam].b, savedPoses[cam].c,
+             savedPoses[cam].d, savedPoses[cam].e, savedPoses[cam].f, savedPoses[cam].g,
+             savedPoses[cam].h, savedPoses[cam].i);
     dl = *dlPtr;
     *dlPtr = dl + 2;
     dl[0] = 0x01010040;

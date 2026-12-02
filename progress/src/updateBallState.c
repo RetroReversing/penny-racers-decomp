@@ -3,10 +3,10 @@ s32 func_8013E49C(u16);
 extern s32 ballCheckZoneHit(s32, void *);
 extern void spawnCrashEffect(s32);
 extern void queueObjEvent(s32, s32);
-extern u8 D_8006FAF0[];
+extern u8 stageState[];
 extern u8 D_8011F2F0[];
 extern u8 D_8011F2FD[];
-extern f32 D_80168574[];
+extern f32 trackKillY[];
 
 /* Per-frame update for one ball: counts down its timers, decays its speed, runs collision, and handles crash and event triggers. */ void updateBallState(s32 recIndex) {
     u8 *rec;
@@ -43,7 +43,7 @@ extern f32 D_80168574[];
             *(f32 *)(ball + 0xC) = 0.0f;
             return;
         }
-        if (*(f32 *)(rec + 0x1C) < D_80168574[*(u16 *)(D_8006FAF0 + 0x20)]) {
+        if (*(f32 *)(rec + 0x1C) < trackKillY[*(u16 *)(stageState + 0x20)]) {
             ctrl = *(u8 **)(ball + 4);
             ctrlWord = *(u16 *)(ctrl + 0x560);
             lowBits = ctrlWord & 7;

@@ -1,11 +1,11 @@
-extern signed char D_801C6BB1;
+extern signed char blockPosY;
 extern signed char blockPos;
 extern signed char finishPos;
 extern signed char D_801C7063;
 s32 updateTrackDirection();
 extern char D_8011F2FD[];
 extern u8 cursorY;
-extern char D_801C6BE0[];
+extern char trackCellObjIds[];
 extern u8 cursorX;
 extern unsigned char trackPointTable[];
 extern char glyphLine[];
@@ -356,7 +356,7 @@ u8 func_8019A5A0(void)
     var_s1_2 += 1;
   }
   while (((u32) inline_fn2(var_s1_2, 0xFFFF)) < 0xC8U);
-  var_s3 = *(trackPointIndexByCell + ((D_801C6BB1 * 0x18) + blockPos));
+  var_s3 = *(trackPointIndexByCell + ((blockPosY * 0x18) + blockPos));
   if ((*((u8 *) (((s8 *) trackInfo) + 0))) == 3)
   {
     var_a2 = *(glyphCode + ((var_s3 & 0xFF) * 5));
@@ -1990,14 +1990,14 @@ u8 func_8019A5A0(void)
         if (blockPos == finishPos)
         {
           var_v1 = temp_s3 & 0xFF;
-          if (D_801C6BB1 != (D_801C7063 - 1))
+          if (blockPosY != (D_801C7063 - 1))
           {
             goto block_446;
           }
           block_431:
           temp_a0_41 = inline_fn2(temp_s3, 0xFF) * 5;
 
-          if ((*((u16 *) (glyphLine + temp_a0_41))) != (*((u16 *) (glyphLine + (((*(trackPointIndexByCell + ((D_801C6BB1 * 0x18) + blockPos))) & 0xFF) * 5)))))
+          if ((*((u16 *) (glyphLine + temp_a0_41))) != (*((u16 *) (glyphLine + (((*(trackPointIndexByCell + ((blockPosY * 0x18) + blockPos))) & 0xFF) * 5)))))
           {
             cursorX = *(D_801C7082 + temp_a0_41);
             var_v0_8 = *(D_801C7083 + temp_a0_41);
@@ -2024,7 +2024,7 @@ u8 func_8019A5A0(void)
         if (blockPos == var_v0_49)
         {
           var_v1 = temp_s3 & 0xFF;
-          if (D_801C6BB1 == D_801C7063)
+          if (blockPosY == D_801C7063)
           {
             goto block_431;
           }
@@ -2034,7 +2034,7 @@ u8 func_8019A5A0(void)
         if (blockPos == finishPos)
         {
           var_v1 = temp_s3 & 0xFF;
-          if (D_801C6BB1 != (D_801C7063 + 1))
+          if (blockPosY != (D_801C7063 + 1))
           {
             goto block_446;
           }
@@ -2133,7 +2133,7 @@ u8 func_8019A5A0(void)
         temp_a3 = var_s1_4 + (var_v0_51 * 0x18);
 
         temp_a0_47 = temp_a3 & 0xFFFF;
-        temp_a2 = (temp_a0_47 * 2) + D_801C6BE0;
+        temp_a2 = (temp_a0_47 * 2) + trackCellObjIds;
         temp_v1_31 = *temp_a2;
         if (temp_v1_31 != 0xFFFF)
         {

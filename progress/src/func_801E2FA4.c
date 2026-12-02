@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80029890(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-extern M2C_UNK sSaveData;
+extern M2C_UNK sSaveDataBuffer;
 
 void func_801E2FA4(void) {
-    func_80029890(0, &sSaveData, 0x1B0);
+    func_80029890(0, &sSaveDataBuffer, 0x1B0);
 }

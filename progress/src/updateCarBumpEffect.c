@@ -11,7 +11,7 @@ extern u8 D_802390C8[];
 typedef struct { f32 x, y, z; u8 pad[0x58]; } Pos2;
 extern Pos2 D_8011F308[];
 extern void updateCarPartEffect();
-extern void func_801657F0();
+extern void appendCarTimerPrimColorGfx();
 typedef struct { u8 pad0[0x18]; f32 x, y, z; u8 pad24[0x40]; } P64;
 s32 raceAllocSlot(void);
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
@@ -55,7 +55,7 @@ s32 nextRandom(void);
       u16 o;
       if (slot != 0xFFFF)
       {
-        o = objCreate(0, 0, 1, 0, 0x5B, 0xA, D_802390C8, updateCarPartEffect, func_801657F0,
+        o = objCreate(0, 0, 1, 0, 0x5B, 0xA, D_802390C8, updateCarPartEffect, appendCarTimerPrimColorGfx,
                           D_8011F308[effectId].x, D_8011F308[effectId].y, D_8011F308[effectId].z, 0, 0, 0, 0.01f, 0.01f, 0.01f);
         if (o == 0xFFFE || o == 0xFFFF)
         {

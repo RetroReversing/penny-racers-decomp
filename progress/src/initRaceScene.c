@@ -22,7 +22,7 @@ typedef struct {
     s32 w[13];
 } Part;
 extern Sprite D_8011F2F0[];
-extern u8 D_3B7C00[], D_3E4880[], D_802D6890[], D_40A890[], D_412160[], D_8030BD90[];
+extern u8 segmentRomStart[], segmentRomEnd[], segmentRamStart[], D_40A890[], D_412160[], D_8030BD90[];
 extern f32 D_80220E40;
 extern u8 D_8021F260[];
 extern Mode D_80189B34;
@@ -38,7 +38,7 @@ extern u16 D_8018A44A[];
 extern u8 D_80183630[], D_80183644[];
 extern State D_80189C9A;
 extern u16 D_80189C9E[], D_80189CAA[];
-extern s32 D_8018A3B8[][8], randomMasks[][8];
+extern s32 randomMasksDefault[][8], randomMasks[][8];
 extern Part D_8018F5D0[][8];
 extern Part D_80238EC0[];
 extern u16 boardSlideRecord;
@@ -47,11 +47,11 @@ void spawnSceneFadeObjects();
 void dmaRomToRam(void *, void *, s32);
 void initRowBoard();
 u8 randomTableByte();
-void func_8014998C();
+void resetRowSkipTable();
 u16 computeUnlockFlags();
 u16 getObjTypeFlags(s32);
 void debugPrintf();
-void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCameraDisplayList(), func_80149A80(), func_80144808(), func_80145A6C(), func_8013DD2C();
+void updateStageSounds(), emitSceneRenderState(), gfxSetViewViewport(), appendCameraDisplayList(), saveRacerPose(), updateCarSelectState(), drawPickListMenu(), captureViewThumbnail();
 
 /* Sets up the race scene: spawns the base objects, clears race state and the per-slot tables, and loads the race data. */ void initRaceScene(void)
 {
@@ -60,8 +60,8 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
     u16 slot;
 
     spawnSceneFadeObjects();
-    objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, func_801D5A90, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    dmaRomToRam(D_3B7C00, D_802D6890, D_3E4880 - D_3B7C00);
+    objCreate(0, 0xFF, 3, 0, 0x7F, 0, 0, updateStageSounds, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    dmaRomToRam(segmentRomStart, segmentRamStart, segmentRomEnd - segmentRomStart);
     dmaRomToRam(D_40A890, D_8030BD90, D_412160 - D_40A890);
     slot = objCreate(0, 0, 3, 0, 0x40, 0xFF, 0, 0, emitSceneRenderState, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_8011F2F0[slot].flags |= 0x20;
@@ -71,7 +71,7 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
     objCreate(0, 0, 3, 0, 0x42, 0xFF, 0, 0, gfxSetViewViewport, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
     D_80220E40 = 10.0f;
     objCreate(0, 0, 3, 0, 0x44, 0xFF, 0, 0, appendCameraDisplayList, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    objCreate(0, 0, 3, 0, 0x40, 1, 0, func_80149A80, 0, 0.0f, 0.0f, 0.0f, 0.0f, 30.0f, 50.0f, 0.0f, 0.0f, 0.0f);
+    objCreate(0, 0, 3, 0, 0x40, 1, 0, saveRacerPose, 0, 0.0f, 0.0f, 0.0f, 0.0f, 30.0f, 50.0f, 0.0f, 0.0f, 0.0f);
     D_8021F260[0] = 0;
     D_8021F260[1] = 0;
     D_8021F260[2] = 0;
@@ -92,7 +92,7 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
     if (D_8018D678 >= 0x1F) {
         D_8018D678 = 0;
     }
-    func_8014998C();
+    resetRowSkipTable();
     D_8018A27C = computeUnlockFlags();
     D_8018A43A = getObjTypeFlags(0);
     D_8018A27C &= ~D_8018A43A;
@@ -108,7 +108,7 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
     }
     for (i = 0; i < 4; i++) {
         for (j = 0; j < 8; j++) {
-            D_8018A3B8[i][j] = randomMasks[i][j];
+            randomMasksDefault[i][j] = randomMasks[i][j];
         }
     }
     for (j = 0; j < 14; j++) {
@@ -116,6 +116,6 @@ void func_801D5A90(), emitSceneRenderState(), gfxSetViewViewport(), appendCamera
             D_8018F5D0[j][i] = D_80238EC0[i];
         }
     }
-    boardSlideRecord = objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, func_80144808, func_80145A6C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-    objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, 0, func_8013DD2C, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    boardSlideRecord = objCreate(0, 0, 3, 0, 0x4F, 0xFF, 0, updateCarSelectState, drawPickListMenu, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+    objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, 0, captureViewThumbnail, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
 }

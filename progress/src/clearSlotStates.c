@@ -1,17 +1,17 @@
-extern u8 D_8021B00C;
-extern u32 D_8021B128[];
+extern u8 slotFlagBytes;
+extern u32 slotWords[];
 typedef struct { u8 f0; u8 pad[8]; } Slot_8021E20B;
-extern Slot_8021E20B D_8021E20B[];
+extern Slot_8021E20B slotRecords[];
 
-void clearSlotStates(void) {
+/* Clears the state bytes, words and record flags of the four notice slots. */ void clearSlotStates(void) {
     s32 i;
-    u32 *p;
+    u32 *words;
 
     i = 0;
-    p = D_8021B128;
+    words = slotWords;
     for (; i < 4; i++) {
-        *(&D_8021B00C + i) = 0;
-        p[i] = 0;
-        D_8021E20B[i].f0 = 0;
+        *(&slotFlagBytes + i) = 0;
+        words[i] = 0;
+        slotRecords[i].f0 = 0;
     }
 }

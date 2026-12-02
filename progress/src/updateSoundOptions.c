@@ -3,7 +3,7 @@ typedef struct { u8 row; u8 pad1; u8 col; u8 pad3; u8 f4; } State;
 typedef struct { u8 vol[2]; u8 stereo; } Opt;
 extern Rec D_8011F2F0[];
 extern State D_80190C98;
-extern Opt D_8021F028;
+extern Opt musicVolumeLevel;
 extern u16 D_8018BC3C;
 extern u8 D_8006FB38[];
 extern s32 D_8021AFDC;
@@ -18,7 +18,7 @@ void requestMenuScreen(s32, s32);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 
 /* Sound options screen: moves the cursor, changes the music and effects volume
  * (0..21, applied to the sequencer as vol * 1086) and the stereo setting. Press
@@ -36,7 +36,7 @@ void updateSoundOptions(u16 id) {
         break;
     case 0x10:
         keys = getMenuNavMask(0x1E, 3, 0);
-        D_80190C98.col = D_8021F028.vol[0];
+        D_80190C98.col = musicVolumeLevel.vol[0];
         if (keys & 1) {
             if (D_80190C98.row != 0) {
                 D_80190C98.row--;
@@ -51,39 +51,39 @@ void updateSoundOptions(u16 id) {
         }
         if (D_80190C98.row < 2) {
             if (keys & 8) {
-                if (D_8021F028.vol[D_80190C98.row] != 0x15) {
-                    D_8021F028.vol[D_80190C98.row]++;
+                if (musicVolumeLevel.vol[D_80190C98.row] != 0x15) {
+                    musicVolumeLevel.vol[D_80190C98.row]++;
                     playMenuSound(0x3B);
                     if (D_80190C98.row == 0) {
-                        alSeqpSetVol(D_8006FB38, D_8021F028.vol[0] * 1086);
+                        alSeqpSetVol(D_8006FB38, musicVolumeLevel.vol[0] * 1086);
                     }
                 }
             }
             if (keys & 4) {
-                if (D_8021F028.vol[D_80190C98.row] != 0) {
-                    D_8021F028.vol[D_80190C98.row]--;
+                if (musicVolumeLevel.vol[D_80190C98.row] != 0) {
+                    musicVolumeLevel.vol[D_80190C98.row]--;
                     playMenuSound(0x3B);
                     if (D_80190C98.row == 0) {
-                        alSeqpSetVol(D_8006FB38, D_8021F028.vol[0] * 1086);
+                        alSeqpSetVol(D_8006FB38, musicVolumeLevel.vol[0] * 1086);
                     }
                 }
             }
         }
         if (D_80190C98.col == 0) {
-            if (D_8021F028.vol[0] != 0) {
+            if (musicVolumeLevel.vol[0] != 0) {
                 func_801D65BC(0);
             }
         }
         if (D_80190C98.row == 2) {
             if (keys & 4) {
-                if (D_8021F028.stereo != 0) {
-                    D_8021F028.stereo = 0;
+                if (musicVolumeLevel.stereo != 0) {
+                    musicVolumeLevel.stereo = 0;
                     playMenuSound(0x3B);
                 }
             }
             if (keys & 8) {
-                if (D_8021F028.stereo != 1) {
-                    D_8021F028.stereo = 1;
+                if (musicVolumeLevel.stereo != 1) {
+                    musicVolumeLevel.stereo = 1;
                     playMenuSound(0x3B);
                 }
             }
@@ -115,7 +115,7 @@ void updateSoundOptions(u16 id) {
             initModelTransforms();
             initObjList();
             createNoticeScreenObj();
-            func_801CF468(D_8018BC3C, 0, 0, 0);
+            setEntryColor(D_8018BC3C, 0, 0, 0);
             D_8021AFDC = 0x26;
             D_80168BB0 = D_8021AFE0;
         }

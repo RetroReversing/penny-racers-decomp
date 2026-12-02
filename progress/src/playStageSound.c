@@ -1,17 +1,17 @@
-extern char D_801D7DF0[];
+extern char stageSoundSlots[];
 extern char D_801D7DF2[];
 extern char D_801D7E06[];
-extern u8 D_8021F029;
+extern u8 sfxEnabled;
 
-void playStageSound(s32 arg0, s16 arg1)
+/* Queues a stage sound in a 0x2C-byte slot while sound effects are enabled. */ void playStageSound(s32 slot, s16 soundId)
 {
-    s32 temp_v0;
+    s32 slotOffset;
 
-    if (D_8021F029 != 0)
+    if (sfxEnabled != 0)
     {
-        temp_v0 = arg0 * 0x2C;
-        *(u8 *)(D_801D7DF0 + temp_v0) = 1;
-        *(u16 *)(D_801D7DF2 + temp_v0) = arg1;
-        *(u16 *)(D_801D7E06 + temp_v0) = 0;
+        slotOffset = slot * 0x2C;
+        *(u8 *)(stageSoundSlots + slotOffset) = 1;
+        *(u16 *)(D_801D7DF2 + slotOffset) = soundId;
+        *(u16 *)(D_801D7E06 + slotOffset) = 0;
     }
 }

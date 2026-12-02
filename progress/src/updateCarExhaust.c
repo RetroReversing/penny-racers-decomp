@@ -53,8 +53,8 @@ extern Obj8015F7F8 D_8011F2F0[];
 extern u8 D_80182E30[];
 extern Entry8015F7F8 D_80238C24[];
 extern u8 D_802390C8[];
-void func_8015FE60(void);
-void func_80164218(void);
+void appendRacerTimerPrimColor(void);
+void updateSpriteEffectObject(void);
 s16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
 s32 nextRandom(void);
 void guMtxXFMF(void *, f32, f32, f32, f32 *, f32 *, f32 *);
@@ -94,7 +94,7 @@ s32 func_8013E49C(u16);
         if (obj->vy > 0.0f) {
             if (ctx->car->h55E == 0) {
                 for (i = 0; i < 5; i++) {
-                    partId = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, func_80164218, func_8015FE60,
+                    partId = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, updateSpriteEffectObject, appendRacerTimerPrimColor,
                                        x + obj->x, y + obj->y, z + obj->z, 0.0f, 0.0f, 0.0f, 0.08f, 0.08f, 0.08f);
                     if (partId != -1 && partId != -2) {
                         particle = &D_8011F2F0[(u16) partId];
@@ -105,7 +105,7 @@ s32 func_8013E49C(u16);
                     }
                 }
             } else {
-                partId = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, func_80164218, func_8015FE60,
+                partId = objCreate(0, 0, 1, 0, 0x5B, 0xFA, D_802390C8, updateSpriteEffectObject, appendRacerTimerPrimColor,
                                    x + obj->x, y + obj->y, z + obj->z, 0.0f, 0.0f, 0.0f, 0.08f, 0.08f, 0.08f);
                 if (partId != -1 && partId != -2) {
                     particle = &D_8011F2F0[(u16) partId];

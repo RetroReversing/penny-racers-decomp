@@ -12,11 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003DAA0();
+s32 bcopy();
 extern char pfsCompanyCode[];
 extern char pfsGameCode[];
 
-void nuContPakCodeSet(s32 arg0, s32 *arg1) {
-    func_8003DAA0(arg0, &pfsCompanyCode, (s32 *)2);
-    func_8003DAA0(arg1, &pfsGameCode, 4);
+/* Stores the controller pak's 2-byte company code and 4-byte game code, copied from the given buffers. */
+void nuContPakCodeSet(s32 companyCodeSrc, s32 *gameCodeSrc) {
+    bcopy(companyCodeSrc, &pfsCompanyCode, (s32 *)2);
+    bcopy(gameCodeSrc, &pfsGameCode, 4);
 }

@@ -21,8 +21,8 @@ typedef struct { s32 maxVVoices; s32 maxPVoices; s32 maxUpdates; s32 maxFXbusses
 typedef struct { u8 d[0x17C]; s32 flags; u8 pad[4]; } SeqState;
 extern void *alHeapDBAlloc(u8 *, s32, ALHeap *, s32, s32);
 #define alHeapAlloc(hp, n, size) alHeapDBAlloc(0, 0, hp, n, size)
-extern u8 D_80046C3C;
-extern ALHeap D_8006E780;
+extern u8 musicPlaying;
+extern ALHeap audioHeap;
 extern Acmd *auCmdLists[2];
 extern s16 *auAudioBufs[3];
 extern OSMesgQueue D_8005D088;
@@ -45,16 +45,16 @@ void nuAuStlMgrInit(u8 *heapBase, u32 heapSize, ALSynConfig *synConfig)
 {
     u32 i;
 
-    D_80046C3C = 1;
-    alHeapInit(&D_8006E780, heapBase, heapSize);
-    auCmdLists[0] = alHeapAlloc(&D_8006E780, 1, 0x2000);
-    auCmdLists[1] = alHeapAlloc(&D_8006E780, 1, 0x2000);
-    auAudioBufs[0] = alHeapAlloc(&D_8006E780, 1, 0x8000);
-    auAudioBufs[1] = alHeapAlloc(&D_8006E780, 1, 0x8000);
-    auAudioBufs[2] = alHeapAlloc(&D_8006E780, 1, 0x8000);
+    musicPlaying = 1;
+    alHeapInit(&audioHeap, heapBase, heapSize);
+    auCmdLists[0] = alHeapAlloc(&audioHeap, 1, 0x2000);
+    auCmdLists[1] = alHeapAlloc(&audioHeap, 1, 0x2000);
+    auAudioBufs[0] = alHeapAlloc(&audioHeap, 1, 0x8000);
+    auAudioBufs[1] = alHeapAlloc(&audioHeap, 1, 0x8000);
+    auAudioBufs[2] = alHeapAlloc(&audioHeap, 1, 0x8000);
     osCreateMesgQueue(&D_8005D088, D_8005D0A0, 0x40);
     synConfig->dmaproc = (void *)auDmaNew;
-    synConfig->heap = &D_8006E780;
+    synConfig->heap = &audioHeap;
     synConfig->outputRate = osAiSetFrequency(synConfig->outputRate);
     n_alInit(&D_80072B80, synConfig);
     for (i = 0; i < 2; i++) {

@@ -2,12 +2,12 @@ typedef struct { s8 a, b, c, d, e; } Rec5;
 typedef struct { u8 a, b; } Pair;
 extern u8 D_8019E400[];
 extern u8 D_8019E4B8[];
-extern u8 menuCursorPos[];
+extern u8 trackPointHeader[];
 extern u8 D_801C5E9E[];
 extern u8 cursorExtendFlag;
 extern u8 D_801C5EA1;
 extern u8 cursorY;
-extern u16 D_801C6BE0[];
+extern u16 trackCellObjIds[];
 extern u8 cursorX;
 extern Rec5 trackPointTable[];
 extern Pair D_801C7082[];
@@ -41,10 +41,10 @@ void initTrackEditor(void)
         cursorX = *cursor++;
         cursorY = *cursor;
     }
-    trackInfo = menuCursorPos;
+    trackInfo = trackPointHeader;
     trackPointEntryCount = 0;
     for (index = 0; index < 0x240; index++) {
-        D_801C6BE0[index] = 0xFFFF;
+        trackCellObjIds[index] = 0xFFFF;
         trackPointIndexByCell[index] = 0xFF;
     }
     for (index = 0; index < 0xC8; index++) {
@@ -63,7 +63,7 @@ void initTrackEditor(void)
     }
     func_801D65BC(7);
     resetPhysicsEntries();
-    func_801AEEE8();
+    initTrackEditorRects();
     setBoardCameras();
     objCreate(0, 0, 3, 0, 0x42, 0xFF, 0, 0, D_8019E400, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x50, 0xFF, 0, 0, D_8019E4B8, 0, 0, 0, 0, 0, 0, 0, 0, 0);

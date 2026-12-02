@@ -7,10 +7,10 @@ extern volatile u16 D_80190CA4;
 extern u8 D_80189B34, D_801E87E3;
 extern volatile u8 D_80189B36;
 extern s8 D_80189C9D[];
-extern u16 D_8006FAF0[];
+extern u16 stageState[];
 extern s16 skipFirstRowFlag, carClassIndex;
 extern u16 D_8018A44A[];
-s32 func_8014BAC0(u16);
+s32 getMenuNavMaskAllRows(u16);
 void objCreate();
 void updateNoticeSlot();
 void playMenuSound(s32);
@@ -25,7 +25,7 @@ void func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
     volatile u16 *p;
 
     self = &D_8011F2F0[playerId];
-    buttons = func_8014BAC0(playerId);
+    buttons = getMenuNavMaskAllRows(playerId);
     switch (self->state) {
     case 0:
         (*(volatile u8 *)&menuArrowAlpha) = 0;
@@ -34,7 +34,7 @@ void func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
         switch (D_80189B34) {
         case 0:
             self->state = 0x30;
-            if (D_8006FAF0[0x10] == 0) {
+            if (stageState[0x10] == 0) {
                 self->f40 = 0x20;
                 self->state = 0x13;
             }

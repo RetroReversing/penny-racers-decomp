@@ -10,9 +10,9 @@ extern u16 D_80189CC6[];
 extern u16 menuFadeLevel[];
 s32 getMenuNavMask(s32, s32, u8);
 void playMenuSound(s32);
-s32 func_8014BAC0(void);
+s32 getMenuNavMaskAllRows(void);
 void swapCarState(u8, u8);
-s32 func_801485C8(void);
+s32 countMenuRowsReady(void);
 
 /* Per-frame menu task: maps pad input to confirm/back sounds and menu state changes for the car-select screen. */ void menuConfirmTask(u16 objIndex)
 {
@@ -35,7 +35,7 @@ s32 func_801485C8(void);
             }
         }
     } else {
-        navFlags = func_8014BAC0() & 0x10;
+        navFlags = getMenuNavMaskAllRows() & 0x10;
         obj->count++;
         if (obj->count >= 0x29) {
             navFlags = 0x10;
@@ -51,7 +51,7 @@ s32 func_801485C8(void);
             D_80189CC6[0] |= 0x3000;
             playMenuSound(0x3D);
             swapCarState(((u8 *)D_80189CC6)[-0x10], ((u8 *)D_80189CC6)[-8]);
-            if (func_801485C8() == 0) {
+            if (countMenuRowsReady() == 0) {
                 *(u16 *)((u8 *)D_80189CC6 - 0x2E) = 0x100;
             } else {
                 D_80189C9B[0]++;

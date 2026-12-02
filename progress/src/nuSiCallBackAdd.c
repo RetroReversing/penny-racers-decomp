@@ -3,31 +3,31 @@ typedef struct Node {
     s32 id;
 } Node;
 
-extern Node D_80092BF8;
-s32 func_800339C0(s32);
+extern Node nuSiClientList;
+s32 swapInterruptEnable(s32);
 
-void nuSiCallBackAdd(Node *arg0, s32 arg1)
+/* Appends a client node to the SI callback list unless one with this id is already registered; interrupts are off while linking. */ void nuSiCallBackAdd(Node *client, s32 clientId)
 {
-    Node *s0;
-    Node *v1;
-    s32 temp;
+    Node *prev;
+    Node *cur;
+    s32 savedIntr;
 
-    v1 = &D_80092BF8;
-    if (v1 != NULL)
+    cur = &nuSiClientList;
+    if (cur != NULL)
     {
         do
         {
-            if (v1->id == arg1)
+            if (cur->id == clientId)
             {
                 return;
             }
-            s0 = v1;
-            v1 = s0->next;
-        } while (v1 != NULL);
+            prev = cur;
+            cur = prev->next;
+        } while (cur != NULL);
     }
-    temp = func_800339C0(1);
-    arg0->next = s0->next;
-    arg0->id = arg1;
-    s0->next = arg0;
-    func_800339C0(temp);
+    savedIntr = swapInterruptEnable(1);
+    client->next = prev->next;
+    client->id = clientId;
+    prev->next = client;
+    swapInterruptEnable(savedIntr);
 }

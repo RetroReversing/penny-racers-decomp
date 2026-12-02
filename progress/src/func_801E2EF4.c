@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_801E2E48(s32);                         /* extern */
+M2C_UNK resetSaveSlot(s32);                         /* extern */
 M2C_UNK func_801E2EC4(M2C_UNK *);                   /* extern */
 extern M2C_UNK D_801E9760;
 
@@ -21,7 +21,7 @@ void func_801E2EF4(void) {
 
     var_s0 = 0;
     do {
-        func_801E2E48(var_s0 & 0xFFFF);
+        resetSaveSlot(var_s0 & 0xFFFF);
         var_s0 += 1;
     } while (var_s0 < 9);
     func_801E2EC4(&D_801E9760);

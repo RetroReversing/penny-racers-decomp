@@ -9,19 +9,19 @@ extern Id D_80190C98[];
 extern u8 D_80190CB0;
 extern u8 D_8006FB38[];
 extern s32 btnPlayPressed;
-extern u8 D_8021B01A;
+extern u8 segmentReloadPending;
 extern s32 D_8021AFDC;
 extern s16 gameState;
 extern s32 D_80168BB0;
 void alSeqpStop(void *);
 void func_801D65BC(s32);
-void func_80028100(s32, s32);
+void fadeSeqPlayer(s32, s32);
 void setScreenTransition(s32, s32, s32, s32, s32);
-void func_8021AF20(u16);
+void resetObjListStates(u16);
 void initModelTransforms(void);
 void initObjList(void);
 void createNoticeScreenObj(void);
-void func_801CF468(u16, s32, s32, s32);
+void setEntryColor(u16, s32, s32, s32);
 
 /* State machine for the end-of-race sequence: stops the music, runs the timed transition, marks the six result objects, then sets the game state to the results screen. */
 void updateEndSequence(u16 id) {
@@ -50,7 +50,7 @@ void updateEndSequence(u16 id) {
             }
         }
         if (--*timer < 0) {
-            func_80028100(0, 0x1E);
+            fadeSeqPlayer(0, 0x1E);
             setScreenTransition(2, 0x2D, 0, 0, 0);
             rec->f3E = 0x11;
         }
@@ -68,7 +68,7 @@ void updateEndSequence(u16 id) {
         break;
     case 0x12:
         if (--*timer < 0) {
-            func_8021AF20(id);
+            resetObjListStates(id);
             *timer = 4;
             rec->f3E = 0x18;
         }
@@ -77,8 +77,8 @@ void updateEndSequence(u16 id) {
             initModelTransforms();
             initObjList();
             createNoticeScreenObj();
-            func_801CF468(D_8018BC3C, 0, 0, 0);
-            D_8021B01A = 0;
+            setEntryColor(D_8018BC3C, 0, 0, 0);
+            segmentReloadPending = 0;
             D_8021AFDC = 0x2E;
             gameState = 8;
             D_80168BB0 = 0x30;

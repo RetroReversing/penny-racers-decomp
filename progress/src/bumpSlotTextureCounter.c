@@ -1,0 +1,14 @@
+/* identical to bumpSlotCounter (matched), with its names changed by decompdecomp */
+void liftCopyFlags(u16);
+extern u8 playerSlots[];
+/* Copies the racer's source flags, then bumps its slot counter and wraps it into 1..0x7F. */ void bumpSlotTextureCounter(s32 playerIndex)
+{
+  u16 slotIndex;
+  s32 slotOffset;
+ do { slotIndex = playerIndex; liftCopyFlags(slotIndex); slotOffset = slotIndex * 100; } while (0);
+  *((volatile u16 *) (playerSlots + slotOffset)) += 1;
+  if ((*((volatile u16 *) (playerSlots + slotOffset))) >= 0x80)
+  {
+    *((volatile u16 *) (playerSlots + slotOffset)) -= 0x7F;
+  }
+}

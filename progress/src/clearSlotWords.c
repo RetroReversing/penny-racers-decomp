@@ -1,16 +1,16 @@
 extern u8 D_8021E670[];
 
-void clearSlotWords(void)
+/* Zeroes the four 16-bit slot words at D_8021E670. */ void clearSlotWords(void)
 {
-    s32 i;
-    u8 *p;
+    s32 slot;
+    u8 *slotWords;
 
-    i = 0;
-    p = D_8021E670;
+    slot = 0;
+    slotWords = D_8021E670;
 loop:
-    *(u16 *)(p + i * 2) = 0;
-    i++;
-    if (i < 4) {
+    *(u16 *)(slotWords + slot * 2) = 0;
+    slot++;
+    if (slot < 4) {
         goto loop;
     }
 }

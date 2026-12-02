@@ -1,5 +1,5 @@
-extern s32 D_80046D74;
-extern s32 D_80092BE0;
+extern s32 eepromCallbackQueued;
+extern s32 nuSiMesgQueue;
 
 static inline s32 siSendRecv(s16 type, s8 flag, s32 data, s16 flag16)
 {
@@ -16,7 +16,7 @@ static inline s32 siSendRecv(s16 type, s8 flag, s32 data, s16 flag16)
     s32 queue[6];
     s32 buf;
 
-    if (D_80046D74 == 0) {
+    if (eepromCallbackQueued == 0) {
         return -1;
     }
     osCreateMesgQueue(queue, &buf, 1);
@@ -25,7 +25,7 @@ static inline s32 siSendRecv(s16 type, s8 flag, s32 data, s16 flag16)
     f.data = data;
     f.flag16 = flag16;
     f.q = (s32)queue;
-    osSendMesg(&D_80092BE0, &f, 1);
+    osSendMesg(&nuSiMesgQueue, &f, 1);
     osRecvMesg(queue, NULL, 1);
     return f.ret;
 }

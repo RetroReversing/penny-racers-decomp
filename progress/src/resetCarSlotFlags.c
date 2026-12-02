@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void resetCarSlotFlags(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0) = 1;
-    M2C_FIELD(arg0, s16 *, 2) = 1;
-    M2C_FIELD(arg0, s16 *, 4) = 1;
-    M2C_FIELD(arg0, s16 *, 6) = 1;
-    M2C_FIELD(arg0, s16 *, 8) = 1;
-    M2C_FIELD(arg0, s16 *, 0xA) = 1;
+/* Sets six 16-bit flag fields (offsets 0x00-0x0A, step 2) of a car slot to 1. */ void resetCarSlotFlags(void *slot) {
+    M2C_FIELD(slot, s16 *, 0) = 1;
+    M2C_FIELD(slot, s16 *, 2) = 1;
+    M2C_FIELD(slot, s16 *, 4) = 1;
+    M2C_FIELD(slot, s16 *, 6) = 1;
+    M2C_FIELD(slot, s16 *, 8) = 1;
+    M2C_FIELD(slot, s16 *, 0xA) = 1;
 }

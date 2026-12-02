@@ -18,7 +18,7 @@ typedef struct ALLink_s { struct ALLink_s *next; struct ALLink_s *prev; } ALLink
 typedef struct { ALLink node; u32 startAddr; u32 lastFrame; char *ptr; } DMABuf;
 
 extern u32 auFrameCount;
-extern u8 D_80046C3C;
+extern u8 musicPlaying;
 extern u8 D_80046C3D;
 extern void (*auCallback)(s32, u8);
 extern Acmd *auCmdLists[2];
@@ -37,12 +37,12 @@ void osCreateMesgQueue(OSMesgQueue *, OSMesg *, s32);
 void nuScAddClient(NUScClient *, OSMesgQueue *, s16);
 u32 osVirtualToPhysical(void *);
 Acmd *n_alAudioFrame(Acmd *, s32 *, s16 *, s32);
-void ai_dma_start(void *, u32);
+void aiDmaStart(void *, u32);
 void alLink(ALLink *, ALLink *);
 void alUnlink(ALLink *);
 void updateSeqChannels(void);
 u32 osAiGetLength(void);
-u32 func_80039640(void);
+u32 osAiGetStatus(void);
 
 /* Audio thread: builds the audio command list each frame, hands it to the RSP task queue, and recycles DMA buffers. */
 void auAudioThread(void *arg)
@@ -86,13 +86,13 @@ void auAudioThread(void *arg)
         osRecvMesg(&auMsgQ, (OSMesg *)&msgType, 1);
         switch (*msgType) {
         case 1:
-            if ((s32)func_80039640() < 0) {
+            if ((s32)osAiGetStatus() < 0) {
                 restart = 0;
                 continue;
             }
             left = osAiGetLength() >> 2;
-            if (cmdLen != 0 && D_80046C3C == 1) {
-                ai_dma_start(audioPtr, sampleSize * 4);
+            if (cmdLen != 0 && musicPlaying == 1) {
+                aiDmaStart(audioPtr, sampleSize * 4);
                 task = &auTasks[cmdIdx];
                 cmdList = auCmdLists[cmdIdx];
                 audioPtr = auAudioBufs[audioIdx];
@@ -105,7 +105,7 @@ void auAudioThread(void *arg)
                 restart = 1;
             }
             cmdEnd = n_alAudioFrame(cmdList, &cmdLen, (s16 *)osVirtualToPhysical(audioPtr), sampleSize);
-            if (cmdLen != 0 && D_80046C3C == 1) {
+            if (cmdLen != 0 && musicPlaying == 1) {
                 task->list.t.data_ptr = (u64 *)cmdList;
                 task->list.t.data_size = (cmdEnd - cmdList) * sizeof(Acmd);
                 task->msgQ = &rtnMsgQ;

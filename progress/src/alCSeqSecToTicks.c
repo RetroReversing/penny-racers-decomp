@@ -1,1 +1,1 @@
-u32 alCSeqSecToTicks(void **seq, f32 sec, u32 tempo) { return (u32)((sec*1000000.0 * *(u32 *)((u8 *)*seq+0x40))/tempo); }
+/* Converts a time in seconds to sequence ticks, using the sequence's ticks-per-quarter-note division and the tempo in microseconds per quarter note. */ u32 alCSeqSecToTicks(void **seqPtr, f32 seconds, u32 tempo) { return (u32)((seconds*1000000.0 * *(u32 *)((u8 *)*seqPtr+0x40))/tempo); }
