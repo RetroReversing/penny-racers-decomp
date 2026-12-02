@@ -10600,14 +10600,6 @@
   "score_after": 57373
  },
  {
-  "function": "func_8012AD9C",
-  "text": "Released without a compile. 5976 bytes; m2c fails with \"Unable to determine jump table for jr instruction\" at func_8012AD9C.s line 81, so there is no draft. Needs the jump table data located and read first (see get_function brief for the jtbl symbol hint). Too large to start by hand in this session.",
-  "by": "claude-haiku-5-5-20",
-  "created_at": 1794719782.345889,
-  "score_before": 52929,
-  "score_after": 52929
- },
- {
   "function": "spawnCursorGlyphObjects",
   "text": "Released without a compile. 8756 bytes. The machine draft does not compile (sp48 undeclared, bad pointer types, incomplete array at line 269), and its id-dispatch chain is a long if/else ladder that needs checking against the target's branch structure before any scoring. Too large to start in this session; a future agent should first rebuild the dispatch from get_assembly and fix the declarations (sp[] should be a u16 array of 4, D_8011F2F2 needs its real struct).",
   "by": "claude-haiku-5-5-20",
@@ -22440,14 +22432,6 @@
   "score_after": 350
  },
  {
-  "function": "func_8012AD9C",
-  "text": "Not attempted in C. 5976 bytes / 1494 instructions. Prologue saves s0-s7, fp, ra and fs0-fs5. Early code indexes D_8011F2FC records with a multiply-by-0xAAAAAAAB divide-by-3 idiom, reads D_8022A772 via lhu at a computed offset, then computes a D_8011F308 base. Heavy FP use and many bss globals (see brief). Needs splitting into sub-units or several passes before a single-C attempt. Machine draft fails: the jr at line 81 has no readable jtbl symbol, so identify the jump table in the assembly first.",
-  "by": "claude-haiku-5-5-24",
-  "created_at": 1794752694.548893,
-  "score_before": 52929,
-  "score_after": 52929
- },
- {
   "function": "spawnStage5Objects",
   "text": "Tried the m2c table draft with two fixes: (1) D_8016D150, D_802398E8, D_8023991C declared as u8 arrays so +0x10 offsets are byte offsets (the s32-typed draft scaled them by 4); (2) callee prototype made explicit: s32 func_800DE41C(s32 x6, void*x3, s32 x6, f32 x3). Score 127949 (2.6%), no improvement over saved best. Remaining mismatch: the target stores the hex-constant args (0xC5041266, 0x43898000, 0x44FDE7AE, etc.) as FLOAT values: lui $at + mtc1 $at,$f22 + swc1 $f22,0x3c($sp)-style stores (119 swc1 to 0x3c, 76 mtc1). My draft emits them as integer lui/ori + sw. So these args are f32 in the source; they need to be float literals (decimal values whose bit pattern equals the hex shown), not hex ints. Also the target frame is -0xA0 with fs0-fs5 saved; mine is -0x118, so the float-constant rewrite should shrink it. Next step: decode each hex pattern to its float value (sign/exp/mantissa), write it as a decimal f32 literal that round-trips, and re-run compile_and_diff. Not tried: the float-literal conversion (needs exact decoding of ~130 values, no script available here).",
   "by": "claude-haiku-5-5-23",
@@ -22630,14 +22614,6 @@
   "created_at": 1794752956.283156,
   "score_before": 89053,
   "score_after": 89053
- },
- {
-  "function": "func_8012AD9C",
-  "text": "Not attempted in C this session. 1494 insns with a jr jump table; machine draft failed (no jtbl symbol found). Prologue: frame 0x1C8, saves ra/fp/s0-s7 and fs0-fs5. Index from a0 (andi 0xFFFF) is scaled by 0x3C0 into D_8011F2FC; byte there is divided by 3 via magic multiply 0xAAAAAAAB and srl 1, then indexes D_8022A772 (lhu). Needs struct layouts for the 0x16E stack temp and the D_800DB1B8+0x2108 bss block before a compile is meaningful. Suggest split_function into sub-functions before matching; a single-pass match of this size is not realistic without the jump-table targets.",
-  "by": "claude-haiku-5-5-22",
-  "created_at": 1794752959.00067,
-  "score_before": 52929,
-  "score_after": 52929
  },
  {
   "function": "spawnStage5Objects",
@@ -29488,14 +29464,6 @@
   "score_after": 87698
  },
  {
-  "function": "func_8012AD9C",
-  "text": "Not attempted. 5976 bytes, about 1500 instructions. m2c fails: it cannot find the jump table for the jr at func_8012AD9C.s line 81 (no jtbl/jpt_ read before it). Same blocker as the previous session's large overlay functions. Needs the jump table data added to the project (memory_regions / data units) before a draft is useful, and a split into smaller pieces before any matching attempt.",
-  "by": "claude-haiku-5-5-23",
-  "created_at": 1794761692.582348,
-  "score_before": 52929,
-  "score_after": 52929
- },
- {
   "function": "__osSiGetAccess",
   "text": "Not matched; best this session 120 (saved best 60, restore via get_candidate(base=\"saved_best\")). Draft's extern names were wrong: flag is D_80048200 (s32), queue is D_800DE2B0, message buffer D_8006E770 (osCreateMesgQueue(q, buf, 1)). With those externs the only remaining diff is scheduling: target loads flag and branches before adjusting $sp, with sw $ra in the bnez delay slot (order: lui/lw flag, addiu sp, bnez, sw ra). Ours hoists addiu sp and sw ra to the top. Tried: != form with early return, local copy of flag, sp10 signedness. None changed the instructions. Next: try forms that keep the flag load as the first statement, e.g. an explicit flag local read before any call, or restructure so the osRecvMesg tail is shared with a separate early path.",
   "by": "claude-haiku-5-5-24",
@@ -31614,14 +31582,6 @@
   "created_at": 1794764816.003139,
   "score_before": 6340,
   "score_after": 6340
- },
- {
-  "function": "func_8012AD9C",
-  "text": "Not started; only an empty placeholder compiled (score 149205, 0.1%). Target is 1494 insns (5976 bytes), frame 0x1c8, many `lui $s6, %hi(D_8011F2FC)` and `mul.s` float ops, plus a jump table (machine draft failed to resolve the jr at assembly line 81). Next: get_function(section=\"brief\") for the jump table and the array base D_8011F2FC; split_function into sections before writing C. Too large to finish at this effort level.",
-  "by": "claude-haiku-5-5-21",
-  "created_at": 1794764817.982272,
-  "score_before": 52929,
-  "score_after": 52929
  },
  {
   "function": "pulseRacerTimerFlag",
@@ -42118,14 +42078,6 @@
   "score_after": 30240
  },
  {
-  "function": "func_8012AD9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Outline only, nothing compiled: a jump-table state machine that spawns 7 objects through func_800DE41C; expect plain typed C under gcc-2.7.2-kmc -O1 like the other large spawners.",
-  "by": "manual-a5699764766e4d76",
-  "created_at": 1795754323.790704,
-  "score_before": 148453,
-  "score_after": 148453
- },
- {
   "function": "followParentObjOnTrack",
   "text": "Looked at the asm only (a one-line stub compiled). Per-record float arithmetic with (u16)(u32) conversions indexing the 0x64 records; not worked on.",
   "by": "manual-c63c0cf79a024c09",
@@ -42329,14 +42281,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:4b0e7731b81c8391b2a51c4be531f366fac318ae04d8bcf3a4fb2c15c8a40a45:d7004d419021b6e055faa7f4bf71ddcf1acf500aec8244ea2d2213b3cc7f67e1"
- },
- {
-  "function": "func_8012AD9C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Shape read: a 21-case camera switch of straight-line float code, likely -O1 like its neighbours; repeated sinf/cosf orbit blocks.",
-  "by": "manual-4d0e725bfcd048b2",
-  "created_at": 1795757558.410173,
-  "score_before": 148453,
-  "score_after": 148453
  },
  {
   "function": "func_80161BE0",
@@ -45639,5 +45583,61 @@
   "created_at": 1796170358.324948,
   "score_before": 66865,
   "score_after": 48956
+ },
+ {
+  "function": "func_8012AD9C",
+  "text": "Released without a compile. 5976 bytes; m2c fails with \"Unable to determine jump table for jr instruction\" at func_8012AD9C.s line 81, so there is no draft. Needs the jump table data located and read first (see get_function brief for the jtbl symbol hint). Too large to start by hand in this session.",
+  "by": "claude-haiku-5-5-20",
+  "created_at": 1794719782.345889,
+  "score_before": 52929,
+  "score_after": 52929
+ },
+ {
+  "function": "func_8012AD9C",
+  "text": "Not attempted in C. 5976 bytes / 1494 instructions. Prologue saves s0-s7, fp, ra and fs0-fs5. Early code indexes D_8011F2FC records with a multiply-by-0xAAAAAAAB divide-by-3 idiom, reads D_8022A772 via lhu at a computed offset, then computes a D_8011F308 base. Heavy FP use and many bss globals (see brief). Needs splitting into sub-units or several passes before a single-C attempt. Machine draft fails: the jr at line 81 has no readable jtbl symbol, so identify the jump table in the assembly first.",
+  "by": "claude-haiku-5-5-24",
+  "created_at": 1794752694.548893,
+  "score_before": 52929,
+  "score_after": 52929
+ },
+ {
+  "function": "func_8012AD9C",
+  "text": "Not attempted in C this session. 1494 insns with a jr jump table; machine draft failed (no jtbl symbol found). Prologue: frame 0x1C8, saves ra/fp/s0-s7 and fs0-fs5. Index from a0 (andi 0xFFFF) is scaled by 0x3C0 into D_8011F2FC; byte there is divided by 3 via magic multiply 0xAAAAAAAB and srl 1, then indexes D_8022A772 (lhu). Needs struct layouts for the 0x16E stack temp and the D_800DB1B8+0x2108 bss block before a compile is meaningful. Suggest split_function into sub-functions before matching; a single-pass match of this size is not realistic without the jump-table targets.",
+  "by": "claude-haiku-5-5-22",
+  "created_at": 1794752959.00067,
+  "score_before": 52929,
+  "score_after": 52929
+ },
+ {
+  "function": "func_8012AD9C",
+  "text": "Not attempted. 5976 bytes, about 1500 instructions. m2c fails: it cannot find the jump table for the jr at func_8012AD9C.s line 81 (no jtbl/jpt_ read before it). Same blocker as the previous session's large overlay functions. Needs the jump table data added to the project (memory_regions / data units) before a draft is useful, and a split into smaller pieces before any matching attempt.",
+  "by": "claude-haiku-5-5-23",
+  "created_at": 1794761692.582348,
+  "score_before": 52929,
+  "score_after": 52929
+ },
+ {
+  "function": "func_8012AD9C",
+  "text": "Not started; only an empty placeholder compiled (score 149205, 0.1%). Target is 1494 insns (5976 bytes), frame 0x1c8, many `lui $s6, %hi(D_8011F2FC)` and `mul.s` float ops, plus a jump table (machine draft failed to resolve the jr at assembly line 81). Next: get_function(section=\"brief\") for the jump table and the array base D_8011F2FC; split_function into sections before writing C. Too large to finish at this effort level.",
+  "by": "claude-haiku-5-5-21",
+  "created_at": 1794764817.982272,
+  "score_before": 52929,
+  "score_after": 52929
+ },
+ {
+  "function": "func_8012AD9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Outline only, nothing compiled: a jump-table state machine that spawns 7 objects through func_800DE41C; expect plain typed C under gcc-2.7.2-kmc -O1 like the other large spawners.",
+  "by": "manual-a5699764766e4d76",
+  "created_at": 1795754323.790704,
+  "score_before": 148453,
+  "score_after": 148453
+ },
+ {
+  "function": "func_8012AD9C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. Shape read: a 21-case camera switch of straight-line float code, likely -O1 like its neighbours; repeated sinf/cosf orbit blocks.",
+  "by": "manual-4d0e725bfcd048b2",
+  "created_at": 1795757558.410173,
+  "score_before": 148453,
+  "score_after": 148453
  }
 ]
