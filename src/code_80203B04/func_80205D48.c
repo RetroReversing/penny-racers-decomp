@@ -1,19 +1,20 @@
-#include "common_local_source_339302417569.h"
-
+#include "decompdecomp_sync_461454c3d42fc01f8e99.h"
+#line 1 "func.c"
 f32 __cosf(f32);
-extern u32 D_8021B098;
-extern f64 D_8021DBA0;
-s32 func_80205D48(f32 arg0, f32 arg1, u8 arg2) {
-    f32 half;
-    f32 t;
+extern u32 oscFrameCounter;
+extern f64 TWO_PI_F64;
+/* Returns a smooth 0..amplitude oscillation with the given period in seconds (30 fps), advancing a shared frame counter; restart resets the counter first. */ s32 func_80205D48(f32 amplitude, f32 periodSec, u8 restart) {
+    f32 result;
+    f32 offset;
 
-    if (arg2 == 0) {
-        D_8021B098 = 0;
+    if (restart == 0) {
+        oscFrameCounter = 0;
     }
-    half = arg0 / 2.0f;
-    t = -__cosf(D_8021DBA0 / (arg1 * 30.0f) * D_8021B098) * half;
-    t += half;
-    half = t;
-    D_8021B098++;
-    return half;
+    result = amplitude / 2.0f;
+    offset = -__cosf(TWO_PI_F64 / (periodSec * 30.0f) * oscFrameCounter) * result;
+    offset += result;
+    result = offset;
+    oscFrameCounter++;
+    return result;
 }
+
