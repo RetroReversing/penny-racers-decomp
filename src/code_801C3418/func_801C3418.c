@@ -2,8 +2,8 @@
 #line 1 "func.c"
 typedef struct { u8 pad0[2]; u8 count; } Hdr;
 typedef struct { s8 a; s8 b; u8 pad[3]; } Ent;
-extern s8 cursorY;
-extern s8 cursorX;
+extern s8 trackCursorY;
+extern s8 trackCursorX;
 extern u16 cursorCellIndex;
 extern Ent D_801C7082[];
 extern Hdr *trackInfo;
@@ -16,7 +16,7 @@ extern u8 trackPointIndexByCell[];
         return trackInfo->count;
     }
     for (index = 0; index < trackInfo->count; index++) {
-        if (cursorX == D_801C7082[index].a && cursorY == D_801C7082[index].b) {
+        if (trackCursorX == D_801C7082[index].a && trackCursorY == D_801C7082[index].b) {
             break;
         }
     }

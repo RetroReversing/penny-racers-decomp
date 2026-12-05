@@ -7476,7 +7476,7 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 
-extern void func_800346B0(const char *, const char *, int);
+extern void midiNoopHandler(const char *, const char *, int);
 
 
 
@@ -7490,7 +7490,7 @@ s32 alSaveParam(void *filter, s32 paramID, void *param);
     ALSave *save = (ALSave *)filter;
     ALFilter *source = save->filter.source;
 
-    ((save->filter.source) ? ((void)0) : func_800346B0("EX", "save.c", 34));
+    ((save->filter.source) ? ((void)0) : midiNoopHandler("EX", "save.c", 34));
 
     cmd = (*source->handler)(source, outp, outCount, sampleOffset, cmd);
 

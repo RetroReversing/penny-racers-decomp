@@ -55,7 +55,7 @@ u16 angleFromDelta(s32 dx, s32 dz);
 void quickSortGroupKeys(u16 group, u16 lo, u16 hi);
 extern f32 sqrtf(f32);
 
-void func_802282F0(void)
+/* Resolves contacts between the six race cars: pushes overlapping cars apart, exchanges velocities, starts spins on heavy hits, then sorts each car's group by distance. */ void func_802282F0(void)
 {
     f32 rAx, rAz, rBx, rBz;
     Car *carA;

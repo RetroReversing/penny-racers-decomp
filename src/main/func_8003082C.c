@@ -26,7 +26,7 @@ M2C_UNK handleMidiChannelMessage(void *, void *);
 M2C_UNK func_8003191C(void *, f32);
 M2C_UNK func_80031EC8(void *);
 s32 getRemainingTime(M2C_UNK *, s32);
-M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK midiNoopHandler(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK n_alSynFreeVoice(M2C_UNK *);
 M2C_UNK n_alSynSetPitch(M2C_UNK *, f32);
 M2C_UNK nAlSynSetVolume(M2C_UNK *, s16, s32);
@@ -200,7 +200,7 @@ s32 __repair_phase_temp_s3;
             break;
         case 13:
             if (M2C_FIELD(seqp, s32 *, 0x2C) == 1) {
-                func_800346B0(D_8004A4B0, D_8004A4B4, 0x118);
+                midiNoopHandler(D_8004A4B0, D_8004A4B4, 0x118);
             }
             M2C_FIELD(seqp, M2C_UNK **, 0x18) = (M2C_UNK *) M2C_FIELD(seqp, M2C_UNK **, 0x3C);
             func_8003191C(seqp, 500000.0f);
@@ -211,7 +211,7 @@ s32 __repair_phase_temp_s3;
             break;
         case 14:
             if (M2C_FIELD(seqp, s32 *, 0x2C) != 0) {
-                func_800346B0(D_8004A4B0, D_8004A4B4, 0x121);
+                midiNoopHandler(D_8004A4B0, D_8004A4B4, 0x121);
             }
             temp_a1_2 = M2C_FIELD(seqp, M2C_UNK **, 0x3C);
             M2C_FIELD(seqp, M2C_UNK **, 0x20) = temp_a1_2;
@@ -220,7 +220,7 @@ s32 __repair_phase_temp_s3;
         case 1:
         case 3:
         case 4:
-            func_800346B0(D_8004A4B0, D_8004A4B4, 0x12B);
+            midiNoopHandler(D_8004A4B0, D_8004A4B4, 0x12B);
             break;
         }
         temp_v0 = alEvtqNextEvent(seqp + 0x48, seqp + 0x38);

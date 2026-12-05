@@ -44,7 +44,7 @@ void voiceParamEvent(void *arg0, s16 arg1, s32 arg2);
 s32 func_8002E784(void *arg0, s16 *arg1, u16 *arg2, s32 arg3, s32 arg4);
 s32 stepVoiceVolume(s32 arg0, s32 arg1, s16 arg2, s32 arg3);
 void n_alLoadParam(void *arg0, s32 arg1, s32 arg2);
-void func_800346B0(char *arg0, char *arg1, s32 arg2);
+void midiNoopHandler(char *arg0, char *arg1, s32 arg2);
 extern u16 D_80046F90[];
 extern char D_8004A3E0[];
 extern char D_8004A3E4[];
@@ -78,10 +78,10 @@ s32 func_8002E120(Voice *voice, s32 startPos, s32 resIn) {
             break;
         }
         if (elapsed < 0) {
-            func_800346B0(D_8004A3E0, D_8004A3E4, 0x83);
+            midiNoopHandler(D_8004A3E0, D_8004A3E4, 0x83);
         }
         if (elapsed >= 0xB9) {
-            func_800346B0(D_8004A3E0, D_8004A3E4, 0x87);
+            midiNoopHandler(D_8004A3E0, D_8004A3E4, 0x87);
         }
         switch (curVoice->p7C->type) {
         case 13: {

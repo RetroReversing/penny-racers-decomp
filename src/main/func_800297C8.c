@@ -17,7 +17,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK nuSiCallBackRemove(M2C_UNK *);                   /* extern */
 extern M2C_UNK saveSiCallbackNode;
 
-void func_800297C8(void) {
+/* Removes the save-data SI callback node from the nuSi callback queue. */ void func_800297C8(void) {
     nuSiCallBackRemove(&saveSiCallbackNode);
 }
 

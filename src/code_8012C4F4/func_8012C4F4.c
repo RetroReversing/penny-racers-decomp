@@ -101,10 +101,10 @@ void updateResultRowSlide(u16);
 void updateResultRowState(u16);
 void drawResultRow(void *, u16);
 
-void func_8012C4F4(u16 arg0) {
+/* Per-frame camera for one racer: follows the car, moves the saved eye and look-at points, and switches between camera views with pad up/down. */ /* Per-frame camera for one racer: follows the car, moves the saved eye and look-at points, and switches between camera views with pad up/down. */ void func_8012C4F4(u16 objIdx) {
     u16 carIdx;
     u16 pad;
-    f32 rotY;
+    f32 carYaw;
     u16 obj;
     u16 i;
     u16 state;
@@ -147,20 +147,20 @@ void func_8012C4F4(u16 arg0) {
     f32 wz;
     f32 a;
 
-    state = D_8011F2F0[arg0].state;
-    carIdx = D_8011F2F0[arg0].xC;
+    state = D_8011F2F0[objIdx].state;
+    carIdx = D_8011F2F0[objIdx].xC;
     pad = carIdx / 3;
     obj = sCars[pad].obj;
-    if (D_8011F2F0[arg0].state != 0) {
+    if (D_8011F2F0[objIdx].state != 0) {
         x = D_8011F2F0[obj].pos[0];
         y = D_8011F2F0[obj].pos[1] + D_80183AE0[pad];
         z = D_8011F2F0[obj].pos[2];
-        rotY = D_8011F2F0[obj].rot[1];
+        carYaw = D_8011F2F0[obj].rot[1];
     }
     if (sCars[pad].x870 == 1 && D_8018B520[pad] == 0) {
         D_80189B30[pad] = 1;
         D_8011F2F0[obj + 1].x2[pad] &= 0xFFF7;
-        D_8011F2F0[arg0].state = 1;
+        D_8011F2F0[objIdx].state = 1;
     }
     if (sCars[pad].x870 == 0x78) {
         D_80183A90[pad] = 1.0f;
@@ -168,10 +168,10 @@ void func_8012C4F4(u16 arg0) {
         if (D_8018B520[pad] == 0) {
             D_8011F2F0[obj + 1].x2[pad] |= 8;
             D_80189B30[pad] = 0;
-            D_8011F2F0[arg0].state = 2;
+            D_8011F2F0[objIdx].state = 2;
         }
     }
-    switch (D_8011F2F0[arg0].state) {
+    switch (D_8011F2F0[objIdx].state) {
     case 0:
         D_80189B30[pad] = 1;
         D_8018B520[pad] = 1;
@@ -184,7 +184,7 @@ void func_8012C4F4(u16 arg0) {
         savedPoses[carIdx - 1].x = 0.0f;
         savedPoses[carIdx - 1].y = 0.0f;
         savedPoses[carIdx - 1].z = 0.0f;
-        D_8011F2F0[arg0].state = 1;
+        D_8011F2F0[objIdx].state = 1;
         break;
     case 1:
         if (D_80183A90[pad] < D_80167E8C[D_80189B30[pad]]) {
@@ -193,7 +193,7 @@ void func_8012C4F4(u16 arg0) {
         if (D_80183AA0[pad] < D_80167E98[D_80189B30[pad]]) {
             D_80183AA0[pad] += 0.1f;
         }
-        D_80183A88 = rotY + D_80183AC0[pad];
+        D_80183A88 = carYaw + D_80183AC0[pad];
         eyeX = __sinf(D_80183A88 * 3.14f / 180.0f) * D_80183AB0[pad];
         eyeX = eyeX - __sinf(D_80183A88 * 3.14f / 180.0f) * __sinf(D_80183AD0[pad] * 3.14f / 180.0f) * D_80183AB0[pad];
         eyeX = eyeX + x;
@@ -338,7 +338,7 @@ void func_8012C4F4(u16 arg0) {
                     D_80183A90[pad] = 1.0f;
                     D_80183AA0[pad] = 1.0f;
                     y = D_8011F2F0[obj].pos[1] + D_80183AE0[pad];
-                    D_80183A88 = rotY + D_80183AC0[pad];
+                    D_80183A88 = carYaw + D_80183AC0[pad];
                     eyeX = __sinf(D_80183A88 * 3.14f / 180.0f) * D_80183AB0[pad];
                     eyeX = eyeX - __sinf(D_80183A88 * 3.14f / 180.0f) * __sinf(D_80183AD0[pad] * 3.14f / 180.0f) * D_80183AB0[pad];
                     eyeX = eyeX + x;
@@ -355,10 +355,10 @@ void func_8012C4F4(u16 arg0) {
                 }
                 if (D_80189B30[pad] == 0) {
                     D_8011F2F0[obj + 1].x2[pad] |= 8;
-                    D_8011F2F0[arg0].state = 2;
+                    D_8011F2F0[objIdx].state = 2;
                 } else {
                     D_8011F2F0[obj + 1].x2[pad] &= 0xFFF7;
-                    D_8011F2F0[arg0].state = 1;
+                    D_8011F2F0[objIdx].state = 1;
                 }
             }
             if (D_801E9998[pad].down == 1) {
@@ -370,7 +370,7 @@ void func_8012C4F4(u16 arg0) {
                     D_80183A90[pad] = 1.0f;
                     D_80183AA0[pad] = 1.0f;
                     y = D_8011F2F0[obj].pos[1] + D_80183AE0[pad];
-                    D_80183A88 = rotY + D_80183AC0[pad];
+                    D_80183A88 = carYaw + D_80183AC0[pad];
                     eyeX = __sinf(D_80183A88 * 3.14f / 180.0f) * D_80183AB0[pad];
                     eyeX = eyeX - __sinf(D_80183A88 * 3.14f / 180.0f) * __sinf(D_80183AD0[pad] * 3.14f / 180.0f) * D_80183AB0[pad];
                     eyeX = eyeX + x;
@@ -387,10 +387,10 @@ void func_8012C4F4(u16 arg0) {
                 }
                 if (D_80189B30[pad] == 0) {
                     D_8011F2F0[obj + 1].x2[pad] |= 8;
-                    D_8011F2F0[arg0].state = 2;
+                    D_8011F2F0[objIdx].state = 2;
                 } else {
                     D_8011F2F0[obj + 1].x2[pad] &= 0xFFF7;
-                    D_8011F2F0[arg0].state = 1;
+                    D_8011F2F0[objIdx].state = 1;
                 }
             }
         }
@@ -414,7 +414,7 @@ void func_8012C4F4(u16 arg0) {
             if (sRowBoard.laps == 1) {
                 D_8011F2F0[D_8018BC30].xD = 2;
             }
-            D_8011F2F0[arg0].xD = 1;
+            D_8011F2F0[objIdx].xD = 1;
             objCreate(0, 0, 3, 0, 0x80, carIdx, 0, updateRacerCamera, 0,
                       0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
             if (D_80189CC8 != 3) {

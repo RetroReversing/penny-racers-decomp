@@ -6,8 +6,8 @@ extern Race *trackInfo;
 extern Spot trackPointTable[];
 extern u16 trackCellObjIds[];
 extern u8 trackPointIndexByCell[];
-extern s8 cursorX;
-extern s8 cursorY;
+extern s8 trackCursorX;
+extern s8 trackCursorY;
 extern s8 blockPos[];
 extern s8 finishPos[];
 extern u8 blockPointIdx;
@@ -87,7 +87,7 @@ void func_801C3634(u8 pointIndex, u8 *outA, u8 *outB)
     } else if (nbAX == 0x7F && nbAY == 0x7F) {
         *outA = trackInfo->count;
     } else if (trackCellObjIds[nbAX + nbAY * 24] != 0xFFFF) {
-        if (nbAX == cursorX && nbAY == cursorY) {
+        if (nbAX == trackCursorX && nbAY == trackCursorY) {
         *outA = trackPointIndexByCell[nbBX + nbBY * 24];
     } else if (nbAX == blockPos[0] && nbAY == blockPos[1]) {
         if (trackInfo->mode == 5) {
@@ -116,7 +116,7 @@ void func_801C3634(u8 pointIndex, u8 *outA, u8 *outB)
     } else if (nbBX == 0x7F && nbBY == 0x7F) {
         *outB = trackInfo->count;
     } else if (trackCellObjIds[nbBX + nbBY * 24] != 0xFFFF) {
-        if (nbBX == cursorX && nbBY == cursorY) {
+        if (nbBX == trackCursorX && nbBY == trackCursorY) {
         *outB = trackPointIndexByCell[nbAX + nbAY * 24];
     } else if (nbBX == blockPos[0] && nbBY == blockPos[1]) {
         if (trackInfo->mode == 5) {

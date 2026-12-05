@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80029890(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK eepromWriteBlock(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK sSaveDataBuffer;
 
-void func_801E2FA4(void) {
-    func_80029890(0, &sSaveDataBuffer, 0x1B0);
+/* Writes the 0x1B0-byte save data buffer to the controller pak via eepromWriteBlock. */ void func_801E2FA4(void) {
+    eepromWriteBlock(0, &sSaveDataBuffer, 0x1B0);
 }
 

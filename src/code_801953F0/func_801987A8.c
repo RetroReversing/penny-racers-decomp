@@ -1,7 +1,7 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
 u32 getCursorGridCell();
-extern s8 cursorX;
+extern s8 trackCursorX;
 inline static int inline_fn()
 {
   return (getCursorGridCell() >> 2) & 1;
@@ -11,7 +11,7 @@ inline static int inline_fn()
 {
   s32 leftHalf;
   leftHalf = 0;
-  if (cursorX != 0)
+  if (trackCursorX != 0)
   {
     leftHalf = inline_fn();
   }

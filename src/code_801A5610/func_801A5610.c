@@ -46,18 +46,18 @@ void func_801BB1F0(u8); void func_801BFA1C(u8, u8);
     CLEAR(p); \
     func_801BB1F0(p)
 
-u8 func_801A5610(void)
+/* After a track glyph is placed or changed at the cursor, updates the neighbouring glyphs' line and code so the track stays connected. */ u8 func_801A5610(void)
 {
     u8 changed;
-    u8 gA;
-    u8 cB;
-    u8 gB;
+    u8 neighbourGroupA;
+    u8 neighbourCodeB;
+    u8 neighbourGroupB;
     u8 s4;
     u8 s5;
     u8 s6;
     u8 s7;
-    u8 cS;
-    u8 cA;
+    u8 cursorCode;
+    u8 neighbourCodeA;
     u8 i;
     u16 cell;
 
@@ -66,258 +66,258 @@ u8 func_801A5610(void)
     s6 = 0;
     s4 = 0;
     s5 = 0;
-    gA = func_801C34CC(NA);
-    gB = func_801C34CC(NB);
+    neighbourGroupA = func_801C34CC(NA);
+    neighbourGroupB = func_801C34CC(NB);
     if (INFO->unk0 == 3) {
-        cS = CODE(SEL);
-        cA = CODE(NA);
-        cB = CODE(NB);
+        cursorCode = CODE(SEL);
+        neighbourCodeA = CODE(NA);
+        neighbourCodeB = CODE(NB);
     } else {
-        cS = CODE(SEL) - 0x2E;
-        cA = CODE(NA) - 0x2E;
-        cB = CODE(NB) - 0x2E;
+        cursorCode = CODE(SEL) - 0x2E;
+        neighbourCodeA = CODE(NA) - 0x2E;
+        neighbourCodeB = CODE(NB) - 0x2E;
     }
     if (LINE(SEL) == 0) {
         if (DIR > 0) {
-            if (cS < 5) {
-                if (func_801A41D4(SEL, NA, gA)) changed |= 1;
-                if (func_801A4318(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x05) < 5) {
-                if (func_801A4C04(SEL, NA, gA)) changed |= 1;
-                if (func_801A4D4C(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0xA) < 3) {
-                if (func_801A41D4(SEL, NA, gA)) changed |= 1;
-                if (func_801A4D4C(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0xD) < 3) {
-                if (func_801A4318(SEL, NA, gA)) changed |= 1;
-                if (func_801A4D4C(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x10) < 3) {
-                if (func_801A41D4(SEL, NA, gA)) changed |= 1;
-                if (func_801A4C04(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x13) < 3) {
-                if (func_801A4318(SEL, NA, gA)) changed |= 1;
-                if (func_801A4C04(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x16) < 5) {
-                if (cA < 5) {
+            if (cursorCode < 5) {
+                if (func_801A41D4(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4318(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x05) < 5) {
+                if (func_801A4C04(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4D4C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0xA) < 3) {
+                if (func_801A41D4(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4D4C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0xD) < 3) {
+                if (func_801A4318(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4D4C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x10) < 3) {
+                if (func_801A41D4(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4C04(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x13) < 3) {
+                if (func_801A4318(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4C04(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x16) < 5) {
+                if (neighbourCodeA < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
-                        CODE(NA) = D_801C5EC0[gA];
+                        CODE(NA) = D_801C5EC0[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x16) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
                         LINE(NA) = 0x78;
-                        CODE(NA) = D_801C5EA8[gA];
+                        CODE(NA) = D_801C5EA8[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x1B) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                     if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                         if (D_801C7AB7 == NA2) s5 = 1;
                         if (D_801C746C == NA2) s4 = 1;
                         s6 = func_801A41D4(NA, NA2, func_801C34CC(NA2));
                         LINE(NA) = 0x3C;
-                        CODE(NA) = D_801C5EC0[gA];
+                        CODE(NA) = D_801C5EC0[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
                 }
-                if (func_801A4318(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x1B) < 5) {
-                if (func_801A41D4(SEL, NA, gA)) changed |= 1;
-                if (cB < 5) {
+                if (func_801A4318(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x1B) < 5) {
+                if (func_801A41D4(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (neighbourCodeB < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
-                        CODE(NB) = D_801C5EB8[gB];
+                        CODE(NB) = D_801C5EB8[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x16) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                     if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                         if (D_801C7AB7 == NB2) s5 = 1;
                         if (D_801C746C == NB2) s4 = 1;
                         s7 = func_801A4318(NB, NB2, func_801C34CC(NB2));
                         LINE(NB) = 0x3C;
-                        CODE(NB) = D_801C5EB8[gB];
+                        CODE(NB) = D_801C5EB8[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x1B) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
                         LINE(NB) = 0x78;
-                        CODE(NB) = D_801C5EA8[gB];
+                        CODE(NB) = D_801C5EA8[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
                 }
-            } else if ((u8)(cS - 0x20) < 5) {
-                if ((u8)(cA - 0x05) < 5) {
+            } else if ((u8)(cursorCode - 0x20) < 5) {
+                if ((u8)(neighbourCodeA - 0x05) < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
-                        CODE(NA) = D_801C5ED0[gA];
+                        CODE(NA) = D_801C5ED0[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x20) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
                         LINE(NA) = 0x78;
-                        CODE(NA) = D_801C5EB0[gA];
+                        CODE(NA) = D_801C5EB0[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x25) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                     if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                         if (D_801C7AB7 == NA2) s5 = 1;
                         if (D_801C746C == NA2) s4 = 1;
                         s6 = func_801A4C04(NA, NA2, func_801C34CC(NA2));
                         LINE(NA) = 0x3C;
-                        CODE(NA) = D_801C5ED0[gA];
+                        CODE(NA) = D_801C5ED0[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
                 }
-                if (func_801A4D4C(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x25) < 5) {
-                if (func_801A4C04(SEL, NA, gA)) changed |= 1;
-                if ((u8)(cB - 0x05) < 5) {
+                if (func_801A4D4C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x25) < 5) {
+                if (func_801A4C04(SEL, NA, neighbourGroupA)) changed |= 1;
+                if ((u8)(neighbourCodeB - 0x05) < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
-                        CODE(NB) = D_801C5EC8[gB];
+                        CODE(NB) = D_801C5EC8[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x20) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                     if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                         if (D_801C7AB7 == NB2) s5 = 1;
                         if (D_801C746C == NB2) s4 = 1;
                         s7 = func_801A4D4C(NB, NB2, func_801C34CC(NB2));
                         LINE(NB) = 0x3C;
-                        CODE(NB) = D_801C5EC8[gB];
+                        CODE(NB) = D_801C5EC8[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x25) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
                         LINE(NB) = 0x78;
-                        CODE(NB) = D_801C5EB0[gB];
+                        CODE(NB) = D_801C5EB0[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
                 }
-            } else if ((s8)cS == 0x2A) {
-                func_801A4D4C(SEL, NB, gB);
+            } else if ((s8)cursorCode == 0x2A) {
+                func_801A4D4C(SEL, NB, neighbourGroupB);
                 changed = 2;
-            } else if ((s8)cS == 0x2B) {
-                func_801A4C04(SEL, NA, gA);
+            } else if ((s8)cursorCode == 0x2B) {
+                func_801A4C04(SEL, NA, neighbourGroupA);
                 changed = 1;
-            } else if ((s8)cS == 0x2C) {
-                func_801A4318(SEL, NB, gB);
+            } else if ((s8)cursorCode == 0x2C) {
+                func_801A4318(SEL, NB, neighbourGroupB);
                 changed = 2;
-            } else if ((s8)cS == 0x2D) {
-                func_801A41D4(SEL, NA, gA);
+            } else if ((s8)cursorCode == 0x2D) {
+                func_801A41D4(SEL, NA, neighbourGroupA);
                 changed = 1;
             }
             D_8011F2F0[D_801C6BE0[D_801C7078]].y = 30.0f;
         } else if (DIR < 0) {
-            if ((u8)(cS - 0x16) < 5) {
-                if (cA < 5) {
+            if ((u8)(cursorCode - 0x16) < 5) {
+                if (neighbourCodeA < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
                         LINE(NA) = 0;
-                        CODE(NA) = D_801C5EB8[gA];
+                        CODE(NA) = D_801C5EB8[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x16) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
                         if (D_801C7AB7 == NA2) s5 = 1;
                         if (D_801C746C == NA2) s4 = 1;
                         s6 = func_801A445C(NA, NA2, func_801C34CC(NA2));
                         LINE(NA) = 0;
-                        CODE(NA) = D_801C5EB8[gA];
+                        CODE(NA) = D_801C5EB8[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x1B) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                     if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                        CODE(NA) = D_801C5EA8[gA];
+                        CODE(NA) = D_801C5EA8[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
                 }
                 D_801C7AB4 = D_801C5EA8[func_801C34CC(SEL)];
                 if (INFO->unk0 == 4) D_801C7AB4 += 0x2E;
-            } else if ((u8)(cS - 0x1B) < 5) {
-                if (cB < 5) {
+            } else if ((u8)(cursorCode - 0x1B) < 5) {
+                if (neighbourCodeB < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
                         LINE(NB) = 0;
-                        CODE(NB) = D_801C5EC0[gB];
+                        CODE(NB) = D_801C5EC0[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x16) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                     if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                        CODE(NB) = D_801C5EA8[gB];
+                        CODE(NB) = D_801C5EA8[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x1B) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
                         if (D_801C7AB7 == NB2) s5 = 1;
                         if (D_801C746C == NB2) s4 = 1;
                         s7 = func_801A4830(NB, NB2, func_801C34CC(NB2));
                         LINE(NB) = 0;
-                        CODE(NB) = D_801C5EC0[gB];
+                        CODE(NB) = D_801C5EC0[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
                 }
                 D_801C7AB4 = D_801C5EA8[func_801C34CC(SEL)];
                 if (INFO->unk0 == 4) D_801C7AB4 += 0x2E;
-            } else if ((u8)(cS - 0x20) < 5) {
-                if ((u8)(cA - 0x05) < 5) {
+            } else if ((u8)(cursorCode - 0x20) < 5) {
+                if ((u8)(neighbourCodeA - 0x05) < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
                         LINE(NA) = 0;
-                        CODE(NA) = D_801C5EC8[gA];
+                        CODE(NA) = D_801C5EC8[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x20) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                     if (NA != INFO->unk2 && LINE(NA) == 0x3C) {
                         if (D_801C7AB7 == NA2) s5 = 1;
                         if (D_801C746C == NA2) s4 = 1;
                         s6 = func_801A4E94(NA, NA2, func_801C34CC(NA2));
                         LINE(NA) = 0;
-                        CODE(NA) = D_801C5EC8[gA];
+                        CODE(NA) = D_801C5EC8[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
-                } else if ((u8)(cA - 0x25) < 5) {
+                } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                     if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                        CODE(NA) = D_801C5EB0[gA];
+                        CODE(NA) = D_801C5EB0[neighbourGroupA];
                         FIX(NA);
                         changed |= 1;
                     }
                 }
                 D_801C7AB4 = D_801C5EB0[func_801C34CC(SEL)];
                 if (INFO->unk0 == 4) D_801C7AB4 += 0x2E;
-            } else if ((u8)(cS - 0x25) < 5) {
-                if ((u8)(cB - 0x05) < 5) {
+            } else if ((u8)(cursorCode - 0x25) < 5) {
+                if ((u8)(neighbourCodeB - 0x05) < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
                         LINE(NB) = 0;
-                        CODE(NB) = D_801C5ED0[gB];
+                        CODE(NB) = D_801C5ED0[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x20) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                     if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                        CODE(NB) = D_801C5EB0[gB];
+                        CODE(NB) = D_801C5EB0[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
-                } else if ((u8)(cB - 0x25) < 5) {
+                } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                     if (NB != INFO->unk2 && LINE(NB) == 0x3C) {
                         if (D_801C7AB7 == NB2) s5 = 1;
                         if (D_801C746C == NB2) s4 = 1;
                         s7 = func_801A524C(NB, NB2, func_801C34CC(NB2));
                         LINE(NB) = 0;
-                        CODE(NB) = D_801C5ED0[gB];
+                        CODE(NB) = D_801C5ED0[neighbourGroupB];
                         FIX(NB);
                         changed |= 2;
                     }
@@ -328,504 +328,504 @@ u8 func_801A5610(void)
         }
         } else if (LINE(SEL) == 0x3C) {
             if (DIR > 0) {
-                if (cS < 5) {
-                    if (cA < 5) {
+                if (cursorCode < 5) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A41D4(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if (cB < 5) {
+                    if (neighbourCodeB < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EB8[gB];
+                            CODE(NB) = D_801C5EB8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4318(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EB8[gB];
+                            CODE(NB) = D_801C5EB8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EA8[gB];
+                            CODE(NB) = D_801C5EA8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x05) < 5) {
-                    if ((u8)(cA - 0x05) < 5) {
+                } else if ((u8)(cursorCode - 0x05) < 5) {
+                    if ((u8)(neighbourCodeA - 0x05) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5ED0[gA];
+                            CODE(NA) = D_801C5ED0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EB0[gA];
+                            CODE(NA) = D_801C5EB0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4C04(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5ED0[gA];
+                            CODE(NA) = D_801C5ED0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4D4C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0xA) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0xA) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A41D4(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4D4C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0xD) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0xD) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4318(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4D4C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x10) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0x10) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A41D4(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4C04(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x13) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0x13) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4318(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4C04(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x16) < 5) {
-                    if (cB < 5) {
+                } else if ((u8)(cursorCode - 0x16) < 5) {
+                    if (neighbourCodeB < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EB8[gB];
+                            CODE(NB) = D_801C5EB8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4318(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EB8[gB];
+                            CODE(NB) = D_801C5EB8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EA8[gB];
+                            CODE(NB) = D_801C5EA8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
                     D_801C7AB4 = D_801C5EA8[func_801C34CC(SEL)];
                     if (INFO->unk0 == 4) D_801C7AB4 += 0x2E;
-                } else if ((u8)(cS - 0x1B) < 5) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0x1B) < 5) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A41D4(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
                     D_801C7AB4 = D_801C5EA8[func_801C34CC(SEL)];
                     if (INFO->unk0 == 4) D_801C7AB4 += 0x2E;
-                } else if ((u8)(cS - 0x20) < 5) {
-                    if ((u8)(cB - 0x05) < 5) {
+                } else if ((u8)(cursorCode - 0x20) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4D4C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
                     D_801C7AB4 = D_801C5EB0[func_801C34CC(SEL)];
                     if (INFO->unk0 == 4) D_801C7AB4 += 0x2E;
-                } else if ((u8)(cS - 0x25) < 5) {
-                    if ((u8)(cA - 0x05) < 5) {
+                } else if ((u8)(cursorCode - 0x25) < 5) {
+                    if ((u8)(neighbourCodeA - 0x05) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5ED0[gA];
+                            CODE(NA) = D_801C5ED0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EB0[gA];
+                            CODE(NA) = D_801C5EB0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4C04(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5ED0[gA];
+                            CODE(NA) = D_801C5ED0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
                     D_801C7AB4 = D_801C5EB0[func_801C34CC(SEL)];
                     if (INFO->unk0 == 4) D_801C7AB4 += 0x2E;
-                } else if ((s8)cS == 0x2A) {
-                    if ((u8)(cB - 0x05) < 5) {
+                } else if ((s8)cursorCode == 0x2A) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4D4C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((s8)cS == 0x2B) {
-                    if ((u8)(cA - 0x05) < 5) {
+                } else if ((s8)cursorCode == 0x2B) {
+                    if ((u8)(neighbourCodeA - 0x05) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5ED0[gA];
+                            CODE(NA) = D_801C5ED0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EB0[gA];
+                            CODE(NA) = D_801C5EB0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4C04(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5ED0[gA];
+                            CODE(NA) = D_801C5ED0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                } else if ((s8)cS == 0x2C) {
-                    if (cB < 5) {
+                } else if ((s8)cursorCode == 0x2C) {
+                    if (neighbourCodeB < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
-                            CODE(NB) = D_801C5EB8[gB];
+                            CODE(NB) = D_801C5EB8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4318(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0x3C;
-                            CODE(NB) = D_801C5EB8[gB];
+                            CODE(NB) = D_801C5EB8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0x78;
-                            CODE(NB) = D_801C5EA8[gB];
+                            CODE(NB) = D_801C5EA8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((s8)cS == 0x2D) {
-                    if (cA < 5) {
+                } else if ((s8)cursorCode == 0x2D) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0x78;
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A41D4(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0x3C;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
@@ -833,500 +833,500 @@ u8 func_801A5610(void)
                 }
                 D_8011F2F0[D_801C6BE0[D_801C7078]].y = 60.0f;
             } else if (DIR < 0) {
-                if (cS < 5) {
-                    if (cA < 5) {
+                if (cursorCode < 5) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A445C(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if (cB < 5) {
+                    if (neighbourCodeB < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC0[gB];
+                            CODE(NB) = D_801C5EC0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EA8[gB];
+                            CODE(NB) = D_801C5EA8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4830(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC0[gB];
+                            CODE(NB) = D_801C5EC0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x05) < 5) {
-                    if ((u8)(cA - 0x05) < 5) {
+                } else if ((u8)(cursorCode - 0x05) < 5) {
+                    if ((u8)(neighbourCodeA - 0x05) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC8[gA];
+                            CODE(NA) = D_801C5EC8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4E94(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC8[gA];
+                            CODE(NA) = D_801C5EC8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EB0[gA];
+                            CODE(NA) = D_801C5EB0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A524C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0xA) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0xA) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A445C(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A524C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0xD) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0xD) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4830(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A524C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x10) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0x10) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A445C(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4E94(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x13) < 3) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0x13) < 3) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4830(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC0[gA];
+                            CODE(NA) = D_801C5EC0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if ((u8)(cB - 0x05) < 5) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4E94(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC8[gB];
+                            CODE(NB) = D_801C5EC8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x16) < 5) {
-                    if (func_801A445C(SEL, NA, gA)) changed |= 1;
-                    if (cB < 5) {
+                } else if ((u8)(cursorCode - 0x16) < 5) {
+                    if (func_801A445C(SEL, NA, neighbourGroupA)) changed |= 1;
+                    if (neighbourCodeB < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC0[gB];
+                            CODE(NB) = D_801C5EC0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EA8[gB];
+                            CODE(NB) = D_801C5EA8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4830(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC0[gB];
+                            CODE(NB) = D_801C5EC0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x1B) < 5) {
-                    if (cA < 5) {
+                } else if ((u8)(cursorCode - 0x1B) < 5) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A445C(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if (func_801A4830(SEL, NB, gB)) changed |= 2;
-                } else if ((u8)(cS - 0x20) < 5) {
-                    if (func_801A4E94(SEL, NA, gA)) changed |= 1;
-                    if ((u8)(cB - 0x05) < 5) {
+                    if (func_801A4830(SEL, NB, neighbourGroupB)) changed |= 2;
+                } else if ((u8)(cursorCode - 0x20) < 5) {
+                    if (func_801A4E94(SEL, NA, neighbourGroupA)) changed |= 1;
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A524C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((u8)(cS - 0x25) < 5) {
-                    if ((u8)(cA - 0x05) < 5) {
+                } else if ((u8)(cursorCode - 0x25) < 5) {
+                    if ((u8)(neighbourCodeA - 0x05) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC8[gA];
+                            CODE(NA) = D_801C5EC8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4E94(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC8[gA];
+                            CODE(NA) = D_801C5EC8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EB0[gA];
+                            CODE(NA) = D_801C5EB0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                    if (func_801A524C(SEL, NB, gB)) changed |= 2;
-                } else if ((s8)cS == 0x2A) {
-                    if ((u8)(cB - 0x05) < 5) {
+                    if (func_801A524C(SEL, NB, neighbourGroupB)) changed |= 2;
+                } else if ((s8)cursorCode == 0x2A) {
+                    if ((u8)(neighbourCodeB - 0x05) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x20) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EB0[gB];
+                            CODE(NB) = D_801C5EB0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x25) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A524C(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5ED0[gB];
+                            CODE(NB) = D_801C5ED0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((s8)cS == 0x2B) {
-                    if ((u8)(cA - 0x05) < 5) {
+                } else if ((s8)cursorCode == 0x2B) {
+                    if ((u8)(neighbourCodeA - 0x05) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC8[gA];
+                            CODE(NA) = D_801C5EC8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x20) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x20) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A4E94(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EC8[gA];
+                            CODE(NA) = D_801C5EC8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x25) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x25) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EB0[gA];
+                            CODE(NA) = D_801C5EB0[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
                     }
-                } else if ((s8)cS == 0x2C) {
-                    if (cB < 5) {
+                } else if ((s8)cursorCode == 0x2C) {
+                    if (neighbourCodeB < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC0[gB];
+                            CODE(NB) = D_801C5EC0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x16) < 5) {
                         if (NB != INFO->unk2 && LINE(NB) == 0) {
-                            CODE(NB) = D_801C5EA8[gB];
+                            CODE(NB) = D_801C5EA8[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
-                    } else if ((u8)(cB - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeB - 0x1B) < 5) {
                         if (NB != INFO->unk2 && LINE(SEL) == LINE(NB)) {
                             if (D_801C7AB7 == NB2) s5 = 1;
                             if (D_801C746C == NB2) s4 = 1;
                             s7 = func_801A4830(NB, NB2, func_801C34CC(NB2));
                             LINE(NB) = 0;
-                            CODE(NB) = D_801C5EC0[gB];
+                            CODE(NB) = D_801C5EC0[neighbourGroupB];
                             FIX(NB);
                             changed |= 2;
                         }
                     }
-                } else if ((s8)cS == 0x2D) {
-                    if (cA < 5) {
+                } else if ((s8)cursorCode == 0x2D) {
+                    if (neighbourCodeA < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x16) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x16) < 5) {
                         if (NA != INFO->unk2 && LINE(SEL) == LINE(NA)) {
                             if (D_801C7AB7 == NA2) s5 = 1;
                             if (D_801C746C == NA2) s4 = 1;
                             s6 = func_801A445C(NA, NA2, func_801C34CC(NA2));
                             LINE(NA) = 0;
-                            CODE(NA) = D_801C5EB8[gA];
+                            CODE(NA) = D_801C5EB8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
-                    } else if ((u8)(cA - 0x1B) < 5) {
+                    } else if ((u8)(neighbourCodeA - 0x1B) < 5) {
                         if (NA != INFO->unk2 && LINE(NA) == 0) {
-                            CODE(NA) = D_801C5EA8[gA];
+                            CODE(NA) = D_801C5EA8[neighbourGroupA];
                             FIX(NA);
                             changed |= 1;
                         }
@@ -1335,32 +1335,32 @@ u8 func_801A5610(void)
                 D_8011F2F0[D_801C6BE0[D_801C7078]].y = 0.0f;
             }
         } else if (LINE(SEL) == 0x78) {
-            if (cS < 5) {
-                if (func_801A445C(SEL, NA, gA)) changed |= 1;
-                if (func_801A4830(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x05) < 5) {
-                if (func_801A4E94(SEL, NA, gA)) changed |= 1;
-                if (func_801A524C(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0xA) < 3) {
-                if (func_801A445C(SEL, NA, gA)) changed |= 1;
-                if (func_801A524C(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0xD) < 3) {
-                if (func_801A4830(SEL, NA, gA)) changed |= 1;
-                if (func_801A524C(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x10) < 3) {
-                if (func_801A445C(SEL, NA, gA)) changed |= 1;
-                if (func_801A4E94(SEL, NB, gB)) changed |= 2;
-            } else if ((u8)(cS - 0x13) < 3) {
-                if (func_801A4830(SEL, NA, gA)) changed |= 1;
-                if (func_801A4E94(SEL, NB, gB)) changed |= 2;
-            } else if ((s8)cS == 0x2A) {
-                if (func_801A524C(SEL, NB, gB)) changed |= 2;
-            } else if ((s8)cS == 0x2B) {
-                if (func_801A4E94(SEL, NA, gA)) changed |= 1;
-            } else if ((s8)cS == 0x2C) {
-                if (func_801A4830(SEL, NB, gB)) changed |= 2;
-            } else if ((s8)cS == 0x2D) {
-                if (func_801A445C(SEL, NA, gA)) changed |= 1;
+            if (cursorCode < 5) {
+                if (func_801A445C(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4830(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x05) < 5) {
+                if (func_801A4E94(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A524C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0xA) < 3) {
+                if (func_801A445C(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A524C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0xD) < 3) {
+                if (func_801A4830(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A524C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x10) < 3) {
+                if (func_801A445C(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4E94(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((u8)(cursorCode - 0x13) < 3) {
+                if (func_801A4830(SEL, NA, neighbourGroupA)) changed |= 1;
+                if (func_801A4E94(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((s8)cursorCode == 0x2A) {
+                if (func_801A524C(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((s8)cursorCode == 0x2B) {
+                if (func_801A4E94(SEL, NA, neighbourGroupA)) changed |= 1;
+            } else if ((s8)cursorCode == 0x2C) {
+                if (func_801A4830(SEL, NB, neighbourGroupB)) changed |= 2;
+            } else if ((s8)cursorCode == 0x2D) {
+                if (func_801A445C(SEL, NA, neighbourGroupA)) changed |= 1;
             }
             D_8011F2F0[D_801C6BE0[D_801C7078]].y = 30.0f;
         }

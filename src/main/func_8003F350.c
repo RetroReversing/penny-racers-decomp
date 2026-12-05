@@ -14,14 +14,14 @@ void func_8029C610(void) ;
 
 extern s32 D_8004AA70;
 extern s32 D_8004AA74;
-s32 func_800346B0(void *, void *, s32);
+s32 midiNoopHandler(void *, void *, s32);
 s32 func_80034640(s32);
 s32 osInvalDCache(s32, s32);
 s32 osWritebackDCache(s32, s32);
 
 /* Starts a raw SI DMA of 64 bytes between DRAM and the PIF (direction 0: PIF to RAM, 1: RAM to PIF). Fails with -1 while the SI is busy. */ s32 func_8003F350(s32 direction, s32 dramAddr) {
     if (dramAddr & 3) {
-        func_800346B0(&D_8004AA70, &D_8004AA74, 0x37);
+        midiNoopHandler(&D_8004AA70, &D_8004AA74, 0x37);
     }
     if (siIsBusy() != 0) {
         return -1;

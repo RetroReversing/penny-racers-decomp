@@ -11,7 +11,7 @@ extern u16 hudSlotIndex, placedBlockObj;
 extern Slot btnPlayPressed[];
 extern u8 blockDirection, trackStepX, trackStepY, trackPointEntryCount, D_801C7AB8;
 extern Cur blockPos;
-extern s8 cursorY, cursorX;
+extern s8 trackCursorY, trackCursorX;
 extern u16 trackCellObjIds[];
 extern s16 cursorCellIndex, D_801C5EA4;
 extern u8 trackPointIndexByCell[];
@@ -53,35 +53,35 @@ void spawnTrackPointObjects(s32, s32);
             spawnTrackPointObjects(0, 0);
             trackInfo[2] = result;
             trackPointEntryCount++;
-            cursorX = blockPos.x + trackStepX;
-            cursorY = blockPos.y + trackStepY;
+            trackCursorX = blockPos.x + trackStepX;
+            trackCursorY = blockPos.y + trackStepY;
             if (blockDirection == 0) {
-                if (cursorY > 0) {
-                    cursorY--;
+                if (trackCursorY > 0) {
+                    trackCursorY--;
                 } else {
-                    cursorY += 2;
+                    trackCursorY += 2;
                 }
             } else if (blockDirection == 1) {
-                if (cursorX > 0) {
-                    cursorX--;
+                if (trackCursorX > 0) {
+                    trackCursorX--;
                 } else {
-                    cursorX += 2;
+                    trackCursorX += 2;
                 }
             } else if (blockDirection == 2) {
-                if (cursorY < 0x17) {
-                    cursorY++;
+                if (trackCursorY < 0x17) {
+                    trackCursorY++;
                 } else {
-                    cursorY -= 2;
+                    trackCursorY -= 2;
                 }
             } else if (blockDirection == 3) {
-                if (cursorX < 0x17) {
-                    cursorX++;
+                if (trackCursorX < 0x17) {
+                    trackCursorX++;
                 } else {
-                    cursorX -= 2;
+                    trackCursorX -= 2;
                 }
             }
             D_801C7AB8 = 4;
-            cursorCellIndex = cursorX + cursorY * 24;
+            cursorCellIndex = trackCursorX + trackCursorY * 24;
             result = 9;
             D_801C5EA4 = 0;
             playMenuSound(0x40);

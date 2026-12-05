@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800297E8(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK eepromReadBlock(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK sSaveDataBuffer;
 
-void func_801E3010(void) {
-    func_800297E8(0, &sSaveDataBuffer, 0x1B0);
+/* Reads the 0x1B0-byte save data buffer from the controller pak via eepromReadBlock. */ void func_801E3010(void) {
+    eepromReadBlock(0, &sSaveDataBuffer, 0x1B0);
 }
 

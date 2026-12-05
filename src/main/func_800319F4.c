@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern char D_8004A4B0[];
 extern char D_8004A4B4[];
-extern void func_800346B0();
+extern void midiNoopHandler();
 inline static char *tableEntryAt(char *table, s32 index)
 {
   return table + (index * 4);
@@ -26,7 +26,7 @@ void *func_800319F4(char *ctx, unsigned char keyA, unsigned char keyB, unsigned 
   lo = 1;
   if (tbl == NULL)
   {
-    func_800346B0(D_8004A4B0, D_8004A4B4, 0x3CE, (*((char **) (ctx + 0x60))) + (index * 16));
+    midiNoopHandler(D_8004A4B0, D_8004A4B4, 0x3CE, (*((char **) (ctx + 0x60))) + (index * 16));
   }
   if (hi > 0)
   {

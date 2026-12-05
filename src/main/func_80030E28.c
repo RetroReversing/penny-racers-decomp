@@ -14,7 +14,7 @@ void queueVoiceParam(void *, s32);
 void queueSoundPlay(void *, s32, f32, s16, s32, s32, s32);
 void *findSeqRegionEntry(void *, s32, s32, s32);
 s32 getRemainingTime(void *, s32);
-void func_800346B0(char *, char *, s32);
+void midiNoopHandler(char *, char *, s32);
 void n_alSynSetPan(void *, s32);
 void n_alSynSetPitch(void *, f32);
 void nAlSynSetVolume(void *, s16, s32);
@@ -60,7 +60,7 @@ u32 __repair_phase_temp_s4_3;
     u8 temp_s0_4;
 
     if ((u32) (M2C_FIELD(msg, u16 *, 0) - 1) >= 2U) {
-        func_800346B0(D_8004A4B0, D_8004A4B4, 0x179);
+        midiNoopHandler(D_8004A4B0, D_8004A4B4, 0x179);
     }
     temp_v0 = M2C_FIELD(msg, u8 *, 8);
     temp_s3 = M2C_FIELD(msg, u8 *, 9);
@@ -243,7 +243,7 @@ u32 __repair_phase_temp_s4_3;
         break;
     case 0xC0:
         if (M2C_FIELD(seqp, s16 **, 0x20) == NULL) {
-            func_800346B0(D_8004A4B0, D_8004A4B4, 0x28F);
+            midiNoopHandler(D_8004A4B0, D_8004A4B4, 0x28F);
         }
         temp_s3 = temp_s3 & 0xFF;
         if (temp_s3 < *(M2C_FIELD(seqp, s16 **, 0x20))) {

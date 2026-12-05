@@ -14,28 +14,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 cursorY;
-extern s8 cursorX;
+extern s8 trackCursorY;
+extern s8 trackCursorX;
 
 /* Returns the 4x4 grid cell index (0-15) for the cursor's position on the border ring of the track grid. */ s32 func_8019A4F8(void) {
     s32 cell;
 
-    if (cursorX == 0) {
-        if (cursorY == 0) {
+    if (trackCursorX == 0) {
+        if (trackCursorY == 0) {
             cell = 0xA;
         } else {
-            cell = (-(cursorY != 0x17) & 0xB) | 9;
+            cell = (-(trackCursorY != 0x17) & 0xB) | 9;
         }
-    } else if (cursorX == 0x17) {
-        if (cursorY == 0) {
+    } else if (trackCursorX == 0x17) {
+        if (trackCursorY == 0) {
             cell = 6;
         } else {
-            cell = (-(cursorY != 0x17) & 7) | 5;
+            cell = (-(trackCursorY != 0x17) & 7) | 5;
         }
-    } else if (cursorY == 0) {
+    } else if (trackCursorY == 0) {
         cell = 0xE;
     } else {
-        cell = (-(cursorY != 0x17) & 0xF) | 0xD;
+        cell = (-(trackCursorY != 0x17) & 0xF) | 0xD;
     }
     return cell & 0xFF;
 }

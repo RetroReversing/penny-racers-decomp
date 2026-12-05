@@ -4,407 +4,407 @@ typedef struct { u8 unk0; u8 unk1; u8 unk2; } TrackInfo;
 typedef struct { u8 angle; u8 unk1; u8 unk2; u8 code; u8 unk4; } GlyphLine;
 typedef struct { u8 code; u8 pad[4]; } GlyphCode;
 extern TrackInfo *trackInfo;
-extern u8 cursorX;
-extern u8 cursorY;
+extern u8 trackCursorX;
+extern u8 trackCursorY;
 extern u16 trackCellObjIds[];
 extern u8 trackPointIndexByCell[];
 extern GlyphLine glyphLine[];
 extern GlyphCode glyphCode[];
 
-u8 func_80190D40(s32 g)
+/* Returns the link angle between the glyph at the track cursor and the glyph on one of its two neighbour cells (0 when not linked). */ u8 func_80190D40(s32 glyph)
 {
-    u8 linked2;
-    u8 linked1;
-    s8 y2;
-    s8 y1;
-    s8 x2;
-    s8 x1;
-    u8 p1;
-    u8 p2;
-    s8 n1;
-    s8 n2;
+    u8 neighbour2Linked;
+    u8 neighbour1Linked;
+    s8 cellY2;
+    s8 cellY1;
+    s8 cellX2;
+    s8 cellX1;
+    u8 pointIndex1;
+    u8 pointIndex2;
+    s8 glyphCode1;
+    s8 glyphCode2;
 
-    linked2 = 0;
-    linked1 = 0;
-    y2 = 0;
-    y1 = 0;
-    x2 = 0;
-    x1 = 0;
+    neighbour2Linked = 0;
+    neighbour1Linked = 0;
+    cellY2 = 0;
+    cellY1 = 0;
+    cellX2 = 0;
+    cellX1 = 0;
     if (trackInfo->unk0 != 3) {
-        g -= 0x2E;
+        glyph -= 0x2E;
     }
-    if ((u8)g < 5 || (u8)(g - 0x16) < 0xA) {
-        x1 = cursorX - 1;
-        y1 = cursorY;
-        x2 = cursorX + 1;
-        y2 = y1;
-    } else if ((u8)(g - 5) < 5 || (u8)(g - 0x20) < 0xA) {
-        x1 = cursorX;
-        y1 = cursorY - 1;
-        x2 = x1;
-        y2 = cursorY + 1;
-    } else if ((u8)(g - 0xA) < 3) {
-        x1 = cursorX - 1;
-        y1 = cursorY;
-        x2 = cursorX;
-        y2 = y1 + 1;
-    } else if ((u8)(g - 0xD) < 3) {
-        x1 = cursorX + 1;
-        y1 = cursorY;
-        x2 = cursorX;
-        y2 = y1 + 1;
-    } else if ((u8)(g - 0x10) < 3) {
-        x1 = cursorX - 1;
-        y1 = cursorY;
-        x2 = cursorX;
-        y2 = y1 - 1;
-    } else if ((u8)(g - 0x13) < 3) {
-        x1 = cursorX + 1;
-        y1 = cursorY;
-        x2 = cursorX;
-        y2 = y1 - 1;
-    } else if ((s8)g == 0x2A) {
-        x1 = 0x18;
-        y1 = 0x18;
-        x2 = cursorX;
-        y2 = cursorY + 1;
-    } else if ((s8)g == 0x2B) {
-        x1 = cursorX;
-        y1 = cursorY - 1;
-        x2 = 0x18;
-        y2 = 0x18;
-    } else if ((s8)g == 0x2C) {
-        x1 = 0x18;
-        y1 = 0x18;
-        x2 = cursorX + 1;
-        y2 = cursorY;
-    } else if ((s8)g == 0x2D) {
-        x1 = cursorX - 1;
-        y1 = cursorY;
-        x2 = 0x18;
-        y2 = 0x18;
+    if ((u8)glyph < 5 || (u8)(glyph - 0x16) < 0xA) {
+        cellX1 = trackCursorX - 1;
+        cellY1 = trackCursorY;
+        cellX2 = trackCursorX + 1;
+        cellY2 = cellY1;
+    } else if ((u8)(glyph - 5) < 5 || (u8)(glyph - 0x20) < 0xA) {
+        cellX1 = trackCursorX;
+        cellY1 = trackCursorY - 1;
+        cellX2 = cellX1;
+        cellY2 = trackCursorY + 1;
+    } else if ((u8)(glyph - 0xA) < 3) {
+        cellX1 = trackCursorX - 1;
+        cellY1 = trackCursorY;
+        cellX2 = trackCursorX;
+        cellY2 = cellY1 + 1;
+    } else if ((u8)(glyph - 0xD) < 3) {
+        cellX1 = trackCursorX + 1;
+        cellY1 = trackCursorY;
+        cellX2 = trackCursorX;
+        cellY2 = cellY1 + 1;
+    } else if ((u8)(glyph - 0x10) < 3) {
+        cellX1 = trackCursorX - 1;
+        cellY1 = trackCursorY;
+        cellX2 = trackCursorX;
+        cellY2 = cellY1 - 1;
+    } else if ((u8)(glyph - 0x13) < 3) {
+        cellX1 = trackCursorX + 1;
+        cellY1 = trackCursorY;
+        cellX2 = trackCursorX;
+        cellY2 = cellY1 - 1;
+    } else if ((s8)glyph == 0x2A) {
+        cellX1 = 0x18;
+        cellY1 = 0x18;
+        cellX2 = trackCursorX;
+        cellY2 = trackCursorY + 1;
+    } else if ((s8)glyph == 0x2B) {
+        cellX1 = trackCursorX;
+        cellY1 = trackCursorY - 1;
+        cellX2 = 0x18;
+        cellY2 = 0x18;
+    } else if ((s8)glyph == 0x2C) {
+        cellX1 = 0x18;
+        cellY1 = 0x18;
+        cellX2 = trackCursorX + 1;
+        cellY2 = trackCursorY;
+    } else if ((s8)glyph == 0x2D) {
+        cellX1 = trackCursorX - 1;
+        cellY1 = trackCursorY;
+        cellX2 = 0x18;
+        cellY2 = 0x18;
     }
 
-    if (x1 < 0 || x1 >= 0x18 || y1 < 0 || y1 >= 0x18) {
-        p1 = trackInfo->unk2;
-    } else if (trackCellObjIds[x1 + y1 * 24] != 0xFFFF) {
-        p1 = trackPointIndexByCell[x1 + y1 * 24];
+    if (cellX1 < 0 || cellX1 >= 0x18 || cellY1 < 0 || cellY1 >= 0x18) {
+        pointIndex1 = trackInfo->unk2;
+    } else if (trackCellObjIds[cellX1 + cellY1 * 24] != 0xFFFF) {
+        pointIndex1 = trackPointIndexByCell[cellX1 + cellY1 * 24];
     } else {
-        p1 = trackInfo->unk2;
+        pointIndex1 = trackInfo->unk2;
     }
-    if (x2 < 0 || x2 >= 0x18 || y2 < 0 || y2 >= 0x18) {
-        p2 = trackInfo->unk2;
-    } else if (trackCellObjIds[x2 + y2 * 24] != 0xFFFF) {
-        p2 = trackPointIndexByCell[x2 + y2 * 24];
+    if (cellX2 < 0 || cellX2 >= 0x18 || cellY2 < 0 || cellY2 >= 0x18) {
+        pointIndex2 = trackInfo->unk2;
+    } else if (trackCellObjIds[cellX2 + cellY2 * 24] != 0xFFFF) {
+        pointIndex2 = trackPointIndexByCell[cellX2 + cellY2 * 24];
     } else {
-        p2 = trackInfo->unk2;
+        pointIndex2 = trackInfo->unk2;
     }
 
     if (trackInfo->unk0 == 3) {
-        n1 = glyphCode[p1].code;
-        n2 = glyphCode[p2].code;
+        glyphCode1 = glyphCode[pointIndex1].code;
+        glyphCode2 = glyphCode[pointIndex2].code;
     } else {
-        n1 = glyphCode[p1].code - 0x2E;
-        n2 = glyphCode[p2].code - 0x2E;
+        glyphCode1 = glyphCode[pointIndex1].code - 0x2E;
+        glyphCode2 = glyphCode[pointIndex2].code - 0x2E;
     }
 
-    if (p1 == trackInfo->unk2 && p2 == trackInfo->unk2) {
+    if (pointIndex1 == trackInfo->unk2 && pointIndex2 == trackInfo->unk2) {
         return 0;
     }
 
-    if ((u8)g < 5 || (u8)(g - 0x16) < 0xA) {
-        if (p1 != trackInfo->unk2) {
-            if ((u8)n1 < 5 || (u8)(n1 - 0xD) < 3 || (u8)(n1 - 0x13) < 3 || (u8)(n1 - 0x16) < 0xA || n1 == 0x2C) {
-                linked1 = 1;
+    if ((u8)glyph < 5 || (u8)(glyph - 0x16) < 0xA) {
+        if (pointIndex1 != trackInfo->unk2) {
+            if ((u8)glyphCode1 < 5 || (u8)(glyphCode1 - 0xD) < 3 || (u8)(glyphCode1 - 0x13) < 3 || (u8)(glyphCode1 - 0x16) < 0xA || glyphCode1 == 0x2C) {
+                neighbour1Linked = 1;
             }
         }
-        if (p2 != trackInfo->unk2) {
-            if ((u8)n2 < 5 || (u8)(n2 - 0xA) < 3 || (u8)(n2 - 0x10) < 3 || (u8)(n2 - 0x16) < 0xA || n2 == 0x2D) {
-                linked2 = 1;
+        if (pointIndex2 != trackInfo->unk2) {
+            if ((u8)glyphCode2 < 5 || (u8)(glyphCode2 - 0xA) < 3 || (u8)(glyphCode2 - 0x10) < 3 || (u8)(glyphCode2 - 0x16) < 0xA || glyphCode2 == 0x2D) {
+                neighbour2Linked = 1;
             }
         }
-    } else if ((u8)(g - 5) < 5 || (u8)(g - 0x20) < 0xA) {
-        if (p1 != trackInfo->unk2) {
-            if ((u8)(n1 - 5) < 5 || (u8)(n1 - 0xA) < 6 || (u8)(n1 - 0x20) < 0xA || n1 == 0x2A) {
-                linked1 = 1;
+    } else if ((u8)(glyph - 5) < 5 || (u8)(glyph - 0x20) < 0xA) {
+        if (pointIndex1 != trackInfo->unk2) {
+            if ((u8)(glyphCode1 - 5) < 5 || (u8)(glyphCode1 - 0xA) < 6 || (u8)(glyphCode1 - 0x20) < 0xA || glyphCode1 == 0x2A) {
+                neighbour1Linked = 1;
             }
         }
-        if (p2 != trackInfo->unk2) {
-            if ((u8)(n2 - 5) < 5 || (u8)(n2 - 0x10) < 6 || (u8)(n2 - 0x20) < 0xA || n2 == 0x2B) {
-                linked2 = 1;
+        if (pointIndex2 != trackInfo->unk2) {
+            if ((u8)(glyphCode2 - 5) < 5 || (u8)(glyphCode2 - 0x10) < 6 || (u8)(glyphCode2 - 0x20) < 0xA || glyphCode2 == 0x2B) {
+                neighbour2Linked = 1;
             }
         }
-    } else if ((u8)(g - 0xA) < 3) {
-        if (p1 != trackInfo->unk2) {
-            if ((u8)n1 < 5 || (u8)(n1 - 0xD) < 3 || (u8)(n1 - 0x13) < 3 || (u8)(n1 - 0x16) < 0xA || n1 == 0x2C) {
-                linked1 = 1;
+    } else if ((u8)(glyph - 0xA) < 3) {
+        if (pointIndex1 != trackInfo->unk2) {
+            if ((u8)glyphCode1 < 5 || (u8)(glyphCode1 - 0xD) < 3 || (u8)(glyphCode1 - 0x13) < 3 || (u8)(glyphCode1 - 0x16) < 0xA || glyphCode1 == 0x2C) {
+                neighbour1Linked = 1;
             }
         }
-        if (p2 != trackInfo->unk2) {
-            if ((u8)(n2 - 5) < 5 || (u8)(n2 - 0x10) < 6 || (u8)(n2 - 0x20) < 0xA || n2 == 0x2B) {
-                linked2 = 1;
+        if (pointIndex2 != trackInfo->unk2) {
+            if ((u8)(glyphCode2 - 5) < 5 || (u8)(glyphCode2 - 0x10) < 6 || (u8)(glyphCode2 - 0x20) < 0xA || glyphCode2 == 0x2B) {
+                neighbour2Linked = 1;
             }
         }
-    } else if ((u8)(g - 0xD) < 3) {
-        if (p1 != trackInfo->unk2) {
-            if ((u8)n1 < 5 || (u8)(n1 - 0xA) < 3 || (u8)(n1 - 0x10) < 3 || (u8)(n1 - 0x16) < 0xA || n1 == 0x2D) {
-                linked1 = 1;
+    } else if ((u8)(glyph - 0xD) < 3) {
+        if (pointIndex1 != trackInfo->unk2) {
+            if ((u8)glyphCode1 < 5 || (u8)(glyphCode1 - 0xA) < 3 || (u8)(glyphCode1 - 0x10) < 3 || (u8)(glyphCode1 - 0x16) < 0xA || glyphCode1 == 0x2D) {
+                neighbour1Linked = 1;
             }
         }
-        if (p2 != trackInfo->unk2) {
-            if ((u8)(n2 - 5) < 5 || (u8)(n2 - 0x10) < 6 || (u8)(n2 - 0x20) < 0xA || n2 == 0x2B) {
-                linked2 = 1;
+        if (pointIndex2 != trackInfo->unk2) {
+            if ((u8)(glyphCode2 - 5) < 5 || (u8)(glyphCode2 - 0x10) < 6 || (u8)(glyphCode2 - 0x20) < 0xA || glyphCode2 == 0x2B) {
+                neighbour2Linked = 1;
             }
         }
-    } else if ((u8)(g - 0x10) < 3) {
-        if (p1 != trackInfo->unk2) {
-            if ((u8)n1 < 5 || (u8)(n1 - 0xD) < 3 || (u8)(n1 - 0x13) < 3 || (u8)(n1 - 0x16) < 0xA || n1 == 0x2C) {
-                linked1 = 1;
+    } else if ((u8)(glyph - 0x10) < 3) {
+        if (pointIndex1 != trackInfo->unk2) {
+            if ((u8)glyphCode1 < 5 || (u8)(glyphCode1 - 0xD) < 3 || (u8)(glyphCode1 - 0x13) < 3 || (u8)(glyphCode1 - 0x16) < 0xA || glyphCode1 == 0x2C) {
+                neighbour1Linked = 1;
             }
         }
-        if (p2 != trackInfo->unk2) {
-            if ((u8)(n2 - 5) < 5 || (u8)(n2 - 0xA) < 6 || (u8)(n2 - 0x20) < 0xA || n2 == 0x2A) {
-                linked2 = 1;
+        if (pointIndex2 != trackInfo->unk2) {
+            if ((u8)(glyphCode2 - 5) < 5 || (u8)(glyphCode2 - 0xA) < 6 || (u8)(glyphCode2 - 0x20) < 0xA || glyphCode2 == 0x2A) {
+                neighbour2Linked = 1;
             }
         }
-    } else if ((u8)(g - 0x13) < 3) {
-        if (p1 != trackInfo->unk2) {
-            if ((u8)n1 < 5 || (u8)(n1 - 0xA) < 3 || (u8)(n1 - 0x10) < 3 || (u8)(n1 - 0x16) < 0xA || n1 == 0x2D) {
-                linked1 = 1;
+    } else if ((u8)(glyph - 0x13) < 3) {
+        if (pointIndex1 != trackInfo->unk2) {
+            if ((u8)glyphCode1 < 5 || (u8)(glyphCode1 - 0xA) < 3 || (u8)(glyphCode1 - 0x10) < 3 || (u8)(glyphCode1 - 0x16) < 0xA || glyphCode1 == 0x2D) {
+                neighbour1Linked = 1;
             }
         }
-        if (p2 != trackInfo->unk2) {
-            if ((u8)(n2 - 5) < 5 || (u8)(n2 - 0xA) < 6 || (u8)(n2 - 0x20) < 0xA || n2 == 0x2A) {
-                linked2 = 1;
+        if (pointIndex2 != trackInfo->unk2) {
+            if ((u8)(glyphCode2 - 5) < 5 || (u8)(glyphCode2 - 0xA) < 6 || (u8)(glyphCode2 - 0x20) < 0xA || glyphCode2 == 0x2A) {
+                neighbour2Linked = 1;
             }
         }
     }
 
-    if (p1 == trackInfo->unk2) {
-        if ((u8)g < 5) {
-            if (!linked2) return 0;
-            if ((u8)(n2 - 0x16) < 5) return glyphLine[p2].angle + 0x3C;
-            return glyphLine[p2].angle;
-        } else if ((u8)(g - 5) < 0xB) {
-            if (!linked2) return 0;
-            if ((u8)(n2 - 0x20) < 5) return glyphLine[p2].angle + 0x3C;
-            return glyphLine[p2].angle;
-        } else if ((u8)(g - 0x10) < 6) {
-            if (!linked2) return 0;
-            if ((u8)(n2 - 0x25) < 5) return glyphLine[p2].angle + 0x3C;
-            return glyphLine[p2].angle;
-        } else if ((u8)(g - 0x16) < 5) {
-            if (!linked2) return 0;
-            if (glyphLine[p2].angle == 0x78) return 0;
-            if ((u8)(n2 - 0x16) < 5) return glyphLine[p2].angle == 0 ? 0x3C : 0;
-            return glyphLine[p2].angle;
-        } else if ((u8)(g - 0x1B) < 5) {
-            if (!linked2) return 0;
-            if (glyphLine[p2].angle == 0) return 0;
-            if ((u8)(n2 - 0x16) < 5) return glyphLine[p2].angle;
-            return glyphLine[p2].angle - 0x3C;
-        } else if ((u8)(g - 0x20) < 5) {
-            if (!linked2) return 0;
-            if (glyphLine[p2].angle == 0x78) return 0;
-            if ((u8)(n2 - 0x20) < 5) return glyphLine[p2].angle == 0 ? 0x3C : 0;
-            return glyphLine[p2].angle;
-        } else if ((u8)(g - 0x25) < 5) {
-            if (!linked2) return 0;
-            if (glyphLine[p2].angle == 0) return 0;
-            if ((u8)(n2 - 0x20) < 5) return glyphLine[p2].angle;
-            return glyphLine[p2].angle - 0x3C;
-        }
-        return 0;
-    }
-
-    if (p2 == trackInfo->unk2) {
-        if ((u8)g < 5 || (u8)(g - 0xA) < 3 || (u8)(g - 0x10) < 3) {
-            if (!linked1) return 0;
-            if ((u8)(n1 - 0x1B) < 5) return glyphLine[p1].angle + 0x3C;
-            return glyphLine[p1].angle;
-        } else if ((u8)(g - 5) < 5) {
-            if (!linked1) return 0;
-            if ((u8)(n1 - 0x25) < 5) return glyphLine[p1].angle + 0x3C;
-            return glyphLine[p1].angle;
-        } else if ((u8)(g - 0xD) < 3 || (u8)(g - 0x12) < 4) {
-            if (!linked1) return 0;
-            if ((u8)(n1 - 0x16) < 5) return glyphLine[p1].angle + 0x3C;
-            return glyphLine[p1].angle;
-        } else if ((u8)(g - 0x16) < 5) {
-            if (!linked1) return 0;
-            if (glyphLine[p1].angle == 0) return 0;
-            if ((u8)(n1 - 0x1B) < 5) return glyphLine[p1].angle;
-            return glyphLine[p1].angle - 0x3C;
-        } else if ((u8)(g - 0x1B) < 5) {
-            if (!linked1) return 0;
-            if (glyphLine[p1].angle == 0x78) return 0;
-            if ((u8)(n1 - 0x1B) < 5) return glyphLine[p1].angle == 0 ? 0x3C : 0;
-            return glyphLine[p1].angle;
-        } else if ((u8)(g - 0x20) < 5) {
-            if (!linked1) return 0;
-            if (glyphLine[p1].angle == 0) return 0;
-            if ((u8)(n1 - 0x25) < 5) return glyphLine[p1].angle;
-            return glyphLine[p1].angle - 0x3C;
-        } else if ((u8)(g - 0x25) < 5) {
-            if (!linked1) return 0;
-            if (glyphLine[p1].angle == 0x78) return 0;
-            if ((u8)(n1 - 0x25) < 5) return glyphLine[p1].angle == 0 ? 0x3C : 0;
-            return glyphLine[p1].angle;
+    if (pointIndex1 == trackInfo->unk2) {
+        if ((u8)glyph < 5) {
+            if (!neighbour2Linked) return 0;
+            if ((u8)(glyphCode2 - 0x16) < 5) return glyphLine[pointIndex2].angle + 0x3C;
+            return glyphLine[pointIndex2].angle;
+        } else if ((u8)(glyph - 5) < 0xB) {
+            if (!neighbour2Linked) return 0;
+            if ((u8)(glyphCode2 - 0x20) < 5) return glyphLine[pointIndex2].angle + 0x3C;
+            return glyphLine[pointIndex2].angle;
+        } else if ((u8)(glyph - 0x10) < 6) {
+            if (!neighbour2Linked) return 0;
+            if ((u8)(glyphCode2 - 0x25) < 5) return glyphLine[pointIndex2].angle + 0x3C;
+            return glyphLine[pointIndex2].angle;
+        } else if ((u8)(glyph - 0x16) < 5) {
+            if (!neighbour2Linked) return 0;
+            if (glyphLine[pointIndex2].angle == 0x78) return 0;
+            if ((u8)(glyphCode2 - 0x16) < 5) return glyphLine[pointIndex2].angle == 0 ? 0x3C : 0;
+            return glyphLine[pointIndex2].angle;
+        } else if ((u8)(glyph - 0x1B) < 5) {
+            if (!neighbour2Linked) return 0;
+            if (glyphLine[pointIndex2].angle == 0) return 0;
+            if ((u8)(glyphCode2 - 0x16) < 5) return glyphLine[pointIndex2].angle;
+            return glyphLine[pointIndex2].angle - 0x3C;
+        } else if ((u8)(glyph - 0x20) < 5) {
+            if (!neighbour2Linked) return 0;
+            if (glyphLine[pointIndex2].angle == 0x78) return 0;
+            if ((u8)(glyphCode2 - 0x20) < 5) return glyphLine[pointIndex2].angle == 0 ? 0x3C : 0;
+            return glyphLine[pointIndex2].angle;
+        } else if ((u8)(glyph - 0x25) < 5) {
+            if (!neighbour2Linked) return 0;
+            if (glyphLine[pointIndex2].angle == 0) return 0;
+            if ((u8)(glyphCode2 - 0x20) < 5) return glyphLine[pointIndex2].angle;
+            return glyphLine[pointIndex2].angle - 0x3C;
         }
         return 0;
     }
 
-    if (linked1 & linked2) {
-        if (glyphLine[p1].angle == glyphLine[p2].angle) {
-            if ((u8)(n1 - 0x1B) < 5 && (u8)(n2 - 0x16) < 5) {
-                if ((u8)g < 5 || (u8)(g - 0xA) < 0xC) return glyphLine[p1].angle + 0x3C;
-                if ((u8)(g - 0x16) < 5 || (u8)(g - 0x1B) < 5) {
-                    if (glyphLine[p1].angle == 0x78) return 0x3C;
-                    return glyphLine[p1].angle;
-                }
-                return 0;
-            } else if ((u8)(n1 - 0x25) < 5 && (u8)(n2 - 0x20) < 5) {
-                if ((u8)(g - 5) < 0x11) return glyphLine[p1].angle + 0x3C;
-                if ((u8)(g - 0x20) < 5 || (u8)(g - 0x25) < 5) {
-                    if (glyphLine[p1].angle == 0x78) return 0x3C;
-                    return glyphLine[p1].angle;
-                }
-                return 0;
-            } else if ((u8)(n1 - 0x1B) < 5 && (u8)(n2 - 0x20) < 5) {
-                if ((u8)g < 0x13) return glyphLine[p1].angle + 0x3C;
-                if ((u8)(g - 0x16) < 5 || (u8)(g - 0x25) < 5) {
-                    if (glyphLine[p1].angle == 0x78) return 0x3C;
-                    return glyphLine[p1].angle;
-                }
-                return 0;
-            } else if ((u8)(n1 - 0x16) < 5 && (u8)(n2 - 0x20) < 5) {
-                if ((u8)g < 0xA || (u8)(g - 0xD) < 3) return glyphLine[p1].angle + 0x3C;
-                if ((u8)(g - 0x1B) < 5 || (u8)(g - 0x25) < 5) {
-                    if (glyphLine[p1].angle == 0x78) return 0x3C;
-                    return glyphLine[p1].angle;
-                }
-                return 0;
-            } else if ((u8)(n1 - 0x1B) < 5 && (u8)(n2 - 0x25) < 5) {
-                if ((u8)g < 0xA || (u8)(g - 0x10) < 3) return glyphLine[p1].angle + 0x3C;
-                if ((u8)(g - 0x16) < 5 || (u8)(g - 0x20) < 5) {
-                    if (glyphLine[p1].angle == 0x78) return 0x3C;
-                    return glyphLine[p1].angle;
-                }
-                return 0;
-            } else if ((u8)(n1 - 0x16) < 5 && (u8)(n2 - 0x25) < 5) {
-                if ((u8)g < 0xA || (u8)(g - 0x13) < 3) return glyphLine[p1].angle + 0x3C;
-                if ((u8)(n1 - 0x1B) < 5 && (u8)(n2 - 0x20) < 5) {
-                    if (glyphLine[p1].angle == 0x78) return 0x3C;
-                    return glyphLine[p1].angle;
-                }
-                return 0;
-            }
-            return glyphLine[p1].angle;
-        } else if (glyphLine[p1].angle == 0 && glyphLine[p2].angle == 0x78) {
-            if ((u8)g < 5 || (u8)(g - 0xA) < 3 || (u8)(g - 0x10) < 3 || (u8)(g - 0x1B) < 5) return (u8)(n1 - 0x1B) < 5 ? 0x3C : 0;
-            if ((u8)(g - 5) < 5 || (u8)(g - 0x25) < 5) return (u8)(n1 - 0x25) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0xD) < 3 || (u8)(g - 0x13) < 3) return (u8)(n1 - 0x16) < 5 ? 0x3C : 0;
-        } else if (glyphLine[p1].angle == 0x78 && glyphLine[p2].angle == 0) {
-            if ((u8)g < 5 || (u8)(g - 0x16) < 5) return (u8)(n2 - 0x16) < 5 ? 0x3C : 0;
-            if ((u8)(g - 5) < 5 || (u8)(g - 0xA) < 3 || (u8)(g - 0xD) < 3 || (u8)(g - 0x20) < 5) return (u8)(n2 - 0x20) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0x10) < 3 || (u8)(g - 0x13) < 3) return (u8)(n2 - 0x25) < 5 ? 0x3C : 0;
-        } else if (glyphLine[p1].angle == 0 && glyphLine[p2].angle == 0x3C) {
-            if ((u8)g < 5 || (u8)(g - 0xA) < 3 || (u8)(g - 0x10) < 3) return (u8)(n1 - 0x1B) < 5 ? 0x3C : 0;
-            if ((u8)(g - 5) < 5) return (u8)(n1 - 0x25) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0xD) < 3 || (u8)(g - 0x13) < 3) return (u8)(n1 - 0x16) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0x16) < 5) {
-                if ((u8)(n1 - 0x1B) < 5) return 0;
-                return (u8)(n2 - 0x16) >= 5 ? 0x3C : 0;
-            }
-            if ((u8)(g - 0x1B) < 5) {
-                if ((u8)(n1 - 0x1B) < 5 && (u8)(n2 - 0x16) < 5) return 0x3C;
-                return 0;
-            }
-            if ((u8)(g - 0x20) < 5) {
-                if ((u8)(n1 - 0x25) < 5) return 0;
-                return (u8)(n2 - 0x20) >= 5 ? 0x3C : 0;
-            }
-            if ((u8)(g - 0x25) < 5) {
-                if ((u8)(n1 - 0x25) < 5 && (u8)(n2 - 0x20) < 5) return 0x3C;
-                return 0;
-            }
-        } else if (glyphLine[p1].angle == 0x3C && glyphLine[p2].angle == 0x78) {
-            if ((u8)g < 5 || (u8)(g - 0xA) < 3 || (u8)(g - 0x10) < 3) { if ((u8)(n1 - 0x1B) < 5) return 0x78; return 0x3C; }
-            if ((u8)(g - 5) < 5) { if ((u8)(n1 - 0x25) < 5) return 0x78; return 0x3C; }
-            if ((u8)(g - 0xD) < 3 || (u8)(g - 0x13) < 3) { if ((u8)(n1 - 0x16) < 5) return 0x78; return 0x3C; }
-            if ((u8)(g - 0x16) < 5) return (u8)(n1 - 0x1B) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0x1B) < 5) return 0x3C;
-            if ((u8)(g - 0x20) < 5) return (u8)(n1 - 0x25) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0x25) < 5) return 0x3C;
-        } else if (glyphLine[p1].angle == 0x3C && glyphLine[p2].angle == 0) {
-            if ((u8)g < 5) return (u8)(n2 - 0x16) < 5 ? 0x3C : 0;
-            if ((u8)(g - 5) < 5 || (u8)(g - 0xA) < 3 || (u8)(g - 0xD) < 3) return (u8)(n2 - 0x20) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0x10) < 3 || (u8)(g - 0x13) < 3) return (u8)(n2 - 0x25) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0x16) < 5) {
-                if ((u8)(n1 - 0x1B) < 5 && (u8)(n2 - 0x16) < 5) return 0x3C;
-                return 0;
-            }
-            if ((u8)(g - 0x1B) < 5) {
-                if ((u8)(n2 - 0x16) < 5) return 0;
-                return (u8)(n1 - 0x1B) >= 5 ? 0x3C : 0;
-            }
-            if ((u8)(g - 0x20) < 5) {
-                if ((u8)(n1 - 0x25) < 5 && (u8)(n2 - 0x20) < 5) return 0x3C;
-                return 0;
-            }
-            if ((u8)(g - 0x25) < 5) {
-                if ((u8)(n2 - 0x20) < 5) return 0;
-                return (u8)(n1 - 0x25) >= 5 ? 0x3C : 0;
-            }
-        } else if (glyphLine[p1].angle == 0x78 && glyphLine[p2].angle == 0x3C) {
-            if ((u8)g < 5) { if ((u8)(n2 - 0x16) < 5) return 0x78; return 0x3C; }
-            if ((u8)(g - 5) < 5 || (u8)(g - 0xA) < 3 || (u8)(g - 0xD) < 3) { if ((u8)(n2 - 0x20) < 5) return 0x78; return 0x3C; }
-            if ((u8)(g - 0x10) < 3 || (u8)(g - 0x13) < 3) { if ((u8)(n2 - 0x25) < 5) return 0x78; return 0x3C; }
-            if ((u8)(g - 0x16) < 5) return 0x3C;
-            if ((u8)(g - 0x1B) < 5) return (u8)(n2 - 0x16) < 5 ? 0x3C : 0;
-            if ((u8)(g - 0x20) < 5) return 0x3C;
-            if ((u8)(g - 0x25) < 5) return (u8)(n2 - 0x20) < 5 ? 0x3C : 0;
+    if (pointIndex2 == trackInfo->unk2) {
+        if ((u8)glyph < 5 || (u8)(glyph - 0xA) < 3 || (u8)(glyph - 0x10) < 3) {
+            if (!neighbour1Linked) return 0;
+            if ((u8)(glyphCode1 - 0x1B) < 5) return glyphLine[pointIndex1].angle + 0x3C;
+            return glyphLine[pointIndex1].angle;
+        } else if ((u8)(glyph - 5) < 5) {
+            if (!neighbour1Linked) return 0;
+            if ((u8)(glyphCode1 - 0x25) < 5) return glyphLine[pointIndex1].angle + 0x3C;
+            return glyphLine[pointIndex1].angle;
+        } else if ((u8)(glyph - 0xD) < 3 || (u8)(glyph - 0x12) < 4) {
+            if (!neighbour1Linked) return 0;
+            if ((u8)(glyphCode1 - 0x16) < 5) return glyphLine[pointIndex1].angle + 0x3C;
+            return glyphLine[pointIndex1].angle;
+        } else if ((u8)(glyph - 0x16) < 5) {
+            if (!neighbour1Linked) return 0;
+            if (glyphLine[pointIndex1].angle == 0) return 0;
+            if ((u8)(glyphCode1 - 0x1B) < 5) return glyphLine[pointIndex1].angle;
+            return glyphLine[pointIndex1].angle - 0x3C;
+        } else if ((u8)(glyph - 0x1B) < 5) {
+            if (!neighbour1Linked) return 0;
+            if (glyphLine[pointIndex1].angle == 0x78) return 0;
+            if ((u8)(glyphCode1 - 0x1B) < 5) return glyphLine[pointIndex1].angle == 0 ? 0x3C : 0;
+            return glyphLine[pointIndex1].angle;
+        } else if ((u8)(glyph - 0x20) < 5) {
+            if (!neighbour1Linked) return 0;
+            if (glyphLine[pointIndex1].angle == 0) return 0;
+            if ((u8)(glyphCode1 - 0x25) < 5) return glyphLine[pointIndex1].angle;
+            return glyphLine[pointIndex1].angle - 0x3C;
+        } else if ((u8)(glyph - 0x25) < 5) {
+            if (!neighbour1Linked) return 0;
+            if (glyphLine[pointIndex1].angle == 0x78) return 0;
+            if ((u8)(glyphCode1 - 0x25) < 5) return glyphLine[pointIndex1].angle == 0 ? 0x3C : 0;
+            return glyphLine[pointIndex1].angle;
         }
         return 0;
     }
 
-    if (linked1) {
-        if ((u8)(n1 - 0x16) < 5) {
-            if ((u8)(g - 0x16) < 5) return 0;
-            return glyphLine[p1].angle;
+    if (neighbour1Linked & neighbour2Linked) {
+        if (glyphLine[pointIndex1].angle == glyphLine[pointIndex2].angle) {
+            if ((u8)(glyphCode1 - 0x1B) < 5 && (u8)(glyphCode2 - 0x16) < 5) {
+                if ((u8)glyph < 5 || (u8)(glyph - 0xA) < 0xC) return glyphLine[pointIndex1].angle + 0x3C;
+                if ((u8)(glyph - 0x16) < 5 || (u8)(glyph - 0x1B) < 5) {
+                    if (glyphLine[pointIndex1].angle == 0x78) return 0x3C;
+                    return glyphLine[pointIndex1].angle;
+                }
+                return 0;
+            } else if ((u8)(glyphCode1 - 0x25) < 5 && (u8)(glyphCode2 - 0x20) < 5) {
+                if ((u8)(glyph - 5) < 0x11) return glyphLine[pointIndex1].angle + 0x3C;
+                if ((u8)(glyph - 0x20) < 5 || (u8)(glyph - 0x25) < 5) {
+                    if (glyphLine[pointIndex1].angle == 0x78) return 0x3C;
+                    return glyphLine[pointIndex1].angle;
+                }
+                return 0;
+            } else if ((u8)(glyphCode1 - 0x1B) < 5 && (u8)(glyphCode2 - 0x20) < 5) {
+                if ((u8)glyph < 0x13) return glyphLine[pointIndex1].angle + 0x3C;
+                if ((u8)(glyph - 0x16) < 5 || (u8)(glyph - 0x25) < 5) {
+                    if (glyphLine[pointIndex1].angle == 0x78) return 0x3C;
+                    return glyphLine[pointIndex1].angle;
+                }
+                return 0;
+            } else if ((u8)(glyphCode1 - 0x16) < 5 && (u8)(glyphCode2 - 0x20) < 5) {
+                if ((u8)glyph < 0xA || (u8)(glyph - 0xD) < 3) return glyphLine[pointIndex1].angle + 0x3C;
+                if ((u8)(glyph - 0x1B) < 5 || (u8)(glyph - 0x25) < 5) {
+                    if (glyphLine[pointIndex1].angle == 0x78) return 0x3C;
+                    return glyphLine[pointIndex1].angle;
+                }
+                return 0;
+            } else if ((u8)(glyphCode1 - 0x1B) < 5 && (u8)(glyphCode2 - 0x25) < 5) {
+                if ((u8)glyph < 0xA || (u8)(glyph - 0x10) < 3) return glyphLine[pointIndex1].angle + 0x3C;
+                if ((u8)(glyph - 0x16) < 5 || (u8)(glyph - 0x20) < 5) {
+                    if (glyphLine[pointIndex1].angle == 0x78) return 0x3C;
+                    return glyphLine[pointIndex1].angle;
+                }
+                return 0;
+            } else if ((u8)(glyphCode1 - 0x16) < 5 && (u8)(glyphCode2 - 0x25) < 5) {
+                if ((u8)glyph < 0xA || (u8)(glyph - 0x13) < 3) return glyphLine[pointIndex1].angle + 0x3C;
+                if ((u8)(glyphCode1 - 0x1B) < 5 && (u8)(glyphCode2 - 0x20) < 5) {
+                    if (glyphLine[pointIndex1].angle == 0x78) return 0x3C;
+                    return glyphLine[pointIndex1].angle;
+                }
+                return 0;
+            }
+            return glyphLine[pointIndex1].angle;
+        } else if (glyphLine[pointIndex1].angle == 0 && glyphLine[pointIndex2].angle == 0x78) {
+            if ((u8)glyph < 5 || (u8)(glyph - 0xA) < 3 || (u8)(glyph - 0x10) < 3 || (u8)(glyph - 0x1B) < 5) return (u8)(glyphCode1 - 0x1B) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 5) < 5 || (u8)(glyph - 0x25) < 5) return (u8)(glyphCode1 - 0x25) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0xD) < 3 || (u8)(glyph - 0x13) < 3) return (u8)(glyphCode1 - 0x16) < 5 ? 0x3C : 0;
+        } else if (glyphLine[pointIndex1].angle == 0x78 && glyphLine[pointIndex2].angle == 0) {
+            if ((u8)glyph < 5 || (u8)(glyph - 0x16) < 5) return (u8)(glyphCode2 - 0x16) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 5) < 5 || (u8)(glyph - 0xA) < 3 || (u8)(glyph - 0xD) < 3 || (u8)(glyph - 0x20) < 5) return (u8)(glyphCode2 - 0x20) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0x10) < 3 || (u8)(glyph - 0x13) < 3) return (u8)(glyphCode2 - 0x25) < 5 ? 0x3C : 0;
+        } else if (glyphLine[pointIndex1].angle == 0 && glyphLine[pointIndex2].angle == 0x3C) {
+            if ((u8)glyph < 5 || (u8)(glyph - 0xA) < 3 || (u8)(glyph - 0x10) < 3) return (u8)(glyphCode1 - 0x1B) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 5) < 5) return (u8)(glyphCode1 - 0x25) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0xD) < 3 || (u8)(glyph - 0x13) < 3) return (u8)(glyphCode1 - 0x16) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0x16) < 5) {
+                if ((u8)(glyphCode1 - 0x1B) < 5) return 0;
+                return (u8)(glyphCode2 - 0x16) >= 5 ? 0x3C : 0;
+            }
+            if ((u8)(glyph - 0x1B) < 5) {
+                if ((u8)(glyphCode1 - 0x1B) < 5 && (u8)(glyphCode2 - 0x16) < 5) return 0x3C;
+                return 0;
+            }
+            if ((u8)(glyph - 0x20) < 5) {
+                if ((u8)(glyphCode1 - 0x25) < 5) return 0;
+                return (u8)(glyphCode2 - 0x20) >= 5 ? 0x3C : 0;
+            }
+            if ((u8)(glyph - 0x25) < 5) {
+                if ((u8)(glyphCode1 - 0x25) < 5 && (u8)(glyphCode2 - 0x20) < 5) return 0x3C;
+                return 0;
+            }
+        } else if (glyphLine[pointIndex1].angle == 0x3C && glyphLine[pointIndex2].angle == 0x78) {
+            if ((u8)glyph < 5 || (u8)(glyph - 0xA) < 3 || (u8)(glyph - 0x10) < 3) { if ((u8)(glyphCode1 - 0x1B) < 5) return 0x78; return 0x3C; }
+            if ((u8)(glyph - 5) < 5) { if ((u8)(glyphCode1 - 0x25) < 5) return 0x78; return 0x3C; }
+            if ((u8)(glyph - 0xD) < 3 || (u8)(glyph - 0x13) < 3) { if ((u8)(glyphCode1 - 0x16) < 5) return 0x78; return 0x3C; }
+            if ((u8)(glyph - 0x16) < 5) return (u8)(glyphCode1 - 0x1B) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0x1B) < 5) return 0x3C;
+            if ((u8)(glyph - 0x20) < 5) return (u8)(glyphCode1 - 0x25) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0x25) < 5) return 0x3C;
+        } else if (glyphLine[pointIndex1].angle == 0x3C && glyphLine[pointIndex2].angle == 0) {
+            if ((u8)glyph < 5) return (u8)(glyphCode2 - 0x16) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 5) < 5 || (u8)(glyph - 0xA) < 3 || (u8)(glyph - 0xD) < 3) return (u8)(glyphCode2 - 0x20) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0x10) < 3 || (u8)(glyph - 0x13) < 3) return (u8)(glyphCode2 - 0x25) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0x16) < 5) {
+                if ((u8)(glyphCode1 - 0x1B) < 5 && (u8)(glyphCode2 - 0x16) < 5) return 0x3C;
+                return 0;
+            }
+            if ((u8)(glyph - 0x1B) < 5) {
+                if ((u8)(glyphCode2 - 0x16) < 5) return 0;
+                return (u8)(glyphCode1 - 0x1B) >= 5 ? 0x3C : 0;
+            }
+            if ((u8)(glyph - 0x20) < 5) {
+                if ((u8)(glyphCode1 - 0x25) < 5 && (u8)(glyphCode2 - 0x20) < 5) return 0x3C;
+                return 0;
+            }
+            if ((u8)(glyph - 0x25) < 5) {
+                if ((u8)(glyphCode2 - 0x20) < 5) return 0;
+                return (u8)(glyphCode1 - 0x25) >= 5 ? 0x3C : 0;
+            }
+        } else if (glyphLine[pointIndex1].angle == 0x78 && glyphLine[pointIndex2].angle == 0x3C) {
+            if ((u8)glyph < 5) { if ((u8)(glyphCode2 - 0x16) < 5) return 0x78; return 0x3C; }
+            if ((u8)(glyph - 5) < 5 || (u8)(glyph - 0xA) < 3 || (u8)(glyph - 0xD) < 3) { if ((u8)(glyphCode2 - 0x20) < 5) return 0x78; return 0x3C; }
+            if ((u8)(glyph - 0x10) < 3 || (u8)(glyph - 0x13) < 3) { if ((u8)(glyphCode2 - 0x25) < 5) return 0x78; return 0x3C; }
+            if ((u8)(glyph - 0x16) < 5) return 0x3C;
+            if ((u8)(glyph - 0x1B) < 5) return (u8)(glyphCode2 - 0x16) < 5 ? 0x3C : 0;
+            if ((u8)(glyph - 0x20) < 5) return 0x3C;
+            if ((u8)(glyph - 0x25) < 5) return (u8)(glyphCode2 - 0x20) < 5 ? 0x3C : 0;
         }
-        if ((u8)(n1 - 0x1B) < 5) {
-            if ((u8)(g - 0x16) < 5) return glyphLine[p1].angle;
-            return glyphLine[p1].angle + 0x3C;
-        }
-        if ((u8)(n1 - 0x20) < 5) {
-            if ((u8)(g - 0x20) < 5) return 0;
-            return glyphLine[p1].angle;
-        }
-        if ((u8)(n1 - 0x25) < 5) {
-            if ((u8)(g - 0x20) < 5) return glyphLine[p1].angle;
-            return glyphLine[p1].angle + 0x3C;
-        }
-        return glyphLine[p1].angle;
+        return 0;
     }
-    if (linked2) {
-        if ((u8)(n2 - 0x16) < 5) {
-            if ((u8)(g - 0x1B) < 5) return glyphLine[p2].angle;
-            return glyphLine[p2].angle + 0x3C;
+
+    if (neighbour1Linked) {
+        if ((u8)(glyphCode1 - 0x16) < 5) {
+            if ((u8)(glyph - 0x16) < 5) return 0;
+            return glyphLine[pointIndex1].angle;
         }
-        if ((u8)(n2 - 0x1B) < 5) {
-            if ((u8)(g - 0x1B) < 5) return 0;
-            return glyphLine[p2].angle;
+        if ((u8)(glyphCode1 - 0x1B) < 5) {
+            if ((u8)(glyph - 0x16) < 5) return glyphLine[pointIndex1].angle;
+            return glyphLine[pointIndex1].angle + 0x3C;
         }
-        if ((u8)(n2 - 0x20) < 5) {
-            if ((u8)(g - 0x25) < 5) return glyphLine[p2].angle;
-            return glyphLine[p2].angle + 0x3C;
+        if ((u8)(glyphCode1 - 0x20) < 5) {
+            if ((u8)(glyph - 0x20) < 5) return 0;
+            return glyphLine[pointIndex1].angle;
         }
-        if ((u8)(n2 - 0x25) < 5) {
-            if ((u8)(g - 0x25) < 5) return 0;
-            return glyphLine[p2].angle;
+        if ((u8)(glyphCode1 - 0x25) < 5) {
+            if ((u8)(glyph - 0x20) < 5) return glyphLine[pointIndex1].angle;
+            return glyphLine[pointIndex1].angle + 0x3C;
         }
-        return glyphLine[p2].angle;
+        return glyphLine[pointIndex1].angle;
+    }
+    if (neighbour2Linked) {
+        if ((u8)(glyphCode2 - 0x16) < 5) {
+            if ((u8)(glyph - 0x1B) < 5) return glyphLine[pointIndex2].angle;
+            return glyphLine[pointIndex2].angle + 0x3C;
+        }
+        if ((u8)(glyphCode2 - 0x1B) < 5) {
+            if ((u8)(glyph - 0x1B) < 5) return 0;
+            return glyphLine[pointIndex2].angle;
+        }
+        if ((u8)(glyphCode2 - 0x20) < 5) {
+            if ((u8)(glyph - 0x25) < 5) return glyphLine[pointIndex2].angle;
+            return glyphLine[pointIndex2].angle + 0x3C;
+        }
+        if ((u8)(glyphCode2 - 0x25) < 5) {
+            if ((u8)(glyph - 0x25) < 5) return 0;
+            return glyphLine[pointIndex2].angle;
+        }
+        return glyphLine[pointIndex2].angle;
     }
     return 0;
 }

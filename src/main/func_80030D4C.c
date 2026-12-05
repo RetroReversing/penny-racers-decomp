@@ -15,7 +15,7 @@ void handleMidiChannelMessage(void *a0, s16 *a1);
 void handleMidiMetaMsg(void *a0, s16 *a1);
 void postNextSeqEvent(void *a0);
 void midiReadEvent(void *a0, s16 *a1);
-void func_800346B0(char *a0, char *a1, s32 a2);
+void midiNoopHandler(char *a0, char *a1, s32 a2);
 
 /* Reads the next MIDI event from the player's track and dispatches it: channel messages go to handleMidiChannelMessage, meta messages to handleMidiMetaMsg, and the end-of-track event sets state 2 and posts event 0x10. */
 /* Reads the next MIDI event from the player's track and dispatches it: type 1 to handleMidiChannelMessage, type 3 to handleMidiMetaMsg, type 4 sets state 2 and posts event 0x10; each handler is followed by postNextSeqEvent except type 4. */ void func_80030D4C(SeqPlayer *seqp) {
@@ -38,7 +38,7 @@ void func_800346B0(char *a0, char *a1, s32 a2);
             alEvtqPostEvent((u8 *) seqp + 0x48, event, 0x7FFFFFFF);
             return;
         default:
-            func_800346B0(D_8004A4B0, D_8004A4B4, 0x160);
+            midiNoopHandler(D_8004A4B0, D_8004A4B4, 0x160);
             break;
         }
     }

@@ -109,7 +109,7 @@ f32 intersectEdgeParam(f32 x0, f32 y0, f32 x1, f32 y1, f32 x2, f32 y2, f32 dx, f
 void updateCarPhysics(Car *car);
 f32 sqrtf(f32);
 
-void func_80226BA0(u16 id, Car *car) {
+/* Steers an AI-controlled car along its track path and sets its speed and item/attack use from the cars around it. */ void func_80226BA0(u16 id, Car *car) {
     TrackNode *node;
     PathPoint *pt;
     TrackNode *node2;

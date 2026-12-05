@@ -73,12 +73,12 @@ extern void maybeSpawnTimerObject(void);
 extern f32 sqrtf(f32);
 extern s16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *,
                          f32, f32, f32, f32, f32, f32, f32, f32, f32);
-extern void func_8012AD9C();
+extern void updateRaceIntroCamera();
 extern void updateRaceStageState();
 extern void drawPlayerStatusBars();
 extern void captureViewThumbnail();
 
-#define SPAWN(a, b) objCreate(0, 0, 3, 0, a, b, 0, func_8012AD9C, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f)
+#define SPAWN(a, b) objCreate(0, 0, 3, 0, a, b, 0, updateRaceIntroCamera, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f)
 
 /* Sets up the stage for a race: builds the track segments, places and spawns the racers, and creates the race's HUD and timer objects. */ void func_801AFB94(s32 stageIndex, u8 racerCount)
 {

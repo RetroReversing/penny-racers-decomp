@@ -4,7 +4,7 @@
 extern char D_8004A9A0[];
 extern char D_8004A9A4[];
 
-void func_800346B0(char *, char *, s32);
+void midiNoopHandler(char *, char *, s32);
 s32 siIsBusy(void);
 
 /* Reads one 32-bit word from a physical address through the uncached segment, once the
@@ -14,10 +14,10 @@ s32 siIsBusy(void);
     s32 word;
 
     if (physAddr & 3) {
-        func_800346B0(D_8004A9A0, D_8004A9A4, 0x33);
+        midiNoopHandler(D_8004A9A0, D_8004A9A4, 0x33);
     }
     if (outWord == NULL) {
-        func_800346B0(D_8004A9A0, D_8004A9A4, 0x34);
+        midiNoopHandler(D_8004A9A0, D_8004A9A4, 0x34);
     }
     if (siIsBusy() != 0) {
         return -1;

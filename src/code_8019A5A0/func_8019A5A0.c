@@ -15,14 +15,14 @@ extern TrackInfo *trackInfo;
 extern u8 blockDirection;
 extern CellPos blockPos;
 extern CellPos finishPos;
-extern u8 cursorX;
-extern u8 cursorY;
+extern u8 trackCursorX;
+extern u8 trackCursorY;
 extern u16 trackCellObjIds[];
 extern u8 trackPointEntryCount;
 extern u8 D_8011F2FD[][100];
 void func_801C2FFC(u8 cur, u8 next, s8 *x, s8 *y);
 
-u8 func_8019A5A0(void)
+/* Walks the track from the block under the cursor, checking each joint against the piece types allowed for the track mode and recording the valid run of points. */ u8 func_8019A5A0(void)
 {
     TrackCopy local;
     TrackPoint recs[200];
@@ -35,14 +35,14 @@ u8 func_8019A5A0(void)
     u8 n;
     u8 cur;
     u8 next;
-    u8 failIdx;
-    u8 done;
+    u8 failStep;
+    u8 loopClosed;
     s8 kind;
     s8 kindNext;
 
-    failIdx = trackInfo->count;
+    failStep = trackInfo->count;
     n = 0;
-    done = 0;
+    loopClosed = 0;
     for (i = 0; i < 0x240; i++) {
         local.cell[i] = 0xFF;
     }
@@ -68,8 +68,8 @@ u8 func_8019A5A0(void)
                 x = trackPointTable[cur].x;
                 y = trackPointTable[cur].y - 1;
             } else {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         } else if (blockDirection == 1) {
@@ -77,8 +77,8 @@ u8 func_8019A5A0(void)
                 x = trackPointTable[cur].x - 1;
                 y = trackPointTable[cur].y;
             } else {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         } else if (blockDirection == 2) {
@@ -86,8 +86,8 @@ u8 func_8019A5A0(void)
                 x = trackPointTable[cur].x;
                 y = trackPointTable[cur].y + 1;
             } else {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         } else if (blockDirection == 3) {
@@ -104,8 +104,8 @@ u8 func_8019A5A0(void)
                 x = trackPointTable[cur].x;
                 y = trackPointTable[cur].y - 1;
             } else {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         } else if (blockDirection == 1) {
@@ -113,8 +113,8 @@ u8 func_8019A5A0(void)
                 x = trackPointTable[cur].x - 1;
                 y = trackPointTable[cur].y;
             } else {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         } else if (blockDirection == 2) {
@@ -122,8 +122,8 @@ u8 func_8019A5A0(void)
                 x = trackPointTable[cur].x;
                 y = trackPointTable[cur].y + 1;
             } else {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         } else if (blockDirection == 3) {
@@ -131,8 +131,8 @@ u8 func_8019A5A0(void)
                 x = trackPointTable[cur].x + 1;
                 y = trackPointTable[cur].y;
             } else {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         }
@@ -146,17 +146,17 @@ u8 func_8019A5A0(void)
         }
         if ((trackPointTable[cur].b == 0 && trackPointTable[next].b == 0x78)
             || (trackPointTable[cur].b == 0x78 && trackPointTable[next].b == 0)) {
-            cursorX = trackPointTable[cur].x;
-            cursorY = trackPointTable[cur].y;
+            trackCursorX = trackPointTable[cur].x;
+            trackCursorY = trackPointTable[cur].y;
             return 0;
         }
         if (trackPointTable[cur].a == 0) {
             if (trackPointTable[cur].x != trackPointTable[next].x || trackPointTable[cur].y != trackPointTable[next].y + 1) {
-                failIdx = i;
+                failStep = i;
             } else {
                 if (trackInfo->mode == 6 && trackPointTable[cur].x == finishPos.x && trackPointTable[cur].y - 1 == finishPos.y) {
                     if (kindNext != 0x2a) {
-                        failIdx = i;
+                        failStep = i;
                     } else {
                         if (trackPointTable[cur].b == trackPointTable[next].b) {
                             if (trackPointTable[cur].b == 0x78) {
@@ -185,10 +185,10 @@ u8 func_8019A5A0(void)
                                     }
                                     local.cell[recs[n].x + recs[n].y * 24] = n;
                                     n++;
-                                    done = 1;
+                                    loopClosed = 1;
                                     break;
                                 }
-                                failIdx = i;
+                                failStep = i;
                             } else if ((kind >= 0x5 && kind < 0xa) || (kind >= 0x10 && kind < 0x16) || (kind >= 0x25 && kind < 0x2a)) {
                                 func_801C2FFC(cur, next, &x, &y);
                                 (recs + n)->a = trackPointTable[cur].a;
@@ -214,27 +214,27 @@ u8 func_8019A5A0(void)
                                 }
                                 local.cell[recs[n].x + recs[n].y * 24] = n;
                                 n++;
-                                done = 1;
+                                loopClosed = 1;
                                 break;
                             } else {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0) {
                             if (!(kind >= 0x20 && kind < 0x25)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0x3C) {
                             if (trackPointTable[next].b == 0) {
-                                failIdx = i;
+                                failStep = i;
                             } else if (trackPointTable[next].b == 0x78) {
                                 if (!(kind >= 0x20 && kind < 0x25)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else if (trackPointTable[cur].b == 0x78) {
-                            failIdx = i;
+                            failStep = i;
                         }
-                        if (failIdx == trackInfo->count) {
+                        if (failStep == trackInfo->count) {
                             func_801C2FFC(cur, next, &x, &y);
                             (recs + n)->a = trackPointTable[cur].a;
                             (recs + n)->b = trackPointTable[cur].b;
@@ -259,7 +259,7 @@ u8 func_8019A5A0(void)
                             }
                             local.cell[recs[n].x + recs[n].y * 24] = n;
                             n++;
-                            done = 1;
+                            loopClosed = 1;
                             break;
                         }
                     }
@@ -268,65 +268,65 @@ u8 func_8019A5A0(void)
                     if (trackPointTable[cur].b == 0 || trackPointTable[cur].b == 0x3C) {
                         if ((kind >= 0x20 && kind < 0x25)) {
                             if (!(kindNext >= 0x25 && kindNext < 0x2a)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if ((kind >= 0x5 && kind < 0xa) || (kind >= 0x10 && kind < 0x16) || (kind >= 0x25 && kind < 0x2a) || kind == 0x2b) {
                             if (!((kindNext >= 0x5 && kindNext < 0x10))) {
                                 if (!(kindNext >= 0x20 && kindNext < 0x25)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[cur].b == 0x78) {
                         if (!((kind >= 0x5 && kind < 0xa) || (kind >= 0x10 && kind < 0x16) || kind == 0x2b)) {
-                            failIdx = i;
+                            failStep = i;
                         } else if (!((kindNext >= 0x5 && kindNext < 0x10))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0) {
                     if ((kind >= 0x20 && kind < 0x25)) {
                         if (!((kindNext >= 0x5 && kindNext < 0x10) || (kindNext >= 0x20 && kindNext < 0x25))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else {
-                        failIdx = i;
+                        failStep = i;
                     }
                 } else if (trackPointTable[cur].b == 0x3C) {
                     if (trackPointTable[next].b == 0) {
                         if ((kind >= 0x5 && kind < 0xa) || (kind >= 0x10 && kind < 0x16) || (kind >= 0x25 && kind < 0x2a) || kind == 0x2b) {
                             if (!(kindNext >= 0x25 && kindNext < 0x2a)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[next].b == 0x78) {
                         if ((kind >= 0x20 && kind < 0x25)) {
                             if (!((kindNext >= 0x5 && kindNext < 0x10))) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0x78) {
                     if (!((kind >= 0x5 && kind < 0xa) || (kind >= 0x10 && kind < 0x16) || kind == 0x2b)) {
-                        failIdx = i;
+                        failStep = i;
                     } else if (!(kindNext >= 0x25 && kindNext < 0x2a)) {
-                        failIdx = i;
+                        failStep = i;
                     }
                 }
             }
         } else if (trackPointTable[cur].a == 1) {
             if (trackPointTable[cur].x != trackPointTable[next].x + 1 || trackPointTable[cur].y != trackPointTable[next].y) {
-                failIdx = i;
+                failStep = i;
             } else {
                 if (trackInfo->mode == 6 && trackPointTable[cur].x - 1 == finishPos.x && trackPointTable[cur].y == finishPos.y) {
                     if (kindNext != 0x2c) {
-                        failIdx = i;
+                        failStep = i;
                     } else {
                         if (trackPointTable[cur].b == trackPointTable[next].b) {
                             if (trackPointTable[cur].b == 0x78) {
@@ -355,10 +355,10 @@ u8 func_8019A5A0(void)
                                     }
                                     local.cell[recs[n].x + recs[n].y * 24] = n;
                                     n++;
-                                    done = 1;
+                                    loopClosed = 1;
                                     break;
                                 }
-                                failIdx = i;
+                                failStep = i;
                             } else if ((kind >= 0 && kind < 0x5) || (kind >= 0xa && kind < 0xd) || (kind >= 0x10 && kind < 0x13) || (kind >= 0x1b && kind < 0x20)) {
                                 func_801C2FFC(cur, next, &x, &y);
                                 (recs + n)->a = trackPointTable[cur].a;
@@ -384,27 +384,27 @@ u8 func_8019A5A0(void)
                                 }
                                 local.cell[recs[n].x + recs[n].y * 24] = n;
                                 n++;
-                                done = 1;
+                                loopClosed = 1;
                                 break;
                             } else {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0) {
                             if (!(kind >= 0x16 && kind < 0x1b)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0x3C) {
                             if (trackPointTable[next].b == 0) {
-                                failIdx = i;
+                                failStep = i;
                             } else if (trackPointTable[next].b == 0x78) {
                                 if (!(kind >= 0x16 && kind < 0x1b)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else if (trackPointTable[cur].b == 0x78) {
-                            failIdx = i;
+                            failStep = i;
                         }
-                        if (failIdx == trackInfo->count) {
+                        if (failStep == trackInfo->count) {
                             func_801C2FFC(cur, next, &x, &y);
                             (recs + n)->a = trackPointTable[cur].a;
                             (recs + n)->b = trackPointTable[cur].b;
@@ -429,7 +429,7 @@ u8 func_8019A5A0(void)
                             }
                             local.cell[recs[n].x + recs[n].y * 24] = n;
                             n++;
-                            done = 1;
+                            loopClosed = 1;
                             break;
                         }
                     }
@@ -438,65 +438,65 @@ u8 func_8019A5A0(void)
                     if (trackPointTable[cur].b == 0 || trackPointTable[cur].b == 0x3C) {
                         if ((kind >= 0x16 && kind < 0x1b)) {
                             if (!(kindNext >= 0x1b && kindNext < 0x20)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if ((kind >= 0 && kind < 0x5) || (kind >= 0xa && kind < 0xd) || (kind >= 0x10 && kind < 0x13) || (kind >= 0x1b && kind < 0x20) || kind == 0x2d) {
                             if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xd && kindNext < 0x10) || (kindNext >= 0x13 && kindNext < 0x16))) {
                                 if (!(kindNext >= 0x16 && kindNext < 0x1b)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[cur].b == 0x78) {
                         if (!((kind >= 0 && kind < 0x5) || (kind >= 0xa && kind < 0xd) || (kind >= 0x10 && kind < 0x13) || kind == 0x2d)) {
-                            failIdx = i;
+                            failStep = i;
                         } else if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xd && kindNext < 0x10) || (kindNext >= 0x13 && kindNext < 0x16))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0) {
                     if ((kind >= 0x16 && kind < 0x1b)) {
                         if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xd && kindNext < 0x10) || (kindNext >= 0x13 && kindNext < 0x1b))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else {
-                        failIdx = i;
+                        failStep = i;
                     }
                 } else if (trackPointTable[cur].b == 0x3C) {
                     if (trackPointTable[next].b == 0) {
                         if ((kind >= 0 && kind < 0x5) || (kind >= 0xa && kind < 0xd) || (kind >= 0x10 && kind < 0x13) || (kind >= 0x1b && kind < 0x20) || kind == 0x2d) {
                             if (!(kindNext >= 0x1b && kindNext < 0x20)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[next].b == 0x78) {
                         if ((kind >= 0x16 && kind < 0x1b)) {
                             if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xd && kindNext < 0x10) || (kindNext >= 0x13 && kindNext < 0x16))) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0x78) {
                     if (!((kind >= 0 && kind < 0x5) || (kind >= 0xa && kind < 0xd) || (kind >= 0x10 && kind < 0x13) || kind == 0x2d)) {
-                        failIdx = i;
+                        failStep = i;
                     } else if (!(kindNext >= 0x1b && kindNext < 0x20)) {
-                        failIdx = i;
+                        failStep = i;
                     }
                 }
             }
         } else if (trackPointTable[cur].a == 2) {
             if (trackPointTable[cur].x != trackPointTable[next].x || trackPointTable[cur].y != trackPointTable[next].y - 1) {
-                failIdx = i;
+                failStep = i;
             } else {
                 if (trackInfo->mode == 6 && trackPointTable[cur].x == finishPos.x && trackPointTable[cur].y + 1 == finishPos.y) {
                     if (kindNext != 0x2b) {
-                        failIdx = i;
+                        failStep = i;
                     } else {
                         if (trackPointTable[cur].b == trackPointTable[next].b) {
                             if (trackPointTable[cur].b == 0x78) {
@@ -525,10 +525,10 @@ u8 func_8019A5A0(void)
                                     }
                                     local.cell[recs[n].x + recs[n].y * 24] = n;
                                     n++;
-                                    done = 1;
+                                    loopClosed = 1;
                                     break;
                                 }
-                                failIdx = i;
+                                failStep = i;
                             } else if ((kind >= 0x5 && kind < 0xa) || (kind >= 0xa && kind < 0x10) || (kind >= 0x20 && kind < 0x25)) {
                                 func_801C2FFC(cur, next, &x, &y);
                                 (recs + n)->a = trackPointTable[cur].a;
@@ -554,27 +554,27 @@ u8 func_8019A5A0(void)
                                 }
                                 local.cell[recs[n].x + recs[n].y * 24] = n;
                                 n++;
-                                done = 1;
+                                loopClosed = 1;
                                 break;
                             } else {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0) {
                             if (!(kind >= 0x25 && kind < 0x2a)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0x3C) {
                             if (trackPointTable[next].b == 0) {
-                                failIdx = i;
+                                failStep = i;
                             } else if (trackPointTable[next].b == 0x78) {
                                 if (!(kind >= 0x25 && kind < 0x2a)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else if (trackPointTable[cur].b == 0x78) {
-                            failIdx = i;
+                            failStep = i;
                         }
-                        if (failIdx == trackInfo->count) {
+                        if (failStep == trackInfo->count) {
                             func_801C2FFC(cur, next, &x, &y);
                             (recs + n)->a = trackPointTable[cur].a;
                             (recs + n)->b = trackPointTable[cur].b;
@@ -599,7 +599,7 @@ u8 func_8019A5A0(void)
                             }
                             local.cell[recs[n].x + recs[n].y * 24] = n;
                             n++;
-                            done = 1;
+                            loopClosed = 1;
                             break;
                         }
                     }
@@ -608,65 +608,65 @@ u8 func_8019A5A0(void)
                     if (trackPointTable[cur].b == 0 || trackPointTable[cur].b == 0x3C) {
                         if ((kind >= 0x25 && kind < 0x2a)) {
                             if (!(kindNext >= 0x20 && kindNext < 0x25)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if ((kind >= 0x5 && kind < 0xa) || (kind >= 0xa && kind < 0x10) || (kind >= 0x20 && kind < 0x25) || kind == 0x2a) {
                             if (!((kindNext >= 0x5 && kindNext < 0xa) || (kindNext >= 0x10 && kindNext < 0x16))) {
                                 if (!(kindNext >= 0x25 && kindNext < 0x2a)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[cur].b == 0x78) {
                         if (!((kind >= 0x5 && kind < 0xa) || (kind >= 0xa && kind < 0x10) || kind == 0x2a)) {
-                            failIdx = i;
+                            failStep = i;
                         } else if (!((kindNext >= 0x5 && kindNext < 0xa) || (kindNext >= 0x10 && kindNext < 0x16))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0) {
                     if ((kind >= 0x25 && kind < 0x2a)) {
                         if (!((kindNext >= 0x5 && kindNext < 0xa) || (kindNext >= 0x10 && kindNext < 0x16) || (kindNext >= 0x25 && kindNext < 0x2a))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else {
-                        failIdx = i;
+                        failStep = i;
                     }
                 } else if (trackPointTable[cur].b == 0x3C) {
                     if (trackPointTable[next].b == 0) {
                         if ((kind >= 0x5 && kind < 0xa) || (kind >= 0xa && kind < 0x10) || (kind >= 0x20 && kind < 0x25) || kind == 0x2a) {
                             if (!(kindNext >= 0x20 && kindNext < 0x25)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[next].b == 0x78) {
                         if ((kind >= 0x25 && kind < 0x2a)) {
                             if (!((kindNext >= 0x5 && kindNext < 0xa) || (kindNext >= 0x10 && kindNext < 0x16))) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0x78) {
                     if (!((kind >= 0x5 && kind < 0xa) || (kind >= 0xa && kind < 0x10) || kind == 0x2a)) {
-                        failIdx = i;
+                        failStep = i;
                     } else if (!(kindNext >= 0x20 && kindNext < 0x25)) {
-                        failIdx = i;
+                        failStep = i;
                     }
                 }
             }
         } else if (trackPointTable[cur].a == 3) {
             if (trackPointTable[cur].x != trackPointTable[next].x - 1 || trackPointTable[cur].y != trackPointTable[next].y) {
-                failIdx = i;
+                failStep = i;
             } else {
                 if (trackInfo->mode == 6 && trackPointTable[cur].x + 1 == finishPos.x && trackPointTable[cur].y == finishPos.y) {
                     if (kindNext != 0x2d) {
-                        failIdx = i;
+                        failStep = i;
                     } else {
                         if (trackPointTable[cur].b == trackPointTable[next].b) {
                             if (trackPointTable[cur].b == 0x78) {
@@ -695,10 +695,10 @@ u8 func_8019A5A0(void)
                                     }
                                     local.cell[recs[n].x + recs[n].y * 24] = n;
                                     n++;
-                                    done = 1;
+                                    loopClosed = 1;
                                     break;
                                 }
-                                failIdx = i;
+                                failStep = i;
                             } else if ((kind >= 0 && kind < 0x5) || (kind >= 0xd && kind < 0x10) || (kind >= 0x13 && kind < 0x16) || (kind >= 0x16 && kind < 0x1b)) {
                                 func_801C2FFC(cur, next, &x, &y);
                                 (recs + n)->a = trackPointTable[cur].a;
@@ -724,27 +724,27 @@ u8 func_8019A5A0(void)
                                 }
                                 local.cell[recs[n].x + recs[n].y * 24] = n;
                                 n++;
-                                done = 1;
+                                loopClosed = 1;
                                 break;
                             } else {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0) {
                             if (!(kind >= 0x1b && kind < 0x20)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if (trackPointTable[cur].b == 0x3C) {
                             if (trackPointTable[next].b == 0) {
-                                failIdx = i;
+                                failStep = i;
                             } else if (trackPointTable[next].b == 0x78) {
                                 if (!(kind >= 0x1b && kind < 0x20)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else if (trackPointTable[cur].b == 0x78) {
-                            failIdx = i;
+                            failStep = i;
                         }
-                        if (failIdx == trackInfo->count) {
+                        if (failStep == trackInfo->count) {
                             func_801C2FFC(cur, next, &x, &y);
                             (recs + n)->a = trackPointTable[cur].a;
                             (recs + n)->b = trackPointTable[cur].b;
@@ -769,7 +769,7 @@ u8 func_8019A5A0(void)
                             }
                             local.cell[recs[n].x + recs[n].y * 24] = n;
                             n++;
-                            done = 1;
+                            loopClosed = 1;
                             break;
                         }
                     }
@@ -778,60 +778,60 @@ u8 func_8019A5A0(void)
                     if (trackPointTable[cur].b == 0 || trackPointTable[cur].b == 0x3C) {
                         if ((kind >= 0x1b && kind < 0x20)) {
                             if (!(kindNext >= 0x16 && kindNext < 0x1b)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else if ((kind >= 0 && kind < 0x5) || (kind >= 0xd && kind < 0x10) || (kind >= 0x13 && kind < 0x16) || (kind >= 0x16 && kind < 0x1b) || kind == 0x2c) {
                             if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xa && kindNext < 0xd) || (kindNext >= 0x10 && kindNext < 0x13))) {
                                 if (!(kindNext >= 0x1b && kindNext < 0x20)) {
-                                    failIdx = i;
+                                    failStep = i;
                                 }
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[cur].b == 0x78) {
                         if (!((kind >= 0 && kind < 0x5) || (kind >= 0xd && kind < 0x10) || (kind >= 0x13 && kind < 0x16) || kind == 0x2c)) {
-                            failIdx = i;
+                            failStep = i;
                         } else if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xa && kindNext < 0xd) || (kindNext >= 0x10 && kindNext < 0x13))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0) {
                     if ((kind >= 0x1b && kind < 0x20)) {
                         if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xa && kindNext < 0xd) || (kindNext >= 0x10 && kindNext < 0x13) || (kindNext >= 0x1b && kindNext < 0x20))) {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else {
-                        failIdx = i;
+                        failStep = i;
                     }
                 } else if (trackPointTable[cur].b == 0x3C) {
                     if (trackPointTable[next].b == 0) {
                         if ((kind >= 0 && kind < 0x5) || (kind >= 0xd && kind < 0x10) || (kind >= 0x13 && kind < 0x16) || (kind >= 0x16 && kind < 0x1b) || kind == 0x2c) {
                             if (!(kindNext >= 0x16 && kindNext < 0x1b)) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     } else if (trackPointTable[next].b == 0x78) {
                         if ((kind >= 0x1b && kind < 0x20)) {
                             if (!((kindNext >= 0 && kindNext < 0x5) || (kindNext >= 0xa && kindNext < 0xd) || (kindNext >= 0x10 && kindNext < 0x13))) {
-                                failIdx = i;
+                                failStep = i;
                             }
                         } else {
-                            failIdx = i;
+                            failStep = i;
                         }
                     }
                 } else if (trackPointTable[cur].b == 0x78) {
                     if (!((kind >= 0 && kind < 0x5) || (kind >= 0xd && kind < 0x10) || (kind >= 0x13 && kind < 0x16) || kind == 0x2c)) {
-                        failIdx = i;
+                        failStep = i;
                     } else if (!(kindNext >= 0x16 && kindNext < 0x1b)) {
-                        failIdx = i;
+                        failStep = i;
                     }
                 }
             }
         }
-        if (failIdx != trackInfo->count) {
+        if (failStep != trackInfo->count) {
             goto fail;
         }
         func_801C2FFC(cur, next, &x, &y);
@@ -860,40 +860,40 @@ u8 func_8019A5A0(void)
     if (trackInfo->mode == 5) {
         if (trackPointTable[cur].a == 0 || trackPointTable[cur].a == 2) {
             if (!(kind >= 5 && kind < 10)) {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         } else if ((trackPointTable[cur].a == 1 || trackPointTable[cur].a == 3) && !(kind >= 0 && kind < 5)) {
-            cursorX = trackPointTable[cur].x;
-            cursorY = trackPointTable[cur].y;
+            trackCursorX = trackPointTable[cur].x;
+            trackCursorY = trackPointTable[cur].y;
             return 0;
         }
         if (blockDirection == 0) {
             if (blockPos.x != finishPos.x || blockPos.y != finishPos.y - 1) {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
             goto lk;
         } else if (blockDirection == 1) {
             if (blockPos.x != finishPos.x - 1 || blockPos.y != finishPos.y) {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
             goto lk;
         } else if (blockDirection == 2) {
             if (blockPos.x != finishPos.x || blockPos.y != finishPos.y + 1) {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
             goto lk;
         } else if (blockDirection == 3) {
             if (blockPos.x != finishPos.x + 1 || blockPos.y != finishPos.y) {
-                cursorX = trackPointTable[cur].x;
-                cursorY = trackPointTable[cur].y;
+                trackCursorX = trackPointTable[cur].x;
+                trackCursorY = trackPointTable[cur].y;
                 return 0;
             }
         lk:
@@ -902,42 +902,42 @@ u8 func_8019A5A0(void)
             next = trackPointIndexByCell[blockPos.x + blockPos.y * 24];
         }
         if (trackPointTable[cur].b != trackPointTable[next].b) {
-            cursorX = trackPointTable[cur].x;
-            cursorY = trackPointTable[cur].y;
+            trackCursorX = trackPointTable[cur].x;
+            trackCursorY = trackPointTable[cur].y;
             return 0;
         }
     } else if (trackPointTable[cur].a == 0) {
         if (kind != 0x2A) {
-            cursorX = trackPointTable[cur].x;
-            cursorY = trackPointTable[cur].y;
+            trackCursorX = trackPointTable[cur].x;
+            trackCursorY = trackPointTable[cur].y;
             return 0;
         }
     } else if (trackPointTable[cur].a == 1) {
         if (kind != 0x2C) {
-            cursorX = trackPointTable[cur].x;
-            cursorY = trackPointTable[cur].y;
+            trackCursorX = trackPointTable[cur].x;
+            trackCursorY = trackPointTable[cur].y;
             return 0;
         }
     } else if (trackPointTable[cur].a == 2) {
         if (kind != 0x2B) {
-            cursorX = trackPointTable[cur].x;
-            cursorY = trackPointTable[cur].y;
+            trackCursorX = trackPointTable[cur].x;
+            trackCursorY = trackPointTable[cur].y;
             return 0;
         }
     } else if (trackPointTable[cur].a == 3) {
         if (kind != 0x2D) {
-            cursorX = trackPointTable[cur].x;
-            cursorY = trackPointTable[cur].y;
+            trackCursorX = trackPointTable[cur].x;
+            trackCursorY = trackPointTable[cur].y;
             return 0;
         }
     }
     goto finish;
 fail:
-    cursorX = trackPointTable[cur].x;
-    cursorY = trackPointTable[cur].y;
+    trackCursorX = trackPointTable[cur].x;
+    trackCursorY = trackPointTable[cur].y;
     return 0;
 finish:
-    if (!done) {
+    if (!loopClosed) {
         (recs + n)->a = trackPointTable[cur].a;
         (recs + n)->b = trackPointTable[cur].b;
         (recs + n)->x = trackPointTable[cur].x;

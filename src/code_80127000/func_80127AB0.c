@@ -32,7 +32,7 @@ void vec3MinMax(Vec3 *, Vec3 *, Vec3 *, Vec3 *, Vec3 *);
 void debugPrintf();
 f32 sqrtf(f32);
 
-void func_80127AB0(Result *res, Obj *obj, f32 push, f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 all) {
+/* Slides a point along its move vector, pushing it off every track triangle it hits (up to a limit of hits), and records the contact. */ void func_80127AB0(Result *res, Obj *obj, f32 push, f32 x, f32 y, f32 z, f32 dx, f32 dy, f32 dz, u8 all) {
     Vec3 normal;
     Vec3 edgeA;
     Vec3 edgeB;

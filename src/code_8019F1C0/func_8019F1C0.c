@@ -2,7 +2,7 @@
 #line 1 "func.c"
 typedef struct { s8 x; s8 y; } Pos;
 extern Pos blockPos;
-extern s8 cursorY, cursorX;
+extern s8 trackCursorY, trackCursorX;
 extern u8 blockDirection;
 s32 getCursorDirection(u16);
 void playMenuSound(s32);
@@ -11,91 +11,91 @@ void playMenuSound(s32);
     u8 stickDir;
 
     stickDir = getCursorDirection(playerId);
-    if (stickDir == 0 && cursorY > 0) {
+    if (stickDir == 0 && trackCursorY > 0) {
         if (blockDirection == 0) {
-            if (!(blockPos.x == cursorX && blockPos.y == cursorY - 1)) {
-                cursorY--;
+            if (!(blockPos.x == trackCursorX && blockPos.y == trackCursorY - 1)) {
+                trackCursorY--;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 1) {
-            if (!((blockPos.x == cursorX || blockPos.x - 1 == cursorX) && blockPos.y == cursorY - 1)) {
-                cursorY--;
+            if (!((blockPos.x == trackCursorX || blockPos.x - 1 == trackCursorX) && blockPos.y == trackCursorY - 1)) {
+                trackCursorY--;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 2) {
-            if (!(blockPos.x == cursorX && (blockPos.y == cursorY - 1 || blockPos.y + 1 == cursorY - 1))) {
-                cursorY--;
+            if (!(blockPos.x == trackCursorX && (blockPos.y == trackCursorY - 1 || blockPos.y + 1 == trackCursorY - 1))) {
+                trackCursorY--;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 3) {
-            if (!((blockPos.x == cursorX || blockPos.x + 1 == cursorX) && blockPos.y == cursorY - 1)) {
-                cursorY--;
+            if (!((blockPos.x == trackCursorX || blockPos.x + 1 == trackCursorX) && blockPos.y == trackCursorY - 1)) {
+                trackCursorY--;
                 playMenuSound(0x3B);
             }
         }
-    } else if (stickDir == 1 && cursorX > 0) {
+    } else if (stickDir == 1 && trackCursorX > 0) {
         if (blockDirection == 0) {
-            if (!(blockPos.x == cursorX - 1 && (blockPos.y == cursorY || blockPos.y - 1 == cursorY))) {
-                cursorX--;
+            if (!(blockPos.x == trackCursorX - 1 && (blockPos.y == trackCursorY || blockPos.y - 1 == trackCursorY))) {
+                trackCursorX--;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 1) {
-            if (!(blockPos.x == cursorX - 1 && blockPos.y == cursorY)) {
-                cursorX--;
+            if (!(blockPos.x == trackCursorX - 1 && blockPos.y == trackCursorY)) {
+                trackCursorX--;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 2) {
-            if (!(blockPos.x == cursorX - 1 && (blockPos.y == cursorY || blockPos.y + 1 == cursorY))) {
-                cursorX--;
+            if (!(blockPos.x == trackCursorX - 1 && (blockPos.y == trackCursorY || blockPos.y + 1 == trackCursorY))) {
+                trackCursorX--;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 3) {
-            if (!((blockPos.x == cursorX - 1 || blockPos.x + 1 == cursorX - 1) && blockPos.y == cursorY)) {
-                cursorX--;
+            if (!((blockPos.x == trackCursorX - 1 || blockPos.x + 1 == trackCursorX - 1) && blockPos.y == trackCursorY)) {
+                trackCursorX--;
                 playMenuSound(0x3B);
             }
         }
-    } else if (stickDir == 2 && cursorY < 0x17) {
+    } else if (stickDir == 2 && trackCursorY < 0x17) {
         if (blockDirection == 0) {
-            if (!(blockPos.x == cursorX && (blockPos.y == cursorY + 1 || blockPos.y - 1 == cursorY + 1))) {
-                cursorY++;
+            if (!(blockPos.x == trackCursorX && (blockPos.y == trackCursorY + 1 || blockPos.y - 1 == trackCursorY + 1))) {
+                trackCursorY++;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 1) {
-            if (!((blockPos.x == cursorX || blockPos.x - 1 == cursorX) && blockPos.y == cursorY + 1)) {
-                cursorY++;
+            if (!((blockPos.x == trackCursorX || blockPos.x - 1 == trackCursorX) && blockPos.y == trackCursorY + 1)) {
+                trackCursorY++;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 2) {
-            if (!(blockPos.x == cursorX && blockPos.y == cursorY + 1)) {
-                cursorY++;
+            if (!(blockPos.x == trackCursorX && blockPos.y == trackCursorY + 1)) {
+                trackCursorY++;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 3) {
-            if (!((blockPos.x == cursorX || blockPos.x + 1 == cursorX) && blockPos.y == cursorY + 1)) {
-                cursorY++;
+            if (!((blockPos.x == trackCursorX || blockPos.x + 1 == trackCursorX) && blockPos.y == trackCursorY + 1)) {
+                trackCursorY++;
                 playMenuSound(0x3B);
             }
         }
-    } else if (stickDir == 3 && cursorX < 0x17) {
+    } else if (stickDir == 3 && trackCursorX < 0x17) {
         if (blockDirection == 0) {
-            if (!(blockPos.x == cursorX + 1 && (blockPos.y == cursorY || blockPos.y - 1 == cursorY))) {
-                cursorX++;
+            if (!(blockPos.x == trackCursorX + 1 && (blockPos.y == trackCursorY || blockPos.y - 1 == trackCursorY))) {
+                trackCursorX++;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 1) {
-            if (!((blockPos.x == cursorX + 1 || blockPos.x - 1 == cursorX + 1) && blockPos.y == cursorY)) {
-                cursorX++;
+            if (!((blockPos.x == trackCursorX + 1 || blockPos.x - 1 == trackCursorX + 1) && blockPos.y == trackCursorY)) {
+                trackCursorX++;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 2) {
-            if (!(blockPos.x == cursorX + 1 && (blockPos.y == cursorY || blockPos.y + 1 == cursorY))) {
-                cursorX++;
+            if (!(blockPos.x == trackCursorX + 1 && (blockPos.y == trackCursorY || blockPos.y + 1 == trackCursorY))) {
+                trackCursorX++;
                 playMenuSound(0x3B);
             }
         } else if (blockDirection == 3) {
-            if (!(blockPos.x == cursorX + 1 && blockPos.y == cursorY)) {
-                cursorX++;
+            if (!(blockPos.x == trackCursorX + 1 && blockPos.y == trackCursorY)) {
+                trackCursorX++;
                 playMenuSound(0x3B);
             }
         }

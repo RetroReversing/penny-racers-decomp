@@ -1,10 +1,10 @@
 #include "decompdecomp_sync_93c1ce65df4f02381f12.h"
 #line 1 "func.c"
-extern s8 cursorY;
+extern s8 trackCursorY;
 extern u16 D_801C6C10[];
 extern s8 finishPos[];
 extern s8 D_801C7063;
-extern s8 cursorX;
+extern s8 trackCursorX;
 extern u8 blockDirection;
 extern u8 *trackInfo;
 
@@ -15,11 +15,11 @@ s32 func_801984DC(void)
     s32 b;
     s32 a2;
 
-    b = cursorY;
+    b = trackCursorY;
     a1 = 0;
     if (b < 0x17)
     {
-        a2 = cursorX;
+        a2 = trackCursorX;
         if (D_801C6C10[(b * 24) + a2] == 0xFFFF)
         {
             if (trackInfo[1] == 5)
@@ -33,7 +33,7 @@ s32 func_801984DC(void)
                         a1 = a2_a1;
                         goto end;
                     }
-                    if (finishPos[0] == cursorX && finishPos[1] == cursorY - 1)
+                    if (finishPos[0] == trackCursorX && finishPos[1] == trackCursorY - 1)
                     {
                         if ((blockDirection == 1) | (blockDirection == 3))
                         {
@@ -42,9 +42,9 @@ s32 func_801984DC(void)
                         goto end;
                     }
                 }
-                if (finishPos[0] == cursorX + 1 || finishPos[0] == cursorX - 1)
+                if (finishPos[0] == trackCursorX + 1 || finishPos[0] == trackCursorX - 1)
                 {
-                    if (D_801C7063 != cursorY)
+                    if (D_801C7063 != trackCursorY)
                     {
                         a1 = 1;
                     }

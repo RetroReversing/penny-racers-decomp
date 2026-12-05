@@ -26,7 +26,7 @@ extern u16 D_801C7D1A[];
 extern u8 selectedPointIdx;
 extern s8 cursorDir;
 extern Row D_8031445C[];
-s8 func_80190D40(s8);
+s8 getTrackGlyphLinkAngle(s8);
 void spawnCursorGlyphObjects(void);
 void playMenuSound(s32);
 #define CLEAR_NEW() \
@@ -52,7 +52,7 @@ void func_8019E814(u16 playerIdx)
                     cursorGlyph = 0;
                 }
                 if (selectedPointIdx == trackInfo->unk2) {
-                    D_801C7070 = func_80190D40(cursorGlyph);
+                    D_801C7070 = getTrackGlyphLinkAngle(cursorGlyph);
                 } else if (D_801C7468 == 0x78) {
                     if (cursorGlyph >= 0x16 && cursorGlyph < 0x2A) {
                         D_801C7070 = 0x3C;
@@ -65,7 +65,7 @@ void func_8019E814(u16 playerIdx)
                     cursorGlyph = 0x2E;
                 }
                 if (selectedPointIdx == trackInfo->unk2) {
-                    D_801C7070 = func_80190D40(cursorGlyph);
+                    D_801C7070 = getTrackGlyphLinkAngle(cursorGlyph);
                 } else if (D_801C7468 == 0x78) {
                     if (cursorGlyph >= 0x44 && cursorGlyph < 0x58) {
                         D_801C7070 = 0x3C;
@@ -86,7 +86,7 @@ void func_8019E814(u16 playerIdx)
                     cursorGlyph = 0x29;
                 }
                 if (selectedPointIdx == trackInfo->unk2) {
-                    D_801C7070 = func_80190D40(cursorGlyph);
+                    D_801C7070 = getTrackGlyphLinkAngle(cursorGlyph);
                 } else if (D_801C7468 == 0x78) {
                     if (cursorGlyph >= 0x16 && cursorGlyph < 0x2A) {
                         D_801C7070 = 0x3C;
@@ -99,7 +99,7 @@ void func_8019E814(u16 playerIdx)
                     cursorGlyph = 0x57;
                 }
                 if (selectedPointIdx == trackInfo->unk2) {
-                    D_801C7070 = func_80190D40(cursorGlyph);
+                    D_801C7070 = getTrackGlyphLinkAngle(cursorGlyph);
                 } else if (D_801C7468 == 0x78) {
                     if (cursorGlyph >= 0x44 && cursorGlyph < 0x58) {
                         D_801C7070 = 0x3C;

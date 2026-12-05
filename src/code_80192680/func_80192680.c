@@ -20,8 +20,8 @@ extern u8 D_801C6B2C;
 extern u16 D_801C6B2E;
 extern u16 D_801C7ABA;
 extern u16 boardCursorObj;
-extern s8 cursorY;
-extern s8 cursorX;
+extern s8 trackCursorY;
+extern s8 trackCursorX;
 extern u8 D_803156C4[];
 extern u8 D_801B50B0[];
 extern u8 D_801B5F90[];
@@ -47,7 +47,7 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
     if (D_801C6B29 == 0) {
         initCursorObjects();
         boardCursorObj = objCreate(0, 0, 3, 0, 0x54, 0xF0, 0, updateMenuObjBob, appendCursorGfx,
-                                   cursorX * 400.0f * 0.5f, 0.0f, cursorY * 400.0f * 0.5f,
+                                   trackCursorX * 400.0f * 0.5f, 0.0f, trackCursorY * 400.0f * 0.5f,
                                    0.0f, 0.0f, 0.0f, 0.5f, 0.5f, 0.5f);
         D_8011F2F0[boardCursorObj].flags |= 0x20;
         D_8011F2F0[boardCursorObj].layer = 0xC;
@@ -69,8 +69,8 @@ u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f3
         D_8011F2F0[D_801C7ABA].flags |= 0x20;
         D_801C6B2C = 1;
     }
-    D_8011F2F0[boardCursorObj].x = cursorX * 400.0f * 0.5f;
+    D_8011F2F0[boardCursorObj].x = trackCursorX * 400.0f * 0.5f;
     D_8011F2F0[boardCursorObj].y = 0.0f;
-    D_8011F2F0[boardCursorObj].z = cursorY * 400.0f * 0.5f;
+    D_8011F2F0[boardCursorObj].z = trackCursorY * 400.0f * 0.5f;
 }
 

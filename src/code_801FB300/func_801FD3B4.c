@@ -18,7 +18,7 @@ extern s32 D_802038D0;
 extern s32 D_802038D4;
 extern s32 D_80203AB0;
 extern s8 D_8022AFE9;
-extern s32 func_8012AD9C;
+extern s32 updateRaceIntroCamera;
 extern s32 drawPlayerStatusBars;
 
 /* Resets scene state and builds the race scene: backdrop, stage and car objects, then the status bar object. */ void func_801FD3B4(void) {
@@ -40,7 +40,7 @@ extern s32 drawPlayerStatusBars;
         i += 1;
     } while (!(i & 0xFFFF));
     D_8022AFE9 = 0;
-    objCreate(0, 0, 3, 0, 0x20, 1, 0, &func_8012AD9C, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    objCreate(0, 0, 3, 0, 0x20, 1, 0, &updateRaceIntroCamera, NULL, 0, 0, 0, 0, 0, 0, 0, 0, 0);
     maybeSpawnTimerObject();
     D_8018A438 = objCreate(0, 0, 3, 0, 0xA1, 0xFF, 0, &D_80159230, &drawPlayerStatusBars, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }

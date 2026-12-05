@@ -10,7 +10,7 @@ extern Pad D_801E9980[];
 extern Cam D_801C6BC0;
 extern Obj savedPoses[];
 extern Big sRowBoard;
-extern s8 D_801C57C9, cursorX, cursorY;
+extern s8 D_801C57C9, trackCursorX, trackCursorY;
 extern u8 D_801C57C8, D_801C6B40;
 extern f32 D_801C57C0, D_801C57C4;
 extern u16 hudSlotIndex;
@@ -135,30 +135,30 @@ void func_8019F7C0(u16 id) {
         savedPoses[poseIndex].f = D_801C6BC0.y * 400.0f * 0.5f;
     } else {
         if (D_801C57C8 != 1) {
-            D_801C6BC0.x = cursorX;
-            D_801C6BC0.y = cursorY;
+            D_801C6BC0.x = trackCursorX;
+            D_801C6BC0.y = trackCursorY;
         }
-        if (D_801C6BC0.x != cursorX) {
+        if (D_801C6BC0.x != trackCursorX) {
             if (D_801C57C0 == 0.0f) {
-                D_801C57C0 = (cursorX - D_801C6BC0.x) / 30.0f;
+                D_801C57C0 = (trackCursorX - D_801C6BC0.x) / 30.0f;
                 D_801C6B40 = 0;
             } else {
                 D_801C6BC0.x += D_801C57C0;
                 if (D_801C6B40 == 30) {
-                    D_801C6BC0.x = cursorX;
+                    D_801C6BC0.x = trackCursorX;
                     D_801C57C0 = 0.0f;
                     D_801C57C8 = 0;
                 }
             }
         }
-        if (D_801C6BC0.y != cursorY) {
+        if (D_801C6BC0.y != trackCursorY) {
             if (D_801C57C4 == 0.0f) {
-                D_801C57C4 = (cursorY - D_801C6BC0.y) / 30.0f;
+                D_801C57C4 = (trackCursorY - D_801C6BC0.y) / 30.0f;
                 D_801C6B40 = 0;
             } else {
                 D_801C6BC0.y += D_801C57C4;
                 if (D_801C6B40 == 30) {
-                    D_801C6BC0.y = cursorY;
+                    D_801C6BC0.y = trackCursorY;
                     D_801C57C4 = 0.0f;
                     D_801C57C8 = 0;
                 }
@@ -172,9 +172,9 @@ void func_8019F7C0(u16 id) {
             savedPoses[poseIndex].e = 0.0f;
             savedPoses[poseIndex].f = D_801C6BC0.y * 400.0f * 0.5f;
         } else {
-            savedPoses[poseIndex].d = cursorX * 400.0f * 0.5f;
+            savedPoses[poseIndex].d = trackCursorX * 400.0f * 0.5f;
             savedPoses[poseIndex].e = 0.0f;
-            savedPoses[poseIndex].f = cursorY * 400.0f * 0.5f;
+            savedPoses[poseIndex].f = trackCursorY * 400.0f * 0.5f;
         }
     }
     poseOffset = poseIndex * 36;

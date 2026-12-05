@@ -6,7 +6,7 @@ extern Rec D_8011F2F0[];
 extern u8 D_80233EC1;
 void liftCopyFlags(u16);
 void updateCarPadInputs(u16, Car *);
-void func_80226BA0(u16, Car *);
+void updateAiCarControl(u16, Car *);
 void updatePlayerCarInput(u16, Car *);
 void updateCarSpeedPenalty(u16, Car *);
 
@@ -45,7 +45,7 @@ void updateCarSpeedPenalty(u16, Car *);
             updateCarPadInputs(id, car);
             break;
         case 1:
-            func_80226BA0(id, car);
+            updateAiCarControl(id, car);
             break;
         case 2:
             updatePlayerCarInput(id, car);

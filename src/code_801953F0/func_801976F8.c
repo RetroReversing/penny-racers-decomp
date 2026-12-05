@@ -3,8 +3,8 @@
 typedef struct { u8 pad0[0xC]; u8 unkC; u8 padD[0xB]; f32 x, y, z; u8 pad24[0x1A]; u16 state; u8 pad40[0x24]; } Obj64;
 extern Obj64 D_8011F2F0[];
 extern u8 D_801C6B30;
-extern s8 cursorY;
-extern s8 cursorX;
+extern s8 trackCursorY;
+extern s8 trackCursorX;
 extern u16 hudSlotIndex;
 extern u8 D_801C7ABD;
 s32 getCursorBelowFlag(void);
@@ -16,9 +16,9 @@ u8 updateCursorBelowColour(u16 arg0);
 {
     u16 state;
 
-    D_8011F2F0[arg0].x = cursorX * 400.0f * 0.5f;
+    D_8011F2F0[arg0].x = trackCursorX * 400.0f * 0.5f;
     D_8011F2F0[arg0].y = 0.0f;
-    D_8011F2F0[arg0].z = (cursorY - 1) * 400.0f * 0.5f;
+    D_8011F2F0[arg0].z = (trackCursorY - 1) * 400.0f * 0.5f;
     if (D_8011F2F0[hudSlotIndex].state == 7 || D_8011F2F0[hudSlotIndex].state == 8 || D_8011F2F0[hudSlotIndex].state == 6) {
         D_801C6B30 = getCursorBelowFlag();
     } else if (D_8011F2F0[hudSlotIndex].state == 9 || D_8011F2F0[hudSlotIndex].state == 10 || D_8011F2F0[hudSlotIndex].state == 13) {
@@ -29,7 +29,7 @@ u8 updateCursorBelowColour(u16 arg0);
         D_801C6B30 = updateCursorBelowColour(arg0);
     } else {
         state = D_8011F2F0[hudSlotIndex].state;
-        if (!(state == 17 || state == 18) && !(state == 19 || state == 20) && cursorY != 0) {
+        if (!(state == 17 || state == 18) && !(state == 19 || state == 20) && trackCursorY != 0) {
             D_801C6B30 = 1;
         } else {
             D_801C6B30 = 0;

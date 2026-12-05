@@ -2,7 +2,7 @@
 #line 1 "func.c"
 extern u8 *trackInfo;
 extern u8 selectedPointIdx;
-extern s8 cursorX;
+extern s8 trackCursorX;
 extern u8 glyphCode[];
 extern u8 glyphLine[];
 extern u8 sPrimColorG[];
@@ -21,7 +21,7 @@ extern u8 sPrimColorG[];
   {
  do { glyph = glyphCode[selectedPointIdx * 5] - 0x2E; } while (0);
   }
-  if (cursorX < 0x17)
+  if (trackCursorX < 0x17)
   {
     if (selectedPointIdx != trackInfo[2])
     {

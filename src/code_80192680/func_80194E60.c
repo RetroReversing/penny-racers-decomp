@@ -8,34 +8,34 @@ extern s8 trackStepY;
 extern s8 D_801C6B24;
 extern u8 D_801C6B25;
 extern u8 D_801C6B26;
-extern s8 cursorY;
+extern s8 trackCursorY;
 extern u16 trackCellGrid[];
 extern u16 blockPos[];
 extern u16 D_801C6C10[];
 extern s8 D_801C7063;
 extern s8 finishPos[];
-extern s8 cursorX;
+extern s8 trackCursorX;
 extern u8 blockDirection;
 extern u8 *trackInfo;
 extern u8 D_801C7AB8;
 
 /* Checks whether a track piece can be placed one cell below the cursor; sets up the step preview or marks the selection invalid (4). */ void func_80194E60(u8 *selection)
 {
-  if (cursorY < 0x17) {
+  if (trackCursorY < 0x17) {
     if (trackInfo[1] == 5) {
-      if (finishPos[0] == cursorX && finishPos[1] == cursorY + 1 && blockDirection != 2) {
+      if (finishPos[0] == trackCursorX && finishPos[1] == trackCursorY + 1 && blockDirection != 2) {
         *selection = 4;
         return;
       }
-      if (finishPos[0] == cursorX && finishPos[1] == cursorY - 1 && blockDirection != 1 && blockDirection != 3) {
+      if (finishPos[0] == trackCursorX && finishPos[1] == trackCursorY - 1 && blockDirection != 1 && blockDirection != 3) {
         *selection = 4;
         return;
       }
-      if ((finishPos[0] == cursorX + 1 || finishPos[0] == cursorX - 1) && D_801C7063 == cursorY && blockDirection != 0 && blockDirection != 2) {
+      if ((finishPos[0] == trackCursorX + 1 || finishPos[0] == trackCursorX - 1) && D_801C7063 == trackCursorY && blockDirection != 0 && blockDirection != 2) {
         *selection = 4;
         return;
       }
-      if (D_801C6C10[cursorX + cursorY * 0x18] != 0xFFFF) {
+      if (D_801C6C10[trackCursorX + trackCursorY * 0x18] != 0xFFFF) {
         *selection = 4;
         return;
       }
@@ -51,7 +51,7 @@ extern u8 D_801C7AB8;
         D_801C6B20 = 0xA;
       }
     } else {
-      if (D_801C6C10[cursorX + cursorY * 0x18] != 0xFFFF) {
+      if (D_801C6C10[trackCursorX + trackCursorY * 0x18] != 0xFFFF) {
         *selection = 4;
         return;
       }

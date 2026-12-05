@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK midiNoopHandler(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern f64 D_8004A388;
 
 /* Divides numerator by denominator as a float and returns the quotient as an s32, clamped to 0x7FFFFFFF; asserts when the denominator is zero. */ s32 func_8002CD38(s32 numerator, f32 denominator) {
@@ -22,7 +22,7 @@ extern f64 D_8004A388;
     s32 result;
 
     if (denominator == 0.0f) {
-        func_800346B0("EX", "n_sndplayer.c", 0x113);
+        midiNoopHandler("EX", "n_sndplayer.c", 0x113);
     }
     quotient = (f64) ((f32) numerator / denominator);
     if (D_8004A388 < quotient) {

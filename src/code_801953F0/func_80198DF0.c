@@ -6,12 +6,12 @@ inline static s32 __repair_inline(s32 a)
 }
 
 extern char sPrimColorG[];
-extern s8 cursorX;
+extern s8 trackCursorX;
 extern u8 glyphLine[];
 extern u8 glyphCode[];
 extern void *trackInfo;
 extern u8 selectedPointIdx;
-/* Sets the colour of one object's cursor glyph when the cursor is left of the list; returns 1 when cursorX is nonzero. */ s32 func_80198DF0(s32 arg0)
+/* Sets the colour of one object's cursor glyph when the cursor is left of the list; returns 1 when trackCursorX is nonzero. */ s32 func_80198DF0(s32 arg0)
 {
   s32 var_v1_2_1;
 s32 __repair_phase_var_v1_2_1;
@@ -28,7 +28,7 @@ s32 __repair_phase_var_v1_2_1;
   {
     var_v1 = __repair_inline((*(glyphCode + (selectedPointIdx * 5))) - 0x2E);
   }
-  if (cursorX != 0)
+  if (trackCursorX != 0)
   {
  do { if (selectedPointIdx != (*((u8 *) (((char *) trackInfo) + 2)))) { temp_v0 = arg0 & 0xFFFF; if (((u32) ((u8) (var_v1 - 0x16))) < 0x14U) {
     s32 var_v1;

@@ -4,7 +4,7 @@
 extern u32 osRomBase;
 extern char D_8004A9C4[];
 extern char D_8004A9C8[];
-s32 func_800346B0(void *, void *, s32);
+s32 midiNoopHandler(void *, void *, s32);
 
 /* Reads one 32-bit word from the cartridge (ROM) at romOffset, relative to osRomBase,
  * through the uncached cart window, into *dst. Waits until the PI DMA/IO is idle first.
@@ -17,7 +17,7 @@ s32 func_800346B0(void *, void *, s32);
   dstPtr = dstIn;
   if (dstPtr == NULL)
   {
-    func_800346B0(D_8004A9C4, D_8004A9C8, 0x3D);
+    midiNoopHandler(D_8004A9C4, D_8004A9C8, 0x3D);
   }
   while ((*((vu32 *) 0xA4600010)) & 3)
   {

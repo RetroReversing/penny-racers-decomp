@@ -8,9 +8,9 @@ extern u8 trackPointHeader[];
 extern u8 D_801C5E9E[];
 extern u8 cursorExtendFlag;
 extern u8 D_801C5EA1;
-extern u8 cursorY;
+extern u8 trackCursorY;
 extern u16 trackCellObjIds[];
-extern u8 cursorX;
+extern u8 trackCursorX;
 extern Rec5 trackPointTable[];
 extern Pair D_801C7082[];
 extern u8 blockDirection;
@@ -30,8 +30,8 @@ void func_801AEC94(void)
     D_801C7AB8 = 4;
     blockDirection = 4;
     if (D_801C5EA1 == 0) {
-        cursorY = 0xB;
-        cursorX = 0xB;
+        trackCursorY = 0xB;
+        trackCursorX = 0xB;
         cursorExtendFlag = 0;
         {
             u8 *cursor = D_801C5E9E;
@@ -40,8 +40,8 @@ void func_801AEC94(void)
         }
     } else {
         u8 *cursor = (u8 *)D_801C7082;
-        cursorX = *cursor++;
-        cursorY = *cursor;
+        trackCursorX = *cursor++;
+        trackCursorY = *cursor;
     }
     trackInfo = trackPointHeader;
     trackPointEntryCount = 0;

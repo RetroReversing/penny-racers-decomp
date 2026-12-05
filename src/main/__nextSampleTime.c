@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK midiNoopHandler(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
 /* Finds the pending synth event with the smallest delay from the current time, stores it in *nextEvent, and returns its time. */ s32 __nextSampleTime(void *synth, void **nextEvent) {
     s32 bestDelta;
@@ -22,7 +22,7 @@ M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 
     bestDelta = 0x7FFFFFFF;
     if (M2C_FIELD(synth, void **, 0) == NULL) {
-        func_800346B0("EX", "synthesizer.c", 0x133);
+        midiNoopHandler("EX", "synthesizer.c", 0x133);
     }
     *nextEvent = NULL;
     event = M2C_FIELD(synth, void **, 0);

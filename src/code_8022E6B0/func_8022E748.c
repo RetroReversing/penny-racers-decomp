@@ -30,7 +30,7 @@ void assignCarSlots(u8);
 u8 randomTableByte(void);
 void spawnRaceCar(u8, u8, u8, s32);
 void updateInputRecording();
-void func_8012AD9C();
+void updateRaceIntroCamera();
 void updateRaceStageState();
 void drawPlayerStatusBars();
 void captureViewThumbnail();
@@ -140,22 +140,22 @@ void func_8022E748(void)
     initRowTable(stageLayout);
     switch (stageLayout) {
     case 1:
-        SPAWN(0, 0, 3, 0, 0x20, 1, 0, func_8012AD9C, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 1, 0, updateRaceIntroCamera, 0);
         break;
     case 2:
-        SPAWN(0, 0, 3, 0, 0x20, 1, 0, func_8012AD9C, 0);
-        SPAWN(0, 0, 3, 0, 0x20, 4, 0, func_8012AD9C, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 1, 0, updateRaceIntroCamera, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 4, 0, updateRaceIntroCamera, 0);
         break;
     case 3:
-        SPAWN(0, 0, 3, 0, 0x20, 1, 0, func_8012AD9C, 0);
-        SPAWN(0, 0, 3, 0, 0x20, 4, 0, func_8012AD9C, 0);
-        SPAWN(0, 0, 3, 0, 0x20, 7, 0, func_8012AD9C, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 1, 0, updateRaceIntroCamera, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 4, 0, updateRaceIntroCamera, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 7, 0, updateRaceIntroCamera, 0);
         break;
     case 4:
-        SPAWN(0, 0, 3, 0, 0x20, 1, 0, func_8012AD9C, 0);
-        SPAWN(0, 0, 3, 0, 0x20, 4, 0, func_8012AD9C, 0);
-        SPAWN(0, 0, 3, 0, 0x20, 7, 0, func_8012AD9C, 0);
-        SPAWN(0, 0, 3, 0, 0x20, 10, 0, func_8012AD9C, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 1, 0, updateRaceIntroCamera, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 4, 0, updateRaceIntroCamera, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 7, 0, updateRaceIntroCamera, 0);
+        SPAWN(0, 0, 3, 0, 0x20, 10, 0, updateRaceIntroCamera, 0);
         break;
     }
     maybeSpawnTimerObject();

@@ -21,11 +21,11 @@ M2C_UNK alEvtqFlushType(s32, M2C_UNK);
 s32 alEvtqNextEvent(void *, void *);
 M2C_UNK alEvtqPostEvent(void *, void *, s32);
 M2C_UNK func_8002B454(void *);
-M2C_UNK func_8002B534(void *, void *);
+M2C_UNK cspHandleMidiEvent(void *, void *);
 M2C_UNK __n_setUsptFromTempo(void *, f32);
 M2C_UNK __CSPPostNextSeqEvent(void *);
 s32 getRemainingTime(M2C_UNK *, s32);
-M2C_UNK func_800346B0(M2C_UNK *, M2C_UNK *, M2C_UNK);
+M2C_UNK midiNoopHandler(M2C_UNK *, M2C_UNK *, M2C_UNK);
 M2C_UNK n_alSynFreeVoice(M2C_UNK *);
 M2C_UNK n_alSynSetPitch(M2C_UNK *, f32);
 M2C_UNK nAlSynSetVolume(M2C_UNK *, s16, s32);
@@ -134,7 +134,7 @@ s32 __repair_phase_temp_s3;
         }
         case 2:
         case 21:
-            func_8002B534(csp, csp + 0x38);
+            cspHandleMidiEvent(csp, csp + 0x38);
             break;
         case 7:
             __CSPHandleMetaMsg(csp, csp + 0x38);
@@ -200,7 +200,7 @@ block_50:
             goto block_50;
         case 13:
             if (M2C_FIELD(csp, s32 *, 0x2C) == 1) {
-                func_800346B0(cspAssertStrFile, D_8004A274, 0x111);
+                midiNoopHandler(cspAssertStrFile, D_8004A274, 0x111);
             }
             M2C_FIELD(csp, M2C_UNK **, 0x18) = (M2C_UNK *) M2C_FIELD(csp, M2C_UNK **, 0x3C);
             __n_setUsptFromTempo(csp, 500000.0f);
@@ -211,7 +211,7 @@ block_50:
             break;
         case 14:
             if (M2C_FIELD(csp, s32 *, 0x2C) != 0) {
-                func_800346B0(cspAssertStrFile, D_8004A274, 0x11B);
+                midiNoopHandler(cspAssertStrFile, D_8004A274, 0x11B);
             }
             temp_a1_2 = M2C_FIELD(csp, M2C_UNK **, 0x3C);
             M2C_FIELD(csp, M2C_UNK **, 0x20) = temp_a1_2;
@@ -220,7 +220,7 @@ block_50:
         case 1:
         case 3:
         case 4:
-            func_800346B0(cspAssertStrFile, D_8004A274, 0x128);
+            midiNoopHandler(cspAssertStrFile, D_8004A274, 0x128);
             goto block_50;
         }
         temp_v0 = alEvtqNextEvent(csp + 0x48, csp + 0x38);

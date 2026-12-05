@@ -3,7 +3,7 @@
 /* Draft from identical target updateCursorGlyphColour, retargeted and judged independently. */
 extern u8 *trackInfo;
 extern u8 selectedPointIdx;
-extern s8 cursorY;
+extern s8 trackCursorY;
 extern u8 glyphCode[];
 extern u8 glyphLine[];
 extern u8 sPrimColorG[];
@@ -22,7 +22,7 @@ extern u8 sPrimColorG[];
   {
  do { var_v1 = glyphCode[selectedPointIdx * 5] - 0x2E; } while (0);
   }
-  if (cursorY < 0x17)
+  if (trackCursorY < 0x17)
   {
     if (selectedPointIdx != trackInfo[2])
     {

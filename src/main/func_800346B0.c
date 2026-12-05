@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800346B0(void) {
+/* Empty MIDI event handler: a do-nothing callback for event types the sound driver ignores. */ void func_800346B0(void) {
 
 }
 

@@ -32,8 +32,8 @@ static inline s32 siSendRecv(s16 type, s8 flag, s32 data, s16 flag16)
     return f.ret;
 }
 
-s32 func_80029890(s8 arg0, s32 arg1, s16 arg2)
+/* Sends an EEPROM block write request (SI type 0x4002) and waits for the reply; returns its status. */ /* Sends a block transfer request over SI (type 0x4002) and waits for the reply; returns its status. */ s32 func_80029890(s8 addr, s32 buffer, s16 length)
 {
-    return siSendRecv(0x4002, arg0, arg1, arg2);
+    return siSendRecv(0x4002, addr, buffer, length);
 }
 

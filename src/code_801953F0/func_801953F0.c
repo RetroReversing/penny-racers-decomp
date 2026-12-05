@@ -26,8 +26,8 @@ extern u8 trackPointEntryCount;
 extern u8 D_801C7AB8;
 extern u8 D_801C7064;
 extern u16 D_801C7066;
-extern u8 cursorX;
-extern u8 cursorY;
+extern u8 trackCursorX;
+extern u8 trackCursorY;
 extern u8 D_801C6B20;
 extern u8 D_801C6B21;
 extern u8 trackStepX;
@@ -53,15 +53,15 @@ void spawnTrackPointObjects(u8, u8);
       trackCellData[cursorCellIndex].unk1 = 1; \
       trackCellData[cursorCellIndex].unk4 = D_8031445C[(s8)t]; \
       id = objCreate(0, 0, 2, 0, 0x5A, 0xFF, &trackCellData[cursorCellIndex], 0, 0, \
-                         (s8) cursorX * 400.0f * 0.5f, 0, (s8) cursorY * 400.0f * 0.5f, \
+                         (s8) trackCursorX * 400.0f * 0.5f, 0, (s8) trackCursorY * 400.0f * 0.5f, \
                          0, 0, 0, 0.5f, 0.5f, 0.5f); \
       D_8011F2F0[id].unk4 |= 8; \
       trackCellObjIds[cursorCellIndex] = id; \
       trackPointIndexByCell[cursorCellIndex] = trackInfo->unk2; \
       trackPointTable[trackInfo->unk2].a = D_801C7AB8; \
       trackPointTable[trackInfo->unk2].b = 0; \
-      trackPointTable[trackInfo->unk2].c = cursorX; \
-      trackPointTable[trackInfo->unk2].d = cursorY; \
+      trackPointTable[trackInfo->unk2].c = trackCursorX; \
+      trackPointTable[trackInfo->unk2].d = trackCursorY; \
       trackPointTable[trackInfo->unk2].e = t;
 
 #define ERR \
@@ -105,18 +105,18 @@ void spawnTrackPointObjects(u8, u8);
       trackCellData[cursorCellIndex].unk4 = D_8031445C[(s8)D_801C6B20];
       trackPointTable[D_801C6B27].a = D_801C7AB8;
       trackPointTable[D_801C6B27].b = 0;
-      trackPointTable[D_801C6B27].c = cursorX;
-      trackPointTable[D_801C6B27].d = cursorY;
+      trackPointTable[D_801C6B27].c = trackCursorX;
+      trackPointTable[D_801C6B27].d = trackCursorY;
       trackPointTable[D_801C6B27].e = D_801C6B20;
     }
     if (btnPlayPressed[playerIndex].unk0 == 1 && btnPlayPressed[playerIndex].unk4 == 0) {
-      cursorCellIndex = ((s8) cursorX + (s8) trackStepX) + ((s8) cursorY + (s8) trackStepY) * 0x18;
+      cursorCellIndex = ((s8) trackCursorX + (s8) trackStepX) + ((s8) trackCursorY + (s8) trackStepY) * 0x18;
       if (cursorCellIndex == D_801C7066) {
         if (trackPointEntryCount + 1 > 200) {
           ERR
         } else {
-          cursorX += trackStepX;
-          cursorY += trackStepY;
+          trackCursorX += trackStepX;
+          trackCursorY += trackStepY;
           if (trackInfo->unk1 == 6) {
             if (D_801C7AB8 == 0) {
               D_801C6B21 = 0x2A;
@@ -147,8 +147,8 @@ void spawnTrackPointObjects(u8, u8);
         if (trackPointEntryCount == 200) {
           ERR
         } else {
-          cursorX += trackStepX;
-          cursorY += trackStepY;
+          trackCursorX += trackStepX;
+          trackCursorY += trackStepY;
           MAP(D_801C6B21)
           DONE
           playMenuSound(0x40);
@@ -169,9 +169,9 @@ void spawnTrackPointObjects(u8, u8);
       trackPointTable[trackInfo->unk2].d = -1;
       trackPointTable[trackInfo->unk2].e = -1;
       D_801C6B27--;
-      cursorX = trackPointTable[D_801C6B27].c;
-      cursorY = trackPointTable[D_801C6B27].d;
-      cursorCellIndex = (s8) cursorX + (s8) cursorY * 0x18;
+      trackCursorX = trackPointTable[D_801C6B27].c;
+      trackCursorY = trackPointTable[D_801C6B27].d;
+      cursorCellIndex = (s8) trackCursorX + (s8) trackCursorY * 0x18;
       D_801C7AB8 = 4;
       sel = 4;
       if (D_801C6B27 == 0) {
@@ -214,8 +214,8 @@ void spawnTrackPointObjects(u8, u8);
       trackPointTable[trackInfo->unk2].c = -1;
       trackPointTable[trackInfo->unk2].d = -1;
       trackPointTable[trackInfo->unk2].e = -1;
-      cursorX = blockPos.x;
-      cursorY = blockPos.z;
+      trackCursorX = blockPos.x;
+      trackCursorY = blockPos.z;
       cursorCellIndex = blockPos.sel;
       D_8011F2F0[hudSlotIndex].st = 1;
       D_801C6B24 = 0;

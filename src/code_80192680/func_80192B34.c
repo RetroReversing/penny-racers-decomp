@@ -7,8 +7,8 @@ extern Obj D_8011F2F0[];
 extern Slot btnPlayPressed[];
 extern Hdr *trackInfo;
 extern s8 blockPos[];
-extern s8 cursorY;
-extern s8 cursorX;
+extern s8 trackCursorY;
+extern s8 trackCursorX;
 extern u16 hudSlotIndex;
 extern u16 boardCursorObj;
 extern u16 placedBlockObj;
@@ -25,22 +25,22 @@ void playMenuSound(s32);
     state = D_8011F2F0[hudSlotIndex].unk3F;
     moveBoardCursor(slot);
     updateBoardCamera(slot);
-    D_8011F2F0[boardCursorObj].x = cursorX * 400.0f * 0.5f;
+    D_8011F2F0[boardCursorObj].x = trackCursorX * 400.0f * 0.5f;
     D_8011F2F0[boardCursorObj].y = 0;
-    D_8011F2F0[boardCursorObj].z = cursorY * 400.0f * 0.5f;
+    D_8011F2F0[boardCursorObj].z = trackCursorY * 400.0f * 0.5f;
     if (btnPlayPressed[slot].unk0 == 1) {
         if (trackInfo->unk1 == 5) {
-            if (cursorX != 0 || (cursorY != 0 && cursorY != 0x17)) {
+            if (trackCursorX != 0 || (trackCursorY != 0 && trackCursorY != 0x17)) {
             } else {
                 goto done;
             }
-            if (cursorX == 0x17) {
-                if (cursorY == 0) goto done;
-                if (cursorY == 0x17) goto done;
+            if (trackCursorX == 0x17) {
+                if (trackCursorY == 0) goto done;
+                if (trackCursorY == 0x17) goto done;
             }
         }
-        blockPos[0] = cursorX;
-        blockPos[1] = cursorY;
+        blockPos[0] = trackCursorX;
+        blockPos[1] = trackCursorY;
         *(u16 *) &blockPos[4] = blockPos[0] + blockPos[1] * 24;
         placedBlockObj = objCreate(0, 0, 3, 0, 0x53, 0xFF, 0, 0, appendPlacementCursorGfx,
                                    blockPos[0] * 400.0f * 0.5f, 0, blockPos[1] * 400.0f * 0.5f,

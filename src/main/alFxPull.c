@@ -52,7 +52,7 @@ typedef struct {
 
 extern char D_8004A840[];
 extern char D_8004A844[];
-void func_800346B0(char *, char *, s32);
+void midiNoopHandler(char *, char *, s32);
 Acmd *_saveBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadBuffer(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
 Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
@@ -68,7 +68,7 @@ Acmd *appendLowPassFilter(void *lp, s32 buff, s32 count, Acmd *p);
     ALDelay *d;
 
     if (!source) {
-        func_800346B0(D_8004A840, D_8004A844, 0x4B);
+        midiNoopHandler(D_8004A840, D_8004A844, 0x4B);
     }
     cmd = (*source->handler)(source, outp, outCount, sampleOffset, p);
 

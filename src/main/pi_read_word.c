@@ -14,7 +14,7 @@ typedef struct {
 extern PiDev *piCurrentDevs[];
 extern u8 D_8004AA80;
 extern u8 D_8004AA84;
-void func_800346B0(void *, void *, s32);
+void midiNoopHandler(void *, void *, s32);
 
 /* Reads one word from a cartridge device through the PI bus, reprogramming the domain timing registers first if they belong to a different device. The value is stored in *value. */
 s32 pi_read_word(PiDev *dev, s32 offset, s32 *value) {
@@ -22,7 +22,7 @@ s32 pi_read_word(PiDev *dev, s32 offset, s32 *value) {
     s32 domain;
 
     if (value == NULL) {
-        func_800346B0(&D_8004AA80, &D_8004AA84, 0x2B);
+        midiNoopHandler(&D_8004AA80, &D_8004AA84, 0x2B);
     }
     if (*(volatile u32 *)0xA4600010 & 3) {
         do {

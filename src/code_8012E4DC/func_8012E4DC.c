@@ -108,28 +108,28 @@ void updateResultRowSlide(u16);
 void updateResultRowState(u16);
 void drawResultRow(void *, u16);
 
-void func_8012E4DC(u16 arg0) {
+void func_8012E4DC(u16 objIdx) {
     u16 carIdx;
-    u16 pad;
-    u16 obj;
+    u16 racer;
+    u16 racerObjIdx;
     u16 i;
     s32 snd;
-    f32 x;
-    f32 y;
-    f32 z;
+    f32 targetX;
+    f32 targetY;
+    f32 targetZ;
     f32 eyeX;
     f32 eyeY;
     f32 eyeZ;
-    f32 dist;
-    f32 ax;
-    f32 ay;
-    f32 az;
-    f32 dx;
-    f32 dy;
-    f32 dz;
-    f32 d;
-    f32 d2;
-    f32 f;
+    f32 savedToTargetDist;
+    f32 offX;
+    f32 offY;
+    f32 offZ;
+    f32 deltaX;
+    f32 deltaY;
+    f32 deltaZ;
+    f32 savedToEyeDist;
+    f32 targetToEyeDist;
+    f32 scale;
     f32 rotX;
     f32 rotY;
     f32 rotZ;
@@ -148,149 +148,149 @@ void func_8012E4DC(u16 arg0) {
     f32 tmpZ;
     f32 lookAngle;
 
-    carIdx = D_8011F2F0[arg0].xC;
-    pad = carIdx / 3;
-    obj = sCars[pad].obj;
-    switch (D_8011F2F0[arg0].state) {
+    carIdx = D_8011F2F0[objIdx].xC;
+    racer = carIdx / 3;
+    racerObjIdx = sCars[racer].obj;
+    switch (D_8011F2F0[objIdx].state) {
     case 0:
         D_80183B00 = 8.0f;
         D_80183B04 = 10.0f;
-        D_80183B08[pad] = 16.0f;
-        D_80183B18[pad] = 47.0f;
-        D_80183B28[pad] = 180.0f;
-        D_80183B38[pad] = 9.0f;
+        D_80183B08[racer] = 16.0f;
+        D_80183B18[racer] = 47.0f;
+        D_80183B28[racer] = 180.0f;
+        D_80183B38[racer] = 9.0f;
         for (i = 0; i < 4; i++) {
             D_80183AF0[i] = i;
             D_80183AF4[i] = 3;
             D_80183AF8[i] = 0;
         }
-        D_8011F2F0[arg0].state = 1;
+        D_8011F2F0[objIdx].state = 1;
         break;
     case 1:
-        if (D_801E9998[pad].x10) {
-            D_80183B28[pad] += 1.0f;
-            if (D_80183B28[pad] >= 360.0f) {
-                D_80183B28[pad] -= 360.0f;
+        if (D_801E9998[racer].x10) {
+            D_80183B28[racer] += 1.0f;
+            if (D_80183B28[racer] >= 360.0f) {
+                D_80183B28[racer] -= 360.0f;
             }
         }
-        if (D_801E9998[pad].x14) {
-            D_80183B28[pad] -= 1.0f;
-            if (D_80183B28[pad] < 0.0f) {
-                D_80183B28[pad] += 360.0f;
+        if (D_801E9998[racer].x14) {
+            D_80183B28[racer] -= 1.0f;
+            if (D_80183B28[racer] < 0.0f) {
+                D_80183B28[racer] += 360.0f;
             }
         }
-        if (D_801E9998[pad].x2C) {
-            if (D_801E9998[pad].up) {
-                D_80183B38[pad] += 1.0f;
-                if (D_80183B38[pad] > 85.0f) {
-                    D_80183B38[pad] = 85.0f;
+        if (D_801E9998[racer].x2C) {
+            if (D_801E9998[racer].up) {
+                D_80183B38[racer] += 1.0f;
+                if (D_80183B38[racer] > 85.0f) {
+                    D_80183B38[racer] = 85.0f;
                 }
             }
-            if (D_801E9998[pad].down) {
-                D_80183B38[pad] -= 1.0f;
-                if (D_80183B38[pad] < 0.0f) {
-                    D_80183B38[pad] = 0.0f;
+            if (D_801E9998[racer].down) {
+                D_80183B38[racer] -= 1.0f;
+                if (D_80183B38[racer] < 0.0f) {
+                    D_80183B38[racer] = 0.0f;
                 }
             }
         } else {
-            if (D_801E9998[pad].up && D_80183B18[pad] > 2.0f) {
-                if (D_801E9998[pad].up >= 16) {
-                    D_80183B18[pad] -= 4.0f;
+            if (D_801E9998[racer].up && D_80183B18[racer] > 2.0f) {
+                if (D_801E9998[racer].up >= 16) {
+                    D_80183B18[racer] -= 4.0f;
                 } else {
-                    D_80183B18[pad] -= 1.0f;
+                    D_80183B18[racer] -= 1.0f;
                 }
             }
-            if (D_801E9998[pad].down && D_80183B18[pad] < 5000.0f) {
-                if (D_801E9998[pad].down >= 16) {
-                    D_80183B18[pad] += 4.0f;
+            if (D_801E9998[racer].down && D_80183B18[racer] < 5000.0f) {
+                if (D_801E9998[racer].down >= 16) {
+                    D_80183B18[racer] += 4.0f;
                 } else {
-                    D_80183B18[pad] += 1.0f;
+                    D_80183B18[racer] += 1.0f;
                 }
             }
         }
-        x = D_8011F2F0[obj].pos[0];
-        y = D_8011F2F0[obj].pos[1] + D_80183B08[pad];
-        z = D_8011F2F0[obj].pos[2];
-        D_80183AFC = D_8011F2F0[obj].rot[1] + D_80183B28[pad];
+        targetX = D_8011F2F0[racerObjIdx].pos[0];
+        targetY = D_8011F2F0[racerObjIdx].pos[1] + D_80183B08[racer];
+        targetZ = D_8011F2F0[racerObjIdx].pos[2];
+        D_80183AFC = D_8011F2F0[racerObjIdx].rot[1] + D_80183B28[racer];
         eyeX = __sinf(D_80183AFC * 3.14f / 180.0f);
-        eyeX = eyeX * D_80183B18[pad];
-        eyeX = eyeX - __sinf(D_80183AFC * 3.14f / 180.0f) * __sinf(D_80183B38[pad] * 3.14f / 180.0f) * D_80183B18[pad];
-        eyeX = eyeX + x;
-        eyeY = __sinf(D_80183B38[pad] * 3.14f / 180.0f) * D_80183B18[pad] + y;
+        eyeX = eyeX * D_80183B18[racer];
+        eyeX = eyeX - __sinf(D_80183AFC * 3.14f / 180.0f) * __sinf(D_80183B38[racer] * 3.14f / 180.0f) * D_80183B18[racer];
+        eyeX = eyeX + targetX;
+        eyeY = __sinf(D_80183B38[racer] * 3.14f / 180.0f) * D_80183B18[racer] + targetY;
         eyeZ = __cosf(D_80183AFC * 3.14f / 180.0f);
-        eyeZ = eyeZ * D_80183B18[pad];
-        eyeZ = eyeZ - __cosf(D_80183AFC * 3.14f / 180.0f) * __sinf(D_80183B38[pad] * 3.14f / 180.0f) * D_80183B18[pad];
-        eyeZ = eyeZ + z;
-        ax = x - savedPoses[carIdx].x;
-        ay = y - savedPoses[carIdx].y;
-        az = z - savedPoses[carIdx].z;
-        dist = sqrtf(ax * ax + ay * ay + az * az);
-        dx = x - eyeX;
-        dy = y - eyeY;
-        dz = z - eyeZ;
-        d2 = sqrtf(dx * dx + dy * dy + dz * dz);
-        if (dist < d2) {
-            f = (dist - d2) / d2;
-            dx *= f;
-            dy *= f;
-            dz *= f;
-            if (sCars[pad].x870 == 0) {
-                savedPoses[carIdx].x = dx + savedPoses[carIdx].x;
-                savedPoses[carIdx].y = dy + savedPoses[carIdx].y;
-                savedPoses[carIdx].z = dz + savedPoses[carIdx].z;
+        eyeZ = eyeZ * D_80183B18[racer];
+        eyeZ = eyeZ - __cosf(D_80183AFC * 3.14f / 180.0f) * __sinf(D_80183B38[racer] * 3.14f / 180.0f) * D_80183B18[racer];
+        eyeZ = eyeZ + targetZ;
+        offX = targetX - savedPoses[carIdx].x;
+        offY = targetY - savedPoses[carIdx].y;
+        offZ = targetZ - savedPoses[carIdx].z;
+        savedToTargetDist = sqrtf(offX * offX + offY * offY + offZ * offZ);
+        deltaX = targetX - eyeX;
+        deltaY = targetY - eyeY;
+        deltaZ = targetZ - eyeZ;
+        targetToEyeDist = sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
+        if (savedToTargetDist < targetToEyeDist) {
+            scale = (savedToTargetDist - targetToEyeDist) / targetToEyeDist;
+            deltaX *= scale;
+            deltaY *= scale;
+            deltaZ *= scale;
+            if (sCars[racer].x870 == 0) {
+                savedPoses[carIdx].x = deltaX + savedPoses[carIdx].x;
+                savedPoses[carIdx].y = deltaY + savedPoses[carIdx].y;
+                savedPoses[carIdx].z = deltaZ + savedPoses[carIdx].z;
             }
         }
-        if (sCars[pad].x870 == 0) {
-            dx = eyeX - savedPoses[carIdx].x;
-            dy = eyeY - savedPoses[carIdx].y;
-            dz = eyeZ - savedPoses[carIdx].z;
-            d = sqrtf(dx * dx + dy * dy + dz * dz);
-            if (D_80183B00 < d) {
-                f = d - D_80183B00;
-                f /= d;
-                dx *= f;
-                dy *= f;
-                dz *= f;
-                savedPoses[carIdx].x = dx + savedPoses[carIdx].x;
-                savedPoses[carIdx].y = dy + savedPoses[carIdx].y;
-                savedPoses[carIdx].z = dz + savedPoses[carIdx].z;
-            } else if (1.0f < d) {
-                f = (d - D_80183B00) * 0.001f;
-                f /= d;
-                dx *= f;
-                dy *= f;
-                dz *= f;
-                savedPoses[carIdx].x = dx + savedPoses[carIdx].x;
-                savedPoses[carIdx].y = dy + savedPoses[carIdx].y;
-                savedPoses[carIdx].z = dz + savedPoses[carIdx].z;
+        if (sCars[racer].x870 == 0) {
+            deltaX = eyeX - savedPoses[carIdx].x;
+            deltaY = eyeY - savedPoses[carIdx].y;
+            deltaZ = eyeZ - savedPoses[carIdx].z;
+            savedToEyeDist = sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
+            if (D_80183B00 < savedToEyeDist) {
+                scale = savedToEyeDist - D_80183B00;
+                scale /= savedToEyeDist;
+                deltaX *= scale;
+                deltaY *= scale;
+                deltaZ *= scale;
+                savedPoses[carIdx].x = deltaX + savedPoses[carIdx].x;
+                savedPoses[carIdx].y = deltaY + savedPoses[carIdx].y;
+                savedPoses[carIdx].z = deltaZ + savedPoses[carIdx].z;
+            } else if (1.0f < savedToEyeDist) {
+                scale = (savedToEyeDist - D_80183B00) * 0.001f;
+                scale /= savedToEyeDist;
+                deltaX *= scale;
+                deltaY *= scale;
+                deltaZ *= scale;
+                savedPoses[carIdx].x = deltaX + savedPoses[carIdx].x;
+                savedPoses[carIdx].y = deltaY + savedPoses[carIdx].y;
+                savedPoses[carIdx].z = deltaZ + savedPoses[carIdx].z;
             }
         }
-        dx = x - savedPoses[carIdx].at[0];
-        dy = y - savedPoses[carIdx].at[1];
-        dz = z - savedPoses[carIdx].at[2];
-        d = sqrtf(dx * dx + dy * dy + dz * dz);
-        if (D_80183B04 < d) {
-            f = d - D_80183B04;
+        deltaX = targetX - savedPoses[carIdx].at[0];
+        deltaY = targetY - savedPoses[carIdx].at[1];
+        deltaZ = targetZ - savedPoses[carIdx].at[2];
+        savedToEyeDist = sqrtf(deltaX * deltaX + deltaY * deltaY + deltaZ * deltaZ);
+        if (D_80183B04 < savedToEyeDist) {
+            scale = savedToEyeDist - D_80183B04;
             goto move_at;
-        } else if (1.0f < d) {
-            f = (d - D_80183B04) * 0.001f;
+        } else if (1.0f < savedToEyeDist) {
+            scale = (savedToEyeDist - D_80183B04) * 0.001f;
         move_at:
-            f /= d;
-            dx *= f;
-            dy *= f;
-            dz *= f;
-            savedPoses[carIdx].at[0] = dx + savedPoses[carIdx].at[0];
-            savedPoses[carIdx].at[1] = dy + savedPoses[carIdx].at[1];
-            savedPoses[carIdx].at[2] = dz + savedPoses[carIdx].at[2];
+            scale /= savedToEyeDist;
+            deltaX *= scale;
+            deltaY *= scale;
+            deltaZ *= scale;
+            savedPoses[carIdx].at[0] = deltaX + savedPoses[carIdx].at[0];
+            savedPoses[carIdx].at[1] = deltaY + savedPoses[carIdx].at[1];
+            savedPoses[carIdx].at[2] = deltaZ + savedPoses[carIdx].at[2];
         }
         if (D_8006FB10 == 0 && trackInfo->x1 == 6) {
-            racerUpdateTrackWindow(sCars[pad].x7CC, 4, pad);
+            racerUpdateTrackWindow(sCars[racer].x7CC, 4, racer);
         } else {
-            updateRouteFlags(sCars[pad].x7CC, 4, pad);
+            updateRouteFlags(sCars[racer].x7CC, 4, racer);
         }
-        rotX = D_8011F2F0[obj].rot[0];
-        rotY = D_8011F2F0[obj].rot[1];
-        rotZ = D_8011F2F0[obj].rot[2];
+        rotX = D_8011F2F0[racerObjIdx].rot[0];
+        rotY = D_8011F2F0[racerObjIdx].rot[1];
+        rotZ = D_8011F2F0[racerObjIdx].rot[2];
         guRotateF(ma, rotX, 1.0f, 0.0f, 0.0f);
         guRotateF(mb, rotY, 0.0f, 1.0f, 0.0f);
         guRotateF(mc, rotZ, 0.0f, 0.0f, 1.0f);
@@ -319,39 +319,39 @@ void func_8012E4DC(u16 arg0) {
         savedPoses[carIdx - 1].at[1] = __sinf(zeroPitch) * camDist;
         tmpZ = __cosf(lookAngle) * camDist;
         savedPoses[carIdx - 1].at[2] = tmpZ - __cosf(lookAngle) * __sinf(zeroPitch) * camDist;
-        if (sCars[pad].x594 >= 4 || (D_80189CC8 == 3 && trackInfo->x1 == 6 && sCars[pad].x594 >= 2)) {
+        if (sCars[racer].x594 >= 4 || (D_80189CC8 == 3 && trackInfo->x1 == 6 && sCars[racer].x594 >= 2)) {
             D_80167E60++;
-            D_80189C84[pad] = D_80167E61;
-            if (sCars[pad].mode == 5) {
+            D_80189C84[racer] = D_80167E61;
+            if (sCars[racer].mode == 5) {
                 D_80167E62++;
             }
-            D_8018A264[pad] = 0;
-            D_8011F2F0[obj + 1].x2[pad] &= 0xFFF7;
+            D_8018A264[racer] = 0;
+            D_8011F2F0[racerObjIdx + 1].x2[racer] &= 0xFFF7;
             if (sRowBoard.laps == 1) {
                 D_8011F2F0[D_8018BC30].xD = 2;
             }
-            D_8011F2F0[arg0].xD = 1;
+            D_8011F2F0[objIdx].xD = 1;
             objCreate(0, 0, 3, 0, 0x80, carIdx, 0, updateRacerCamera, 0,
                       0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
             if (D_80189CC8 != 3) {
-                if (sCars[pad].mode != 5) {
-                    sCars[pad].mode = 1;
-                    setPlayerSetType(pad, 0);
+                if (sCars[racer].mode != 5) {
+                    sCars[racer].mode = 1;
+                    setPlayerSetType(racer, 0);
                 }
                 if (D_80189CC8 == 0) {
                     D_8011F2F0[D_801E975A].xC = 0;
                 }
-                if (pad < 2) {
-                    objCreate(0, pad, 3, 0, 0x81, 0, 0, updateResultRowSlide, 0,
+                if (racer < 2) {
+                    objCreate(0, racer, 3, 0, 0x81, 0, 0, updateResultRowSlide, 0,
                               0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-                    if (sCars[pad].mode != 5) {
+                    if (sCars[racer].mode != 5) {
                         func_801D65BC(0x10);
                     } else {
                         func_801D65BC(0x11);
                     }
                 }
             } else {
-                if (sCars[pad].mode != 5) {
+                if (sCars[racer].mode != 5) {
                     func_801D65BC(0x10);
                 } else {
                     func_801D65BC(0x11);
@@ -360,17 +360,17 @@ void func_8012E4DC(u16 arg0) {
                     func_801D65BC(5);
                 }
                 for (i = 0; i < 4; i++) {
-                    if (sCars[pad].slots[i].snd != -1) {
-                        stopStageSound(sCars[pad].slots[i].snd);
+                    if (sCars[racer].slots[i].snd != -1) {
+                        stopStageSound(sCars[racer].slots[i].snd);
                     }
-                    sCars[pad].slots[i].snd = -1;
+                    sCars[racer].slots[i].snd = -1;
                 }
-                if (sCars[pad].mode != 5) {
-                    sCars[pad].mode = 4;
+                if (sCars[racer].mode != 5) {
+                    sCars[racer].mode = 4;
                 }
-                D_8011F2F0[D_8018A26E[pad]].xD = 2;
-                D_8018A26E[pad] = objCreate(0, pad, 3, 0, 0x80, 0, 0, updateResultRowState, drawResultRow,
-                                            0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
+                D_8011F2F0[D_8018A26E[racer]].xD = 2;
+                D_8018A26E[racer] = objCreate(0, racer, 3, 0, 0x80, 0, 0, updateResultRowState, drawResultRow,
+                                              0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
                 if (D_80167E60 == sRowBoard.laps) {
                     D_8011F2F0[D_80190C90].xD = 2;
                     D_8011F2F0[playerFadeObj].xD = 2;
@@ -380,61 +380,60 @@ void func_8012E4DC(u16 arg0) {
                 }
             }
         }
-        if (D_801E9998[pad].x2C == 0) {
-            if (D_801E9998[pad].x0 == 1) {
-                if (D_80183AF0[pad] < 13) {
-                    D_80183AF0[pad]++;
+        if (D_801E9998[racer].x2C == 0) {
+            if (D_801E9998[racer].x0 == 1) {
+                if (D_80183AF0[racer] < 13) {
+                    D_80183AF0[racer]++;
                 } else {
-                    D_80183AF0[pad] = 0;
+                    D_80183AF0[racer] = 0;
                 }
-                D_8011F2F0[D_8011F2F0[obj].x14].x50->x4 = &D_80237D18[D_80183AF0[pad]];
-                copyPathNodeData(D_8011F2F0[obj].x14, sCars[pad].x210);
-                D_8011F2F0[obj + 5].pos[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[0];
-                D_8011F2F0[obj + 5].pos[1] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[1];
-                D_8011F2F0[obj + 5].pos[2] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[2];
-                D_8011F2F0[obj + 5].rot[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[3];
+                D_8011F2F0[D_8011F2F0[racerObjIdx].x14].x50->x4 = &D_80237D18[D_80183AF0[racer]];
+                copyPathNodeData(D_8011F2F0[racerObjIdx].x14, sCars[racer].x210);
+                D_8011F2F0[racerObjIdx + 5].pos[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[0];
+                D_8011F2F0[racerObjIdx + 5].pos[1] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[1];
+                D_8011F2F0[racerObjIdx + 5].pos[2] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[2];
+                D_8011F2F0[racerObjIdx + 5].rot[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[3];
             }
-            if (D_801E9998[pad].x4 == 1) {
-                if (D_80183AF8[pad] < 9) {
-                    D_80183AF8[pad]++;
+            if (D_801E9998[racer].x4 == 1) {
+                if (D_80183AF8[racer] < 9) {
+                    D_80183AF8[racer]++;
                 } else {
-                    D_80183AF8[pad] = 0;
+                    D_80183AF8[racer] = 0;
                 }
-                loadColorPalette(D_8011F2F0[obj].x14, sCars[pad].x210, D_80183AF0[pad], D_80183AF8[pad]);
+                loadColorPalette(D_8011F2F0[racerObjIdx].x14, sCars[racer].x210, D_80183AF0[racer], D_80183AF8[racer]);
             }
-            if (D_801E9998[pad].x4 == 1) {
-                if (D_80183AF4[pad] < 46) {
-                    D_80183AF4[pad]++;
+            if (D_801E9998[racer].x4 == 1) {
+                if (D_80183AF4[racer] < 46) {
+                    D_80183AF4[racer]++;
                 } else {
-                    D_80183AF4[pad] = 3;
+                    D_80183AF4[racer] = 3;
                 }
-                D_8011F2F0[obj + 5].x50->x4 = &carPartSpriteInfo[D_80183AF4[pad]];
-                D_8011F2F0[obj + 5].pos[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[0];
-                D_8011F2F0[obj + 5].pos[1] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[1];
-                D_8011F2F0[obj + 5].pos[2] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[2];
-                D_8011F2F0[obj + 5].rot[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[pad]][D_80183AF0[pad]]].v[3];
+                D_8011F2F0[racerObjIdx + 5].x50->x4 = &carPartSpriteInfo[D_80183AF4[racer]];
+                D_8011F2F0[racerObjIdx + 5].pos[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[0];
+                D_8011F2F0[racerObjIdx + 5].pos[1] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[1];
+                D_8011F2F0[racerObjIdx + 5].pos[2] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[2];
+                D_8011F2F0[racerObjIdx + 5].rot[0] = carPartFrameUvs[carPartFrameTable[D_80183AF4[racer]][D_80183AF0[racer]]].v[3];
             }
         } else {
-            if (D_801E9998[pad].x0 == 1 || D_801E9998[pad].x0 > 10) {
-                D_80183B08[pad] -= 1.0f;
+            if (D_801E9998[racer].x0 == 1 || D_801E9998[racer].x0 > 10) {
+                D_80183B08[racer] -= 1.0f;
             }
-            if (D_801E9998[pad].x4 == 1 || D_801E9998[pad].x4 > 10) {
-                D_80183B08[pad] += 1.0f;
+            if (D_801E9998[racer].x4 == 1 || D_801E9998[racer].x4 > 10) {
+                D_80183B08[racer] += 1.0f;
             }
         }
-        if (D_801E9998[pad].x18 == 1) {
+        if (D_801E9998[racer].x18 == 1) {
             initRowTable(1);
         }
-        if (D_801E9998[pad].x20 == 1) {
+        if (D_801E9998[racer].x20 == 1) {
             initRowTable(2);
         }
-        if (D_801E9998[pad].x24 == 1) {
+        if (D_801E9998[racer].x24 == 1) {
             initRowTable(3);
         }
-        if (D_801E9998[pad].x1C == 1) {
+        if (D_801E9998[racer].x1C == 1) {
             initRowTable(4);
         }
         break;
     }
 }
-

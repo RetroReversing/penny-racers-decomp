@@ -66,7 +66,7 @@ extern char D_801F9970[];
 extern char D_801F9974[];
 u32 func_80034640(s32);
 void drawActiveRowObjects(Task *);
-void func_800346B0(char *, char *, s32);
+void midiNoopHandler(char *, char *, s32);
 void func_80029E84(Gfx *, s32, s32, s32);
 #define W(w0v, w1v) gDma(D_800DE0E4++, w0v, w1v)
 
@@ -102,7 +102,7 @@ void func_80029E84(Gfx *, s32, s32, s32);
     W(0xE9000000, 0);
     W(0xB8000000, 0);
     if (D_800DE0E4 - task->glist >= 0x4650) {
-        func_800346B0(D_801F9970, D_801F9974, 0x8D);
+        midiNoopHandler(D_801F9970, D_801F9974, 0x8D);
     }
     func_80029E84(task->glist, (D_800DE0E4 - task->glist) * sizeof(Gfx), D_8006FB14, 1);
     D_801F9980++;

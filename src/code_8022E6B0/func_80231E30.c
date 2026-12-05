@@ -5,7 +5,7 @@ extern u8 randomTableByte(void);
 extern void debugPrintf(char *);
 extern void updateLapTimers(void);
 extern void updateRacePlacings(void);
-extern void func_802282F0(void);
+extern void resolveCarCollisions(void);
 extern void updateCarZoneEffects(void);
 extern void updateStageSounds(void);
 extern void updateCarSounds(void);
@@ -36,7 +36,7 @@ extern u8 stageState[];
 {
     objCreate(0, 0, 3, 0, 0x7F, 0, 0, updateLapTimers, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x80, 0, 0, updateRacePlacings, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
-    objCreate(0, 0, 3, 0, 0x40, 0, 0, func_802282F0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
+    objCreate(0, 0, 3, 0, 0x40, 0, 0, resolveCarCollisions, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 0, 3, 0, 0x40, 0, 0, updateCarZoneEffects, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 255, 3, 0, 0x7F, 0, 0, updateStageSounds, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);
     objCreate(0, 255, 3, 0, 0x7F, 0, 0, updateCarSounds, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, 0, 0);

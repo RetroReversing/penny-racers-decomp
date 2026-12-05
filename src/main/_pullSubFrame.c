@@ -36,7 +36,7 @@ typedef struct {
 typedef struct { u32 w0; u32 w1; } Acmd;
 
 extern s32 osVirtualToPhysical(void *);
-extern void func_800346B0(void *, void *, s32);
+extern void midiNoopHandler(void *, void *, s32);
 extern s16 _getRate(f64, f64, s32, u16 *);
 extern s16 D_80047290[];
 extern u8 D_8004A710[];
@@ -53,7 +53,7 @@ Acmd *_pullSubFrame(void *filter, s16 *inp, s16 *outp, s32 outCount, s32 sampleO
         return cmd;
     }
     if (!source) {
-        func_800346B0(D_8004A710, D_8004A714, 0x16F);
+        midiNoopHandler(D_8004A710, D_8004A714, 0x16F);
     }
     cmd = (*(Acmd *(*)(void *, s16 *, s32, s32, Acmd *))source->handler)(source, inp, outCount, sampleOffset, cmd);
 

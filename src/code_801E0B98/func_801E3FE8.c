@@ -15,7 +15,7 @@ extern PennyHalfwordRows D_800DA26A[];
 extern s32 D_801E9D58;
 void debugPrintf();
 void func_80029790(void);
-void func_800297C8(void);
+void removeSaveSiCallback(void);
 s32 writeSaveSlot(s32);
 void func_801DD938(s16, s16, s16, s16, u8, u16, u16, u16, u8, u16);
 
@@ -89,7 +89,7 @@ void func_801DD938(s16, s16, s16, s16, u8, u16, u16, u16, u8, u16);
         if (D_801E9D58 != 0) {
             func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xB4, 0x12, 0x14, 0, 0x66);
         }
-        func_800297C8();
+        removeSaveSiCallback();
     }
 }
 

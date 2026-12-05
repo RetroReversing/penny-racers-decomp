@@ -27,8 +27,8 @@ typedef struct {
     u8 pad18[0xC];
 } Camera;
 extern Game sRowBoard;
-extern s8 cursorY;
-extern s8 cursorX;
+extern s8 trackCursorY;
+extern s8 trackCursorX;
 extern Orbit D_801C6BC0;
 extern Camera savedPoses[];
 
@@ -42,8 +42,8 @@ extern Camera savedPoses[];
     f32 pitch;
 
     i = sRowBoard.view[0].slot;
-    x = D_801C6BC0.x = cursorX;
-    z = D_801C6BC0.y = cursorY;
+    x = D_801C6BC0.x = trackCursorX;
+    z = D_801C6BC0.y = trackCursorY;
     D_801C6BC0.distance = 2000.0f;
     D_801C6BC0.yaw = 0.0f;
     D_801C6BC0.pitch = 85.0f;

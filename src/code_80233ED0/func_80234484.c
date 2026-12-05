@@ -31,7 +31,7 @@ void setSavedCoursePlace(u8, u8, u8);
 void func_80029790(void);
 s32 writeSaveSlot(u8);
 void func_801DD938(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
-void func_800297C8(void);
+void removeSaveSiCallback(void);
 
 #define MODE (*(s16 *)&sRowBoard[0x2108])
 #define PANE(r) sCars[(r)->f8]
@@ -160,7 +160,7 @@ void func_800297C8(void);
                             if (writeSaveSlot(playerIndex)) {
                                 func_801DD938(0x10, 0x4C, 0xA, 2, 0xC8, 0xB4, 0x12, 0x16, 0, 0x66);
                             }
-                            func_800297C8();
+                            removeSaveSiCallback();
                         }
                     }
                     if (rankCount >= 7) {

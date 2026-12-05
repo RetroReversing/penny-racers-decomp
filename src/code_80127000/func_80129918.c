@@ -12,7 +12,7 @@ typedef struct {
 } Ball;
 typedef struct { u8 pad[0x64]; } Obj64;
 extern Obj64 D_8011F2F0[];
-void func_80127AB0(Ball *, Obj64 *, f32, f32, f32, f32, f32, f32, f32, s32);
+void resolveTrackCollision(Ball *, Obj64 *, f32, f32, f32, f32, f32, f32, f32, s32);
 u8 findTrackSegment(s16 *, s16 *, f32, f32, f32);
 
 /* Moves the ball from (startX, startY, startZ) by (velX, velY, velZ), bouncing off track geometry until the move is used up; updates its track segment and accumulates hit flags and bounce count. */
@@ -38,7 +38,7 @@ void func_80129918(Ball *ball, f32 startX, f32 startY, f32 startZ, f32 velX, f32
         return;
     }
     while (1) {
-        func_80127AB0(ball, &D_8011F2F0[(u16)ball->s4], 12.0f, startX, startY, startZ, remX, remY, remZ, 1);
+        resolveTrackCollision(ball, &D_8011F2F0[(u16)ball->s4], 12.0f, startX, startY, startZ, remX, remY, remZ, 1);
         posX = ball->x;
         posY = ball->y;
         posZ = ball->z;
@@ -60,7 +60,7 @@ void func_80129918(Ball *ball, f32 startX, f32 startY, f32 startZ, f32 velX, f32
         if (segResult != 2) {
             continue;
         }
-        func_80127AB0(ball, &D_8011F2F0[(u16)ball->s4], 12.0f, startX, startY, startZ, remX, remY, remZ, 1);
+        resolveTrackCollision(ball, &D_8011F2F0[(u16)ball->s4], 12.0f, startX, startY, startZ, remX, remY, remZ, 1);
         posX = ball->x;
         posY = ball->y;
         posZ = ball->z;

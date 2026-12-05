@@ -20,11 +20,11 @@ extern MenuState *trackInfo;
 extern u8 cursorExtendFlag;
 extern u16 D_801C5EA4;
 extern u16 D_801C6BB4;
-extern s8 cursorY;
+extern s8 trackCursorY;
 extern u16 trackCellObjIds[];
 extern u8 D_801C7060;
 extern u16 D_801C7066;
-extern u8 cursorX;
+extern u8 trackCursorX;
 extern u8 D_801C7070;
 extern u16 hudSlotIndex;
 extern u16 cursorCellIndex;
@@ -52,9 +52,9 @@ void placeObjBehindCamera(u16);
 u8 findTrackPointAtCursor(void);
 u8 trackPieceEntryCount(s8);
 u16 objCreate(s32, s32, s32, s32, s32, s32, void *, void *, void *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-u8 func_80190D40(s8);
+u8 getTrackGlyphLinkAngle(s8);
 void spawnTrackPointProps(u8);
-void func_801A5610(void);
+void updateTrackGlyphLinks(void);
 void playMenuSound(s32);
 u8 classifyTrackPointPair(void);
 void spawnCursorGlyphObjects(void);
@@ -62,8 +62,8 @@ void compactTrackPoints(u8);
 
 #define SLOT trackPointTable[selectedPointIdx]
 #define VEC D_8011F2F0[boardCursorObj]
-#define FX ((f32)(s8)cursorX * 400.0f * 0.5f)
-#define FZ ((f32)cursorY * 400.0f * 0.5f)
+#define FX ((f32)(s8)trackCursorX * 400.0f * 0.5f)
+#define FZ ((f32)trackCursorY * 400.0f * 0.5f)
 #define OTHERS (cursorCellIndex != D_801C6BB4 && cursorCellIndex != D_801C7066)
 #define CLEAR_NEW() \
     for (i = 0; i < 4; i++) { \
@@ -88,8 +88,8 @@ void compactTrackPoints(u8);
 #define KEEP() \
     SLOT.unk0 = D_801C7AB8
 #define FINISH() \
-    SLOT.unk2 = cursorX; \
-    SLOT.unk3 = cursorY; \
+    SLOT.unk2 = trackCursorX; \
+    SLOT.unk3 = trackCursorY; \
     SLOT.unk4 = cursorGlyph; \
     spawnTrackPointProps(selectedPointIdx)
 #define DONE() \
@@ -123,7 +123,7 @@ void compactTrackPoints(u8);
         D_8011F2F0[D_801C7D24].x = 0.0f;
         D_8011F2F0[D_801C7D24].y = 10000.0f;
         D_8011F2F0[D_801C7D24].z = 0.0f;
-        cursorCellIndex = (s8)cursorX + cursorY * 0x18;
+        cursorCellIndex = (s8)trackCursorX + trackCursorY * 0x18;
         selectedPointIdx = findTrackPointAtCursor();
         D_801C7AB8 = SLOT.unk0;
         removedCost = trackPieceEntryCount(SLOT.unk4);
@@ -159,7 +159,7 @@ void compactTrackPoints(u8);
                     D_8011F2F0[newObjId].unk4 |= 8;
                     trackCellObjIds[cursorCellIndex] = newObjId;
                     trackPointIndexByCell[cursorCellIndex] = trackInfo->unk2;
-                    D_8011F2F0[newObjId].y = (f32)func_80190D40(cursorGlyph) * 0.5f;
+                    D_8011F2F0[newObjId].y = (f32)getTrackGlyphLinkAngle(cursorGlyph) * 0.5f;
                     (&SLOT)->unk0 = D_801C7AB8;
                     (&SLOT)->unk1 = (u8)D_8011F2F0[trackCellObjIds[cursorCellIndex]].y * 2;
                     FINISH();
@@ -171,7 +171,7 @@ void compactTrackPoints(u8);
                 }
             } else {
                 if (moveCooldown != 0) {
-                    func_801A5610();
+                    updateTrackGlyphLinks();
                     if (OTHERS) {
                         trackCellData[cursorCellIndex].f4 = &D_8031445C[(s8)cursorGlyph];
                         CLEAR_SLOT();
@@ -202,7 +202,7 @@ void compactTrackPoints(u8);
                     } else {
                         cursorGlyph = 0x2E;
                     }
-                    D_801C7468 = D_801C7070 = func_80190D40(cursorGlyph);
+                    D_801C7468 = D_801C7070 = getTrackGlyphLinkAngle(cursorGlyph);
                     CLEAR_NEW();
                     PICK();
                     hudVisible = 1;

@@ -23,13 +23,13 @@ void queueVoiceParam(void *, s32);
 void queueSoundPlay(void *, void *, f32, s16, s32, s32, s32);
 Sound *func_800319F4(void *, u8, u8, u8);
 s32 getRemainingTime(void *, s32);
-void func_800346B0(const char *, const char *, s32);
+void midiNoopHandler(const char *, const char *, s32);
 void n_alSynSetPan(void *, s32);
 void n_alSynSetPitch(void *, f32);
 void nAlSynSetVolume(void *, s16, s32);
 extern u8 D_8021F02A;
 extern const char cspAssertStrFile[], D_8004A274[];
-void func_8002B534(Player *seqp, Event *event) {
+/* Handles one MIDI message for the channel: note on/off, aftertouch, channel controls, program change and pitch bend. */ void func_8002B534(Player *seqp, Event *event) {
     void *voice;
     VS *vs;
     s32 status;
@@ -150,7 +150,7 @@ void func_8002B534(Player *seqp, Event *event) {
         }
         break;
     case 0xc0:
-        if (!seqp->bank) func_800346B0(cspAssertStrFile,D_8004A274,0x295);
+        if (!seqp->bank) midiNoopHandler(cspAssertStrFile,D_8004A274,0x295);
         if (key < seqp->bank->instCount) setInstChanState(seqp,seqp->bank->instArray[key],chan);
         break;
     case 0xe0: {
